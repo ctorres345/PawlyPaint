@@ -2,9 +2,7 @@ import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
 import 'art/catcafe.dart';
-import 'art/garden.dart';
 import 'art/sweets.dart';
-import 'art/extreme_garden.dart';
 import 'art/extreme_sweets.dart';
 import 'build_flavor.dart';
 import 'course_builder.dart';
@@ -106,27 +104,33 @@ List<Course> sharedCourses() => [
         'Flowers, sprouts and sunny afternoons',
         const Color(0xFFA5D6A7),
         {
-          Difficulty.easy: {'tulip': tulip, 'leaf': leaf, 'cactus': cactus, 'sprout': sprout, 'acorn': acorn},
+          Difficulty.easy: {
+            'tulip': pngArt('First Tulip'),
+            'leaf': pngArt('Fresh Leaf'),
+            'cactus': pngArt('Spiky Pal'),
+            'sprout': pngArt('Little Sprout'),
+            'acorn': pngArt('Acorn'),
+          },
           Difficulty.medium: {
-            'sunflower': sunflower,
-            'rose': rose,
-            'watering-can': wateringCan,
-            'carrot': carrot,
-            'birdhouse': birdhouse,
+            'sunflower': pngArt('Sunflower'),
+            'rose': pngArt('Garden Rose'),
+            'watering-can': pngArt('Watering Can'),
+            'carrot': pngArt('Crunchy Carrot'),
+            'birdhouse': pngArt('Birdhouse'),
           },
           Difficulty.hard: {
-            'cherry-blossom': cherryBlossom,
-            'lotus': lotus,
-            'gnome': gnome,
-            'lavender': lavender,
-            'apple-tree': appleTree,
+            'cherry-blossom': pngArt('Sakura'),
+            'apple-tree': pngArt('Apple Tree'),
+            'sunflower-fence': pngArt('Sunny Fence'),
+            'snail-leaf': pngArt('Slow Morning'),
+            'strawberry-patch': pngArt('Berry Patch'),
           },
           Difficulty.extreme: {
-            'pumpkin-patch': xPumpkinPatch,
-            'butterfly-meadow': xButterflyMeadow,
-            'mushroom-cottage': xMushroomCottage,
-            'rose-arbor': xRoseArbor,
-            'greenhouse': xGreenhouse,
+            'mushroom-cottage': pngArt('Mushroom Cottage'),
+            'butterfly-meadow': pngArt('Butterfly Meadow'),
+            'garden-fountain': pngArt('Garden Fountain'),
+            'garden-gate': pngArt('Secret Gate'),
+            'tree-house': pngArt('Tree House'),
           },
         },
       ),

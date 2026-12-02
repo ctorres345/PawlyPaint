@@ -636,3 +636,325 @@ fit = "scene"
 prompt = "a chubby grey baby elephant seen from the front, sitting, a big round grey face with two big square dark eyes far apart, two huge round floppy ears with pink insides, a short curled trunk, two pink cheeks, the animal is large in the foreground and fills half the picture, full scene filling the whole frame: green grass, a few trees and a pale blue sky"
 seed = 29016
 scale = 16
+
+# Garden (PAP-80): local pixel art picked by Cesar, placed 1:1 by `fit`. Titles from lib/data/courses.dart.
+
+[[asset]]
+name = "puzzle_garden_tulip"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_tulip.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-80 Garden Easy (16x16 pixel art): First Tulip"
+course = "garden"
+slug = "tulip"
+grid = 16
+fit = "subject"
+prompt = "a single red tulip flower on a short green stem with two leaves, one simple object, centred, plain flat light yellow background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_leaf"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_leaf.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-80 Garden Easy (16x16 pixel art): Fresh Leaf"
+course = "garden"
+slug = "leaf"
+grid = 16
+fit = "subject"
+prompt = "a single bright green leaf with a lighter middle vein, one simple object, centred, plain flat light blue background"
+seed = 5008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_cactus"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_cactus.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-80 Garden Easy (16x16 pixel art): Spiky Pal"
+course = "garden"
+slug = "cactus"
+grid = 16
+fit = "subject"
+prompt = "a small green cactus with two short arms in a round orange clay pot, one simple object, centred, plain flat light pink background"
+seed = 9008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_sprout"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_sprout.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-80 Garden Easy (16x16 pixel art): Little Sprout"
+course = "garden"
+slug = "sprout"
+grid = 16
+fit = "subject"
+prompt = "a tiny green seedling in a small orange flower pot, one simple object, very simple, centred, plain flat light green background"
+seed = 17008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_acorn"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_acorn.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-80 Garden Easy (16x16 pixel art): Acorn"
+course = "garden"
+slug = "acorn"
+grid = 16
+fit = "subject"
+prompt = "a round brown acorn with a darker brown cap and a short stem, one simple object, centred, plain flat light purple background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_sunflower"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_sunflower.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-80 Garden Medium (24x24 pixel art): Sunflower"
+course = "garden"
+slug = "sunflower"
+grid = 24
+fit = "subject"
+prompt = "a big yellow sunflower with a brown round middle on a green stem with two leaves, one simple object, centred, plain flat pale orange background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_rose"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_rose.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-80 Garden Medium (24x24 pixel art): Garden Rose"
+course = "garden"
+slug = "rose"
+grid = 24
+fit = "subject"
+prompt = "a red rose bloom on a green stem with two leaves, one simple object, centred, plain flat pale mint background"
+seed = 4016
+scale = 16
+
+[[asset]]
+name = "puzzle_garden_watering_can"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_watering_can.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-80 Garden Medium (24x24 pixel art): Watering Can"
+course = "garden"
+slug = "watering-can"
+grid = 24
+fit = "subject"
+prompt = "a blue metal watering can with a long spout and a round handle, one simple object, centred, plain flat light yellow background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_carrot"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_carrot.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-80 Garden Medium (24x24 pixel art): Crunchy Carrot"
+course = "garden"
+slug = "carrot"
+grid = 24
+fit = "subject"
+prompt = "an orange carrot with green leafy top, one simple object, centred, plain flat light blue background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_birdhouse"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_birdhouse.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-80 Garden Medium (24x24 pixel art): Birdhouse"
+course = "garden"
+slug = "birdhouse"
+grid = 24
+fit = "subject"
+prompt = "a small wooden birdhouse with a red roof and a round hole, on a short post, one simple object, centred, plain flat light pink background"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_garden_cherry_blossom"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_cherry_blossom.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-80 Garden Hard (32x32 pixel art): Sakura"
+course = "garden"
+slug = "cherry-blossom"
+grid = 32
+fit = "scene"
+prompt = "a big pink cherry blossom tree with a brown trunk on a small green hill, cosy flower garden theme, background: a blue sky with two white clouds and falling pink petals"
+seed = 18008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_apple_tree"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_apple_tree.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-80 Garden Hard (32x32 pixel art): Apple Tree"
+course = "garden"
+slug = "apple-tree"
+grid = 32
+fit = "scene"
+prompt = "a round green apple tree full of red apples with a brown trunk and a basket of apples at its foot, cosy flower garden theme, background: green grass and a blue sky"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_sunflower_fence"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_sunflower_fence.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-80 Garden Hard (32x32 pixel art): Sunny Fence"
+course = "garden"
+slug = "sunflower-fence"
+grid = 32
+fit = "scene"
+prompt = "three tall yellow sunflowers in front of a white picket fence, cosy flower garden theme, background: a bright blue sky and green grass"
+seed = 11016
+scale = 16
+
+[[asset]]
+name = "puzzle_garden_snail_leaf"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_snail_leaf.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-80 Garden Hard (32x32 pixel art): Slow Morning"
+course = "garden"
+slug = "snail-leaf"
+grid = 32
+fit = "scene"
+prompt = "a snail with a spiral orange shell on a big green leaf with dew drops, cosy flower garden theme, background: a bright blue sky with warm yellow sunbeams"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_garden_strawberry_patch"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_strawberry_patch.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-80 Garden Hard (32x32 pixel art): Berry Patch"
+course = "garden"
+slug = "strawberry-patch"
+grid = 32
+fit = "scene"
+prompt = "a big strawberry plant with red strawberries and white flowers in brown soil, cosy flower garden theme, background: a wooden fence and a blue sky"
+seed = 18008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_mushroom_cottage"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_mushroom_cottage.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-80 Garden Extreme (40x40 pixel art): Mushroom Cottage"
+course = "garden"
+slug = "mushroom-cottage"
+grid = 40
+fit = "scene"
+prompt = "a cozy red mushroom house with white spots, a round door and a window, large in the foreground and fills half the picture, full scene filling the whole frame"
+seed = 6016
+scale = 16
+
+[[asset]]
+name = "puzzle_garden_butterfly_meadow"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_butterfly_meadow.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-80 Garden Extreme (40x40 pixel art): Butterfly Meadow"
+course = "garden"
+slug = "butterfly-meadow"
+grid = 40
+fit = "scene"
+prompt = "a big blue butterfly over a meadow of pink and yellow flowers, large in the foreground and fills half the picture, detailed full scene filling the whole frame: green grass, rolling hills, a small tree and a blue sky with white clouds"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_garden_fountain"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_garden_fountain.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-80 Garden Extreme (40x40 pixel art): Garden Fountain"
+course = "garden"
+slug = "garden-fountain"
+grid = 40
+fit = "scene"
+prompt = "a round white stone fountain with a big blue water splash, close-up in the centre, cosy flower garden theme, background: pink rose bushes, a green hedge and a blue sky"
+seed = 13008
+scale = 8
+
+[[asset]]
+name = "puzzle_garden_garden_gate"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_garden_gate.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-80 Garden Extreme (40x40 pixel art): Secret Gate"
+course = "garden"
+slug = "garden-gate"
+grid = 40
+fit = "scene"
+prompt = "a round green wooden door in a tall green hedge with pink roses around it, cosy flower garden theme, background: a stone path and a blue sky"
+seed = 10016
+scale = 16
+
+[[asset]]
+name = "puzzle_garden_tree_house"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_garden_tree_house.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-80 Garden Extreme (40x40 pixel art): Tree House"
+course = "garden"
+slug = "tree-house"
+grid = 40
+fit = "scene"
+prompt = "a small wooden tree house in a big round green tree with a rope ladder, cosy flower garden theme, background: a blue sky with white clouds and green grass"
+seed = 22016
+scale = 16
