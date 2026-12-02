@@ -1285,6 +1285,32 @@
       "fixed_in": "20261119T002037Z"
     },
     {
+      "id": "VIA-gallery-8dbee3aa",
+      "status": "new",
+      "first_seen": "2026-12-02T14:16:53",
+      "screen": "gallery",
+      "rule": "section-pill-course-colour",
+      "severity": "low",
+      "file": "lib/ui/gallery_screen.dart",
+      "line": 125,
+      "issue": "Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing).",
+      "last_seen": "2026-12-02T14:24:08",
+      "run": "20261202T191108Z"
+    },
+    {
+      "id": "VIA-gallery-e3d229d0",
+      "status": "new",
+      "first_seen": "2026-12-02T14:16:53",
+      "screen": "gallery",
+      "rule": "header-title-alignment",
+      "severity": "low",
+      "file": "lib/ui/gallery_screen.dart",
+      "line": 74,
+      "issue": "Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing).",
+      "last_seen": "2026-12-02T14:24:08",
+      "run": "20261202T191108Z"
+    },
+    {
       "id": "VIA-gallery-fdbb613c",
       "status": "fixed",
       "first_seen": "2026-11-18T19:04:51",
@@ -1300,7 +1326,7 @@
     },
     {
       "id": "VIA-garden-course-0baaeed4",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-01T20:14:04",
       "screen": "garden-course",
       "rule": "thumb-gap-dark",
@@ -1310,7 +1336,8 @@
       "issue": "Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses).",
       "last_seen": "2026-12-01T20:14:04",
       "run": "20261202T011210Z",
-      "ticket": "PAP-105"
+      "ticket": "PAP-105",
+      "fixed_in": "20261202T191108Z"
     },
     {
       "id": "VIA-garden-course-13964b51",
@@ -1343,6 +1370,19 @@
       "rejected_at": "2026-12-01T20:14:38"
     },
     {
+      "id": "VIA-garden-course-24ad7015",
+      "status": "new",
+      "first_seen": "2026-12-02T14:16:53",
+      "screen": "garden-course",
+      "rule": "pale-thumb-edge",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 347,
+      "issue": "Finished thumbs with very pale backgrounds (carrot, birdhouse, cookie jar) lose their rounded edge on the light card (pre-existing).",
+      "last_seen": "2026-12-02T14:24:08",
+      "run": "20261202T191108Z"
+    },
+    {
       "id": "VIA-garden-course-832f81a4",
       "status": "rejected",
       "first_seen": "2026-12-01T20:14:04",
@@ -1359,7 +1399,7 @@
     },
     {
       "id": "VIA-garden-course-b1c11295",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-01T20:14:04",
       "screen": "garden-course",
       "rule": "thumb-gap-by-grid",
@@ -1369,7 +1409,8 @@
       "issue": "Finished Easy and Medium tiles show cell gaps; Hard and Extreme do not (cw > 4 rule, pre-existing).",
       "last_seen": "2026-12-01T20:14:04",
       "run": "20261202T011210Z",
-      "ticket": "PAP-105"
+      "ticket": "PAP-105",
+      "fixed_in": "20261202T191108Z"
     },
     {
       "id": "VIA-garden-course-be01a4e6",
@@ -1673,7 +1714,7 @@
     },
     {
       "id": "VIA-sweets-course-13334bc9",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T11:14:40",
       "screen": "sweets-course",
       "rule": "dark-card-separation",
@@ -1681,27 +1722,27 @@
       "file": "lib/ui/theme/tokens.dart",
       "line": null,
       "issue": "Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens).",
-      "last_seen": "2026-12-02T11:14:40",
-      "run": "20261202T161009Z",
+      "last_seen": "2026-12-02T14:24:08",
+      "run": "20261202T191108Z",
       "ticket": "PAP-106"
     },
     {
       "id": "VIA-sweets-course-3a2222cc",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T11:14:40",
       "screen": "sweets-course",
       "rule": "dark-mode-switch-selected",
       "severity": "med",
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 787,
-      "issue": "In dark mode the selected Paint/Sort segment uses the surface colour, almost the same as the track, so selection rests on the pink label tint (pre-existing, every course).",
-      "last_seen": "2026-12-02T11:14:40",
-      "run": "20261202T161009Z",
+      "issue": "In dark mode the selected Paint/Sort segment uses the surface colour, darker than the track, so selection rests on the pink label (pre-existing, every course; seen on Garden too).",
+      "last_seen": "2026-12-02T14:24:08",
+      "run": "20261202T191108Z",
       "ticket": "PAP-106"
     },
     {
       "id": "VIA-sweets-course-45896e67",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-02T11:14:40",
       "screen": "sweets-course",
       "rule": "thumb-gap-dark",
@@ -1711,7 +1752,21 @@
       "issue": "Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses).",
       "last_seen": "2026-12-02T11:14:40",
       "run": "20261202T161009Z",
-      "ticket": "PAP-105"
+      "ticket": "PAP-105",
+      "fixed_in": "20261202T191108Z"
+    },
+    {
+      "id": "VIA-sweets-course-49a286f0",
+      "status": "new",
+      "first_seen": "2026-12-02T14:16:53",
+      "screen": "sweets-course",
+      "rule": "count-format",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 217,
+      "issue": "Counts use several formats: 60 / 120, 5/5 · 15 of 15 stars, 20 of 20 (pre-existing).",
+      "last_seen": "2026-12-02T14:24:08",
+      "run": "20261202T191108Z"
     },
     {
       "id": "VIA-sweets-course-a02397e6",
@@ -1886,12 +1941,15 @@
 | VIA-completion-sheet-e71bc830 | completion-sheet | med | fixed | lib/ui/completion\_sheet.dart\:56 | Picking a frame changes only the tile outline; the picture preview above (and the gallery viewer, lib/ui/gallery\_screen.dart\:172) still shows no frame, so she sees the frame only in Photos. |
 | VIA-course-65d0d4fb | course | med | new | lib/ui/theme/tokens.dart\:81 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. The value is the PAP-19 prototype's --star token. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
+| VIA-gallery-8dbee3aa | gallery | low | new | lib/ui/gallery\_screen.dart\:125 | Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing). |
+| VIA-gallery-e3d229d0 | gallery | low | new | lib/ui/gallery\_screen.dart\:74 | Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing). |
 | VIA-gallery-fdbb613c | gallery | low | fixed | lib/ui/gallery\_screen.dart\:150 | Footer said gray tiles are unfinished pictures, but they are grouped in one ? tile. |
-| VIA-garden-course-0baaeed4 | garden-course | low | new | lib/ui/gem\_style.dart\:274 | Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses). |
+| VIA-garden-course-0baaeed4 | garden-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses). |
 | VIA-garden-course-13964b51 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Green gate in a green hedge\: the subject barely stands out. |
 | VIA-garden-course-241a65df | garden-course | low | rejected | design/assets/puzzle\_garden\_tree\_house.png | The house is a few pixels wide and reads like the Medium birdhouse. |
+| VIA-garden-course-24ad7015 | garden-course | low | new | lib/ui/course\_screen.dart\:347 | Finished thumbs with very pale backgrounds (carrot, birdhouse, cookie jar) lose their rounded edge on the light card (pre-existing). |
 | VIA-garden-course-832f81a4 | garden-course | med | rejected | design/assets/puzzle\_garden\_sprout.png | Sprout shows hollow brown outline loops above the pot and reads as a scribble. |
-| VIA-garden-course-b1c11295 | garden-course | low | new | lib/ui/gem\_style.dart\:274 | Finished Easy and Medium tiles show cell gaps; Hard and Extreme do not (cw &gt; 4 rule, pre-existing). |
+| VIA-garden-course-b1c11295 | garden-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished Easy and Medium tiles show cell gaps; Hard and Extreme do not (cw &gt; 4 rule, pre-existing). |
 | VIA-garden-course-be01a4e6 | garden-course | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | Apple tree is a flat neon-green disc; the apples read as red blocks. |
 | VIA-garden-course-efe12d15 | garden-course | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | Strawberry patch reads as a red and green tangle; the fence is cut at both edges. |
 | VIA-garden-course-fd9bcf49 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets. |
@@ -1914,9 +1972,10 @@
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
 | VIA-sort-919b6275 | sort | low | open | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |
 | VIA-sort-f202061c | sort | low | open | lib/ui/star\_meter.dart\:95 | At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix). |
-| VIA-sweets-course-13334bc9 | sweets-course | low | new | lib/ui/theme/tokens.dart | Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens). |
-| VIA-sweets-course-3a2222cc | sweets-course | med | new | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint/Sort segment uses the surface colour, almost the same as the track, so selection rests on the pink label tint (pre-existing, every course). |
-| VIA-sweets-course-45896e67 | sweets-course | low | new | lib/ui/gem\_style.dart\:274 | Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses). |
+| VIA-sweets-course-13334bc9 | sweets-course | low | open | lib/ui/theme/tokens.dart | Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens). |
+| VIA-sweets-course-3a2222cc | sweets-course | med | open | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint/Sort segment uses the surface colour, darker than the track, so selection rests on the pink label (pre-existing, every course; seen on Garden too). |
+| VIA-sweets-course-45896e67 | sweets-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses). |
+| VIA-sweets-course-49a286f0 | sweets-course | low | new | lib/ui/course\_screen.dart\:217 | Counts use several formats\: 60 / 120, 5/5 · 15 of 15 stars, 20 of 20 (pre-existing). |
 | VIA-sweets-course-a02397e6 | sweets-course | low | rejected | design/assets/puzzle\_sweets\_donut.png | Donut touches the tile edges; cream puff silhouette is busy; train wheels blend into the red ground. |
 | VIA-unlock-celebration-92d6e35b | unlock-celebration | low | new | lib/ui/unlock\_celebration.dart\:179 | The board's primary action is 'Try it now'; the build uses 'See my unlocks' because most rewards have no content yet, and leaving from the finish screen goes Home anyway. |
 | VIA-unlocks-b9b8c3e0 | unlocks | low | new | lib/main.dart\:40 | The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it. |

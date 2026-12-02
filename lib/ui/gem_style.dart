@@ -262,7 +262,7 @@ class PuzzleThumbPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final cw = size.width / puzzle.width;
     final ch = size.height / puzzle.height;
-    final paint = Paint();
+    final paint = Paint()..isAntiAlias = false;
     final cells = puzzle.cells;
     final saved = placed;
     final Uint8List? mask = saved == null ? null : Uint8List.fromList(saved.codeUnits);
@@ -271,8 +271,7 @@ class PuzzleThumbPainter extends CustomPainter {
         final i = y * puzzle.width + x;
         final show = complete || (mask != null && mask[i] == 0x31);
         paint.color = show ? puzzle.palette[cells[i]] : ((x + y).isEven ? _hidden : _hiddenAlt);
-        final rect = Rect.fromLTWH(x * cw, y * ch, cw + 0.5, ch + 0.5);
-        canvas.drawRect(complete && cw > 4 ? rect.deflate(cw * 0.08) : rect, paint);
+        canvas.drawRect(Rect.fromLTWH(x * cw, y * ch, cw + 0.5, ch + 0.5), paint);
       }
     }
   }
