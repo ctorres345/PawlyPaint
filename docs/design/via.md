@@ -1459,7 +1459,7 @@
     },
     {
       "id": "VIA-home-0f256219",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-23T03:02:44",
       "screen": "home",
       "rule": "star-counter-format",
@@ -1467,8 +1467,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 833,
       "issue": "Star counters mix '0/120' and '0 / 960' and one course has no star.",
-      "last_seen": "2026-11-23T03:02:44",
-      "run": "20261123T080123Z"
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z"
     },
     {
       "id": "VIA-home-1cffbe82",
@@ -1498,6 +1498,34 @@
       "last_seen": "2026-11-12T03:55:25",
       "run": "20261112T085516Z",
       "fixed_in": "20261118T223303Z"
+    },
+    {
+      "id": "VIA-home-66983016",
+      "status": "new",
+      "first_seen": "2026-12-02T16:42:34",
+      "screen": "home",
+      "rule": "locked-time-attack-empty",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": 691,
+      "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z",
+      "ticket": "PAP-111"
+    },
+    {
+      "id": "VIA-home-6c3129fb",
+      "status": "new",
+      "first_seen": "2026-12-02T16:42:34",
+      "screen": "home",
+      "rule": "dock-home-icon-on-accent",
+      "severity": "low",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": 701,
+      "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing).",
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z",
+      "ticket": "PAP-111"
     },
     {
       "id": "VIA-home-709d46fe",
@@ -1544,7 +1572,7 @@
     },
     {
       "id": "VIA-home-8461cd8d",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-23T03:02:44",
       "screen": "home",
       "rule": "dark-progress-track-contrast",
@@ -1552,12 +1580,12 @@
       "file": "lib/ui/home_screen.dart",
       "line": 745,
       "issue": "In dark mode the empty progress track is dark brown on a dark surface.",
-      "last_seen": "2026-11-23T03:02:44",
-      "run": "20261123T080123Z"
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z"
     },
     {
       "id": "VIA-home-8d8818fd",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-23T03:02:44",
       "screen": "home",
       "rule": "milestone-label-truncates",
@@ -1565,8 +1593,37 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1146,
       "issue": "At the largest font the milestone banner cuts the reward name with an ellipsis.",
-      "last_seen": "2026-11-23T03:02:44",
-      "run": "20261123T080123Z"
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z"
+    },
+    {
+      "id": "VIA-home-98e2f29c",
+      "status": "rejected",
+      "first_seen": "2026-12-02T16:42:34",
+      "screen": "home",
+      "rule": "course-row-overflow-cue",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": null,
+      "issue": "Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot.",
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z",
+      "reason": "The course row already shows every course; no hidden items to cue.",
+      "rejected_at": "2026-12-02T17:02:56"
+    },
+    {
+      "id": "VIA-home-9a1723e8",
+      "status": "new",
+      "first_seen": "2026-12-02T16:42:34",
+      "screen": "home",
+      "rule": "dock-banner-clearance",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": 220,
+      "issue": "The raised Home dock button sits about 3 pt under the unlock strip (pre-existing).",
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z",
+      "ticket": "PAP-111"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -1578,8 +1635,22 @@
       "file": "lib/ui/badges_screen.dart",
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off.",
-      "last_seen": "2026-11-23T03:02:44",
-      "run": "20261123T080123Z"
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z"
+    },
+    {
+      "id": "VIA-home-cdfeea20",
+      "status": "new",
+      "first_seen": "2026-12-02T16:42:34",
+      "screen": "home",
+      "rule": "dark-mystery-checkerboard",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": 471,
+      "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing).",
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z",
+      "ticket": "PAP-111"
     },
     {
       "id": "VIA-paint-1ff2fb53",
@@ -1714,7 +1785,7 @@
     },
     {
       "id": "VIA-sweets-course-13334bc9",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-02T11:14:40",
       "screen": "sweets-course",
       "rule": "dark-card-separation",
@@ -1724,11 +1795,12 @@
       "issue": "Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens).",
       "last_seen": "2026-12-02T14:24:08",
       "run": "20261202T191108Z",
-      "ticket": "PAP-106"
+      "ticket": "PAP-106",
+      "fixed_in": "20261202T213935Z"
     },
     {
       "id": "VIA-sweets-course-3a2222cc",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-02T11:14:40",
       "screen": "sweets-course",
       "rule": "dark-mode-switch-selected",
@@ -1738,7 +1810,8 @@
       "issue": "In dark mode the selected Paint/Sort segment uses the surface colour, darker than the track, so selection rests on the pink label (pre-existing, every course; seen on Garden too).",
       "last_seen": "2026-12-02T14:24:08",
       "run": "20261202T191108Z",
-      "ticket": "PAP-106"
+      "ticket": "PAP-106",
+      "fixed_in": "20261202T213935Z"
     },
     {
       "id": "VIA-sweets-course-45896e67",
@@ -1757,7 +1830,7 @@
     },
     {
       "id": "VIA-sweets-course-49a286f0",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T14:16:53",
       "screen": "sweets-course",
       "rule": "count-format",
@@ -1765,8 +1838,23 @@
       "file": "lib/ui/course_screen.dart",
       "line": 217,
       "issue": "Counts use several formats: 60 / 120, 5/5 · 15 of 15 stars, 20 of 20 (pre-existing).",
-      "last_seen": "2026-12-02T14:24:08",
-      "run": "20261202T191108Z"
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z"
+    },
+    {
+      "id": "VIA-sweets-course-7b844b0b",
+      "status": "rejected",
+      "first_seen": "2026-12-02T16:42:34",
+      "screen": "sweets-course",
+      "rule": "dark-segment-selected-border",
+      "severity": "low",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": 787,
+      "issue": "After PAP-106 the dark selected segment is lighter than the track (raised #4a3b35 on tint #372b26, 1.28:1); Argon still wants a 1px border and a dimmer unselected label.",
+      "last_seen": "2026-12-02T16:42:34",
+      "run": "20261202T213935Z",
+      "reason": "Cesar approved the raised fill as the spec; a lighter fill drops the accent label below AA, and accent-vs-ink is the shared selected style.",
+      "rejected_at": "2026-12-02T17:02:56"
     },
     {
       "id": "VIA-sweets-course-a02397e6",
@@ -1953,15 +2041,20 @@
 | VIA-garden-course-be01a4e6 | garden-course | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | Apple tree is a flat neon-green disc; the apples read as red blocks. |
 | VIA-garden-course-efe12d15 | garden-course | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | Strawberry patch reads as a red and green tangle; the fence is cut at both edges. |
 | VIA-garden-course-fd9bcf49 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets. |
-| VIA-home-0f256219 | home | low | new | lib/ui/home\_screen.dart\:833 | Star counters mix '0/120' and '0 / 960' and one course has no star. |
+| VIA-home-0f256219 | home | low | open | lib/ui/home\_screen.dart\:833 | Star counters mix '0/120' and '0 / 960' and one course has no star. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
+| VIA-home-66983016 | home | low | new | lib/ui/home\_screen.dart\:691 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
+| VIA-home-6c3129fb | home | low | new | lib/ui/theme/paw\_widgets.dart\:701 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing). |
 | VIA-home-709d46fe | home | med | fixed | lib/ui/home\_screen.dart\:607 | At the largest font the locked Today's picture and Time Attack cards cut their hint text (fixed-height \_LockedHero). It is the same on main without the new card; the course labels under the tip bar are only the list's scroll edge, since Home is a ListView. |
 | VIA-home-774c8889 | home | low | fixed | lib/ui/home\_screen.dart\:683 | Course shelf titles like Animal Friends were cut with an ellipsis at 78 wide. |
 | VIA-home-7d19a298 | home | low | fixed | lib/ui/home\_screen.dart\:702 | Gallery/How to play pills, the Unlocks strip and the Time Attack bar each use a different treatment; the strip has no progress bar. |
-| VIA-home-8461cd8d | home | low | new | lib/ui/home\_screen.dart\:745 | In dark mode the empty progress track is dark brown on a dark surface. |
-| VIA-home-8d8818fd | home | low | new | lib/ui/home\_screen.dart\:1146 | At the largest font the milestone banner cuts the reward name with an ellipsis. |
+| VIA-home-8461cd8d | home | low | open | lib/ui/home\_screen.dart\:745 | In dark mode the empty progress track is dark brown on a dark surface. |
+| VIA-home-8d8818fd | home | low | open | lib/ui/home\_screen.dart\:1146 | At the largest font the milestone banner cuts the reward name with an ellipsis. |
+| VIA-home-98e2f29c | home | low | rejected | lib/ui/home\_screen.dart | Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot. |
+| VIA-home-9a1723e8 | home | low | new | lib/ui/home\_screen.dart\:220 | The raised Home dock button sits about 3 pt under the unlock strip (pre-existing). |
 | VIA-home-b40beffb | home | low | open | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off. |
+| VIA-home-cdfeea20 | home | low | new | lib/ui/home\_screen.dart\:471 | Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing). |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
@@ -1972,10 +2065,11 @@
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
 | VIA-sort-919b6275 | sort | low | open | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |
 | VIA-sort-f202061c | sort | low | open | lib/ui/star\_meter.dart\:95 | At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix). |
-| VIA-sweets-course-13334bc9 | sweets-course | low | open | lib/ui/theme/tokens.dart | Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens). |
-| VIA-sweets-course-3a2222cc | sweets-course | med | open | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint/Sort segment uses the surface colour, darker than the track, so selection rests on the pink label (pre-existing, every course; seen on Garden too). |
+| VIA-sweets-course-13334bc9 | sweets-course | low | fixed | lib/ui/theme/tokens.dart | Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens). |
+| VIA-sweets-course-3a2222cc | sweets-course | med | fixed | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint/Sort segment uses the surface colour, darker than the track, so selection rests on the pink label (pre-existing, every course; seen on Garden too). |
 | VIA-sweets-course-45896e67 | sweets-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses). |
-| VIA-sweets-course-49a286f0 | sweets-course | low | new | lib/ui/course\_screen.dart\:217 | Counts use several formats\: 60 / 120, 5/5 · 15 of 15 stars, 20 of 20 (pre-existing). |
+| VIA-sweets-course-49a286f0 | sweets-course | low | open | lib/ui/course\_screen.dart\:217 | Counts use several formats\: 60 / 120, 5/5 · 15 of 15 stars, 20 of 20 (pre-existing). |
+| VIA-sweets-course-7b844b0b | sweets-course | low | rejected | lib/ui/theme/paw\_widgets.dart\:787 | After PAP-106 the dark selected segment is lighter than the track (raised \#4a3b35 on tint \#372b26, 1.28\:1); Argon still wants a 1px border and a dimmer unselected label. |
 | VIA-sweets-course-a02397e6 | sweets-course | low | rejected | design/assets/puzzle\_sweets\_donut.png | Donut touches the tile edges; cream puff silhouette is busy; train wheels blend into the red ground. |
 | VIA-unlock-celebration-92d6e35b | unlock-celebration | low | new | lib/ui/unlock\_celebration.dart\:179 | The board's primary action is 'Try it now'; the build uses 'See my unlocks' because most rewards have no content yet, and leaving from the finish screen goes Home anyway. |
 | VIA-unlocks-b9b8c3e0 | unlocks | low | new | lib/main.dart\:40 | The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it. |
