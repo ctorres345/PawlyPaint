@@ -292,8 +292,7 @@ const _sweetsSignaturesOn118e87a = {
   'sweets-cake-slice': 392053709,
   'sweets-gingerbread': 1670812009,
   'sweets-pudding': 1592590378,
-  // PAP-81 replaced 16 pictures; each new slug carries the shape-art signature
-  // of the picture it replaced, in the same slot.
+  // PAP-81: each swapped slug keeps the shape-art signature of the picture it replaced, in the same slot.
   'sweets-peppermint': 1437030499,
   'sweets-strawberry': 2425677347,
   'sweets-cupcake': 115320228,
