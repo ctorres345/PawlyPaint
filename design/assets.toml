@@ -1,5 +1,7 @@
 # Via asset spec. Source of truth for /via assets and /via check.
 palette = ["#E5739F", "#FCE4EC", "#FFFBF7", "#8D5A3B", "#3B2A2F"]
+# web is only the git-ignored preview staging folder; the audit skips its targets (NFX-333).
+staging = ["web"]
 
 [paths]
 # Flutter app: frames are bundled with the other redesign art. web: PAP-71 staging, git-ignored.
