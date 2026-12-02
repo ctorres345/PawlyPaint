@@ -6,12 +6,12 @@ import 'package:pawlypaint/state/achievements.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _otherCoursesCountAndFnv1aOn79a0a71 = {false: (100, 2592530520), true: (40, 172755985)};
+const _otherCoursesCountAndFnv1aOn118e87a = {false: (80, 3877532222), true: (20, 1548733091)};
 
 (int, int) _fnv1aOfOtherCourses(List<Course> courses) {
   var h = 0x811c9dc5, n = 0;
   for (final c in courses) {
-    if (c.id == 'classics' || c.id == 'animals' || c.id == 'garden') continue;
+    if (const {'classics', 'animals', 'garden', 'sweets'}.contains(c.id)) continue;
     for (final p in c.puzzles) {
       n++;
       final s = '${p.id}|${p.title}|${p.width}|${p.cells.join(',')}|'
@@ -33,8 +33,8 @@ void main() {
   };
 
   test('every other course still builds from its shape art, picture for picture, in both builds', () {
-    expect(_fnv1aOfOtherCourses(sideload), _otherCoursesCountAndFnv1aOn79a0a71[false]);
-    expect(_fnv1aOfOtherCourses(store), _otherCoursesCountAndFnv1aOn79a0a71[true]);
+    expect(_fnv1aOfOtherCourses(sideload), _otherCoursesCountAndFnv1aOn118e87a[false]);
+    expect(_fnv1aOfOtherCourses(store), _otherCoursesCountAndFnv1aOn118e87a[true]);
   });
 
   test('the sideload build lists every course, in the same order as before', () {

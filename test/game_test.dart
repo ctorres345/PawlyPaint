@@ -263,10 +263,91 @@ const _shippedGardenTitles = {
   },
 };
 
+/// The Sweet Treats PNGs as built for PAP-81 (`tool/art_to_puzzle.py --build`).
+const _sweetsSignaturesPap81 = {
+  'sweets-peppermint': 1199734133,
+  'sweets-strawberry': 2251618898,
+  'sweets-donut': 3679820786,
+  'sweets-cupcake': 606578410,
+  'sweets-heart-cookie': 185895301,
+  'sweets-cream-puff': 924638139,
+  'sweets-cake-slice': 4291968345,
+  'sweets-waffle': 3318877706,
+  'sweets-gingerbread': 3589850932,
+  'sweets-pudding': 3569980090,
+  'sweets-cookie-jar': 1419083885,
+  'sweets-taiyaki': 861005459,
+  'sweets-wish-cupcake': 2111903714,
+  'sweets-melon-pan': 1457815158,
+  'sweets-cooling-pie': 1142070181,
+  'sweets-celebration-cake': 2323132846,
+  'sweets-roll-cake': 321785075,
+  'sweets-cookie-express': 1274144972,
+  'sweets-strawberry-cake': 1515462747,
+  'sweets-tea-trolley': 3199528012,
+};
+
+const _sweetsSignaturesOn118e87a = {
+  'sweets-donut': 2226287614,
+  'sweets-cake-slice': 392053709,
+  'sweets-gingerbread': 1670812009,
+  'sweets-pudding': 1592590378,
+  // PAP-81 replaced 16 pictures; each new slug carries the shape-art signature
+  // of the picture it replaced, in the same slot.
+  'sweets-peppermint': 1437030499,
+  'sweets-strawberry': 2425677347,
+  'sweets-cupcake': 115320228,
+  'sweets-heart-cookie': 2909905764,
+  'sweets-cream-puff': 1716039791,
+  'sweets-waffle': 503868162,
+  'sweets-cookie-jar': 873377620,
+  'sweets-taiyaki': 491113427,
+  'sweets-wish-cupcake': 3252136037,
+  'sweets-melon-pan': 3117038444,
+  'sweets-cooling-pie': 2008732655,
+  'sweets-celebration-cake': 260539042,
+  'sweets-roll-cake': 2867099801,
+  'sweets-cookie-express': 2199517251,
+  'sweets-strawberry-cake': 2541998833,
+  'sweets-tea-trolley': 3865926248,
+};
+
+const _shippedSweetsTitles = {
+  Difficulty.easy: {
+    'sweets-peppermint': 'Peppermint Swirl',
+    'sweets-strawberry': 'Sweet Berry',
+    'sweets-donut': 'Sprinkle Donut',
+    'sweets-cupcake': 'Cherry Cupcake',
+    'sweets-heart-cookie': 'Heart Cookie',
+  },
+  Difficulty.medium: {
+    'sweets-cream-puff': 'Cream Puff',
+    'sweets-cake-slice': 'Strawberry Shortcake',
+    'sweets-waffle': 'Syrup Waffle',
+    'sweets-gingerbread': 'Ginger Friend',
+    'sweets-pudding': 'Caramel Pudding',
+  },
+  Difficulty.hard: {
+    'sweets-cookie-jar': 'Cookie Jar',
+    'sweets-taiyaki': 'Taiyaki Twins',
+    'sweets-wish-cupcake': 'Make a Wish',
+    'sweets-melon-pan': 'Melon Bun',
+    'sweets-cooling-pie': 'Cooling Pie',
+  },
+  Difficulty.extreme: {
+    'sweets-celebration-cake': 'Celebration Cake',
+    'sweets-roll-cake': 'Swiss Roll',
+    'sweets-cookie-express': 'Cookie Express',
+    'sweets-strawberry-cake': 'Strawberry Crown',
+    'sweets-tea-trolley': 'Tea Trolley',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
   'garden': (_gardenSignaturesOn79a0a71, _shippedGardenTitles),
+  'sweets': (_sweetsSignaturesOn118e87a, _shippedSweetsTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -461,6 +542,11 @@ void main() {
     test('the Garden PNGs are the converter build pinned for PAP-80', () {
       final garden = buildCourses().firstWhere((c) => c.id == 'garden');
       expect({for (final p in garden.puzzles) p.id: p.signature}, _gardenSignaturesPap80);
+    });
+
+    test('the Sweet Treats PNGs are the converter build pinned for PAP-81', () {
+      final sweets = buildCourses().firstWhere((c) => c.id == 'sweets');
+      expect({for (final p in sweets.puzzles) p.id: p.signature}, _sweetsSignaturesPap81);
     });
 
     test('saved games and records survive a JSON round trip', () {
