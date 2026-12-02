@@ -5,6 +5,21 @@
 {
   "findings": [
     {
+      "id": "VIA-assets-0a6901df",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_acorn.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_acorn is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
       "id": "VIA-assets-0addfe6b",
       "status": "rejected",
       "first_seen": "2026-11-23T09:18:52",
@@ -18,6 +33,201 @@
       "run": "20261123T141110Z",
       "reason": "Obsolete: the Gemini source was replaced by pixel_gen art in PAP-79 (fawn replaced by the elephant, cover kept as is)",
       "rejected_at": "2026-11-24T14:45:20"
+    },
+    {
+      "id": "VIA-assets-0afa21fd",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_cherry_blossom.png",
+      "line": null,
+      "issue": "The source is 256x256 but the largest target is 512x512, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-0dbf2562",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_sprout.png",
+      "line": null,
+      "issue": "The source is 128x128 but the largest target is 256x256, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-0faa9c2a",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_rose.png",
+      "line": null,
+      "issue": "The source is 384x384 but the largest target is 768x768, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-11f37805",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_strawberry_patch.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_strawberry_patch is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-13066752",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_birdhouse.png",
+      "line": null,
+      "issue": "The source is 384x384 but the largest target is 768x768, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-1cb4198d",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_sprout@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_sprout is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-1ccb1954",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_cactus.png",
+      "line": null,
+      "issue": "The source is 128x128 but the largest target is 256x256, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-209a1cbc",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_strawberry_patch.png",
+      "line": null,
+      "issue": "The source is 256x256 but the largest target is 512x512, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-20c7c229",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_mushroom_cottage@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_mushroom_cottage is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-2e8eef3c",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_sunflower@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_sunflower is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-30a722bd",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_rose.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_rose is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-312fae65",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_cherry_blossom.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_cherry_blossom is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-356aeaea",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_cherry_blossom@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_cherry_blossom is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
     },
     {
       "id": "VIA-assets-375697c1",
@@ -35,6 +245,36 @@
       "rejected_at": "2026-11-24T14:45:20"
     },
     {
+      "id": "VIA-assets-38f997a1",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_carrot.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_carrot is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-41a2a1b7",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_sunflower_fence@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_sunflower_fence is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
       "id": "VIA-assets-431b9d25",
       "status": "rejected",
       "first_seen": "2026-11-23T09:18:52",
@@ -48,6 +288,36 @@
       "run": "20261123T141110Z",
       "reason": "Obsolete: the Gemini source was replaced by pixel_gen art in PAP-79 (fawn replaced by the elephant, cover kept as is)",
       "rejected_at": "2026-11-24T14:45:20"
+    },
+    {
+      "id": "VIA-assets-5541f483",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_sunflower.png",
+      "line": null,
+      "issue": "The source is 192x192 but the largest target is 384x384, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-58c1c6b0",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_carrot@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_carrot is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
     },
     {
       "id": "VIA-assets-6199ca9f",
@@ -65,6 +335,66 @@
       "rejected_at": "2026-11-24T14:45:20"
     },
     {
+      "id": "VIA-assets-6500ed49",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_birdhouse.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_birdhouse is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-66b96eae",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_carrot.png",
+      "line": null,
+      "issue": "The source is 192x192 but the largest target is 384x384, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-685d4fdb",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_snail_leaf.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_snail_leaf is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-6d6cab4f",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_snail_leaf.png",
+      "line": null,
+      "issue": "The source is 512x512 but the largest target is 1024x1024, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
       "id": "VIA-assets-703e9f31",
       "status": "rejected",
       "first_seen": "2026-11-23T09:18:52",
@@ -78,6 +408,51 @@
       "run": "20261123T141110Z",
       "reason": "Obsolete: the Gemini source was replaced by pixel_gen art in PAP-79 (fawn replaced by the elephant, cover kept as is)",
       "rejected_at": "2026-11-24T14:45:20"
+    },
+    {
+      "id": "VIA-assets-77bf8ef3",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_watering_can@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_watering_can is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-784a88a6",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_acorn@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_acorn is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-7badf5a9",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_garden_fountain.png",
+      "line": null,
+      "issue": "The source is 320x320 but the largest target is 640x640, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
     },
     {
       "id": "VIA-assets-7bb07bc1",
@@ -95,6 +470,321 @@
       "rejected_at": "2026-11-24T14:45:20"
     },
     {
+      "id": "VIA-assets-7d64f5d2",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_strawberry_patch@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_strawberry_patch is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-84301c01",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_butterfly_meadow.png",
+      "line": null,
+      "issue": "The source is 320x320 but the largest target is 640x640, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-844ab35d",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_rose@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_rose is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-88c76f02",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_sunflower_fence.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_sunflower_fence is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-89c61184",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_leaf.png",
+      "line": null,
+      "issue": "The source is 128x128 but the largest target is 256x256, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-8a1ec1f2",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_tulip@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_tulip is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-96526e95",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_garden_fountain@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_garden_fountain is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-96a45acf",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_leaf@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_leaf is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-9c3e7fb8",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_apple_tree.png",
+      "line": null,
+      "issue": "The source is 256x256 but the largest target is 512x512, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-9e4f54fa",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_mushroom_cottage.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_mushroom_cottage is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-a2e07957",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_garden_gate.png",
+      "line": null,
+      "issue": "The source is 640x640 but the largest target is 1280x1280, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-a44cd45a",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_garden_gate.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_garden_gate is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-a7a84e2e",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_garden_fountain.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_garden_fountain is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-ad847935",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_tree_house@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_tree_house is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-af19917b",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_apple_tree@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_apple_tree is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-b1a1d115",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_mushroom_cottage.png",
+      "line": null,
+      "issue": "The source is 640x640 but the largest target is 1280x1280, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-b336f381",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_apple_tree.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_apple_tree is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-b614e36a",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_birdhouse@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_birdhouse is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-b7831643",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_tulip.png",
+      "line": null,
+      "issue": "The source is 128x128 but the largest target is 256x256, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-bc8374bc",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_butterfly_meadow@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_butterfly_meadow is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-bfe6d1a6",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_watering_can.png",
+      "line": null,
+      "issue": "The source is 192x192 but the largest target is 384x384, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
       "id": "VIA-assets-c06783c7",
       "status": "rejected",
       "first_seen": "2026-11-23T09:18:52",
@@ -108,6 +798,66 @@
       "run": "20261123T141110Z",
       "reason": "Obsolete: the Gemini source was replaced by pixel_gen art in PAP-79 (fawn replaced by the elephant, cover kept as is)",
       "rejected_at": "2026-11-24T14:45:20"
+    },
+    {
+      "id": "VIA-assets-c0aef200",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_garden_gate@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_garden_gate is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-c26fab08",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_butterfly_meadow.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_butterfly_meadow is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-c3ec5e1a",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_acorn.png",
+      "line": null,
+      "issue": "The source is 128x128 but the largest target is 256x256, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-c6c49aca",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_cactus@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_cactus is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
     },
     {
       "id": "VIA-assets-c772960c",
@@ -170,6 +920,51 @@
       "rejected_at": "2026-11-24T14:45:20"
     },
     {
+      "id": "VIA-assets-d05524e3",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_leaf.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_leaf is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-d21014d9",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_tree_house.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_tree_house is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-e02658a0",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_sprout.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_sprout is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
       "id": "VIA-assets-e1874fa1",
       "status": "rejected",
       "first_seen": "2026-11-23T09:18:52",
@@ -183,6 +978,111 @@
       "run": "20261123T141110Z",
       "reason": "Obsolete: the Gemini source was replaced by pixel_gen art in PAP-79 (fawn replaced by the elephant, cover kept as is)",
       "rejected_at": "2026-11-24T14:45:20"
+    },
+    {
+      "id": "VIA-assets-e99222d8",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_sunflower.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_sunflower is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-f2dcecb3",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_snail_leaf@2x.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_snail_leaf is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-f6bd5ad7",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_tree_house.png",
+      "line": null,
+      "issue": "The source is 640x640 but the largest target is 1280x1280, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-f6c18f76",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_watering_can.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_watering_can is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-f7e22bb5",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "upscale",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_sunflower_fence.png",
+      "line": null,
+      "issue": "The source is 512x512 but the largest target is 1024x1024, so it would be upscaled.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "128px source is 16-cell pixel art at scale 8; the 2x preview is an exact nearest-neighbour double, nothing shipped is upscaled.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-f9015d37",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_cactus.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_cactus is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-assets-fc4ac4f6",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "assets",
+      "rule": "missing",
+      "severity": "high",
+      "file": "build/via-puzzle-art/puzzle_garden_tulip.webp",
+      "line": null,
+      "issue": "Web for puzzle_garden_tulip is missing.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "build/via-puzzle-art is a git-ignored preview sink; the app ships assets/pictures/garden from art_to_puzzle (20 ok).",
+      "rejected_at": "2026-12-01T20:14:38"
     },
     {
       "id": "VIA-badges-35bfaa7f",
@@ -397,6 +1297,124 @@
       "last_seen": "2026-11-18T19:04:51",
       "run": "20261118T234807Z",
       "fixed_in": "20261119T002037Z"
+    },
+    {
+      "id": "VIA-garden-course-0baaeed4",
+      "status": "new",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "thumb-gap-dark",
+      "severity": "low",
+      "file": "lib/ui/gem_style.dart",
+      "line": 274,
+      "issue": "Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses).",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "ticket": "PAP-105"
+    },
+    {
+      "id": "VIA-garden-course-13964b51",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "art-garden-gate-contrast",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_garden_gate.png",
+      "line": null,
+      "issue": "Green gate in a green hedge: the subject barely stands out.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "Cesar picked this picture for PAP-80; kept as approved.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-garden-course-241a65df",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "art-tree-house-scale",
+      "severity": "low",
+      "file": "design/assets/puzzle_garden_tree_house.png",
+      "line": null,
+      "issue": "The house is a few pixels wide and reads like the Medium birdhouse.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "Cesar picked this picture for PAP-80; kept as approved.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-garden-course-832f81a4",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "art-sprout-readability",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_sprout.png",
+      "line": null,
+      "issue": "Sprout shows hollow brown outline loops above the pot and reads as a scribble.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "Cesar picked this picture for PAP-80; kept as approved.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-garden-course-b1c11295",
+      "status": "new",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "thumb-gap-by-grid",
+      "severity": "low",
+      "file": "lib/ui/gem_style.dart",
+      "line": 274,
+      "issue": "Finished Easy and Medium tiles show cell gaps; Hard and Extreme do not (cw > 4 rule, pre-existing).",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "ticket": "PAP-105"
+    },
+    {
+      "id": "VIA-garden-course-be01a4e6",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "art-apple-tree-readability",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_apple_tree.png",
+      "line": null,
+      "issue": "Apple tree is a flat neon-green disc; the apples read as red blocks.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "Cesar picked this picture for PAP-80; kept as approved.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-garden-course-efe12d15",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "art-strawberry-patch-readability",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_strawberry_patch.png",
+      "line": null,
+      "issue": "Strawberry patch reads as a red and green tangle; the fence is cut at both edges.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "Cesar picked this picture for PAP-80; kept as approved.",
+      "rejected_at": "2026-12-01T20:14:38"
+    },
+    {
+      "id": "VIA-garden-course-fd9bcf49",
+      "status": "rejected",
+      "first_seen": "2026-12-01T20:14:04",
+      "screen": "garden-course",
+      "rule": "art-style-hard-vs-extreme",
+      "severity": "med",
+      "file": "design/assets/puzzle_garden_garden_gate.png",
+      "line": null,
+      "issue": "Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets.",
+      "last_seen": "2026-12-01T20:14:04",
+      "run": "20261202T011210Z",
+      "reason": "Cesar picked this picture for PAP-80; kept as approved.",
+      "rejected_at": "2026-12-01T20:14:38"
     },
     {
       "id": "VIA-home-0f256219",
@@ -724,18 +1742,78 @@
 
 | ID | Screen | Severity | Status | Location | Issue |
 |---|---|---|---|---|---|
+| VIA-assets-0a6901df | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_acorn.webp | Web for puzzle\_garden\_acorn is missing. |
 | VIA-assets-0addfe6b | assets | med | rejected | design/assets/puzzle\_animals\_bunny.png | Head-only bunny, unlike the full-body animals in the set. |
+| VIA-assets-0afa21fd | assets | med | rejected | design/assets/puzzle\_garden\_cherry\_blossom.png | The source is 256x256 but the largest target is 512x512, so it would be upscaled. |
+| VIA-assets-0dbf2562 | assets | med | rejected | design/assets/puzzle\_garden\_sprout.png | The source is 128x128 but the largest target is 256x256, so it would be upscaled. |
+| VIA-assets-0faa9c2a | assets | med | rejected | design/assets/puzzle\_garden\_rose.png | The source is 384x384 but the largest target is 768x768, so it would be upscaled. |
+| VIA-assets-11f37805 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_strawberry\_patch.webp | Web for puzzle\_garden\_strawberry\_patch is missing. |
+| VIA-assets-13066752 | assets | med | rejected | design/assets/puzzle\_garden\_birdhouse.png | The source is 384x384 but the largest target is 768x768, so it would be upscaled. |
+| VIA-assets-1cb4198d | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sprout\@2x.webp | Web for puzzle\_garden\_sprout is missing. |
+| VIA-assets-1ccb1954 | assets | med | rejected | design/assets/puzzle\_garden\_cactus.png | The source is 128x128 but the largest target is 256x256, so it would be upscaled. |
+| VIA-assets-209a1cbc | assets | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | The source is 256x256 but the largest target is 512x512, so it would be upscaled. |
+| VIA-assets-20c7c229 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_mushroom\_cottage\@2x.webp | Web for puzzle\_garden\_mushroom\_cottage is missing. |
+| VIA-assets-2e8eef3c | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sunflower\@2x.webp | Web for puzzle\_garden\_sunflower is missing. |
+| VIA-assets-30a722bd | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_rose.webp | Web for puzzle\_garden\_rose is missing. |
+| VIA-assets-312fae65 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_cherry\_blossom.webp | Web for puzzle\_garden\_cherry\_blossom is missing. |
+| VIA-assets-356aeaea | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_cherry\_blossom\@2x.webp | Web for puzzle\_garden\_cherry\_blossom is missing. |
 | VIA-assets-375697c1 | assets | low | rejected | design/assets/puzzle\_animals\_koala.png | Branch runs off the bottom edge. |
+| VIA-assets-38f997a1 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_carrot.webp | Web for puzzle\_garden\_carrot is missing. |
+| VIA-assets-41a2a1b7 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sunflower\_fence\@2x.webp | Web for puzzle\_garden\_sunflower\_fence is missing. |
 | VIA-assets-431b9d25 | assets | low | rejected | design/assets/puzzle\_animals\_frog.png | Front legs share the lily pad green and blend into it. |
+| VIA-assets-5541f483 | assets | med | rejected | design/assets/puzzle\_garden\_sunflower.png | The source is 192x192 but the largest target is 384x384, so it would be upscaled. |
+| VIA-assets-58c1c6b0 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_carrot\@2x.webp | Web for puzzle\_garden\_carrot is missing. |
 | VIA-assets-6199ca9f | assets | low | rejected | design/assets/puzzle\_animals\_owl.png | Wings are asymmetric and the branch tips have no outline. |
+| VIA-assets-6500ed49 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_birdhouse.webp | Web for puzzle\_garden\_birdhouse is missing. |
+| VIA-assets-66b96eae | assets | med | rejected | design/assets/puzzle\_garden\_carrot.png | The source is 192x192 but the largest target is 384x384, so it would be upscaled. |
+| VIA-assets-685d4fdb | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_snail\_leaf.webp | Web for puzzle\_garden\_snail\_leaf is missing. |
+| VIA-assets-6d6cab4f | assets | med | rejected | design/assets/puzzle\_garden\_snail\_leaf.png | The source is 512x512 but the largest target is 1024x1024, so it would be upscaled. |
 | VIA-assets-703e9f31 | assets | low | rejected | design/assets/puzzle\_animals\_fawn.png | Fawn stands on a grass tuft; the others float on a plain background. |
+| VIA-assets-77bf8ef3 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_watering\_can\@2x.webp | Web for puzzle\_garden\_watering\_can is missing. |
+| VIA-assets-784a88a6 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_acorn\@2x.webp | Web for puzzle\_garden\_acorn is missing. |
+| VIA-assets-7badf5a9 | assets | med | rejected | design/assets/puzzle\_garden\_garden\_fountain.png | The source is 320x320 but the largest target is 640x640, so it would be upscaled. |
 | VIA-assets-7bb07bc1 | assets | med | rejected | design/assets/puzzle\_animals\_ladybug.png | Dark head with dark eyes and muted cheeks\: the face is hard to read. |
+| VIA-assets-7d64f5d2 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_strawberry\_patch\@2x.webp | Web for puzzle\_garden\_strawberry\_patch is missing. |
+| VIA-assets-84301c01 | assets | med | rejected | design/assets/puzzle\_garden\_butterfly\_meadow.png | The source is 320x320 but the largest target is 640x640, so it would be upscaled. |
+| VIA-assets-844ab35d | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_rose\@2x.webp | Web for puzzle\_garden\_rose is missing. |
+| VIA-assets-88c76f02 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sunflower\_fence.webp | Web for puzzle\_garden\_sunflower\_fence is missing. |
+| VIA-assets-89c61184 | assets | med | rejected | design/assets/puzzle\_garden\_leaf.png | The source is 128x128 but the largest target is 256x256, so it would be upscaled. |
+| VIA-assets-8a1ec1f2 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_tulip\@2x.webp | Web for puzzle\_garden\_tulip is missing. |
+| VIA-assets-96526e95 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_garden\_fountain\@2x.webp | Web for puzzle\_garden\_garden\_fountain is missing. |
+| VIA-assets-96a45acf | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_leaf\@2x.webp | Web for puzzle\_garden\_leaf is missing. |
+| VIA-assets-9c3e7fb8 | assets | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | The source is 256x256 but the largest target is 512x512, so it would be upscaled. |
+| VIA-assets-9e4f54fa | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_mushroom\_cottage.webp | Web for puzzle\_garden\_mushroom\_cottage is missing. |
+| VIA-assets-a2e07957 | assets | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | The source is 640x640 but the largest target is 1280x1280, so it would be upscaled. |
+| VIA-assets-a44cd45a | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_garden\_gate.webp | Web for puzzle\_garden\_garden\_gate is missing. |
+| VIA-assets-a7a84e2e | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_garden\_fountain.webp | Web for puzzle\_garden\_garden\_fountain is missing. |
+| VIA-assets-ad847935 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_tree\_house\@2x.webp | Web for puzzle\_garden\_tree\_house is missing. |
+| VIA-assets-af19917b | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_apple\_tree\@2x.webp | Web for puzzle\_garden\_apple\_tree is missing. |
+| VIA-assets-b1a1d115 | assets | med | rejected | design/assets/puzzle\_garden\_mushroom\_cottage.png | The source is 640x640 but the largest target is 1280x1280, so it would be upscaled. |
+| VIA-assets-b336f381 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_apple\_tree.webp | Web for puzzle\_garden\_apple\_tree is missing. |
+| VIA-assets-b614e36a | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_birdhouse\@2x.webp | Web for puzzle\_garden\_birdhouse is missing. |
+| VIA-assets-b7831643 | assets | med | rejected | design/assets/puzzle\_garden\_tulip.png | The source is 128x128 but the largest target is 256x256, so it would be upscaled. |
+| VIA-assets-bc8374bc | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_butterfly\_meadow\@2x.webp | Web for puzzle\_garden\_butterfly\_meadow is missing. |
+| VIA-assets-bfe6d1a6 | assets | med | rejected | design/assets/puzzle\_garden\_watering\_can.png | The source is 192x192 but the largest target is 384x384, so it would be upscaled. |
 | VIA-assets-c06783c7 | assets | med | rejected | design/assets/puzzle\_animals\_turtle.png | Possibly five limbs. |
+| VIA-assets-c0aef200 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_garden\_gate\@2x.webp | Web for puzzle\_garden\_garden\_gate is missing. |
+| VIA-assets-c26fab08 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_butterfly\_meadow.webp | Web for puzzle\_garden\_butterfly\_meadow is missing. |
+| VIA-assets-c3ec5e1a | assets | med | rejected | design/assets/puzzle\_garden\_acorn.png | The source is 128x128 but the largest target is 256x256, so it would be upscaled. |
+| VIA-assets-c6c49aca | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_cactus\@2x.webp | Web for puzzle\_garden\_cactus is missing. |
 | VIA-assets-c772960c | assets | high | rejected | design/assets/puzzle\_animals\_bunny.png | Easy 16x16 conversions lose key detail\: bunny body merges into the background, ladybug spots and chick eye vanish, fish face is gone. Gemini drew them at about 32-40 px, so the shrink to 16 drops features. |
 | VIA-assets-c951add8 | assets | med | rejected | design/assets/puzzle\_animals\_snail.png | Eye-stalk tips float above the head with background between. |
 | VIA-assets-cee73eee | assets | high | rejected | design/assets/course\_animals\_cover.png | Green key patches stay inside the keyed cutout around the fox (enclosed areas and off-key greens survive the key-out); checked on a keyed preview. |
 | VIA-assets-cee73eee-2 | assets | low | rejected | design/assets/course\_animals\_cover.png | Panda mouth reads as two nostrils or a frown. |
+| VIA-assets-d05524e3 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_leaf.webp | Web for puzzle\_garden\_leaf is missing. |
+| VIA-assets-d21014d9 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_tree\_house.webp | Web for puzzle\_garden\_tree\_house is missing. |
+| VIA-assets-e02658a0 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sprout.webp | Web for puzzle\_garden\_sprout is missing. |
 | VIA-assets-e1874fa1 | assets | low | rejected | design/assets/puzzle\_animals\_hedgehog.png | Left foot lacks the top outline the other feet have. |
+| VIA-assets-e99222d8 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sunflower.webp | Web for puzzle\_garden\_sunflower is missing. |
+| VIA-assets-f2dcecb3 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_snail\_leaf\@2x.webp | Web for puzzle\_garden\_snail\_leaf is missing. |
+| VIA-assets-f6bd5ad7 | assets | med | rejected | design/assets/puzzle\_garden\_tree\_house.png | The source is 640x640 but the largest target is 1280x1280, so it would be upscaled. |
+| VIA-assets-f6c18f76 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_watering\_can.webp | Web for puzzle\_garden\_watering\_can is missing. |
+| VIA-assets-f7e22bb5 | assets | med | rejected | design/assets/puzzle\_garden\_sunflower\_fence.png | The source is 512x512 but the largest target is 1024x1024, so it would be upscaled. |
+| VIA-assets-f9015d37 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_cactus.webp | Web for puzzle\_garden\_cactus is missing. |
+| VIA-assets-fc4ac4f6 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_tulip.webp | Web for puzzle\_garden\_tulip is missing. |
 | VIA-badges-35bfaa7f | badges | low | new | lib/ui/theme/paw\_widgets.dart\:375 | A chosen rainbow title would show a flat beige medal on the nameplate instead of the rainbow ring. |
 | VIA-badges-82d5e463 | badges | low | fixed | lib/ui/badges\_screen.dart\:227 | Locked badges show no progress counter and tier names are plain text. |
 | VIA-badges-a8faa03e | badges | low | new | lib/ui/badges\_screen.dart\:54 | Prototype caption mentions multiplayer; the app says "Your nameplate. It shows on Home." because multiplayer does not exist yet. |
@@ -752,6 +1830,14 @@
 | VIA-course-65d0d4fb | course | med | new | lib/ui/theme/tokens.dart\:81 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. The value is the PAP-19 prototype's --star token. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
 | VIA-gallery-fdbb613c | gallery | low | fixed | lib/ui/gallery\_screen.dart\:150 | Footer said gray tiles are unfinished pictures, but they are grouped in one ? tile. |
+| VIA-garden-course-0baaeed4 | garden-course | low | new | lib/ui/gem\_style.dart\:274 | Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses). |
+| VIA-garden-course-13964b51 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Green gate in a green hedge\: the subject barely stands out. |
+| VIA-garden-course-241a65df | garden-course | low | rejected | design/assets/puzzle\_garden\_tree\_house.png | The house is a few pixels wide and reads like the Medium birdhouse. |
+| VIA-garden-course-832f81a4 | garden-course | med | rejected | design/assets/puzzle\_garden\_sprout.png | Sprout shows hollow brown outline loops above the pot and reads as a scribble. |
+| VIA-garden-course-b1c11295 | garden-course | low | new | lib/ui/gem\_style.dart\:274 | Finished Easy and Medium tiles show cell gaps; Hard and Extreme do not (cw &gt; 4 rule, pre-existing). |
+| VIA-garden-course-be01a4e6 | garden-course | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | Apple tree is a flat neon-green disc; the apples read as red blocks. |
+| VIA-garden-course-efe12d15 | garden-course | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | Strawberry patch reads as a red and green tangle; the fence is cut at both edges. |
+| VIA-garden-course-fd9bcf49 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets. |
 | VIA-home-0f256219 | home | low | new | lib/ui/home\_screen.dart\:833 | Star counters mix '0/120' and '0 / 960' and one course has no star. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |

@@ -183,9 +183,90 @@ const _shippedAnimalsTitles = {
   },
 };
 
+/// The Garden PNGs as built for PAP-80 (`tool/art_to_puzzle.py --build`).
+const _gardenSignaturesPap80 = {
+  'garden-tulip': 2909273064,
+  'garden-leaf': 3314360917,
+  'garden-cactus': 462232496,
+  'garden-sprout': 1114336019,
+  'garden-acorn': 2501286341,
+  'garden-sunflower': 729660324,
+  'garden-rose': 3762914383,
+  'garden-watering-can': 3740550841,
+  'garden-carrot': 3712327314,
+  'garden-birdhouse': 3445118054,
+  'garden-cherry-blossom': 1678031043,
+  'garden-apple-tree': 2311083530,
+  'garden-sunflower-fence': 1257857462,
+  'garden-snail-leaf': 580415940,
+  'garden-strawberry-patch': 735364734,
+  'garden-mushroom-cottage': 4041981134,
+  'garden-butterfly-meadow': 705026422,
+  'garden-garden-fountain': 3911457576,
+  'garden-garden-gate': 982870412,
+  'garden-tree-house': 365710672,
+};
+
+const _gardenSignaturesOn79a0a71 = {
+  'garden-tulip': 989122945,
+  'garden-leaf': 1133854211,
+  'garden-cactus': 3427310046,
+  'garden-sprout': 2024097716,
+  'garden-acorn': 3238606201,
+  'garden-sunflower': 3944940354,
+  'garden-rose': 1965377929,
+  'garden-watering-can': 3717878570,
+  'garden-carrot': 3418282829,
+  'garden-birdhouse': 2764908668,
+  'garden-cherry-blossom': 841284851,
+  'garden-apple-tree': 3453492028,
+  'garden-mushroom-cottage': 2158836900,
+  'garden-butterfly-meadow': 621836762,
+  // PAP-80 replaced six pictures; each new slug carries the shape-art signature
+  // of the picture it replaced (lotus, gnome, lavender, pumpkin patch, rose arbor, greenhouse).
+  'garden-sunflower-fence': 4222834385,
+  'garden-snail-leaf': 170675947,
+  'garden-strawberry-patch': 819866563,
+  'garden-garden-fountain': 3255766473,
+  'garden-garden-gate': 2291095166,
+  'garden-tree-house': 3531938102,
+};
+
+const _shippedGardenTitles = {
+  Difficulty.easy: {
+    'garden-tulip': 'First Tulip',
+    'garden-leaf': 'Fresh Leaf',
+    'garden-cactus': 'Spiky Pal',
+    'garden-sprout': 'Little Sprout',
+    'garden-acorn': 'Acorn',
+  },
+  Difficulty.medium: {
+    'garden-sunflower': 'Sunflower',
+    'garden-rose': 'Garden Rose',
+    'garden-watering-can': 'Watering Can',
+    'garden-carrot': 'Crunchy Carrot',
+    'garden-birdhouse': 'Birdhouse',
+  },
+  Difficulty.hard: {
+    'garden-cherry-blossom': 'Sakura',
+    'garden-apple-tree': 'Apple Tree',
+    'garden-sunflower-fence': 'Sunny Fence',
+    'garden-snail-leaf': 'Slow Morning',
+    'garden-strawberry-patch': 'Berry Patch',
+  },
+  Difficulty.extreme: {
+    'garden-mushroom-cottage': 'Mushroom Cottage',
+    'garden-butterfly-meadow': 'Butterfly Meadow',
+    'garden-garden-fountain': 'Garden Fountain',
+    'garden-garden-gate': 'Secret Gate',
+    'garden-tree-house': 'Tree House',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
+  'garden': (_gardenSignaturesOn79a0a71, _shippedGardenTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -375,6 +456,11 @@ void main() {
     test('the Animal Friends PNGs are the converter build pinned for PAP-90', () {
       final animals = buildCourses().firstWhere((c) => c.id == 'animals');
       expect({for (final p in animals.puzzles) p.id: p.signature}, _animalsSignaturesPap90);
+    });
+
+    test('the Garden PNGs are the converter build pinned for PAP-80', () {
+      final garden = buildCourses().firstWhere((c) => c.id == 'garden');
+      expect({for (final p in garden.puzzles) p.id: p.signature}, _gardenSignaturesPap80);
     });
 
     test('saved games and records survive a JSON round trip', () {

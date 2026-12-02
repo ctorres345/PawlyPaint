@@ -48,6 +48,7 @@ flutter:
     # tool/art_to_puzzle.py --build. One line per course folder.
     - assets/pictures/classics/
     - assets/pictures/animals/
+    - assets/pictures/garden/
   fonts:
     # Variable font (weights 300-700), SIL Open Font License: assets/fonts/OFL.txt
     - family: Quicksand
