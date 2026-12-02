@@ -2,8 +2,6 @@ import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
 import 'art/catcafe.dart';
-import 'art/sweets.dart';
-import 'art/extreme_sweets.dart';
 import 'build_flavor.dart';
 import 'course_builder.dart';
 import 'pictures.dart';
@@ -141,32 +139,32 @@ List<Course> sharedCourses() => [
         const Color(0xFFCE93D8),
         {
           Difficulty.easy: {
-            'lollipop': lollipop,
-            'ice-cream': iceCream,
-            'donut': donut,
-            'candy': candy,
-            'cookie': cookie
+            'peppermint': pngArt('Peppermint Swirl'),
+            'strawberry': pngArt('Sweet Berry'),
+            'donut': pngArt('Sprinkle Donut'),
+            'cupcake': pngArt('Cherry Cupcake'),
+            'heart-cookie': pngArt('Heart Cookie'),
           },
           Difficulty.medium: {
-            'macarons': macarons,
-            'cake-slice': cakeSlice,
-            'popsicle': popsicle,
-            'gingerbread': gingerbread,
-            'pudding': pudding,
+            'cream-puff': pngArt('Cream Puff'),
+            'cake-slice': pngArt('Strawberry Shortcake'),
+            'waffle': pngArt('Syrup Waffle'),
+            'gingerbread': pngArt('Ginger Friend'),
+            'pudding': pngArt('Caramel Pudding'),
           },
           Difficulty.hard: {
-            'layer-cake': layerCake,
-            'sundae': sundae,
-            'boba-tea': bobaTea,
-            'pancakes': pancakes,
-            'tea-time': teaTime,
+            'cookie-jar': pngArt('Cookie Jar'),
+            'taiyaki': pngArt('Taiyaki Twins'),
+            'wish-cupcake': pngArt('Make a Wish'),
+            'melon-pan': pngArt('Melon Bun'),
+            'cooling-pie': pngArt('Cooling Pie'),
           },
           Difficulty.extreme: {
-            'cupcake-party': xCupcakeParty,
-            'strawberry-tart': xStrawberryTart,
-            'hot-cocoa': xHotCocoa,
-            'candy-house': xCandyHouse,
-            'bakery': xBakery,
+            'celebration-cake': pngArt('Celebration Cake'),
+            'roll-cake': pngArt('Swiss Roll'),
+            'cookie-express': pngArt('Cookie Express'),
+            'strawberry-cake': pngArt('Strawberry Crown'),
+            'tea-trolley': pngArt('Tea Trolley'),
           },
         },
       ),

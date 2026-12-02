@@ -49,6 +49,7 @@ flutter:
     - assets/pictures/classics/
     - assets/pictures/animals/
     - assets/pictures/garden/
+    - assets/pictures/sweets/
   fonts:
     # Variable font (weights 300-700), SIL Open Font License: assets/fonts/OFL.txt
     - family: Quicksand

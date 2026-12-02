@@ -1672,6 +1672,63 @@
       "run": "20261116T180954Z"
     },
     {
+      "id": "VIA-sweets-course-13334bc9",
+      "status": "new",
+      "first_seen": "2026-12-02T11:14:40",
+      "screen": "sweets-course",
+      "rule": "dark-card-separation",
+      "severity": "low",
+      "file": "lib/ui/theme/tokens.dart",
+      "line": null,
+      "issue": "Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens).",
+      "last_seen": "2026-12-02T11:14:40",
+      "run": "20261202T161009Z",
+      "ticket": "PAP-106"
+    },
+    {
+      "id": "VIA-sweets-course-3a2222cc",
+      "status": "new",
+      "first_seen": "2026-12-02T11:14:40",
+      "screen": "sweets-course",
+      "rule": "dark-mode-switch-selected",
+      "severity": "med",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": 787,
+      "issue": "In dark mode the selected Paint/Sort segment uses the surface colour, almost the same as the track, so selection rests on the pink label tint (pre-existing, every course).",
+      "last_seen": "2026-12-02T11:14:40",
+      "run": "20261202T161009Z",
+      "ticket": "PAP-106"
+    },
+    {
+      "id": "VIA-sweets-course-45896e67",
+      "status": "new",
+      "first_seen": "2026-12-02T11:14:40",
+      "screen": "sweets-course",
+      "rule": "thumb-gap-dark",
+      "severity": "low",
+      "file": "lib/ui/gem_style.dart",
+      "line": 274,
+      "issue": "Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses).",
+      "last_seen": "2026-12-02T11:14:40",
+      "run": "20261202T161009Z",
+      "ticket": "PAP-105"
+    },
+    {
+      "id": "VIA-sweets-course-a02397e6",
+      "status": "rejected",
+      "first_seen": "2026-12-02T11:14:40",
+      "screen": "sweets-course",
+      "rule": "art-pick-framing",
+      "severity": "low",
+      "file": "design/assets/puzzle_sweets_donut.png",
+      "line": null,
+      "issue": "Donut touches the tile edges; cream puff silhouette is busy; train wheels blend into the red ground.",
+      "last_seen": "2026-12-02T11:14:40",
+      "run": "20261202T161009Z",
+      "reason": "Cesar picked these pictures for PAP-81; kept as approved.",
+      "rejected_at": "2026-12-02T11:15:04"
+    },
+    {
       "id": "VIA-unlock-celebration-92d6e35b",
       "status": "new",
       "first_seen": "2026-11-18T17:37:35",
@@ -1857,6 +1914,10 @@
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
 | VIA-sort-919b6275 | sort | low | open | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |
 | VIA-sort-f202061c | sort | low | open | lib/ui/star\_meter.dart\:95 | At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix). |
+| VIA-sweets-course-13334bc9 | sweets-course | low | new | lib/ui/theme/tokens.dart | Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens). |
+| VIA-sweets-course-3a2222cc | sweets-course | med | new | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint/Sort segment uses the surface colour, almost the same as the track, so selection rests on the pink label tint (pre-existing, every course). |
+| VIA-sweets-course-45896e67 | sweets-course | low | new | lib/ui/gem\_style.dart\:274 | Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses). |
+| VIA-sweets-course-a02397e6 | sweets-course | low | rejected | design/assets/puzzle\_sweets\_donut.png | Donut touches the tile edges; cream puff silhouette is busy; train wheels blend into the red ground. |
 | VIA-unlock-celebration-92d6e35b | unlock-celebration | low | new | lib/ui/unlock\_celebration.dart\:179 | The board's primary action is 'Try it now'; the build uses 'See my unlocks' because most rewards have no content yet, and leaving from the finish screen goes Home anyway. |
 | VIA-unlocks-b9b8c3e0 | unlocks | low | new | lib/main.dart\:40 | The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it. |
 | VIA-unlocks-ba02ff9c | unlocks | low | new | lib/ui/unlocks\_screen.dart\:54 | The same gold star marks total stars on Home and three-star pictures on Unlocks. |

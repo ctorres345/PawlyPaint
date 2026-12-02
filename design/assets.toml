@@ -1,5 +1,7 @@
 # Via asset spec. Source of truth for /via assets and /via check.
 palette = ["#E5739F", "#FCE4EC", "#FFFBF7", "#8D5A3B", "#3B2A2F"]
+# web is only the git-ignored preview staging folder; the audit skips its targets (NFX-333).
+staging = ["web"]
 
 [paths]
 # Flutter app: frames are bundled with the other redesign art. web: PAP-71 staging, git-ignored.
@@ -957,4 +959,324 @@ grid = 40
 fit = "scene"
 prompt = "a small wooden tree house in a big round green tree with a rope ladder, cosy flower garden theme, background: a blue sky with white clouds and green grass"
 seed = 22016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_peppermint"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_peppermint.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-81 Sweet Treats Easy (16x16 pixel art): Peppermint Swirl"
+course = "sweets"
+slug = "peppermint"
+grid = 16
+fit = "subject"
+prompt = "a round red and white swirl peppermint candy in a clear wrapper, one simple object, centred, plain flat light yellow background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_strawberry"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_strawberry.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-81 Sweet Treats Easy (16x16 pixel art): Sweet Berry"
+course = "sweets"
+slug = "strawberry"
+grid = 16
+fit = "subject"
+prompt = "a big red strawberry with a green leafy top, cute sweets and bakery theme, like a food item in a cosy video game, solid mint green background"
+seed = 8008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_donut"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_donut.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-81 Sweet Treats Easy (16x16 pixel art): Sprinkle Donut"
+course = "sweets"
+slug = "donut"
+grid = 16
+fit = "subject"
+prompt = "a round chocolate donut with pink icing, very simple, bold flat shapes, few colours, centred, plain flat light blue background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_cupcake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_cupcake.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-81 Sweet Treats Easy (16x16 pixel art): Cherry Cupcake"
+course = "sweets"
+slug = "cupcake"
+grid = 16
+fit = "subject"
+prompt = "a cupcake with pink frosting, a red cherry on top and a blue paper cup, cute sweets and bakery theme, like a food item in a cosy video game, solid sunny yellow background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_heart_cookie"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_heart_cookie.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-81 Sweet Treats Easy (16x16 pixel art): Heart Cookie"
+course = "sweets"
+slug = "heart-cookie"
+grid = 16
+fit = "subject"
+prompt = "a heart-shaped sugar cookie with pink icing, cute sweets and bakery theme, like a food item in a cosy video game, solid lavender purple background"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_cream_puff"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_cream_puff.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-81 Sweet Treats Medium (24x24 pixel art): Cream Puff"
+course = "sweets"
+slug = "cream-puff"
+grid = 24
+fit = "subject"
+prompt = "a golden cream puff filled with white cream and dusted with sugar, one simple object, centred, plain flat light blue background"
+seed = 14008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_cake_slice"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_cake_slice.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-81 Sweet Treats Medium (24x24 pixel art): Strawberry Shortcake"
+course = "sweets"
+slug = "cake-slice"
+grid = 24
+fit = "subject"
+prompt = "a slice of strawberry shortcake with white cream and a red strawberry on top, one simple object, centred, plain flat pale orange background"
+seed = 3016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_waffle"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_waffle.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-81 Sweet Treats Medium (24x24 pixel art): Syrup Waffle"
+course = "sweets"
+slug = "waffle"
+grid = 24
+fit = "subject"
+prompt = "a square golden waffle with butter and syrup, one simple object, centred, plain flat light pink background"
+seed = 6016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_gingerbread"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_gingerbread.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-81 Sweet Treats Medium (24x24 pixel art): Ginger Friend"
+course = "sweets"
+slug = "gingerbread"
+grid = 24
+fit = "subject"
+prompt = "a gingerbread man cookie with white icing and buttons, very simple, bold flat shapes, few colours, centred, plain flat light yellow background"
+seed = 1008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_pudding"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_pudding.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-81 Sweet Treats Medium (24x24 pixel art): Caramel Pudding"
+course = "sweets"
+slug = "pudding"
+grid = 24
+fit = "subject"
+prompt = "a caramel custard pudding with brown caramel on top and a cherry on a plate, one simple object, centred, plain flat light blue background"
+seed = 1008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_cookie_jar"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_cookie_jar.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-81 Sweet Treats Hard (32x32 pixel art): Cookie Jar"
+course = "sweets"
+slug = "cookie-jar"
+grid = 32
+fit = "scene"
+prompt = "a glass cookie jar full of cookies on a kitchen counter, large and fills half the picture, detailed full scene filling the whole frame: a pastel wallpaper with polka dots or checks behind a table with a checked tablecloth"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_taiyaki"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_taiyaki.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-81 Sweet Treats Hard (32x32 pixel art): Taiyaki Twins"
+course = "sweets"
+slug = "taiyaki"
+grid = 32
+fit = "scene"
+prompt = "two golden fish-shaped taiyaki cakes on a round blue plate, cute sweets and bakery theme, like a food item in a cosy video game, background: a red and white checked tablecloth and a mint wall"
+seed = 15008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_wish_cupcake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_wish_cupcake.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-81 Sweet Treats Hard (32x32 pixel art): Make a Wish"
+course = "sweets"
+slug = "wish-cupcake"
+grid = 32
+fit = "scene"
+prompt = "a big cupcake with pink frosting, sprinkles and one lit candle, cute sweets and bakery theme, like a food item in a cosy video game, background: a lilac wall with yellow polka dots"
+seed = 3016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_melon_pan"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_melon_pan.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-81 Sweet Treats Hard (32x32 pixel art): Melon Bun"
+course = "sweets"
+slug = "melon-pan"
+grid = 32
+fit = "scene"
+prompt = "a big golden Japanese melon bread bun with a crisscross top on a blue plate, cute sweets and bakery theme, like a food item in a cosy video game, background: a sky blue wall and a wooden table"
+seed = 4016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_cooling_pie"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_cooling_pie.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-81 Sweet Treats Hard (32x32 pixel art): Cooling Pie"
+course = "sweets"
+slug = "cooling-pie"
+grid = 32
+fit = "scene"
+prompt = "a round cherry pie with a solid golden crust and a white cream dollop on top, on a windowsill, cute sweets and bakery theme, like a food item in a cosy video game, background: red curtains and a blue sky through the window"
+seed = 16016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_celebration_cake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_celebration_cake.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-81 Sweet Treats Extreme (40x40 pixel art): Celebration Cake"
+course = "sweets"
+slug = "celebration-cake"
+grid = 40
+fit = "scene"
+prompt = "a tall three-tier pink cake with strawberries on a cake stand, close-up, cute sweets and bakery theme, like a food item in a cosy video game, background: a mint striped wallpaper and a wooden table"
+seed = 16008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_roll_cake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_roll_cake.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-81 Sweet Treats Extreme (40x40 pixel art): Swiss Roll"
+course = "sweets"
+slug = "roll-cake"
+grid = 40
+fit = "scene"
+prompt = "a big strawberry swiss roll cake with a spiral of white cream on a cake stand, close-up, cute sweets and bakery theme, like a food item in a cosy video game, background: a mint green wall and a dark wooden table"
+seed = 12016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_cookie_express"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_cookie_express.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-81 Sweet Treats Extreme (40x40 pixel art): Cookie Express"
+course = "sweets"
+slug = "cookie-express"
+grid = 40
+fit = "scene"
+prompt = "one big gingerbread train engine with round red candy wheels, cute sweets and bakery theme, like a food item in a cosy video game, background: a dark blue night window with snowflakes and a red tablecloth"
+seed = 20008
+scale = 8
+
+[[asset]]
+name = "puzzle_sweets_strawberry_cake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_strawberry_cake.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-81 Sweet Treats Extreme (40x40 pixel art): Strawberry Crown"
+course = "sweets"
+slug = "strawberry-cake"
+grid = 40
+fit = "scene"
+prompt = "a whole round cream cake with a ring of red strawberries on a cake stand, close-up, cute sweets and bakery theme, like a food item in a cosy video game, background: a teal wall with white polka dots"
+seed = 5016
+scale = 16
+
+[[asset]]
+name = "puzzle_sweets_tea_trolley"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_sweets_tea_trolley.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-81 Sweet Treats Extreme (40x40 pixel art): Tea Trolley"
+course = "sweets"
+slug = "tea-trolley"
+grid = 40
+fit = "scene"
+prompt = "a pink tea trolley with a teapot and a big strawberry cake, cute sweets and bakery theme, like a food item in a cosy video game, background: a yellow and white striped wallpaper"
+seed = 20016
 scale = 16
