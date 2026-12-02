@@ -784,7 +784,7 @@ class PawSegmented<T> extends StatelessWidget {
                       shadows: value == selected ? t.shadow : null,
                     ),
                     child: Material(
-                      color: value == selected ? t.surface : Colors.transparent,
+                      color: value == selected ? t.raised : Colors.transparent,
                       shape: const StadiumBorder(),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(

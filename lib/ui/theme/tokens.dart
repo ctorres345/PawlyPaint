@@ -7,12 +7,13 @@ import '../../state/achievements.dart' show BadgeTier;
 ///
 /// Every menu color comes from here, so screens never hard-code one. Light is
 /// Latte and dark is Espresso; the other palettes (PAP-44) only swap the
-/// eleven palette tokens and keep everything else.
+/// twelve palette tokens and keep everything else.
 @immutable
 class PawTokens extends ThemeExtension<PawTokens> {
   const PawTokens({
     required this.bg,
     required this.surface,
+    required this.raised,
     required this.tint,
     required this.outline,
     required this.accent,
@@ -36,6 +37,10 @@ class PawTokens extends ThemeExtension<PawTokens> {
   // Palette tokens: a palette swaps these.
   final Color bg;
   final Color surface;
+
+  /// A selected element on a tint track. Latte uses the surface (the shadow lifts it); dark has no shadow, so
+  /// Espresso makes it lighter than the track (PAP-106).
+  final Color raised;
   final Color tint;
   final Color outline;
   final Color accent;
@@ -68,6 +73,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   static const latte = PawTokens(
     bg: Color(0xFFFBF5EE),
     surface: Color(0xFFFFFDF9),
+    raised: Color(0xFFFFFDF9),
     tint: Color(0xFFF3E7DA),
     outline: Color(0xFFE7D7C7),
     accent: Color(0xFFB8496E),
@@ -100,8 +106,9 @@ class PawTokens extends ThemeExtension<PawTokens> {
   static const espresso = PawTokens(
     bg: Color(0xFF1E1715),
     surface: Color(0xFF2A211E),
+    raised: Color(0xFF4A3B35),
     tint: Color(0xFF372B26),
-    outline: Color(0xFF4A3B35),
+    outline: Color(0xFF5E4C44),
     accent: Color(0xFFF08DAE),
     onAccent: Color(0xFF3A1020),
     soft: Color(0xFF4A2A35),
