@@ -375,8 +375,7 @@ const _minecraftSignaturesOn069869d = {
   'minecraft-cake': 1487214989,
   'minecraft-sheep': 3597683974,
   'minecraft-ghast': 2735659556,
-  // PAP-83 replaced 14 pictures with Cesar's Nov 30 subjects; each new slug
-  // carries the shape-art signature of the picture it replaced, in the same slot.
+  // PAP-83: these 14 new slugs carry the shape-art signature of the picture they replaced.
   'minecraft-creeper-face': 252026074,
   'minecraft-golden-apple': 2206184392,
   'minecraft-chest': 4259153403,

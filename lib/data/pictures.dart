@@ -81,6 +81,10 @@ Puzzle? picturePuzzle(String id, String title) {
   );
 }
 
+/// Whether any picture PNG of [course] is loaded. Throws [StateError] if the
+/// pictures are not loaded yet.
+bool hasPicturesOf(String course) => _loaded.keys.any((id) => id.startsWith('$course-'));
+
 /// A picture that exists only as a PNG: no shape art to fall back to, so a
 /// missing PNG (not built, or its folder missing from pubspec.yaml) throws.
 Artwork pngArt(String title) => (id, size) =>

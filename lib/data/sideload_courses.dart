@@ -4,6 +4,7 @@ import '../models/puzzle.dart';
 import 'art/extreme_vocaloid.dart';
 import 'art/kpop.dart';
 import 'art/vocaloid.dart';
+import 'build_flavor.dart';
 import 'course_builder.dart';
 import 'pictures.dart';
 
@@ -13,45 +14,52 @@ import 'pictures.dart';
 /// binary.
 const sideloadOnlyCourseIds = {'minecraft', 'vocaloid', 'kpop'};
 
+/// Whether a course on sideload-only PNGs can be built. The sideload build
+/// always builds it, so a missing PNG fails loudly there; a build without the
+/// sideload flavor carries no such PNGs and leaves the course out instead of
+/// failing at startup.
+bool _hasSideloadArt(String course) => isSideloadBuild || hasPicturesOf(course);
+
 /// Courses the store build does not ship. Saved progress for them is kept.
 List<Course> sideloadOnlyCourses() => [
-      buildCourse(
-        'minecraft',
-        'Blocky World',
-        'A Minecraft-inspired collection',
-        const Color(0xFF8BC34A),
-        {
-          Difficulty.easy: {
-            'grass-block': pngArt('Grass Block'),
-            'creeper-face': pngArt('Sssurprise'),
-            'diamond': pngArt('Shiny Diamond'),
-            'golden-apple': pngArt('Golden Apple'),
-            'torch': pngArt('Torch'),
+      if (_hasSideloadArt('minecraft'))
+        buildCourse(
+          'minecraft',
+          'Blocky World',
+          'A Minecraft-inspired collection',
+          const Color(0xFF8BC34A),
+          {
+            Difficulty.easy: {
+              'grass-block': pngArt('Grass Block'),
+              'creeper-face': pngArt('Sssurprise'),
+              'diamond': pngArt('Shiny Diamond'),
+              'golden-apple': pngArt('Golden Apple'),
+              'torch': pngArt('Torch'),
+            },
+            Difficulty.medium: {
+              'chest': pngArt('Treasure Chest'),
+              'diamond-sword': pngArt('Diamond Sword'),
+              'furnace': pngArt('Cozy Furnace'),
+              'pig-face': pngArt('Oink'),
+              'cake': pngArt('Block Cake'),
+            },
+            Difficulty.hard: {
+              'pig-pen': pngArt('Pig Pen'),
+              'creeper': pngArt('Creeper Sneak'),
+              'chicken': pngArt('Cluck'),
+              'sheep': pngArt('Woolly'),
+              'bee': pngArt('Buzz Buzz'),
+            },
+            Difficulty.extreme: {
+              'cow': pngArt('Moo'),
+              'ghast': pngArt('Crying Ghast'),
+              'panda': pngArt('Bamboo Snack'),
+              'village-house': pngArt('Village Sunset'),
+              'fox': pngArt('Snowy Fox'),
+            },
           },
-          Difficulty.medium: {
-            'chest': pngArt('Treasure Chest'),
-            'diamond-sword': pngArt('Diamond Sword'),
-            'furnace': pngArt('Cozy Furnace'),
-            'pig-face': pngArt('Oink'),
-            'cake': pngArt('Block Cake'),
-          },
-          Difficulty.hard: {
-            'pig-pen': pngArt('Pig Pen'),
-            'creeper': pngArt('Creeper Sneak'),
-            'chicken': pngArt('Cluck'),
-            'sheep': pngArt('Woolly'),
-            'bee': pngArt('Buzz Buzz'),
-          },
-          Difficulty.extreme: {
-            'cow': pngArt('Moo'),
-            'ghast': pngArt('Crying Ghast'),
-            'panda': pngArt('Bamboo Snack'),
-            'village-house': pngArt('Village Sunset'),
-            'fox': pngArt('Snowy Fox'),
-          },
-        },
-        special: true,
-      ),
+          special: true,
+        ),
       buildCourse(
         'vocaloid',
         'Virtual Stage',

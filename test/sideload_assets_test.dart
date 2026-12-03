@@ -3,15 +3,17 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/pictures.dart';
+import 'package:pawlypaint/data/sideload_courses.dart';
 import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 
 import 'support/pictures.dart';
 
 /// The `assets:` entries of pubspec.yaml's `flutter:` section: path to its
-/// flavors (empty for a plain `- path/` line).
+/// flavors (empty for a plain `- path/` line). Any other line form (a
+/// block-style flavor list, keys in another order) throws, so the tests below
+/// never pass on a line they did not read.
 Map<String, List<String>> _assetEntries(String pubspec) {
   final lines = pubspec.split('\n');
   final start = lines.indexWhere((l) => l == '  assets:');
@@ -28,6 +30,8 @@ Map<String, List<String>> _assetEntries(String pubspec) {
       entries[last] = [];
     } else if (flavors != null && last != null) {
       entries[last] = flavors.group(1)!.split(',').map((f) => f.trim()).toList();
+    } else {
+      throw FormatException('pubspec.yaml assets: unexpected line', line);
     }
   }
   return entries;
@@ -41,6 +45,8 @@ void main() {
     test('the pubspec parser sees the shared picture folders', () {
       expect(entries, containsPair('${picturesDir}classics/', isEmpty));
       expect(entries.length, greaterThan(10));
+      expect(() => _assetEntries('  assets:\n    - path: a/\n      flavors:\n        - sideload\n'),
+          throwsFormatException);
     });
 
     test('everything under assets/sideload/ ships in the sideload flavor only, nothing else is flavored', () {
@@ -54,14 +60,10 @@ void main() {
     });
 
     test('sideload picture folders hold only sideload courses, shared folders none', () {
-      for (final (root, sideload) in [(picturesDir, false), (sideloadPicturesDir, true)]) {
-        final dir = Directory(root);
-        if (!dir.existsSync()) continue;
-        for (final course in dir.listSync().whereType<Directory>()) {
-          final id = course.uri.pathSegments.where((s) => s.isNotEmpty).last;
-          expect(sideloadOnlyCourseIds.contains(id), sideload, reason: '$root$id');
-          expect(entries['$root$id/'], sideload ? ['sideload'] : isEmpty, reason: '$root$id/ is not declared');
-        }
+      for (final (:root, :course, dir: _) in pictureCourseDirsOnDisk()) {
+        final sideload = root == sideloadPicturesDir;
+        expect(sideloadOnlyCourseIds.contains(course), sideload, reason: '$root$course');
+        expect(entries['$root$course/'], sideload ? ['sideload'] : isEmpty, reason: '$root$course/ is not declared');
       }
     });
 
@@ -95,13 +97,24 @@ void main() {
 
     testWidgets('Art shows a full asset path as it is and an art path under assets/art/', (tester) async {
       await tester.pumpWidget(const Column(children: [
-        Art('${sideloadAssetsDir}covers/minecraft.png', size: 10),
+        Art('${picturesDir}classics/heart.png', size: 10),
         Art('mochi/avatar.png', size: 10),
       ]));
       final names = tester.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName).toList();
-      expect(names, ['${sideloadAssetsDir}covers/minecraft.png', 'assets/art/mochi/avatar.png']);
-      // No sideload cover is bundled yet (Cesar picks it), so that one fails to load.
-      expect(tester.takeException(), isNotNull);
+      expect(names, ['${picturesDir}classics/heart.png', 'assets/art/mochi/avatar.png']);
+    });
+
+    test('a build without the sideload PNGs leaves Blocky World out instead of failing', () {
+      final shared = {
+        for (final f in pictureFilesOnDisk().where((f) => !f.path.startsWith(sideloadPicturesDir)))
+          f.path.replaceAll(r'\', '/'): f.readAsBytesSync(),
+      };
+      loadPicturesFrom(shared);
+      addTearDown(preloadPicturesFromDisk);
+      expect(hasPicturesOf('minecraft'), isFalse);
+      expect(sideloadOnlyCourses().map((c) => c.id), isNot(contains('minecraft')));
+      preloadPicturesFromDisk();
+      expect(sideloadOnlyCourses().map((c) => c.id), contains('minecraft'));
     });
   });
 }

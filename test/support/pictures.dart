@@ -19,6 +19,15 @@ List<File> pictureFilesOnDisk() => [
           ...Directory(root).listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.png')),
     ];
 
+/// Every course folder under the picture roots on disk, with its root and
+/// course id.
+List<({String root, String course, Directory dir})> pictureCourseDirsOnDisk() => [
+      for (final root in pictureDirs)
+        if (Directory(root).existsSync())
+          for (final dir in Directory(root).listSync().whereType<Directory>())
+            (root: root, course: dir.uri.pathSegments.where((s) => s.isNotEmpty).last, dir: dir),
+    ];
+
 /// Where a course's picture PNG lives: the sideload folder for a
 /// sideload-only course, else the shared one.
 String picturePath(String course, String slug) =>
