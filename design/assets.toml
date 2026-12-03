@@ -208,11 +208,16 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_cupcake.png"
 platforms = ["web"]
-size = "423x427"
-usage = "PAP-71 Cozy Classics Medium (24x24 pixel art): Party Cupcake, a pink frosted cupcake with sprinkles and a cherry in a striped wrapper"
+size = "384x384"
+usage = "PAP-117 Cozy Classics Medium (24x24 pixel art): Party Cupcake (round 6 pick, overnight house style; the source is the picked converter preview)"
 course = "classics"
 slug = "cupcake"
 grid = 24
+fit = "subject"
+prompt = "a cupcake with swirled pink frosting, a red cherry and a blue striped wrapper, cute cosy picture book theme, solid mint green background"
+style = "cute pixel art game item icon, simple bold rounded shapes, true-to-life colours, no faces, single centred subject filling most of the frame, bold clear silhouette, front view, solid saturated coloured background that contrasts with the subject, clean 1 pixel dark brown outline around each shape, two-step cel shading: one flat hard-edged shadow shade per colour, light from the upper left, large square pixels drawn on a {grid}x{grid} pixel grid, crisp hard pixel edges, flat colour areas, at most {colors} colours, no text, no watermark"
+seed = 13016
+scale = 16
 
 [[asset]]
 name = "puzzle_classics_sunset"
