@@ -1,12 +1,11 @@
 import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
-import 'art/extreme_minecraft.dart';
 import 'art/extreme_vocaloid.dart';
 import 'art/kpop.dart';
-import 'art/minecraft.dart';
 import 'art/vocaloid.dart';
 import 'course_builder.dart';
+import 'pictures.dart';
 
 /// Ids of the courses only the sideload build has: fan art and the private
 /// gift course. The store build leaves them out. Use this only in tests: the
@@ -23,26 +22,32 @@ List<Course> sideloadOnlyCourses() => [
         const Color(0xFF8BC34A),
         {
           Difficulty.easy: {
-            'grass-block': grassBlock,
-            'creeper': creeper,
-            'diamond': diamond,
-            'apple': mcApple,
-            'torch': torch,
+            'grass-block': pngArt('Grass Block'),
+            'creeper-face': pngArt('Sssurprise'),
+            'diamond': pngArt('Shiny Diamond'),
+            'golden-apple': pngArt('Golden Apple'),
+            'torch': pngArt('Torch'),
           },
-          Difficulty.medium: {'pickaxe': pickaxe, 'sword': mcSword, 'tnt': tnt, 'pig': pig, 'cake': mcCake},
+          Difficulty.medium: {
+            'chest': pngArt('Treasure Chest'),
+            'diamond-sword': pngArt('Diamond Sword'),
+            'furnace': pngArt('Cozy Furnace'),
+            'pig-face': pngArt('Oink'),
+            'cake': pngArt('Block Cake'),
+          },
           Difficulty.hard: {
-            'overworld': overworld,
-            'enderman': enderman,
-            'nether-portal': netherPortal,
-            'sheep': sheep,
-            'cave': cave,
+            'pig-pen': pngArt('Pig Pen'),
+            'creeper': pngArt('Creeper Sneak'),
+            'chicken': pngArt('Cluck'),
+            'sheep': pngArt('Woolly'),
+            'bee': pngArt('Buzz Buzz'),
           },
           Difficulty.extreme: {
-            'bee-meadow': xMcBeeMeadow,
-            'ghast': xMcGhast,
-            'lush-cave': xMcLushCave,
-            'village': xMcVillage,
-            'the-end': xMcTheEnd,
+            'cow': pngArt('Moo'),
+            'ghast': pngArt('Crying Ghast'),
+            'panda': pngArt('Bamboo Snack'),
+            'village-house': pngArt('Village Sunset'),
+            'fox': pngArt('Snowy Fox'),
           },
         },
         special: true,

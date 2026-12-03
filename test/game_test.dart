@@ -344,11 +344,92 @@ const _shippedSweetsTitles = {
   },
 };
 
+/// The Blocky World PNGs as built for PAP-83 (`tool/art_to_puzzle.py --build`).
+const _minecraftSignaturesPap83 = {
+  'minecraft-grass-block': 3061561795,
+  'minecraft-creeper-face': 1193730906,
+  'minecraft-diamond': 2455569287,
+  'minecraft-golden-apple': 4072562401,
+  'minecraft-torch': 3903856812,
+  'minecraft-chest': 2114514464,
+  'minecraft-diamond-sword': 3731713425,
+  'minecraft-furnace': 4045415561,
+  'minecraft-pig-face': 2082958778,
+  'minecraft-cake': 479417216,
+  'minecraft-pig-pen': 1097413278,
+  'minecraft-creeper': 1606694302,
+  'minecraft-chicken': 953626983,
+  'minecraft-sheep': 1690158086,
+  'minecraft-bee': 3503345333,
+  'minecraft-cow': 4225451297,
+  'minecraft-ghast': 1573666768,
+  'minecraft-panda': 3096766952,
+  'minecraft-village-house': 3918736729,
+  'minecraft-fox': 1482329515,
+};
+
+const _minecraftSignaturesOn069869d = {
+  'minecraft-grass-block': 2182002551,
+  'minecraft-diamond': 1689588486,
+  'minecraft-torch': 1008913954,
+  'minecraft-cake': 1487214989,
+  'minecraft-sheep': 3597683974,
+  'minecraft-ghast': 2735659556,
+  // PAP-83 replaced 14 pictures with Cesar's Nov 30 subjects; each new slug
+  // carries the shape-art signature of the picture it replaced, in the same slot.
+  'minecraft-creeper-face': 252026074,
+  'minecraft-golden-apple': 2206184392,
+  'minecraft-chest': 4259153403,
+  'minecraft-diamond-sword': 2500349348,
+  'minecraft-furnace': 2899322305,
+  'minecraft-pig-face': 1528645079,
+  'minecraft-pig-pen': 3190754948,
+  'minecraft-creeper': 649772852,
+  'minecraft-chicken': 1037218150,
+  'minecraft-bee': 1339406386,
+  'minecraft-cow': 2310884050,
+  'minecraft-panda': 4232059763,
+  'minecraft-village-house': 3467956005,
+  'minecraft-fox': 1647923549,
+};
+
+const _shippedMinecraftTitles = {
+  Difficulty.easy: {
+    'minecraft-grass-block': 'Grass Block',
+    'minecraft-creeper-face': 'Sssurprise',
+    'minecraft-diamond': 'Shiny Diamond',
+    'minecraft-golden-apple': 'Golden Apple',
+    'minecraft-torch': 'Torch',
+  },
+  Difficulty.medium: {
+    'minecraft-chest': 'Treasure Chest',
+    'minecraft-diamond-sword': 'Diamond Sword',
+    'minecraft-furnace': 'Cozy Furnace',
+    'minecraft-pig-face': 'Oink',
+    'minecraft-cake': 'Block Cake',
+  },
+  Difficulty.hard: {
+    'minecraft-pig-pen': 'Pig Pen',
+    'minecraft-creeper': 'Creeper Sneak',
+    'minecraft-chicken': 'Cluck',
+    'minecraft-sheep': 'Woolly',
+    'minecraft-bee': 'Buzz Buzz',
+  },
+  Difficulty.extreme: {
+    'minecraft-cow': 'Moo',
+    'minecraft-ghast': 'Crying Ghast',
+    'minecraft-panda': 'Bamboo Snack',
+    'minecraft-village-house': 'Village Sunset',
+    'minecraft-fox': 'Snowy Fox',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
   'garden': (_gardenSignaturesOn79a0a71, _shippedGardenTitles),
   'sweets': (_sweetsSignaturesOn118e87a, _shippedSweetsTitles),
+  'minecraft': (_minecraftSignaturesOn069869d, _shippedMinecraftTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -548,6 +629,11 @@ void main() {
     test('the Sweet Treats PNGs are the converter build pinned for PAP-81', () {
       final sweets = buildCourses().firstWhere((c) => c.id == 'sweets');
       expect({for (final p in sweets.puzzles) p.id: p.signature}, _sweetsSignaturesPap81);
+    });
+
+    test('the Blocky World PNGs are the converter build pinned for PAP-83', () {
+      final minecraft = buildCourses().firstWhere((c) => c.id == 'minecraft');
+      expect({for (final p in minecraft.puzzles) p.id: p.signature}, _minecraftSignaturesPap83);
     });
 
     test('saved games and records survive a JSON round trip', () {

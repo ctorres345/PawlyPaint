@@ -85,5 +85,5 @@ Puzzle? picturePuzzle(String id, String title) {
 /// missing PNG (not built, or its folder missing from pubspec.yaml) throws.
 Artwork pngArt(String title) => (id, size) =>
     picturePuzzle(id, title) ??
-    (throw StateError('$id has no PNG in $picturesDir: build it with tool/art_to_puzzle.py --build '
+    (throw StateError('$id has no PNG in ${pictureDirs.join(' or ')}: build it with tool/art_to_puzzle.py --build '
         'and declare its course folder in pubspec.yaml'));
