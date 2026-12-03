@@ -25,6 +25,8 @@ import 'package:pawlypaint/state/sort_controller.dart';
 import 'package:pawlypaint/ui/board.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/pictures.dart';
+
 const _classicsSignaturesOn946505c = {
   'classics-heart': 3728780007,
   'classics-paw': 2615204936,
@@ -989,7 +991,7 @@ void main() {
           expect((p.width, p.height), (_pngGrid[d], _pngGrid[d]), reason: p.id);
           expect(p.colorCount, inInclusiveRange(3, _pngColorLimit[d]!), reason: p.id);
           final slug = p.id.substring('$id-'.length);
-          final pixels = await _pixels('assets/pictures/$id/$slug.png');
+          final pixels = await _pixels(picturePath(id, slug));
           expect([for (final c in p.cells) p.palette[c].toARGB32()], pixels, reason: '${p.id} cells match its PNG');
         }
       }
