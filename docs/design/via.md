@@ -1535,6 +1535,20 @@
       "rejected_at": "2026-12-01T20:14:38"
     },
     {
+      "id": "VIA-home-0028738d",
+      "status": "new",
+      "first_seen": "2026-12-03T10:12:43",
+      "screen": "home",
+      "rule": "blocky-world-generic-cover",
+      "severity": "med",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": null,
+      "issue": "Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home.",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z",
+      "ticket": "PAP-113"
+    },
+    {
       "id": "VIA-home-0f256219",
       "status": "open",
       "first_seen": "2026-11-23T03:02:44",
@@ -1544,8 +1558,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 833,
       "issue": "Star counters mix '0/120' and '0 / 960' and one course has no star.",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z"
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
     },
     {
       "id": "VIA-home-1cffbe82",
@@ -1578,7 +1592,7 @@
     },
     {
       "id": "VIA-home-66983016",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "locked-time-attack-empty",
@@ -1586,13 +1600,13 @@
       "file": "lib/ui/home_screen.dart",
       "line": 691,
       "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z",
       "ticket": "PAP-111"
     },
     {
       "id": "VIA-home-6c3129fb",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "dock-home-icon-on-accent",
@@ -1600,8 +1614,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 701,
       "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing).",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z",
       "ticket": "PAP-111"
     },
     {
@@ -1657,8 +1671,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 745,
       "issue": "In dark mode the empty progress track is dark brown on a dark surface.",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z"
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
     },
     {
       "id": "VIA-home-8d8818fd",
@@ -1670,8 +1684,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1146,
       "issue": "At the largest font the milestone banner cuts the reward name with an ellipsis.",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z"
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
     },
     {
       "id": "VIA-home-98e2f29c",
@@ -1690,7 +1704,7 @@
     },
     {
       "id": "VIA-home-9a1723e8",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "dock-banner-clearance",
@@ -1698,9 +1712,22 @@
       "file": "lib/ui/home_screen.dart",
       "line": 220,
       "issue": "The raised Home dock button sits about 3 pt under the unlock strip (pre-existing).",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z",
       "ticket": "PAP-111"
+    },
+    {
+      "id": "VIA-home-a472b982",
+      "status": "new",
+      "first_seen": "2026-12-03T10:12:43",
+      "screen": "home",
+      "rule": "milestone-label-truncates-default",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": null,
+      "issue": "The milestone banner cuts the reward name at the default font size too (pre-existing).",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -1712,12 +1739,12 @@
       "file": "lib/ui/badges_screen.dart",
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off.",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z"
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
     },
     {
       "id": "VIA-home-cdfeea20",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "dark-mystery-checkerboard",
@@ -1725,9 +1752,62 @@
       "file": "lib/ui/home_screen.dart",
       "line": 471,
       "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing).",
-      "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z",
       "ticket": "PAP-111"
+    },
+    {
+      "id": "VIA-home-df3cb321",
+      "status": "new",
+      "first_seen": "2026-12-03T10:12:43",
+      "screen": "home",
+      "rule": "course-row-no-peek",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": 888,
+      "issue": "The course row fills the width with no partly visible circle, so it is not obvious that it scrolls (pre-existing).",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
+    },
+    {
+      "id": "VIA-minecraft-course-2325af24",
+      "status": "new",
+      "first_seen": "2026-12-03T10:12:43",
+      "screen": "minecraft-course",
+      "rule": "scroll-under-status-bar",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": 53,
+      "issue": "Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing).",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z",
+      "ticket": "PAP-112"
+    },
+    {
+      "id": "VIA-minecraft-course-beee936b",
+      "status": "new",
+      "first_seen": "2026-12-03T10:12:43",
+      "screen": "minecraft-course",
+      "rule": "picked-art-stray-pixels",
+      "severity": "low",
+      "file": "design/assets.toml",
+      "line": null,
+      "issue": "A few picked pictures carry stray cells: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae).",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
+    },
+    {
+      "id": "VIA-minecraft-course-f9b80214",
+      "status": "new",
+      "first_seen": "2026-12-03T10:12:43",
+      "screen": "minecraft-course",
+      "rule": "thumb-corner-clip",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 346,
+      "issue": "The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture.",
+      "last_seen": "2026-12-03T10:12:43",
+      "run": "20261203T150911Z"
     },
     {
       "id": "VIA-paint-1ff2fb53",
@@ -2124,20 +2204,26 @@
 | VIA-garden-course-be01a4e6 | garden-course | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | Apple tree is a flat neon-green disc; the apples read as red blocks. |
 | VIA-garden-course-efe12d15 | garden-course | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | Strawberry patch reads as a red and green tangle; the fence is cut at both edges. |
 | VIA-garden-course-fd9bcf49 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets. |
+| VIA-home-0028738d | home | med | new | lib/ui/theme/paw\_widgets.dart | Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home. |
 | VIA-home-0f256219 | home | low | open | lib/ui/home\_screen.dart\:833 | Star counters mix '0/120' and '0 / 960' and one course has no star. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
-| VIA-home-66983016 | home | low | new | lib/ui/home\_screen.dart\:691 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
-| VIA-home-6c3129fb | home | low | new | lib/ui/theme/paw\_widgets.dart\:701 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing). |
+| VIA-home-66983016 | home | low | open | lib/ui/home\_screen.dart\:691 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
+| VIA-home-6c3129fb | home | low | open | lib/ui/theme/paw\_widgets.dart\:701 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing). |
 | VIA-home-709d46fe | home | med | fixed | lib/ui/home\_screen.dart\:607 | At the largest font the locked Today's picture and Time Attack cards cut their hint text (fixed-height \_LockedHero). It is the same on main without the new card; the course labels under the tip bar are only the list's scroll edge, since Home is a ListView. |
 | VIA-home-774c8889 | home | low | fixed | lib/ui/home\_screen.dart\:683 | Course shelf titles like Animal Friends were cut with an ellipsis at 78 wide. |
 | VIA-home-7d19a298 | home | low | fixed | lib/ui/home\_screen.dart\:702 | Gallery/How to play pills, the Unlocks strip and the Time Attack bar each use a different treatment; the strip has no progress bar. |
 | VIA-home-8461cd8d | home | low | open | lib/ui/home\_screen.dart\:745 | In dark mode the empty progress track is dark brown on a dark surface. |
 | VIA-home-8d8818fd | home | low | open | lib/ui/home\_screen.dart\:1146 | At the largest font the milestone banner cuts the reward name with an ellipsis. |
 | VIA-home-98e2f29c | home | low | rejected | lib/ui/home\_screen.dart | Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot. |
-| VIA-home-9a1723e8 | home | low | new | lib/ui/home\_screen.dart\:220 | The raised Home dock button sits about 3 pt under the unlock strip (pre-existing). |
+| VIA-home-9a1723e8 | home | low | open | lib/ui/home\_screen.dart\:220 | The raised Home dock button sits about 3 pt under the unlock strip (pre-existing). |
+| VIA-home-a472b982 | home | low | new | lib/ui/home\_screen.dart | The milestone banner cuts the reward name at the default font size too (pre-existing). |
 | VIA-home-b40beffb | home | low | open | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off. |
-| VIA-home-cdfeea20 | home | low | new | lib/ui/home\_screen.dart\:471 | Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing). |
+| VIA-home-cdfeea20 | home | low | open | lib/ui/home\_screen.dart\:471 | Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing). |
+| VIA-home-df3cb321 | home | low | new | lib/ui/home\_screen.dart\:888 | The course row fills the width with no partly visible circle, so it is not obvious that it scrolls (pre-existing). |
+| VIA-minecraft-course-2325af24 | minecraft-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
+| VIA-minecraft-course-beee936b | minecraft-course | low | new | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
+| VIA-minecraft-course-f9b80214 | minecraft-course | low | new | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |

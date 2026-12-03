@@ -64,10 +64,20 @@ void main() {
   });
 
   test('the app loads the same pictures from its asset bundle as the tests do from disk', () async {
-    final fromDisk = {for (final c in buildCourses()) ...c.puzzles.map((p) => (p.id, p.signature))};
+    // `flutter test` bundles assets with no flavor, which leaves out the
+    // sideload-only ones (flavors: [sideload]) as the store build does, so
+    // this compares the store course list.
+    final fromDisk = {for (final c in buildCourses(store: true)) ...c.puzzles.map((p) => (p.id, p.signature))};
     resetPicturesForTest();
     addTearDown(preloadPicturesFromDisk);
     await loadPictures(rootBundle);
-    expect({for (final c in buildCourses()) ...c.puzzles.map((p) => (p.id, p.signature))}, fromDisk);
+    expect({for (final c in buildCourses(store: true)) ...c.puzzles.map((p) => (p.id, p.signature))}, fromDisk);
+  });
+
+  test('a bundle built with no flavor carries no sideload picture', () async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    expect(manifest.listAssets().where((p) => p.startsWith(picturesDir)), isNotEmpty);
+    expect(manifest.listAssets().where((p) => p.startsWith(sideloadAssetsDir)), isEmpty);
+    expect(Directory(sideloadPicturesDir).listSync(), isNotEmpty, reason: 'the sideload PNGs exist on disk');
   });
 }

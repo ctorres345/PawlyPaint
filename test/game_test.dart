@@ -25,6 +25,8 @@ import 'package:pawlypaint/state/sort_controller.dart';
 import 'package:pawlypaint/ui/board.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/pictures.dart';
+
 const _classicsSignaturesOn946505c = {
   'classics-heart': 3728780007,
   'classics-paw': 2615204936,
@@ -48,26 +50,26 @@ const _classicsSignaturesOn946505c = {
   'classics-fireside': 765162672,
 };
 
-/// The PNGs `tool/art_to_puzzle.py --build` wrote for PAP-90. Rebuild and
-/// update these together; `--check` fails a PNG that no longer matches the build.
-const _classicsSignaturesPap90 = {
+/// The PNGs `tool/art_to_puzzle.py --build` wrote for PAP-84 (6 redrawn, 14
+/// still the PAP-90 build). Rebuild and update these together; `--check` fails a PNG that no longer matches the build.
+const _classicsSignaturesPap84 = {
   'classics-heart': 1392959249,
   'classics-paw': 774850090,
-  'classics-sun': 2265558262,
-  'classics-mushroom': 1747816330,
-  'classics-cherries': 1145861148,
+  'classics-sun': 806208210,
+  'classics-mushroom': 1368195161,
+  'classics-cherries': 1699947750,
   'classics-cat': 1261436448,
   'classics-daisy': 3297782836,
-  'classics-strawberry': 1227487107,
+  'classics-strawberry': 1599993493,
   'classics-rainbow': 140702928,
   'classics-cupcake': 562314079,
   'classics-sunset': 3723501028,
   'classics-butterfly': 1894858864,
-  'classics-puppy': 577535483,
+  'classics-puppy': 7940537,
   'classics-tulips': 4090360064,
   'classics-moonlight': 2715680916,
   'classics-heart-balloons': 3953270025,
-  'classics-picnic': 825170365,
+  'classics-picnic': 2123930727,
   'classics-yarn-kitten': 2333614417,
   'classics-carousel': 743932023,
   'classics-fireside': 3744921368,
@@ -429,12 +431,92 @@ const _shapeArtHoldouts = {'catcafe-tea-party'};
 /// A PNG course's pictures that come from PNGs: all but [_shapeArtHoldouts].
 Iterable<Puzzle> _pngPuzzles(Iterable<Puzzle> puzzles) => puzzles.where((p) => !_shapeArtHoldouts.contains(p.id));
 
+/// The Blocky World PNGs as built for PAP-83 (`tool/art_to_puzzle.py --build`).
+const _minecraftSignaturesPap83 = {
+  'minecraft-grass-block': 3061561795,
+  'minecraft-creeper-face': 1193730906,
+  'minecraft-diamond': 2455569287,
+  'minecraft-golden-apple': 4072562401,
+  'minecraft-torch': 3903856812,
+  'minecraft-chest': 2114514464,
+  'minecraft-diamond-sword': 3731713425,
+  'minecraft-furnace': 4045415561,
+  'minecraft-pig-face': 2082958778,
+  'minecraft-cake': 479417216,
+  'minecraft-pig-pen': 1097413278,
+  'minecraft-creeper': 1606694302,
+  'minecraft-chicken': 953626983,
+  'minecraft-sheep': 1690158086,
+  'minecraft-bee': 2376144572,
+  'minecraft-cow': 4225451297,
+  'minecraft-ghast': 1573666768,
+  'minecraft-panda': 3096766952,
+  'minecraft-village-house': 3918736729,
+  'minecraft-fox': 1482329515,
+};
+
+const _minecraftSignaturesOn069869d = {
+  'minecraft-grass-block': 2182002551,
+  'minecraft-diamond': 1689588486,
+  'minecraft-torch': 1008913954,
+  'minecraft-cake': 1487214989,
+  'minecraft-sheep': 3597683974,
+  'minecraft-ghast': 2735659556,
+  // PAP-83: these 14 new slugs carry the shape-art signature of the picture they replaced.
+  'minecraft-creeper-face': 252026074,
+  'minecraft-golden-apple': 2206184392,
+  'minecraft-chest': 4259153403,
+  'minecraft-diamond-sword': 2500349348,
+  'minecraft-furnace': 2899322305,
+  'minecraft-pig-face': 1528645079,
+  'minecraft-pig-pen': 3190754948,
+  'minecraft-creeper': 649772852,
+  'minecraft-chicken': 1037218150,
+  'minecraft-bee': 1339406386,
+  'minecraft-cow': 2310884050,
+  'minecraft-panda': 4232059763,
+  'minecraft-village-house': 3467956005,
+  'minecraft-fox': 1647923549,
+};
+
+const _shippedMinecraftTitles = {
+  Difficulty.easy: {
+    'minecraft-grass-block': 'Grass Block',
+    'minecraft-creeper-face': 'Sssurprise',
+    'minecraft-diamond': 'Shiny Diamond',
+    'minecraft-golden-apple': 'Golden Apple',
+    'minecraft-torch': 'Torch',
+  },
+  Difficulty.medium: {
+    'minecraft-chest': 'Treasure Chest',
+    'minecraft-diamond-sword': 'Diamond Sword',
+    'minecraft-furnace': 'Cozy Furnace',
+    'minecraft-pig-face': 'Oink',
+    'minecraft-cake': 'Block Cake',
+  },
+  Difficulty.hard: {
+    'minecraft-pig-pen': 'Pig Pen',
+    'minecraft-creeper': 'Creeper Sneak',
+    'minecraft-chicken': 'Cluck',
+    'minecraft-sheep': 'Woolly',
+    'minecraft-bee': 'Buzz Buzz',
+  },
+  Difficulty.extreme: {
+    'minecraft-cow': 'Moo',
+    'minecraft-ghast': 'Crying Ghast',
+    'minecraft-panda': 'Bamboo Snack',
+    'minecraft-village-house': 'Village Sunset',
+    'minecraft-fox': 'Snowy Fox',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
   'garden': (_gardenSignaturesOn79a0a71, _shippedGardenTitles),
   'sweets': (_sweetsSignaturesOn118e87a, _shippedSweetsTitles),
   'catcafe': (_catcafeSignaturesOn069869d, _shippedCatcafeTitles),
+  'minecraft': (_minecraftSignaturesOn069869d, _shippedMinecraftTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -617,9 +699,9 @@ void main() {
       }
     });
 
-    test('the Classics PNGs are the converter build pinned for PAP-90', () {
+    test('the Cozy Classics PNGs are the converter build pinned for PAP-84', () {
       final classics = buildCourses().firstWhere((c) => c.id == 'classics');
-      expect({for (final p in classics.puzzles) p.id: p.signature}, _classicsSignaturesPap90);
+      expect({for (final p in classics.puzzles) p.id: p.signature}, _classicsSignaturesPap84);
     });
 
     test('the Animal Friends PNGs are the converter build pinned for PAP-90', () {
@@ -640,6 +722,11 @@ void main() {
     test('the Cat Café PNGs are the converter build pinned for PAP-82', () {
       final catcafe = buildCourses().firstWhere((c) => c.id == 'catcafe');
       expect({for (final p in catcafe.puzzles) p.id: p.signature}, _catcafeSignaturesPap82);
+    });
+
+    test('the Blocky World PNGs are the converter build pinned for PAP-83', () {
+      final minecraft = buildCourses().firstWhere((c) => c.id == 'minecraft');
+      expect({for (final p in minecraft.puzzles) p.id: p.signature}, _minecraftSignaturesPap83);
     });
 
     test('saved games and records survive a JSON round trip', () {
@@ -1083,7 +1170,7 @@ void main() {
           expect((p.width, p.height), (_pngGrid[d], _pngGrid[d]), reason: p.id);
           expect(p.colorCount, inInclusiveRange(3, _pngColorLimit[d]!), reason: p.id);
           final slug = p.id.substring('$id-'.length);
-          final pixels = await _pixels('assets/pictures/$id/$slug.png');
+          final pixels = await _pixels(picturePath(id, slug));
           expect([for (final c in p.cells) p.palette[c].toARGB32()], pixels, reason: '${p.id} cells match its PNG');
         }
       }

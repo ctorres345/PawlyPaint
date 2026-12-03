@@ -46,7 +46,8 @@ at grid blocks across, too few or too many colours, a colour under the level's
 minimum cell count, one colour over 95% of cells, two colours under the level's
 gap, a subject that lost most of its cells against the native read, or a built
 PNG in assets/pictures that is missing or out of date).
---build writes each to assets/pictures/<course>/<slug>.png. --all-grids
+--build writes each to assets/pictures/<course>/<slug>.png (sideload-only
+courses: assets/sideload/pictures/<course>/<slug>.png). --all-grids
 makes --check try every picture at all four grids (style spikes).
 Tests: python3 -m unittest tool/test_art_to_puzzle.py
 """
@@ -54,6 +55,7 @@ import argparse
 import bisect
 import math
 import os
+import string
 import sys
 import tomllib
 from collections import Counter
@@ -78,6 +80,11 @@ MIN_COLOURS = 3
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(REPO, 'design', 'assets.toml')
 PICTURES = os.path.join(REPO, 'assets', 'pictures')
+# Sideload-only courses (fan art, gift course) build here instead: pubspec
+# declares this folder for the sideload flavor only, so the store build
+# carries none of their PNGs (PAP-83, docs/RUNBOOK.md "Build flavors").
+SIDELOAD_PICTURES = os.path.join(REPO, 'assets', 'sideload', 'pictures')
+SIDELOAD_COURSES_DART = os.path.join(REPO, 'lib', 'data', 'sideload_courses.dart')
 # Same floor as separateColors (lib/data/simplify.dart): colours closer than
 # this in plain RGB look alike as drill colours.
 MIN_RGB_GAP = 24.0
@@ -887,6 +894,18 @@ def puzzle_entries(manifest=MANIFEST):
             raise ValueError(f'{name}: scale {scale!r} is not {CELL_PX_RANGE[0]} to {CELL_PX_RANGE[1]} px a cell')
         if (seed is None) != (scale is None):
             raise ValueError(f'{name}: record seed and scale together')
+        style = a.get('style')
+        if style is not None:
+            if not (isinstance(style, str) and style.strip()):
+                raise ValueError(f'{name}: style {style!r} is not text')
+            if prompt is None:
+                raise ValueError(f'{name}: a style needs the prompt it goes with')
+            try:
+                fields = [(f, spec, conv) for _, f, spec, conv in string.Formatter().parse(style) if f is not None]
+            except ValueError as e:
+                raise ValueError(f'{name}: style {style!r} is not a format string ({e})') from None
+            if any(f not in ('grid', 'colors') or spec or conv for f, spec, conv in fields):
+                raise ValueError(f'{name}: style may name only {{grid}} and {{colors}}, plain')
         raw_size = a.get('size')
         size = None
         if raw_size is not None:
@@ -896,7 +915,7 @@ def puzzle_entries(manifest=MANIFEST):
         seen.add(key)
         out.append({'course': a['course'], 'slug': a['slug'], 'grid': a['grid'],
                     'source': os.path.join(REPO, a['source']), 'size': size, 'exact': exact,
-                    'fit': fit, 'prompt': prompt, 'seed': seed, 'scale': scale})
+                    'fit': fit, 'prompt': prompt, 'seed': seed, 'scale': scale, 'style': style})
     return out
 
 
@@ -1048,10 +1067,32 @@ def source_text(entry, analysis, outputs):
     return f'source {blocks_text(analysis.frame)}{note}, grid {n}{colours}'
 
 
+@lru_cache(maxsize=1)
+def sideload_courses():
+    """The course ids in `sideloadOnlyCourseIds` (lib/data/sideload_courses.dart),
+    so the app's list stays the one source."""
+    with open(SIDELOAD_COURSES_DART, encoding='utf-8') as f:
+        text = f.read()
+    start = text.index('sideloadOnlyCourseIds = {')
+    body = text[text.index('{', start) + 1:text.index('}', start)]
+    return {part.strip().strip("'") for part in body.split(',') if part.strip()}
+
+
+def target_path(entry, out_root):
+    """Where --build writes a picture: <out_root>/<course>/<slug>.png, or
+    for a sideload course the same path under a `sideload` folder next to
+    out_root (assets/pictures -> assets/sideload/pictures)."""
+    root = out_root
+    if entry['course'] in sideload_courses():
+        parent, name = os.path.split(os.path.normpath(out_root))
+        root = os.path.join(parent, 'sideload', name)
+    return os.path.join(root, entry['course'], entry['slug'] + '.png')
+
+
 def stale(entry, image, out_root):
-    """A problem when <out_root>/<course>/<slug>.png is missing or differs
+    """A problem when the built PNG (target_path) is missing or differs
     from `image` (what --build would write now), else None."""
-    target = os.path.join(out_root, entry['course'], entry['slug'] + '.png')
+    target = target_path(entry, out_root)
     if not os.path.exists(target):
         return 'not built (run --build)'
     with Image.open(target) as built:
@@ -1080,13 +1121,13 @@ def check(entries, all_grids=False, out_root=None):
 
 
 def build(entries, out_root=PICTURES):
-    """Writes every picture that passes to <out_root>/<course>/<slug>.png.
-    Returns the failures; a failing picture is not written."""
+    """Writes every picture that passes to its target_path. Returns the
+    failures; a failing picture is not written."""
     failures = 0
     for e in entries:
         n = e['grid']
         problems, outputs, _ = convert_entry(e)
-        target = os.path.join(out_root, e['course'], e['slug'] + '.png')
+        target = target_path(e, out_root)
         if problems:
             failures += 1
             if os.path.exists(target):

@@ -8,15 +8,17 @@ import 'package:pawlypaint/state/achievements.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _shapeArtCountAndFnv1aOn069869d = {false: (61, 1875584955), true: (1, 2090908620)};
+import 'support/pictures.dart';
+
+const _shapeArtCountAndFnv1aOnC64b1b4 = {false: (41, 135770023), true: (1, 2090908620)};
 
 /// Count and FNV-1a hash of every picture still drawn as shape art: one with
-/// no PNG under `assets/pictures/<course>/`.
+/// no PNG at its [picturePath].
 (int, int) _fnv1aOfShapeArt(List<Course> courses) {
   var h = 0x811c9dc5, n = 0;
   for (final c in courses) {
     for (final p in c.puzzles) {
-      if (File('assets/pictures/${c.id}/${p.id.substring(c.id.length + 1)}.png').existsSync()) continue;
+      if (File(picturePath(c.id, p.id.substring(c.id.length + 1))).existsSync()) continue;
       n++;
       final s = '${p.id}|${p.title}|${p.width}|${p.cells.join(',')}|'
           '${p.palette.map((c) => c.toARGB32()).join(',')};';
@@ -37,8 +39,8 @@ void main() {
   };
 
   test('every shape-art picture still builds as before, picture for picture, in both builds', () {
-    expect(_fnv1aOfShapeArt(sideload), _shapeArtCountAndFnv1aOn069869d[false]);
-    expect(_fnv1aOfShapeArt(store), _shapeArtCountAndFnv1aOn069869d[true]);
+    expect(_fnv1aOfShapeArt(sideload), _shapeArtCountAndFnv1aOnC64b1b4[false]);
+    expect(_fnv1aOfShapeArt(store), _shapeArtCountAndFnv1aOnC64b1b4[true]);
   });
 
   test('the sideload build lists every course, in the same order as before', () {

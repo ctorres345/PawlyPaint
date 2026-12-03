@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/pictures.dart';
 
+import 'support/pictures.dart';
+
 /// Folders under assets/art/ that the app bundles. app_icon/ is read only by
 /// the launcher icon tool, so it is checked on disk but not bundled.
 const _bundled = ['badges', 'brand', 'courses', 'difficulty', 'icons', 'mochi', 'tiers'];
@@ -97,10 +99,9 @@ void main() {
   }
 
   group('assets/pictures', () {
-    final courseFolders = Directory(picturesDir).listSync().whereType<Directory>().toList();
+    final courseFolders = pictureCourseDirsOnDisk();
     final pngFilesByPictureId = <String, List<String>>{};
-    for (final dir in courseFolders) {
-      final course = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
+    for (final (:course, :dir, root: _) in courseFolders) {
       for (final name in _names(dir.path)) {
         pngFilesByPictureId.putIfAbsent('$course-${name.split('.').first}', () => []).add('$course/$name');
       }
@@ -108,10 +109,13 @@ void main() {
 
     test('only course folders of PNGs, each declared in pubspec', () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
-      expect(Directory(picturesDir).listSync().whereType<File>(), isEmpty, reason: 'files outside a course folder');
-      for (final dir in courseFolders) {
-        final course = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
-        expect(pubspec, contains('- $picturesDir$course/'), reason: '$course is not bundled');
+      for (final root in pictureDirs) {
+        if (!Directory(root).existsSync()) continue;
+        expect(Directory(root).listSync().whereType<File>(), isEmpty, reason: 'files outside a course folder in $root');
+      }
+      for (final (:root, :course, :dir) in courseFolders) {
+        expect(pubspec, contains(RegExp('- (path: )?${RegExp.escape('$root$course/')}\n')),
+            reason: '$course is not bundled');
         expect(dir.listSync().whereType<Directory>(), isEmpty, reason: '$course has subfolders that would not ship');
       }
       for (final files in pngFilesByPictureId.values) {

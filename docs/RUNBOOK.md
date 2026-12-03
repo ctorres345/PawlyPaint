@@ -121,6 +121,13 @@ flutter build apk --release --flavor store     # needs the upload key (below); b
   ```bash
   unzip -p build/app/outputs/flutter-apk/app-store-release.apk lib/arm64-v8a/libapp.so | strings -a | /usr/bin/grep -ciE 'minecraft|vocaloid|kpop|Blocky World|Virtual Stage|K-Pop Stage'
   ```
+- **Check the store build's assets too** (PAP-83). Sideload-only pictures and covers live under `assets/sideload/`, declared in `pubspec.yaml` with `flavors: [sideload]`, so the store build carries none of them. Both lines must print `0` (on the sideload build they print more than `0` once a sideload course has its PNGs):
+  ```bash
+  unzip -l build/app/outputs/flutter-apk/app-store-release.apk | /usr/bin/grep -ciE 'flutter_assets/assets/sideload/|minecraft|vocaloid|kpop'
+  unzip -p build/app/outputs/flutter-apk/app-store-release.apk assets/flutter_assets/AssetManifest.bin | strings -a | /usr/bin/grep -ciE 'assets/sideload/|minecraft|vocaloid|kpop'
+  ```
+  For a bundle, list `<file>.aab` the same way: its assets sit under `base/assets/flutter_assets/`.
+- **Sideload assets on iPhone.** Flutter leaves a flavored asset out of any build with no flavor, and the iPhone build has none. So `ios/Flutter/Debug.xcconfig` and `Release.xcconfig` set `FLAVOR=sideload` after their include: Xcode then hands the sideload flavor to Flutter's asset step and the iPhone app ships the sideload assets. Keep those lines (`test/sideload_assets_test.dart` pins them). A new sideload course adds its folder as `- path: assets/sideload/pictures/<course>/` with `flavors: [sideload]`; `tool/art_to_puzzle.py --build` writes sideload courses there.
 - Play takes an `.aab`, not an APK. For a bundle, run the same check on its `base/lib/arm64-v8a/libapp.so` (`unzip -p <file>.aab base/lib/arm64-v8a/libapp.so | strings -a | /usr/bin/grep -ciE '...'`). The filter only applies to `--flavor store`: any other flavor name, or a build without `--flavor`, ships the fan art.
 - **Both flavors show the same name and icon** (the store name is PAP-33's call). On a phone that has both, tell them apart in Settings → Apps → PawlyPaint → App info (the package name is `com.cjtech.pawlypaint` for the store app and `com.pawlypaint.pawlypaint` for sideload), and never uninstall the sideload one: that erases her progress.
 - **Save format version.** Progress is saved as version 3 (PAP-78, v0.12 Fresh paint).
@@ -159,7 +166,7 @@ flutter build apk --release --flavor store     # needs the upload key (below); b
   To check an APK's signer, use `apksigner verify --print-certs <apk>` (from `~/Library/Android/sdk/build-tools/<version>/`); `keytool -jarfile` can't read modern APK signatures.
 - **`Unresolved reference` in a plugin's Kotlin during the first flavor build** is a stale build cache, not a code error. Run `flutter clean` (it only removes `build/`) and build again.
 - **Never install a local store build on a phone that has (or will get) the Play build.** The two are signed with different keys, so the install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, and if `flutter run` offers to uninstall first, answer no: that erases the store app's progress. Test Play builds through the internal track.
-- iPhone builds have no flavor and carry the sideload content.
+- iPhone builds have no flavor of their own and carry the sideload content (their xcconfigs set `FLAVOR=sideload`, see "Sideload assets on iPhone" above).
 
 ## Google Play internal test
 

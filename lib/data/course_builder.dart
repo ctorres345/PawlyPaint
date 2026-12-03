@@ -33,9 +33,11 @@ Course buildCourse(
   Color accent,
   Map<Difficulty, Map<String, Artwork>> art, {
   bool special = false,
+  String? cover,
 }) =>
     Course(
       special: special,
+      cover: cover,
       id: id,
       title: title,
       subtitle: subtitle,

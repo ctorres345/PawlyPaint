@@ -51,6 +51,10 @@ flutter:
     - assets/pictures/garden/
     - assets/pictures/sweets/
     - assets/pictures/catcafe/
+    # Sideload-only pictures (PAP-83): the store build carries none of them.
+    # The iPhone build gets them through FLAVOR=sideload in ios/Flutter/*.xcconfig.
+    - path: assets/sideload/pictures/minecraft/
+      flavors: [sideload]
   fonts:
     # Variable font (weights 300-700), SIL Open Font License: assets/fonts/OFL.txt
     - family: Quicksand
