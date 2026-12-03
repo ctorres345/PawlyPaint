@@ -48,26 +48,26 @@ const _classicsSignaturesOn946505c = {
   'classics-fireside': 765162672,
 };
 
-/// The PNGs `tool/art_to_puzzle.py --build` wrote for PAP-90. Rebuild and
-/// update these together; `--check` fails a PNG that no longer matches the build.
-const _classicsSignaturesPap90 = {
+/// The PNGs `tool/art_to_puzzle.py --build` wrote for PAP-84 (6 redrawn, 14
+/// still the PAP-90 build). Rebuild and update these together; `--check` fails a PNG that no longer matches the build.
+const _classicsSignaturesPap84 = {
   'classics-heart': 1392959249,
   'classics-paw': 774850090,
-  'classics-sun': 2265558262,
-  'classics-mushroom': 1747816330,
-  'classics-cherries': 1145861148,
+  'classics-sun': 806208210,
+  'classics-mushroom': 1368195161,
+  'classics-cherries': 1699947750,
   'classics-cat': 1261436448,
   'classics-daisy': 3297782836,
-  'classics-strawberry': 1227487107,
+  'classics-strawberry': 1599993493,
   'classics-rainbow': 140702928,
   'classics-cupcake': 562314079,
   'classics-sunset': 3723501028,
   'classics-butterfly': 1894858864,
-  'classics-puppy': 577535483,
+  'classics-puppy': 7940537,
   'classics-tulips': 4090360064,
   'classics-moonlight': 2715680916,
   'classics-heart-balloons': 3953270025,
-  'classics-picnic': 825170365,
+  'classics-picnic': 2123930727,
   'classics-yarn-kitten': 2333614417,
   'classics-carousel': 743932023,
   'classics-fireside': 3744921368,
@@ -528,9 +528,9 @@ void main() {
       }
     });
 
-    test('the Classics PNGs are the converter build pinned for PAP-90', () {
+    test('the Cozy Classics PNGs are the converter build pinned for PAP-84', () {
       final classics = buildCourses().firstWhere((c) => c.id == 'classics');
-      expect({for (final p in classics.puzzles) p.id: p.signature}, _classicsSignaturesPap90);
+      expect({for (final p in classics.puzzles) p.id: p.signature}, _classicsSignaturesPap84);
     });
 
     test('the Animal Friends PNGs are the converter build pinned for PAP-90', () {

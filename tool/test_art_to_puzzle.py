@@ -675,11 +675,29 @@ class GenerationFields(unittest.TestCase):
 
     def test_they_are_optional(self):
         (e,) = a2p.puzzle_entries(self.read(''))
-        self.assertEqual((e['fit'], e['prompt'], e['seed'], e['scale']), (None, None, None, None))
+        self.assertEqual((e['fit'], e['prompt'], e['seed'], e['scale'], e['style']), (None, None, None, None, None))
+
+    def test_reads_a_per_entry_house_style(self):
+        # PAP-84: a picture drawn with another house style records that style next to its prompt.
+        (e,) = a2p.puzzle_entries(self.read('prompt = "a round owl"\nstyle = "flat icon on a {grid}x{grid} grid"\n'))
+        self.assertEqual(e['style'], 'flat icon on a {grid}x{grid} grid')
+
+    def test_the_dec_1_classics_picks_keep_their_recorded_style(self):
+        # Without its style, --entry would redraw these with HOUSE_STYLE and the pinned seed would not give the picked art.
+        styles = {e['slug']: e['style'] for e in a2p.puzzle_entries() if e['course'] == 'classics'}
+        for slug in ('strawberry', 'puppy', 'picnic'):
+            with self.subTest(slug):
+                self.assertIsNotNone(styles[slug])
 
     def test_rejects_bad_values(self):
         for extra in ['fit = "blob"\n', 'seed = "7"\nscale = 12\n', 'seed = 7\nscale = 6\n', 'seed = 7\nscale = 17\n',
-                      'prompt = 4\n', 'fit = "scene"\nexact = true\n', 'seed = 7\n', 'scale = 12\n']:
+                      'prompt = 4\n', 'fit = "scene"\nexact = true\n', 'seed = 7\n', 'scale = 12\n',
+                      'prompt = "a round owl"\nstyle = 4\n', 'prompt = "a round owl"\nstyle = " "\n',
+                      'style = "flat icon"\n', 'prompt = "a round owl"\nstyle = "a {size} grid"\n',
+                      'prompt = "a round owl"\nstyle = "a {grid[0]} grid"\n',
+                      'prompt = "a round owl"\nstyle = "a {grid.real} grid"\n',
+                      'prompt = "a round owl"\nstyle = "{colors:>3} colours"\n',
+                      'prompt = "a round owl"\nstyle = "{grid!r} cells"\n', 'prompt = "a round owl"\nstyle = "a {grid"\n']:
             with self.subTest(extra), self.assertRaises(ValueError):
                 a2p.puzzle_entries(self.read(extra))
 

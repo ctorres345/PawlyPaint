@@ -407,6 +407,18 @@ class Jobs(unittest.TestCase):
         with self.assertRaises(SystemExit):
             pg.entry_job('fox', entries)
 
+    def test_an_entry_with_its_own_style_uses_it_in_place_of_the_house_style(self):
+        # PAP-84: the Dec 1 Classics picks were drawn with an overnight style; --entry must make the same prompt again.
+        style = 'flat game item icon, no faces, drawn on a {grid}x{grid} pixel grid, at most {colors} colours'
+        entries = [{'course': 'classics', 'slug': 'strawberry', 'grid': 24, 'fit': 'subject', 'prompt': 'one red strawberry',
+                    'seed': 31008, 'scale': 8, 'style': style}]
+        job = pg.entry_job('classics/strawberry', entries)
+        self.assertEqual(job['prompt'], 'Pixel Art, PixArFK, one red strawberry. flat game item icon, no faces, '
+                                        'drawn on a 24x24 pixel grid, at most 8 colours')
+        self.assertNotIn('kawaii', job['prompt'])
+        default = pg.entry_job('classics/strawberry', [{**entries[0], 'style': None}])
+        self.assertEqual(default['prompt'], pg.prompt_for('one red strawberry', 24))
+
     def test_a_recorded_seed_is_searched_alone(self):
         stub = StubComfy(lambda size, seed: owl(24, size))
         self.addCleanup(stub.close)

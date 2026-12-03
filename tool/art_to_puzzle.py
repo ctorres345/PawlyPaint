@@ -54,6 +54,7 @@ import argparse
 import bisect
 import math
 import os
+import string
 import sys
 import tomllib
 from collections import Counter
@@ -887,6 +888,18 @@ def puzzle_entries(manifest=MANIFEST):
             raise ValueError(f'{name}: scale {scale!r} is not {CELL_PX_RANGE[0]} to {CELL_PX_RANGE[1]} px a cell')
         if (seed is None) != (scale is None):
             raise ValueError(f'{name}: record seed and scale together')
+        style = a.get('style')
+        if style is not None:
+            if not (isinstance(style, str) and style.strip()):
+                raise ValueError(f'{name}: style {style!r} is not text')
+            if prompt is None:
+                raise ValueError(f'{name}: a style needs the prompt it goes with')
+            try:
+                fields = [(f, spec, conv) for _, f, spec, conv in string.Formatter().parse(style) if f is not None]
+            except ValueError as e:
+                raise ValueError(f'{name}: style {style!r} is not a format string ({e})') from None
+            if any(f not in ('grid', 'colors') or spec or conv for f, spec, conv in fields):
+                raise ValueError(f'{name}: style may name only {{grid}} and {{colors}}, plain')
         raw_size = a.get('size')
         size = None
         if raw_size is not None:
@@ -896,7 +909,7 @@ def puzzle_entries(manifest=MANIFEST):
         seen.add(key)
         out.append({'course': a['course'], 'slug': a['slug'], 'grid': a['grid'],
                     'source': os.path.join(REPO, a['source']), 'size': size, 'exact': exact,
-                    'fit': fit, 'prompt': prompt, 'seed': seed, 'scale': scale})
+                    'fit': fit, 'prompt': prompt, 'seed': seed, 'scale': scale, 'style': style})
     return out
 
 
