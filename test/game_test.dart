@@ -50,9 +50,9 @@ const _classicsSignaturesOn946505c = {
   'classics-fireside': 765162672,
 };
 
-/// The PNGs `tool/art_to_puzzle.py --build` wrote for PAP-84 (6 redrawn, 14
-/// still the PAP-90 build). Rebuild and update these together; `--check` fails a PNG that no longer matches the build.
-const _classicsSignaturesPap84 = {
+/// The PNGs `tool/art_to_puzzle.py --build` wrote for PAP-117 (PAP-84 redrew 6,
+/// PAP-117 cupcake, 13 still the PAP-90 build). Rebuild and update these together; `--check` fails a PNG that no longer matches the build.
+const _classicsSignaturesPap117 = {
   'classics-heart': 1392959249,
   'classics-paw': 774850090,
   'classics-sun': 806208210,
@@ -62,7 +62,7 @@ const _classicsSignaturesPap84 = {
   'classics-daisy': 3297782836,
   'classics-strawberry': 1599993493,
   'classics-rainbow': 140702928,
-  'classics-cupcake': 562314079,
+  'classics-cupcake': 2745025621,
   'classics-sunset': 3723501028,
   'classics-butterfly': 1894858864,
   'classics-puppy': 7940537,
@@ -692,9 +692,9 @@ void main() {
       }
     });
 
-    test('the Cozy Classics PNGs are the converter build pinned for PAP-84', () {
+    test('the Cozy Classics PNGs are the converter build pinned for PAP-117', () {
       final classics = buildCourses().firstWhere((c) => c.id == 'classics');
-      expect({for (final p in classics.puzzles) p.id: p.signature}, _classicsSignaturesPap84);
+      expect({for (final p in classics.puzzles) p.id: p.signature}, _classicsSignaturesPap117);
     });
 
     test('the Animal Friends PNGs are the converter build pinned for PAP-90', () {
