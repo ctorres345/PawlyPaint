@@ -1645,36 +1645,36 @@ seed = 6016
 scale = 16
 
 [[asset]]
-name = "puzzle_catcafe_yarn_ball"
+name = "puzzle_catcafe_milk_bottle"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_yarn_ball.png"
+source = "design/assets/puzzle_catcafe_milk_bottle.png"
 platforms = ["web"]
 size = "128x128"
-usage = "PAP-82 Cat Café Easy (16x16 pixel art): Yarn Ball"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Milk Bottle (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "yarn-ball"
+slug = "milk-bottle"
 grid = 16
 fit = "subject"
-prompt = "a chubby grey kitten hugging a big pink ball of yarn, very simple, bold flat shapes, few colours, centred, plain flat light blue background"
-seed = 21008
+prompt = "a chubby white glass milk bottle with a blue cap and a blue label, cosy cat café theme, solid peach orange background"
+seed = 6008
 scale = 8
 
 [[asset]]
-name = "puzzle_catcafe_milk"
+name = "puzzle_catcafe_cat_mug"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_milk.png"
+source = "design/assets/puzzle_catcafe_cat_mug.png"
 platforms = ["web"]
-size = "128x128"
-usage = "PAP-82 Cat Café Easy (16x16 pixel art): Milk Time"
+size = "256x256"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Cat Mug (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "milk"
+slug = "cat-mug"
 grid = 16
 fit = "subject"
-prompt = "a round blue bowl full of white milk, very simple, bold flat shapes, few colours, centred, plain flat light yellow background"
-seed = 1008
-scale = 8
+prompt = "a white coffee cup with a brown coffee top and a tiny cat face in the foam, cosy cat café theme, solid teal background"
+seed = 7016
+scale = 16
 
 [[asset]]
 name = "puzzle_catcafe_cat_bell"
@@ -1693,20 +1693,20 @@ seed = 22008
 scale = 8
 
 [[asset]]
-name = "puzzle_catcafe_fish_treat"
+name = "puzzle_catcafe_cat_cookie"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_fish_treat.png"
+source = "design/assets/puzzle_catcafe_cat_cookie.png"
 platforms = ["web"]
-size = "128x128"
-usage = "PAP-82 Cat Café Easy (16x16 pixel art): Fishy Treat"
+size = "256x256"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Cat Cookie (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "fish-treat"
+slug = "cat-cookie"
 grid = 16
 fit = "subject"
-prompt = "a golden brown fish-shaped biscuit seen from the side with a tail fin, an inanimate object with no face and no eyes, one simple object, very simple, bold flat shapes, few colours, centred, plain flat lavender purple background"
-seed = 13008
-scale = 8
+prompt = "a round brown biscuit with two pointed cat ears, cosy cat café theme, solid lavender purple background"
+seed = 7016
+scale = 16
 
 [[asset]]
 name = "puzzle_catcafe_kitten"
@@ -1741,18 +1741,18 @@ seed = 6016
 scale = 16
 
 [[asset]]
-name = "puzzle_catcafe_kitty_cupcake"
+name = "puzzle_catcafe_yarn_pounce"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_kitty_cupcake.png"
+source = "design/assets/puzzle_catcafe_yarn_pounce.png"
 platforms = ["web"]
 size = "192x192"
-usage = "PAP-82 Cat Café Medium (24x24 pixel art): Kitty Cupcake"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Yarn Pounce (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "kitty-cupcake"
+slug = "yarn-pounce"
 grid = 24
 fit = "subject"
-prompt = "a small orange kitten sitting inside a big blue cupcake paper cup with pink frosting swirls around it, cute cat cafe theme, like an item in a cosy video game, solid light yellow background"
+prompt = "an orange cat sitting with one paw on a big blue yarn ball, cosy cat café theme, solid lavender purple background"
 seed = 15008
 scale = 8
 
@@ -1773,19 +1773,19 @@ seed = 16008
 scale = 8
 
 [[asset]]
-name = "puzzle_catcafe_tuxedo"
+name = "puzzle_catcafe_tuxedo_cat"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_tuxedo.png"
+source = "design/assets/puzzle_catcafe_tuxedo_cat.png"
 platforms = ["web"]
 size = "192x192"
-usage = "PAP-82 Cat Café Medium (24x24 pixel art): Tuxedo"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Tuxedo Cat (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "tuxedo"
+slug = "tuxedo-cat"
 grid = 24
 fit = "subject"
-prompt = "a black and white tuxedo cat with a small red bow tie, sitting and facing forward, cute cat cafe theme, like an item in a cosy video game, solid light pink background"
-seed = 9008
+prompt = "a sitting black and white tuxedo cat, side view, cosy cat café theme, solid warm yellow background"
+seed = 2008
 scale = 8
 
 [[asset]]
@@ -1811,13 +1811,13 @@ maker = "local"
 source = "design/assets/puzzle_catcafe_box_cat.png"
 platforms = ["web"]
 size = "256x256"
-usage = "PAP-82 Cat Café Hard (32x32 pixel art): If I Fits"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): If I Fits (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
 slug = "box-cat"
 grid = 32
 fit = "scene"
-prompt = "a grey kitten sitting inside a brown cardboard box, large and fills half the picture, cute cat cafe theme, like an item in a cosy video game, background: a pastel blue wall and a wooden floor"
-seed = 8008
+prompt = "a cat sitting inside a cardboard box, large and fills half the picture, detailed full scene filling the whole frame: a cosy café room with a pastel striped or dotted wall, a window and a wooden floor"
+seed = 11008
 scale = 8
 
 [[asset]]
@@ -1827,93 +1827,93 @@ maker = "local"
 source = "design/assets/puzzle_catcafe_calico.png"
 platforms = ["web"]
 size = "256x256"
-usage = "PAP-82 Cat Café Hard (32x32 pixel art): Calico"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Calico (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
 slug = "calico"
 grid = 32
 fit = "scene"
-prompt = "a calico cat with white, orange and dark brown patches sitting on a striped rug, large and fills half the picture, cute cat cafe theme, like an item in a cosy video game, background: a mint wall with a framed picture"
-seed = 11008
-scale = 8
-
-[[asset]]
-name = "puzzle_catcafe_barista"
-kind = "image"
-maker = "local"
-source = "design/assets/puzzle_catcafe_barista.png"
-platforms = ["web"]
-size = "256x256"
-usage = "PAP-82 Cat Café Hard (32x32 pixel art): Barista"
-course = "catcafe"
-slug = "barista"
-grid = 32
-fit = "scene"
-prompt = "a cream cat in a green apron standing behind a wooden cafe counter with a big silver coffee machine and cups, large and fills half the picture, detailed full scene filling the whole frame: a chalk menu board and shelves with jars behind"
-seed = 21008
-scale = 8
-
-[[asset]]
-name = "puzzle_catcafe_cuddle_puddle"
-kind = "image"
-maker = "local"
-source = "design/assets/puzzle_catcafe_cuddle_puddle.png"
-platforms = ["web"]
-size = "256x256"
-usage = "PAP-82 Cat Café Hard (32x32 pixel art): Cuddle Puddle"
-course = "catcafe"
-slug = "cuddle-puddle"
-grid = 32
-fit = "scene"
-prompt = "three kittens, orange, grey and white, sleeping cuddled together in a round basket, large and fills half the picture, cute cat cafe theme, like an item in a cosy video game, background: a pale yellow wall and a wooden floor"
+prompt = "a calico cat with orange, white and dark patches, large and fills half the picture, detailed full scene filling the whole frame: a cosy café room with a pastel striped or dotted wall, a window and a wooden floor"
 seed = 5008
 scale = 8
 
 [[asset]]
-name = "puzzle_catcafe_cafe_counter"
+name = "puzzle_catcafe_cake_thief"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_cafe_counter.png"
+source = "design/assets/puzzle_catcafe_cake_thief.png"
 platforms = ["web"]
-size = "320x320"
-usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Café Counter"
+size = "256x256"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Cake Thief (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "cafe-counter"
-grid = 40
+slug = "cake-thief"
+grid = 32
 fit = "scene"
-prompt = "an orange cat sitting on a wooden cafe counter beside a glass cake display, close-up, cute cat cafe theme, like an item in a cosy video game, background: shelves with jars and cups and a chalk menu board"
-seed = 10008
+prompt = "a white cat sniffing a strawberry cake slice on a plate, cosy cat café theme, background: a pink checked tablecloth and a teal wall"
+seed = 14008
 scale = 8
 
 [[asset]]
-name = "puzzle_catcafe_rainy_day"
+name = "puzzle_catcafe_book_nook"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_rainy_day.png"
+source = "design/assets/puzzle_catcafe_book_nook.png"
 platforms = ["web"]
-size = "640x640"
-usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Rainy Day"
+size = "512x512"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Book Nook (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "rainy-day"
-grid = 40
+slug = "book-nook"
+grid = 32
 fit = "scene"
-prompt = "a grey cat sitting on a cushion by a big cafe window with rain outside, close-up, cute cat cafe theme, like an item in a cosy video game, background: rain drops on the glass, a dark blue sky and a warm lamp"
-seed = 1016
+prompt = "a tabby cat sleeping on top of a stack of colourful books, cosy cat café theme, background: a dark green wall with a round lamp"
+seed = 20016
 scale = 16
 
 [[asset]]
-name = "puzzle_catcafe_night_cafe"
+name = "puzzle_catcafe_sunny_window"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_catcafe_night_cafe.png"
+source = "design/assets/puzzle_catcafe_sunny_window.png"
 platforms = ["web"]
 size = "640x640"
-usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Night Café"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Sunny Window (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
 course = "catcafe"
-slug = "night-cafe"
+slug = "sunny-window"
 grid = 40
 fit = "scene"
-prompt = "a black cat sitting on a cafe table under a warm hanging lamp at night, close-up, cute cat cafe theme, like an item in a cosy video game, background: a dark blue window with stars and a moon and shelves of cups"
-seed = 1016
+prompt = "a ginger cat with two big open round dark eyes and a clear face sitting on a cafe windowsill between two potted plants, cosy cat café theme, background: a blue sky with clouds through the window"
+seed = 12016
+scale = 16
+
+[[asset]]
+name = "puzzle_catcafe_autumn_terrace"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_autumn_terrace.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Autumn Terrace (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "catcafe"
+slug = "autumn-terrace"
+grid = 40
+fit = "scene"
+prompt = "a white cat sitting on a café terrace chair with orange autumn leaves falling, cosy cat café theme, background: a crisp blue sky and a café wall"
+seed = 3016
+scale = 16
+
+[[asset]]
+name = "puzzle_catcafe_sweet_shift"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_sweet_shift.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Sweet Shift (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "catcafe"
+slug = "sweet-shift"
+grid = 40
+fit = "scene"
+prompt = "a cat sitting next to one giant strawberry roll cake on a café counter, cosy cat café theme, background: a pink and white striped wallpaper"
+seed = 7016
 scale = 16
 
 [[asset]]
