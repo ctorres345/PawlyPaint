@@ -55,6 +55,8 @@ flutter:
     # The iPhone build gets them through FLAVOR=sideload in ios/Flutter/*.xcconfig.
     - path: assets/sideload/pictures/minecraft/
       flavors: [sideload]
+    - path: assets/sideload/pictures/kpop/
+      flavors: [sideload]
   fonts:
     # Variable font (weights 300-700), SIL Open Font License: assets/fonts/OFL.txt
     - family: Quicksand

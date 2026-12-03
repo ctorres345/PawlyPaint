@@ -1634,6 +1634,326 @@ seed = 3016
 scale = 16
 
 [[asset]]
+name = "puzzle_kpop_lightstick"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_lightstick.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-86 K-Pop Stage Easy (16x16 pixel art): Lightstick (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "lightstick"
+grid = 16
+fit = "subject"
+prompt = "a pink and black heart-hammer K-pop lightstick, K-pop idol fan art theme, vibrant pop concert style, solid dark purple background"
+seed = 1008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_earphones"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_earphones.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-86 K-Pop Stage Easy (16x16 pixel art): Headphones (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "earphones"
+grid = 16
+fit = "subject"
+prompt = "round pink over-ear headphones with a thick band, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, solid mint green background"
+seed = 17008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_bow"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_bow.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-86 K-Pop Stage Easy (16x16 pixel art): Hair Bow (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "bow"
+grid = 16
+fit = "subject"
+prompt = "a big pink ribbon hair bow, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, solid sky blue background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_dome_lightstick"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_dome_lightstick.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-86 K-Pop Stage Easy (16x16 pixel art): Dome Light (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "dome-lightstick"
+grid = 16
+fit = "subject"
+prompt = "a K-pop lightstick: a big pale blue glowing dome on a pink ring and a thick black handle, upright, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, solid royal purple background"
+seed = 1008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_finger_heart"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_finger_heart.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-86 K-Pop Stage Easy (16x16 pixel art): Finger Heart (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "finger-heart"
+grid = 16
+fit = "subject"
+prompt = "two fingertips crossed to make a small red heart, the thumb and index finger only, other fingers curled into a fist, side view, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, solid lavender purple background"
+seed = 19008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_idol_girl"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_idol_girl.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-86 K-Pop Stage Medium (24x24 pixel art): Main Vocal (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "idol-girl"
+grid = 24
+fit = "subject"
+prompt = "a chibi K-pop idol girl with dark blue hair and a silver stage outfit holding a microphone, K-pop idol fan art theme, vibrant pop concert style, solid sky blue background"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_rapper"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_rapper.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-86 K-Pop Stage Medium (24x24 pixel art): Main Rapper (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "rapper"
+grid = 24
+fit = "subject"
+prompt = "a chibi K-pop idol with a backwards cap and a gold chain, K-pop idol fan art theme, vibrant pop concert style, solid teal background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_bunny_hat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_bunny_hat.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-86 K-Pop Stage Medium (24x24 pixel art): Bunny Hat (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "bunny-hat"
+grid = 24
+fit = "subject"
+prompt = "a white plush bunny hood hat with long ears, K-pop idol fan art theme, vibrant pop concert style, solid royal blue background"
+seed = 3008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_idol_pigtails"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_idol_pigtails.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-86 K-Pop Stage Medium (24x24 pixel art): Pink Twintails (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "idol-pigtails"
+grid = 24
+fit = "subject"
+prompt = "a generic chibi K-pop idol girl with pink twin tails, a black choker and a white ruffled dress, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, solid teal background"
+seed = 23008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_idol_blue_hair"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_idol_blue_hair.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-86 K-Pop Stage Medium (24x24 pixel art): Blue Hair (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "idol-blue-hair"
+grid = 24
+fit = "subject"
+prompt = "a generic chibi K-pop idol boy with light blue hair in a varsity jacket, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, solid warm orange background"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_dance_practice"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_dance_practice.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-86 K-Pop Stage Hard (32x32 pixel art): Dance Practice (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "dance-practice"
+grid = 32
+fit = "scene"
+prompt = "a chibi K-pop idol in a hoodie doing a dance move, K-pop idol fan art theme, vibrant pop concert style, background: a practice room with a neon sign on the wall, a boombox and a wooden floor"
+seed = 5008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_comeback"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_comeback.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-86 K-Pop Stage Hard (32x32 pixel art): Comeback Stage (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "comeback"
+grid = 32
+fit = "scene"
+prompt = "a chibi K-pop idol girl with pink hair singing on stage, K-pop idol fan art theme, vibrant pop concert style, background: pink spotlights and gold sparkles"
+seed = 7008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_idol_sing"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_idol_sing.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-86 K-Pop Stage Hard (32x32 pixel art): Solo (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "idol-sing"
+grid = 32
+fit = "scene"
+prompt = "a generic chibi K-pop idol girl singing into a microphone, long black hair, pink dress, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, background: a plain purple background with one spotlight"
+seed = 8016
+scale = 16
+
+[[asset]]
+name = "puzzle_kpop_idol_heart"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_idol_heart.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-86 K-Pop Stage Hard (32x32 pixel art): Big Heart (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "idol-heart"
+grid = 32
+fit = "scene"
+prompt = "a generic chibi K-pop idol boy with silver hair making a big heart with both arms, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, background: a plain pink background"
+seed = 29016
+scale = 16
+
+[[asset]]
+name = "puzzle_kpop_idol_cat_ears"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_idol_cat_ears.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-86 K-Pop Stage Hard (32x32 pixel art): Cat Ears (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "idol-cat-ears"
+grid = 32
+fit = "scene"
+prompt = "a generic chibi K-pop idol girl with brown hair wearing cat ears, winking, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, background: a plain teal background with two stars"
+seed = 3008
+scale = 8
+
+[[asset]]
+name = "puzzle_kpop_award_night"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_award_night.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-86 K-Pop Stage Extreme (40x40 pixel art): Award Night (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "award-night"
+grid = 40
+fit = "scene"
+prompt = "a chibi K-pop idol holding a golden trophy and crying happy tears, K-pop idol fan art theme, vibrant pop concert style, background: a red stage with gold confetti"
+seed = 6016
+scale = 16
+
+[[asset]]
+name = "puzzle_kpop_encore"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_encore.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-86 K-Pop Stage Extreme (40x40 pixel art): Encore Fireworks (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "encore"
+grid = 40
+fit = "scene"
+prompt = "a chibi K-pop idol waving goodbye on stage, K-pop idol fan art theme, vibrant pop concert style, background: pink and gold fireworks in a night sky"
+seed = 21016
+scale = 16
+
+[[asset]]
+name = "puzzle_kpop_rooftop"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_rooftop.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-86 K-Pop Stage Extreme (40x40 pixel art): Rooftop Stage (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "rooftop"
+grid = 40
+fit = "scene"
+prompt = "a chibi K-pop idol singing on a city rooftop, K-pop idol fan art theme, vibrant pop concert style, background: a sunset sky and a city skyline"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_kpop_concert_solo"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_concert_solo.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-86 K-Pop Stage Extreme (40x40 pixel art): Center Stage (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "concert-solo"
+grid = 40
+fit = "scene"
+prompt = "a generic chibi K-pop idol boy with purple hair singing centre stage with one spotlight, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, background: a dark blue stage"
+seed = 8016
+scale = 16
+
+[[asset]]
+name = "puzzle_kpop_fan_sign"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_kpop_fan_sign.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-86 K-Pop Stage Extreme (40x40 pixel art): Fan Sign (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "kpop"
+slug = "fan-sign"
+grid = 40
+fit = "scene"
+prompt = "a generic chibi K-pop idol girl with pink hair in a sparkly white dress sitting behind a table with a big red heart, a bouquet and a pen, K-pop fan art, chibi pixel sprite like popular fan-made patterns, no real person, background: a pink curtain with two gold stars"
+seed = 38016
+scale = 16
+
+[[asset]]
 name = "puzzle_catcafe_cafe_cat"
 kind = "image"
 maker = "local"
