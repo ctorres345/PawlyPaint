@@ -1181,7 +1181,7 @@
     },
     {
       "id": "VIA-catcafe-course-60306904",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-03T10:38:59",
       "screen": "catcafe-course",
       "rule": "tea-party-style-mismatch",
@@ -1191,7 +1191,8 @@
       "issue": "The Tea Party tile (Extreme) is still the older lineless shape art: pale pastels with no dark outline, so the cream cat and tablecloth fade into the pink background next to 19 outlined pixel art tiles.",
       "last_seen": "2026-12-03T10:38:59",
       "run": "20261203T153415Z",
-      "ticket": "PAP-114"
+      "ticket": "PAP-114",
+      "fixed_in": "20261203T171600Z"
     },
     {
       "id": "VIA-catcafe-course-6c1784b5",
@@ -2179,7 +2180,7 @@
 | VIA-badges-f2ac400e | badges | low | new | lib/ui/theme/tokens.dart\:94 | Light-theme gold medal frame \#C48F12 on surface is 2.84\:1, under 3\:1 for non-text. The tier label beside it (\#7D5A00, 6.2\:1) carries the meaning, and the frame is the prototype --gold token. |
 | VIA-badges-fc5dea80 | badges | low | fixed | lib/ui/badges\_screen.dart\:58 | The nameplate pill on Badges does nothing when tapped; only the Name button edits. |
 | VIA-catcafe-course-5688ea84 | catcafe-course | med | rejected | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint segment (raised \#4a3b35) is close to its track, weaker than the light mode selection. |
-| VIA-catcafe-course-60306904 | catcafe-course | med | new | lib/data/art/catcafe.dart\:63 | The Tea Party tile (Extreme) is still the older lineless shape art\: pale pastels with no dark outline, so the cream cat and tablecloth fade into the pink background next to 19 outlined pixel art tiles. |
+| VIA-catcafe-course-60306904 | catcafe-course | med | fixed | lib/data/art/catcafe.dart\:63 | The Tea Party tile (Extreme) is still the older lineless shape art\: pale pastels with no dark outline, so the cream cat and tablecloth fade into the pink background next to 19 outlined pixel art tiles. |
 | VIA-catcafe-course-6c1784b5 | catcafe-course | med | rejected | lib/ui/theme/tokens.dart\:111 | Picture tile border\: the spec says --outline = \#e7d7c7 light, \#4a3b35 dark; the theme now has \#e7d7c7 light, \#5e4c44 dark. |
 | VIA-catcafe-course-806238af | catcafe-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header with Back, title and star count scrolls off, and tiles pass under the status bar with only a light blur. |
 | VIA-catcafe-course-eb869ea2 | catcafe-course | low | rejected | design/assets.toml\:1 | Some picked pictures run to the tile edge, so the rounded mask trims outline cells (Paw Latte mug, Milk Time bowl, Yarn Ball kitten, Calico). |

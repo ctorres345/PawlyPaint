@@ -1688,7 +1688,7 @@ course = "catcafe"
 slug = "cat-bell"
 grid = 16
 fit = "subject"
-prompt = "one big round gold jingle bell with a dark slit, cosy cat café theme, solid mint green background\nstyle: object (style4.py)"
+prompt = "one big round gold jingle bell with a dark slit, cosy cat café theme, solid mint green background"
 seed = 22008
 scale = 8
 
@@ -1720,7 +1720,7 @@ course = "catcafe"
 slug = "kitten"
 grid = 24
 fit = "subject"
-prompt = "a sitting white kitten with orange patches, cosy cat café theme, solid sky blue background\nstyle: animal (style3.py)"
+prompt = "a sitting white kitten with orange patches, cosy cat café theme, solid sky blue background"
 seed = 2008
 scale = 8
 
@@ -1736,7 +1736,7 @@ course = "catcafe"
 slug = "black-cat"
 grid = 24
 fit = "subject"
-prompt = "a sitting dark charcoal grey cat with yellow eyes, cosy cat café theme, solid lavender purple background\nstyle: animal (style3.py)"
+prompt = "a sitting dark charcoal grey cat with yellow eyes, cosy cat café theme, solid lavender purple background"
 seed = 6016
 scale = 16
 
@@ -1768,7 +1768,7 @@ course = "catcafe"
 slug = "siamese"
 grid = 24
 fit = "subject"
-prompt = "a sitting cream siamese cat with dark brown ears and paws and blue eyes, cosy cat café theme, solid teal background\nstyle: animal (style3.py)"
+prompt = "a sitting cream siamese cat with dark brown ears and paws and blue eyes, cosy cat café theme, solid teal background"
 seed = 16008
 scale = 8
 
@@ -1800,7 +1800,7 @@ course = "catcafe"
 slug = "cat-basket"
 grid = 32
 fit = "scene"
-prompt = "a grey cat sleeping in a round woven basket, cosy cat café theme, background: a warm yellow wall with a small framed picture\nstyle: scene-animal (style3.py)"
+prompt = "a grey cat sleeping in a round woven basket, cosy cat café theme, background: a warm yellow wall with a small framed picture"
 seed = 7016
 scale = 16
 
@@ -1928,7 +1928,7 @@ course = "catcafe"
 slug = "reading-corner"
 grid = 40
 fit = "scene"
-prompt = "a cat curled on a red armchair beside a lamp and a cup of tea, cosy cat café theme, background: a navy blue wall with gold stars\nstyle: scene-animal (style3.py)"
+prompt = "a cat curled on a red armchair beside a lamp and a cup of tea, cosy cat café theme, background: a navy blue wall with gold stars"
 seed = 15016
 scale = 16
 
@@ -1944,6 +1944,6 @@ course = "catcafe"
 slug = "welcome"
 grid = 40
 fit = "scene"
-prompt = "a cat sitting at the open green door of a little café with flower pots, cosy cat café theme, background: a red and white striped awning and a brick wall\nstyle: scene-animal (style3.py)"
+prompt = "a cat sitting at the open green door of a little café with flower pots, cosy cat café theme, background: a red and white striped awning and a brick wall"
 seed = 14016
 scale = 16
