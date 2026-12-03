@@ -107,11 +107,15 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_sun.png"
 platforms = ["web"]
-size = "423x427"
-usage = "PAP-71 Cozy Classics Easy (16x16 pixel art): Sunny Day, a smiling yellow sun with orange rays on a light blue sky"
+size = "128x128"
+usage = "PAP-84 Cozy Classics Easy (16x16 pixel art): Sunny Day"
 course = "classics"
 slug = "sun"
 grid = 16
+fit = "subject"
+prompt = "a big round yellow sun disc with short thick triangular orange rays all around, very simple, bold flat shapes, few colours, like an item in a cosy video game, one simple object, centred, plain flat sky blue background"
+seed = 16008
+scale = 8
 
 [[asset]]
 name = "puzzle_classics_mushroom"
@@ -119,11 +123,15 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_mushroom.png"
 platforms = ["web"]
-size = "423x427"
-usage = "PAP-71 Cozy Classics Easy (16x16 pixel art): Forest Friend, a cute red mushroom with white spots on a tuft of green grass"
+size = "128x128"
+usage = "PAP-84 Cozy Classics Easy (16x16 pixel art): Forest Friend"
 course = "classics"
 slug = "mushroom"
 grid = 16
+fit = "subject"
+prompt = "a chubby red toadstool mushroom cap with three large cream spots on a thick plain cream stem, very simple, bold flat shapes, few colours, like an item in a cosy video game, one simple object, centred, plain flat teal background"
+seed = 26008
+scale = 8
 
 [[asset]]
 name = "puzzle_classics_cherries"
@@ -131,11 +139,15 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_cherries.png"
 platforms = ["web"]
-size = "423x427"
-usage = "PAP-71 Cozy Classics Easy (16x16 pixel art): Cherry Pair, two red cherries joined by green stems with one leaf"
+size = "128x128"
+usage = "PAP-84 Cozy Classics Easy (16x16 pixel art): Cherry Pair"
 course = "classics"
 slug = "cherries"
 grid = 16
+fit = "subject"
+prompt = "two big round red cherries on green stems with one green leaf, one simple object, centred, plain flat pale yellow background"
+seed = 8008
+scale = 8
 
 [[asset]]
 name = "puzzle_classics_cat"
@@ -167,11 +179,16 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_strawberry.png"
 platforms = ["web"]
-size = "423x427"
-usage = "PAP-71 Cozy Classics Medium (24x24 pixel art): Berry Picnic, a big red strawberry with seeds and a leafy top on a gingham picnic cloth"
+size = "192x192"
+usage = "PAP-84 Cozy Classics Medium (24x24 pixel art): Berry Picnic (Dec 1 pick, overnight house style)"
 course = "classics"
 slug = "strawberry"
 grid = 24
+fit = "subject"
+prompt = "one plump red strawberry with pale seeds and a green leafy cap, cute cosy picture book theme, solid sky blue background"
+style = "cute pixel art game item icon, simple bold rounded shapes, true-to-life colours, no faces, single centred subject filling most of the frame, bold clear silhouette, front view, solid saturated coloured background that contrasts with the subject, clean 1 pixel dark brown outline around each shape, two-step cel shading: one flat hard-edged shadow shade per colour, light from the upper left, large square pixels drawn on a {grid}x{grid} pixel grid, crisp hard pixel edges, flat colour areas, at most {colors} colours, no text, no watermark"
+seed = 31008
+scale = 8
 
 [[asset]]
 name = "puzzle_classics_rainbow"
@@ -227,11 +244,16 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_puppy.png"
 platforms = ["web"]
-size = "705x711"
-usage = "PAP-71 Cozy Classics Hard (32x32 pixel art): Best Buddy, a happy puppy with floppy ears and a red collar sitting on grass"
+size = "512x512"
+usage = "PAP-84 Cozy Classics Hard (32x32 pixel art): Best Buddy (Dec 1 pick, overnight house style)"
 course = "classics"
 slug = "puppy"
 grid = 32
+fit = "scene"
+prompt = "a brown and white puppy with floppy ears holding a red ball, cute cosy picture book theme, background: green grass and a pale blue sky"
+style = "cute pixel art game scene, simple natural faces only on animals, focused close-up composition: one large subject filling about two thirds of the picture with a strong clear silhouette, flat 2D view with a crisp background and no depth blur, a simple coloured background of two or three flat colour bands or one simple repeating pattern, at most three small props, big clean areas of flat colour, clustered same-colour pixels, every prop at least 2 pixels wide, saturated colours with strong contrast between subject and background, clean 1 pixel dark brown outline around each shape, two-step cel shading: one flat hard-edged shadow shade per colour, light from the upper left, large square pixels drawn on a {grid}x{grid} pixel grid, crisp hard pixel edges, flat colour areas, at most {colors} colours, no text, no watermark"
+seed = 10016
+scale = 16
 
 [[asset]]
 name = "puzzle_classics_tulips"
@@ -275,11 +297,16 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_classics_picnic.png"
 platforms = ["web"]
-size = "705x711"
-usage = "PAP-71 Cozy Classics Extreme (40x40 pixel art): Picnic Day, a picnic scene: basket, blanket, sandwiches and fruit under a tree on a sunny meadow"
+size = "320x320"
+usage = "PAP-84 Cozy Classics Extreme (40x40 pixel art): Picnic Day (Dec 1 pick, overnight house style)"
 course = "classics"
 slug = "picnic"
 grid = 40
+fit = "scene"
+prompt = "an open wicker picnic basket with bread and red apples on a red checked blanket, cute cosy picture book theme, background: plain green grass"
+style = "cute pixel art game scene, true-to-life colours, no faces on objects, focused close-up composition: one large subject filling about two thirds of the picture with a strong clear silhouette, flat 2D view with a crisp background and no depth blur, a simple coloured background of two or three flat colour bands or one simple repeating pattern, at most three small props, big clean areas of flat colour, clustered same-colour pixels, every prop at least 2 pixels wide, saturated colours with strong contrast between subject and background, clean 1 pixel dark brown outline around each shape, two-step cel shading: one flat hard-edged shadow shade per colour, light from the upper left, large square pixels drawn on a {grid}x{grid} pixel grid, crisp hard pixel edges, flat colour areas, at most {colors} colours, no text, no watermark"
+seed = 28008
+scale = 8
 
 [[asset]]
 name = "puzzle_classics_yarn_kitten"

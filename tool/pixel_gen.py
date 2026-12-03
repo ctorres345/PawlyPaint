@@ -88,10 +88,12 @@ def _import_art_to_puzzle():
     return art_to_puzzle
 
 
-def prompt_for(subject, grid):
+def prompt_for(subject, grid, style=None):
     """The full prompt: the LoRA trigger, the subject, then the house style
-    with the grid and the level's colour limit."""
-    return f'{TRIGGER}, {subject}. ' + HOUSE_STYLE.format(grid=grid, colors=_import_art_to_puzzle().COLOR_LIMIT[grid])
+    (or a picture's own recorded `style`) with the grid and the level's
+    colour limit."""
+    return f'{TRIGGER}, {subject}. ' + (style or HOUSE_STYLE).format(
+        grid=grid, colors=_import_art_to_puzzle().COLOR_LIMIT[grid])
 
 
 def workflow(prompt, size, seed):
@@ -321,7 +323,7 @@ def entry_job(ref, entries):
     if not e.get('prompt'):
         sys.exit(f"{e['course']}/{e['slug']}: no prompt recorded in design/assets.toml")
     return {'name': f"{e['course']}-{e['slug']}", 'grid': e['grid'], 'fit': e.get('fit') or FIT_BY_GRID[e['grid']],
-            'prompt': prompt_for(e['prompt'], e['grid']), 'seed': e.get('seed'), 'scale': e.get('scale')}
+            'prompt': prompt_for(e['prompt'], e['grid'], e.get('style')), 'seed': e.get('seed'), 'scale': e.get('scale')}
 
 
 def main(argv):
