@@ -1511,15 +1511,15 @@ kind = "image"
 maker = "local"
 source = "design/assets/puzzle_minecraft_bee.png"
 platforms = ["web"]
-size = "256x256"
+size = "512x512"
 usage = "PAP-83 Blocky World Hard (32x32 pixel art): Buzz Buzz"
 course = "minecraft"
 slug = "bee"
 grid = 32
 fit = "scene"
-prompt = "the Minecraft bee seen from the side: a boxy yellow body with three dark brown stripes, a big black square eye, two short antennae, small pale blue wings on top, a tiny stinger, Minecraft fan art, blocky voxel world, focused close-up: one large subject filling about two thirds of the picture, at most three small props, background: blue sky, a few flowers and a yellow beehive block"
-seed = 4008
-scale = 8
+prompt = "a Minecraft bee seen from the side: one chunky rectangular box body like a loaf, flat square front, honey yellow with three wide vertical dark brown stripes, a big black square eye with one light blue pixel near the front, two tiny antennae, short stub legs, small flat pale wings on top, Minecraft fan art, like the official Minecraft item and mob sprites, background: plain sky blue"
+seed = 15016
+scale = 16
 
 [[asset]]
 name = "puzzle_minecraft_cow"

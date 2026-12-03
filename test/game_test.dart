@@ -360,7 +360,7 @@ const _minecraftSignaturesPap83 = {
   'minecraft-creeper': 1606694302,
   'minecraft-chicken': 953626983,
   'minecraft-sheep': 1690158086,
-  'minecraft-bee': 3503345333,
+  'minecraft-bee': 2376144572,
   'minecraft-cow': 4225451297,
   'minecraft-ghast': 1573666768,
   'minecraft-panda': 3096766952,
