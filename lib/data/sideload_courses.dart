@@ -1,8 +1,6 @@
 import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
-import 'art/extreme_vocaloid.dart';
-import 'art/vocaloid.dart';
 import 'build_flavor.dart';
 import 'course_builder.dart';
 import 'pictures.dart';
@@ -59,37 +57,44 @@ List<Course> sideloadOnlyCourses() => [
           },
           special: true,
         ),
-      buildCourse(
-        'vocaloid',
-        'Virtual Stage',
-        'A Vocaloid-inspired collection',
-        const Color(0xFF4DD0C8),
-        {
-          Difficulty.easy: {
-            'leek': leek,
-            'note': musicNote,
-            'headphones': headphones,
-            'microphone': microphone,
-            'orange': orange,
+      if (_hasSideloadArt('vocaloid'))
+        buildCourse(
+          'vocaloid',
+          'Virtual Stage',
+          'A Vocaloid-inspired collection',
+          const Color(0xFF4DD0C8),
+          {
+            Difficulty.easy: {
+              'leek': pngArt('Leek Swing'),
+              'note': pngArt('Melody'),
+              'microphone': pngArt('On Stage'),
+              'orange': pngArt('Sunny Orange'),
+              'clef': pngArt('Treble Clef'),
+            },
+            Difficulty.medium: {
+              'miku': pngArt('Miku'),
+              'rin': pngArt('Rin'),
+              'kaito': pngArt('Kaito'),
+              'meiko': pngArt('Meiko'),
+              'hachune': pngArt('Hachune Miku'),
+            },
+            Difficulty.hard: {
+              'miku-sing': pngArt('Miku Live'),
+              'miku-leek': pngArt('Leek Spin'),
+              'sakura-miku': pngArt('Sakura Miku'),
+              'senbonzakura': pngArt('Senbonzakura'),
+              'world-is-mine': pngArt('World Is Mine'),
+            },
+            Difficulty.extreme: {
+              'road-roller': pngArt('Road Roller'),
+              'snow-miku': pngArt('Snow Miku'),
+              'meiko-encore': pngArt('Encore'),
+              'gumi': pngArt('Gumi'),
+              'moon-song': pngArt('Moonlit Melody'),
+            },
           },
-          Difficulty.medium: {'miku': mikuFace, 'rin': rinFace, 'len': lenFace, 'luka': lukaFace, 'kaito': kaitoFace},
-          Difficulty.hard: {
-            'miku-live': mikuFull,
-            'twins': rinLen,
-            'concert': concert,
-            'snow-miku': snowMiku,
-            'sakura-miku': sakuraMiku,
-          },
-          Difficulty.extreme: {
-            'kaito-ice-cream': xVocKaitoIceCream,
-            'luka-tuna': xVocLukaTuna,
-            'meiko-stage': xVocMeikoStage,
-            'road-roller': xVocRoadRoller,
-            'moonlit': xVocMoonlit,
-          },
-        },
-        special: true,
-      ),
+          special: true,
+        ),
       if (_hasSideloadArt('kpop'))
         buildCourse(
           'kpop',

@@ -560,6 +560,19 @@
       "rejected_at": "2026-12-01T20:14:38"
     },
     {
+      "id": "VIA-assets-9190a143",
+      "status": "open",
+      "first_seen": "2026-12-03T17:30:59",
+      "screen": "assets",
+      "rule": "extra",
+      "severity": "low",
+      "file": "build/via-puzzle-art/pixel_vs_grid.png",
+      "line": null,
+      "issue": "pixel_vs_grid.png is not in design/assets.toml.",
+      "last_seen": "2026-12-03T17:41:13",
+      "run": "20261203T224112Z"
+    },
+    {
       "id": "VIA-assets-96526e95",
       "status": "rejected",
       "first_seen": "2026-12-01T20:14:04",
@@ -2160,6 +2173,21 @@
       "issue": "Short forms vary: '7 three-star', 'at 5 three-star', '3 more three-star pictures'.",
       "last_seen": "2026-11-18T17:54:40",
       "run": "20261118T223303Z"
+    },
+    {
+      "id": "VIA-vocaloid-course-a39285ba",
+      "status": "rejected",
+      "first_seen": "2026-12-03T17:30:59",
+      "screen": "vocaloid-course",
+      "rule": "course-header-scrolls-away",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": 53,
+      "issue": "Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112).",
+      "last_seen": "2026-12-03T17:41:13",
+      "run": "20261203T224112Z",
+      "reason": "Pre-existing on every course and tracked by PAP-112 (Cesar, 2026-12-03)",
+      "rejected_at": "2026-12-03T17:41:13"
     }
   ]
 }
@@ -2204,6 +2232,7 @@
 | VIA-assets-88c76f02 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_sunflower\_fence.webp | Web for puzzle\_garden\_sunflower\_fence is missing. |
 | VIA-assets-89c61184 | assets | med | rejected | design/assets/puzzle\_garden\_leaf.png | The source is 128x128 but the largest target is 256x256, so it would be upscaled. |
 | VIA-assets-8a1ec1f2 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_tulip\@2x.webp | Web for puzzle\_garden\_tulip is missing. |
+| VIA-assets-9190a143 | assets | low | open | build/via-puzzle-art/pixel\_vs\_grid.png | pixel\_vs\_grid.png is not in design/assets.toml. |
 | VIA-assets-96526e95 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_garden\_fountain\@2x.webp | Web for puzzle\_garden\_garden\_fountain is missing. |
 | VIA-assets-96a45acf | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_leaf\@2x.webp | Web for puzzle\_garden\_leaf is missing. |
 | VIA-assets-9c3e7fb8 | assets | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | The source is 256x256 but the largest target is 512x512, so it would be upscaled. |
@@ -2317,4 +2346,5 @@
 | VIA-unlocks-ba02ff9c | unlocks | low | new | lib/ui/unlocks\_screen.dart\:54 | The same gold star marks total stars on Home and three-star pictures on Unlocks. |
 | VIA-unlocks-bc103898 | unlocks | med | new | lib/ui/unlocks\_screen.dart\:332 | The PAP-19 board ends each earned row with a tonal 'Use' / 'Try it' button. The build has none\: only frames have content yet, and frames are picked when saving from Gallery or the finish sheet, so there is nothing to use from here. |
 | VIA-unlocks-de3de95e | unlocks | low | new | lib/ui/unlocks\_screen.dart\:326 | Short forms vary\: '7 three-star', 'at 5 three-star', '3 more three-star pictures'. |
+| VIA-vocaloid-course-a39285ba | vocaloid-course | med | rejected | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 <!-- via:ledger:end -->

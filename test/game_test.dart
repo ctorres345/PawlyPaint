@@ -583,6 +583,86 @@ const _shippedKpopTitles = {
   },
 };
 
+/// The Virtual Stage PNGs as built for PAP-85 (`tool/art_to_puzzle.py --build`).
+const _vocaloidSignaturesPap85 = {
+  'vocaloid-leek': 365460820,
+  'vocaloid-note': 313578240,
+  'vocaloid-microphone': 2571161206,
+  'vocaloid-orange': 3011711659,
+  'vocaloid-clef': 3028628953,
+  'vocaloid-miku': 1341695985,
+  'vocaloid-rin': 961563712,
+  'vocaloid-kaito': 3928144764,
+  'vocaloid-meiko': 3011124532,
+  'vocaloid-hachune': 1028117473,
+  'vocaloid-miku-sing': 272708811,
+  'vocaloid-miku-leek': 810748663,
+  'vocaloid-sakura-miku': 4118860816,
+  'vocaloid-senbonzakura': 4174263464,
+  'vocaloid-world-is-mine': 833657776,
+  'vocaloid-road-roller': 3035437551,
+  'vocaloid-snow-miku': 2450795279,
+  'vocaloid-meiko-encore': 280553608,
+  'vocaloid-gumi': 1810988505,
+  'vocaloid-moon-song': 3945843253,
+};
+
+/// The Virtual Stage pictures' shape-art signatures at aca5887.
+const _vocaloidSignaturesOnAca5887 = {
+  'vocaloid-leek': 3706214533,
+  'vocaloid-note': 1678280479,
+  'vocaloid-microphone': 1906889692,
+  'vocaloid-orange': 720915656,
+  'vocaloid-miku': 539146109,
+  'vocaloid-rin': 4218413818,
+  'vocaloid-kaito': 2513507060,
+  'vocaloid-sakura-miku': 2431349240,
+  'vocaloid-road-roller': 1171603585,
+  'vocaloid-snow-miku': 4293830920,
+  // PAP-85: these 10 new slugs (Cesar's Nov 30 picks) carry the shape-art signature of the picture they replaced.
+  'vocaloid-clef': 4156637311, // headphones
+  'vocaloid-meiko': 2311144363, // len
+  'vocaloid-hachune': 2843574750, // luka
+  'vocaloid-miku-sing': 3803271579, // miku-live
+  'vocaloid-miku-leek': 106720673, // twins
+  'vocaloid-senbonzakura': 3146108595, // concert
+  'vocaloid-world-is-mine': 2226224019, // kaito-ice-cream
+  'vocaloid-meiko-encore': 1990591816, // meiko-stage
+  'vocaloid-gumi': 3234281894, // luka-tuna
+  'vocaloid-moon-song': 2251972072, // moonlit
+};
+
+const _shippedVocaloidTitles = {
+  Difficulty.easy: {
+    'vocaloid-leek': 'Leek Swing',
+    'vocaloid-note': 'Melody',
+    'vocaloid-microphone': 'On Stage',
+    'vocaloid-orange': 'Sunny Orange',
+    'vocaloid-clef': 'Treble Clef',
+  },
+  Difficulty.medium: {
+    'vocaloid-miku': 'Miku',
+    'vocaloid-rin': 'Rin',
+    'vocaloid-kaito': 'Kaito',
+    'vocaloid-meiko': 'Meiko',
+    'vocaloid-hachune': 'Hachune Miku',
+  },
+  Difficulty.hard: {
+    'vocaloid-miku-sing': 'Miku Live',
+    'vocaloid-miku-leek': 'Leek Spin',
+    'vocaloid-sakura-miku': 'Sakura Miku',
+    'vocaloid-senbonzakura': 'Senbonzakura',
+    'vocaloid-world-is-mine': 'World Is Mine',
+  },
+  Difficulty.extreme: {
+    'vocaloid-road-roller': 'Road Roller',
+    'vocaloid-snow-miku': 'Snow Miku',
+    'vocaloid-meiko-encore': 'Encore',
+    'vocaloid-gumi': 'Gumi',
+    'vocaloid-moon-song': 'Moonlit Melody',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -591,6 +671,7 @@ const _pngCourses = {
   'catcafe': (_catcafeSignaturesOn069869d, _shippedCatcafeTitles),
   'minecraft': (_minecraftSignaturesOn069869d, _shippedMinecraftTitles),
   'kpop': (_kpopSignaturesOn15207d0, _shippedKpopTitles),
+  'vocaloid': (_vocaloidSignaturesOnAca5887, _shippedVocaloidTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -806,6 +887,11 @@ void main() {
     test('the K-Pop Stage PNGs are the converter build pinned for PAP-86', () {
       final kpop = buildCourses().firstWhere((c) => c.id == 'kpop');
       expect({for (final p in kpop.puzzles) p.id: p.signature}, _kpopSignaturesPap86);
+    });
+
+    test('the Virtual Stage PNGs are the converter build pinned for PAP-85', () {
+      final vocaloid = buildCourses().firstWhere((c) => c.id == 'vocaloid');
+      expect({for (final p in vocaloid.puzzles) p.id: p.signature}, _vocaloidSignaturesPap85);
     });
 
     test('saved games and records survive a JSON round trip', () {

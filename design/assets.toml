@@ -1954,6 +1954,326 @@ seed = 38016
 scale = 16
 
 [[asset]]
+name = "puzzle_vocaloid_leek"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_leek.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-85 Virtual Stage Easy (16x16 pixel art): Leek Swing (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "leek"
+grid = 16
+fit = "subject"
+prompt = "a green leek with a white end, one simple object, centred, plain flat light green background"
+seed = 10016
+scale = 16
+
+[[asset]]
+name = "puzzle_vocaloid_note"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_note.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-85 Virtual Stage Easy (16x16 pixel art): Melody (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "note"
+grid = 16
+fit = "subject"
+prompt = "a teal music note, one simple object, centred, plain flat light purple background"
+seed = 8008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_microphone"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_microphone.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-85 Virtual Stage Easy (16x16 pixel art): On Stage (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "microphone"
+grid = 16
+fit = "subject"
+prompt = "a silver microphone, one simple object, centred, plain flat pale mint background"
+seed = 5008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_orange"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_orange.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-85 Virtual Stage Easy (16x16 pixel art): Sunny Orange (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "orange"
+grid = 16
+fit = "subject"
+prompt = "a round orange fruit with a green leaf, one simple object, centred, plain flat light yellow background"
+seed = 6008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_clef"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_clef.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-85 Virtual Stage Easy (16x16 pixel art): Treble Clef (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "clef"
+grid = 16
+fit = "subject"
+prompt = "one huge very thick bold treble clef symbol, chunky rounded strokes at least two pixels wide, bright teal with a dark teal shadow side, a pale mint highlight and a dark outline, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, solid pink background"
+seed = 24008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_miku"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_miku.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-85 Virtual Stage Medium (24x24 pixel art): Miku (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "miku"
+grid = 24
+fit = "subject"
+prompt = "a chibi anime girl face with long teal twin tails, very simple, bold flat shapes, few colours, centred, plain flat light blue background"
+seed = 6008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_rin"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_rin.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-85 Virtual Stage Medium (24x24 pixel art): Rin (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "rin"
+grid = 24
+fit = "subject"
+prompt = "Kagamine Rin, short bright blonde bob, a large white ribbon bow on top of her head, white sleeveless sailor top with a black collar, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, solid royal blue background"
+seed = 7008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_kaito"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_kaito.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-85 Virtual Stage Medium (24x24 pixel art): Kaito (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "kaito"
+grid = 24
+fit = "subject"
+prompt = "KAITO, short dark blue hair, very long blue scarf, white coat, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, solid warm yellow background"
+seed = 52008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_meiko"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_meiko.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-85 Virtual Stage Medium (24x24 pixel art): Meiko (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "meiko"
+grid = 24
+fit = "subject"
+prompt = "MEIKO, short chestnut brown bob, red crop top and red skirt, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, solid sky blue background"
+seed = 49008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_hachune"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_hachune.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-85 Virtual Stage Medium (24x24 pixel art): Hachune Miku (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "hachune"
+grid = 24
+fit = "subject"
+prompt = "a super simple chibi Miku with a wide flat oval head, two small black dot eyes far apart, a big open smiling mouth, two thick teal twin tails with dark ribbons, a grey sleeveless top, one hand waving a long green and white leek, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, solid sunny yellow background"
+seed = 27008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_miku_sing"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_miku_sing.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-85 Virtual Stage Hard (32x32 pixel art): Miku Live (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "miku-sing"
+grid = 32
+fit = "scene"
+prompt = "Hatsune Miku with long teal twin tails, black and magenta hair ribbons and black sleeves, singing into a headset microphone, waist up, Vocaloid virtual singer fan art, anime idol concert style, background: a dark blue stage with teal spotlights and music notes"
+seed = 4008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_miku_leek"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_miku_leek.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-85 Virtual Stage Hard (32x32 pixel art): Leek Spin (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "miku-leek"
+grid = 32
+fit = "scene"
+prompt = "Hatsune Miku with very long teal twin tails holding one long green and white leek high, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, background: a plain pink background"
+seed = 19008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_sakura_miku"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_sakura_miku.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-85 Virtual Stage Hard (32x32 pixel art): Sakura Miku (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "sakura-miku"
+grid = 32
+fit = "scene"
+prompt = "Sakura Miku with very long pink twin tails and two red cherries with green leaves on her head, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, background: a plain sky blue background"
+seed = 8008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_senbonzakura"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_senbonzakura.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-85 Virtual Stage Hard (32x32 pixel art): Senbonzakura (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "senbonzakura"
+grid = 32
+fit = "scene"
+prompt = "Miku with long teal twin tails in a pink kimono-style outfit and dark brown skirt with a small cap, pink cherry petals, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, background: a warm orange background"
+seed = 9008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_world_is_mine"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_world_is_mine.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-85 Virtual Stage Hard (32x32 pixel art): World Is Mine (Cesar's Nov 30 daily-extra pick, moved to this course slot by Cesar on 2026-12-03 in place of the banana-orange pick; overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "world-is-mine"
+grid = 32
+fit = "scene"
+prompt = "Miku with long teal twin tails in a frilly black and white princess dress with a tiara, Vocaloid fan art, chibi pixel sprite like popular fan-made perler bead patterns, background: a plain pink background"
+seed = 14008
+scale = 8
+
+[[asset]]
+name = "puzzle_vocaloid_road_roller"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_road_roller.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-85 Virtual Stage Extreme (40x40 pixel art): Road Roller (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "road-roller"
+grid = 40
+fit = "scene"
+prompt = "chibi Kagamine Rin with a white bow riding a big yellow road roller, Vocaloid virtual singer fan art, anime idol concert style, background: a blue sky and a grey road"
+seed = 8016
+scale = 16
+
+[[asset]]
+name = "puzzle_vocaloid_snow_miku"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_snow_miku.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-85 Virtual Stage Extreme (40x40 pixel art): Snow Miku (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "snow-miku"
+grid = 40
+fit = "scene"
+prompt = "Snow Miku: chibi Miku with long white and pale blue twin tails in a white winter coat, Vocaloid virtual singer fan art, anime idol concert style, background: a dark blue night with falling snowflakes"
+seed = 11016
+scale = 16
+
+[[asset]]
+name = "puzzle_vocaloid_meiko_encore"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_meiko_encore.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-85 Virtual Stage Extreme (40x40 pixel art): Encore (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "meiko-encore"
+grid = 40
+fit = "scene"
+prompt = "MEIKO with short brown hair in a red outfit singing into a microphone, Vocaloid virtual singer fan art, anime idol concert style, background: a dark navy blue stage with gold spotlights"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_vocaloid_gumi"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_gumi.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-85 Virtual Stage Extreme (40x40 pixel art): Gumi (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "gumi"
+grid = 40
+fit = "scene"
+prompt = "chibi GUMI with short green hair and orange goggles on her head, singing, Vocaloid virtual singer fan art, anime idol concert style, background: an orange and yellow sunburst background with music notes"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_vocaloid_moon_song"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_vocaloid_moon_song.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-85 Virtual Stage Extreme (40x40 pixel art): Moonlit Melody (Cesar's Nov 30 pick, overnight style; not reproducible with --entry)"
+course = "vocaloid"
+slug = "moon-song"
+grid = 40
+fit = "scene"
+prompt = "chibi Hatsune Miku with teal twin tails singing under a big yellow moon, Vocaloid virtual singer fan art, anime idol concert style, background: a dark blue night sky with stars and music notes"
+seed = 21008
+scale = 8
+
+[[asset]]
 name = "puzzle_catcafe_cafe_cat"
 kind = "image"
 maker = "local"
