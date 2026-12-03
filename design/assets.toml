@@ -1280,3 +1280,307 @@ fit = "scene"
 prompt = "a pink tea trolley with a teapot and a big strawberry cake, cute sweets and bakery theme, like a food item in a cosy video game, background: a yellow and white striped wallpaper"
 seed = 20016
 scale = 16
+
+[[asset]]
+name = "puzzle_catcafe_cafe_cat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_cafe_cat.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Café Cat"
+course = "catcafe"
+slug = "cafe-cat"
+grid = 16
+fit = "subject"
+prompt = "a chubby orange cat sitting and facing forward, cute cat cafe theme, like an item in a cosy video game, solid mint green background"
+seed = 3008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_yarn_ball"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_yarn_ball.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Yarn Ball"
+course = "catcafe"
+slug = "yarn-ball"
+grid = 16
+fit = "subject"
+prompt = "a chubby grey kitten hugging a big pink ball of yarn, very simple, bold flat shapes, few colours, centred, plain flat light blue background"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_milk"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_milk.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Milk Time"
+course = "catcafe"
+slug = "milk"
+grid = 16
+fit = "subject"
+prompt = "a round blue bowl full of white milk, very simple, bold flat shapes, few colours, centred, plain flat light yellow background"
+seed = 1008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_paw_latte"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_paw_latte.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Paw Latte"
+course = "catcafe"
+slug = "paw-latte"
+grid = 16
+fit = "subject"
+prompt = "a tall glass mug of latte with layers of brown coffee and white milk foam, like an item in a cosy video game, one simple object, centred, plain flat light pink background"
+seed = 4008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_fish_treat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_fish_treat.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-82 Cat Café Easy (16x16 pixel art): Fishy Treat"
+course = "catcafe"
+slug = "fish-treat"
+grid = 16
+fit = "subject"
+prompt = "a golden brown fish-shaped biscuit seen from the side with a tail fin, an inanimate object with no face and no eyes, one simple object, very simple, bold flat shapes, few colours, centred, plain flat lavender purple background"
+seed = 13008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_cat_nap"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_cat_nap.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Cat Nap"
+course = "catcafe"
+slug = "cat-nap"
+grid = 24
+fit = "subject"
+prompt = "a grey cat curled up asleep on a round red cushion, eyes closed, cute cat cafe theme, like an item in a cosy video game, solid light blue background"
+seed = 6008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_tabby"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_tabby.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Tabby"
+course = "catcafe"
+slug = "tabby"
+grid = 24
+fit = "subject"
+prompt = "a brown striped tabby cat sitting and facing forward, cute cat cafe theme, like an item in a cosy video game, solid pale orange background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_kitty_cupcake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_kitty_cupcake.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Kitty Cupcake"
+course = "catcafe"
+slug = "kitty-cupcake"
+grid = 24
+fit = "subject"
+prompt = "a small orange kitten sitting inside a big blue cupcake paper cup with pink frosting swirls around it, cute cat cafe theme, like an item in a cosy video game, solid light yellow background"
+seed = 15008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_window_seat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_window_seat.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Window Seat"
+course = "catcafe"
+slug = "window-seat"
+grid = 24
+fit = "subject"
+prompt = "a white cat sitting on a windowsill looking out of a small window with a blue sky, cute cat cafe theme, like an item in a cosy video game, solid pale green background"
+seed = 3008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_tuxedo"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_tuxedo.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-82 Cat Café Medium (24x24 pixel art): Tuxedo"
+course = "catcafe"
+slug = "tuxedo"
+grid = 24
+fit = "subject"
+prompt = "a black and white tuxedo cat with a small red bow tie, sitting and facing forward, cute cat cafe theme, like an item in a cosy video game, solid light pink background"
+seed = 9008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_cat_loaf"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_cat_loaf.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Cat Loaf"
+course = "catcafe"
+slug = "cat-loaf"
+grid = 32
+fit = "scene"
+prompt = "an orange cat sitting in a loaf shape with its paws tucked under, on a wooden cafe table, large and fills half the picture, detailed full scene filling the whole frame: a cosy cafe wall with a shelf of cups"
+seed = 12008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_box_cat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_box_cat.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): If I Fits"
+course = "catcafe"
+slug = "box-cat"
+grid = 32
+fit = "scene"
+prompt = "a grey kitten sitting inside a brown cardboard box, large and fills half the picture, cute cat cafe theme, like an item in a cosy video game, background: a pastel blue wall and a wooden floor"
+seed = 8008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_calico"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_calico.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Calico"
+course = "catcafe"
+slug = "calico"
+grid = 32
+fit = "scene"
+prompt = "a calico cat with white, orange and dark brown patches sitting on a striped rug, large and fills half the picture, cute cat cafe theme, like an item in a cosy video game, background: a mint wall with a framed picture"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_barista"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_barista.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Barista"
+course = "catcafe"
+slug = "barista"
+grid = 32
+fit = "scene"
+prompt = "a cream cat in a green apron standing behind a wooden cafe counter with a big silver coffee machine and cups, large and fills half the picture, detailed full scene filling the whole frame: a chalk menu board and shelves with jars behind"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_cuddle_puddle"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_cuddle_puddle.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-82 Cat Café Hard (32x32 pixel art): Cuddle Puddle"
+course = "catcafe"
+slug = "cuddle-puddle"
+grid = 32
+fit = "scene"
+prompt = "three kittens, orange, grey and white, sleeping cuddled together in a round basket, large and fills half the picture, cute cat cafe theme, like an item in a cosy video game, background: a pale yellow wall and a wooden floor"
+seed = 5008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_cafe_counter"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_cafe_counter.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Café Counter"
+course = "catcafe"
+slug = "cafe-counter"
+grid = 40
+fit = "scene"
+prompt = "an orange cat sitting on a wooden cafe counter beside a glass cake display, close-up, cute cat cafe theme, like an item in a cosy video game, background: shelves with jars and cups and a chalk menu board"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_catcafe_rainy_day"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_rainy_day.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Rainy Day"
+course = "catcafe"
+slug = "rainy-day"
+grid = 40
+fit = "scene"
+prompt = "a grey cat sitting on a cushion by a big cafe window with rain outside, close-up, cute cat cafe theme, like an item in a cosy video game, background: rain drops on the glass, a dark blue sky and a warm lamp"
+seed = 1016
+scale = 16
+
+[[asset]]
+name = "puzzle_catcafe_night_cafe"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_night_cafe.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Night Café"
+course = "catcafe"
+slug = "night-cafe"
+grid = 40
+fit = "scene"
+prompt = "a black cat sitting on a cafe table under a warm hanging lamp at night, close-up, cute cat cafe theme, like an item in a cosy video game, background: a dark blue window with stars and a moon and shelves of cups"
+seed = 1016
+scale = 16
+
+[[asset]]
+name = "puzzle_catcafe_fireside_nap"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_catcafe_fireside_nap.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-82 Cat Café Extreme (40x40 pixel art): Fireside Snooze"
+course = "catcafe"
+slug = "fireside-nap"
+grid = 40
+fit = "scene"
+prompt = "a ginger cat sleeping on a round rug in front of a brick fireplace with a warm fire, close-up, cute cat cafe theme, like an item in a cosy video game, background: a cosy cafe corner with a bookshelf, a lamp and a potted plant"
+seed = 9008
+scale = 8
