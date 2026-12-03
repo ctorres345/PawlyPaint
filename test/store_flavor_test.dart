@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/logic/time_attack.dart';
@@ -6,13 +8,17 @@ import 'package:pawlypaint/state/achievements.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _otherCoursesCountAndFnv1aOn069869d = {false: (60, 2349979940), true: (20, 1548733091)};
+import 'support/pictures.dart';
 
-(int, int) _fnv1aOfOtherCourses(List<Course> courses) {
+const _shapeArtCountAndFnv1aOnC64b1b4 = {false: (40, 4026636178), true: (0, 2166136261)};
+
+/// Count and FNV-1a hash of every picture still drawn as shape art: one with
+/// no PNG at its [picturePath].
+(int, int) _fnv1aOfShapeArt(List<Course> courses) {
   var h = 0x811c9dc5, n = 0;
   for (final c in courses) {
-    if (const {'classics', 'animals', 'garden', 'sweets', 'minecraft'}.contains(c.id)) continue;
     for (final p in c.puzzles) {
+      if (File(picturePath(c.id, p.id.substring(c.id.length + 1))).existsSync()) continue;
       n++;
       final s = '${p.id}|${p.title}|${p.width}|${p.cells.join(',')}|'
           '${p.palette.map((c) => c.toARGB32()).join(',')};';
@@ -32,9 +38,9 @@ void main() {
       if (sideloadOnlyCourseIds.contains(c.id)) ...c.puzzles.map((p) => p.id),
   };
 
-  test('every other course still builds from its shape art, picture for picture, in both builds', () {
-    expect(_fnv1aOfOtherCourses(sideload), _otherCoursesCountAndFnv1aOn069869d[false]);
-    expect(_fnv1aOfOtherCourses(store), _otherCoursesCountAndFnv1aOn069869d[true]);
+  test('every shape-art picture still builds as before, picture for picture, in both builds', () {
+    expect(_fnv1aOfShapeArt(sideload), _shapeArtCountAndFnv1aOnC64b1b4[false]);
+    expect(_fnv1aOfShapeArt(store), _shapeArtCountAndFnv1aOnC64b1b4[true]);
   });
 
   test('the sideload build lists every course, in the same order as before', () {

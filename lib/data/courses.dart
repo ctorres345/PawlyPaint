@@ -1,7 +1,6 @@
 import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
-import 'art/catcafe.dart';
 import 'build_flavor.dart';
 import 'course_builder.dart';
 import 'pictures.dart';
@@ -175,32 +174,32 @@ List<Course> sharedCourses() => [
         const Color(0xFFD7B899),
         {
           Difficulty.easy: {
-            'cafe-cat': cafeCat,
-            'yarn-ball': yarnBall,
-            'milk': milkSaucer,
-            'paw-latte': pawLatte,
-            'fish-treat': fishTreat,
+            'cafe-cat': pngArt('Café Cat'),
+            'milk-bottle': pngArt('Milk Bottle'),
+            'cat-mug': pngArt('Cat Mug'),
+            'cat-bell': pngArt('Jingle Bell'),
+            'cat-cookie': pngArt('Cat Cookie'),
           },
           Difficulty.medium: {
-            'cat-nap': catNap,
-            'tabby': tabby,
-            'kitty-cupcake': kittyCupcake,
-            'window-seat': windowSeat,
-            'tuxedo': tuxedo,
+            'kitten': pngArt('Kitten'),
+            'black-cat': pngArt('Black Cat'),
+            'yarn-pounce': pngArt('Yarn Pounce'),
+            'siamese': pngArt('Siamese'),
+            'tuxedo-cat': pngArt('Tuxedo Cat'),
           },
           Difficulty.hard: {
-            'cat-loaf': catLoaf,
-            'box-cat': boxCat,
-            'calico': calico,
-            'barista': barista,
-            'cuddle-puddle': cuddlePuddle,
+            'cat-basket': pngArt('Basket Nap'),
+            'box-cat': pngArt('If I Fits'),
+            'calico': pngArt('Calico'),
+            'cake-thief': pngArt('Cake Thief'),
+            'book-nook': pngArt('Book Nook'),
           },
           Difficulty.extreme: {
-            'cafe-counter': xCafeCounter,
-            'rainy-day': xRainyDay,
-            'cat-tower': xCatTower,
-            'tea-party': xTeaParty,
-            'night-cafe': xNightCafe,
+            'sunny-window': pngArt('Sunny Window'),
+            'autumn-terrace': pngArt('Autumn Terrace'),
+            'reading-corner': pngArt('Reading Corner'),
+            'welcome': pngArt('Welcome In'),
+            'sweet-shift': pngArt('Sweet Shift'),
           },
         },
       ),

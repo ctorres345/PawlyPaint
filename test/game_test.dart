@@ -344,6 +344,86 @@ const _shippedSweetsTitles = {
   },
 };
 
+/// The Cat Café PNGs as built for PAP-82 (`tool/art_to_puzzle.py --build`).
+const _catcafeSignaturesPap82 = {
+  'catcafe-cafe-cat': 3228726946,
+  'catcafe-milk-bottle': 4188229156,
+  'catcafe-cat-mug': 1040029872,
+  'catcafe-cat-bell': 133783566,
+  'catcafe-cat-cookie': 1800610379,
+  'catcafe-kitten': 1677674740,
+  'catcafe-black-cat': 1777897664,
+  'catcafe-yarn-pounce': 3735074074,
+  'catcafe-siamese': 2362645331,
+  'catcafe-tuxedo-cat': 1213387732,
+  'catcafe-cat-basket': 2129083004,
+  'catcafe-box-cat': 4217686851,
+  'catcafe-calico': 2488971614,
+  'catcafe-cake-thief': 1574192389,
+  'catcafe-book-nook': 3353581852,
+  'catcafe-sunny-window': 3393842239,
+  'catcafe-autumn-terrace': 3448237692,
+  'catcafe-reading-corner': 1388421852,
+  'catcafe-welcome': 1181807472,
+  'catcafe-sweet-shift': 427415862,
+};
+
+/// The Cat Café pictures' shape-art signatures at 069869d.
+const _catcafeSignaturesOn069869d = {
+  'catcafe-cafe-cat': 54039001,
+  'catcafe-box-cat': 424581122,
+  'catcafe-calico': 1410362511,
+  // PAP-82: these 17 new slugs (Cesar's Nov 30 picks) carry the shape-art signature of the picture they replaced.
+  'catcafe-milk-bottle': 1567192369,
+  'catcafe-cat-mug': 3516164635,
+  'catcafe-cat-bell': 3914483108,
+  'catcafe-cat-cookie': 3744888583,
+  'catcafe-kitten': 1180510145,
+  'catcafe-black-cat': 208815455,
+  'catcafe-yarn-pounce': 2154385300,
+  'catcafe-siamese': 2715240899,
+  'catcafe-tuxedo-cat': 3726690329,
+  'catcafe-cat-basket': 3795476619,
+  'catcafe-cake-thief': 2989152693,
+  'catcafe-book-nook': 917268965,
+  'catcafe-sunny-window': 2183551110,
+  'catcafe-autumn-terrace': 1023770978,
+  'catcafe-reading-corner': 2590429846,
+  'catcafe-welcome': 2020356339,
+  'catcafe-sweet-shift': 54445549,
+};
+
+const _shippedCatcafeTitles = {
+  Difficulty.easy: {
+    'catcafe-cafe-cat': 'Café Cat',
+    'catcafe-milk-bottle': 'Milk Bottle',
+    'catcafe-cat-mug': 'Cat Mug',
+    'catcafe-cat-bell': 'Jingle Bell',
+    'catcafe-cat-cookie': 'Cat Cookie',
+  },
+  Difficulty.medium: {
+    'catcafe-kitten': 'Kitten',
+    'catcafe-black-cat': 'Black Cat',
+    'catcafe-yarn-pounce': 'Yarn Pounce',
+    'catcafe-siamese': 'Siamese',
+    'catcafe-tuxedo-cat': 'Tuxedo Cat',
+  },
+  Difficulty.hard: {
+    'catcafe-cat-basket': 'Basket Nap',
+    'catcafe-box-cat': 'If I Fits',
+    'catcafe-calico': 'Calico',
+    'catcafe-cake-thief': 'Cake Thief',
+    'catcafe-book-nook': 'Book Nook',
+  },
+  Difficulty.extreme: {
+    'catcafe-sunny-window': 'Sunny Window',
+    'catcafe-autumn-terrace': 'Autumn Terrace',
+    'catcafe-reading-corner': 'Reading Corner',
+    'catcafe-welcome': 'Welcome In',
+    'catcafe-sweet-shift': 'Sweet Shift',
+  },
+};
+
 /// The Blocky World PNGs as built for PAP-83 (`tool/art_to_puzzle.py --build`).
 const _minecraftSignaturesPap83 = {
   'minecraft-grass-block': 3061561795,
@@ -428,6 +508,7 @@ const _pngCourses = {
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
   'garden': (_gardenSignaturesOn79a0a71, _shippedGardenTitles),
   'sweets': (_sweetsSignaturesOn118e87a, _shippedSweetsTitles),
+  'catcafe': (_catcafeSignaturesOn069869d, _shippedCatcafeTitles),
   'minecraft': (_minecraftSignaturesOn069869d, _shippedMinecraftTitles),
 };
 
@@ -599,8 +680,9 @@ void main() {
     test('a save made on a shape-art picture is not resumed on its PNG', () {
       for (final MapEntry(key: id, value: (signatures, _)) in _pngCourses.entries) {
         final course = buildCourses().firstWhere((c) => c.id == id);
-        expect({for (final p in course.puzzles) p.id}, signatures.keys.toSet(), reason: id);
-        for (final p in course.puzzles) {
+        final pngs = course.puzzles;
+        expect({for (final p in pngs) p.id}, signatures.keys.toSet(), reason: id);
+        for (final p in pngs) {
           final old = signatures[p.id]!;
           final json = GameController(p).snapshot().toJson()..['signature'] = old;
           final store = ProgressStore.memory()..saveGame(p.id, SavedGame.fromJson(json));
@@ -628,6 +710,11 @@ void main() {
     test('the Sweet Treats PNGs are the converter build pinned for PAP-81', () {
       final sweets = buildCourses().firstWhere((c) => c.id == 'sweets');
       expect({for (final p in sweets.puzzles) p.id: p.signature}, _sweetsSignaturesPap81);
+    });
+
+    test('the Cat Café PNGs are the converter build pinned for PAP-82', () {
+      final catcafe = buildCourses().firstWhere((c) => c.id == 'catcafe');
+      expect({for (final p in catcafe.puzzles) p.id: p.signature}, _catcafeSignaturesPap82);
     });
 
     test('the Blocky World PNGs are the converter build pinned for PAP-83', () {
