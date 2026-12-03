@@ -566,6 +566,26 @@ class Manifest(unittest.TestCase):
         indexed([[(x + y) % 3 for x in range(16)] for y in range(16)], [RED, GREEN, BLUE]).save(built)
         self.assertEqual(a2p.check([entry], out_root=out_root), 1)
 
+    def test_sideload_courses_build_into_the_sideload_folder_and_check_there(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        src = os.path.join(d.name, 'src.png')
+        blocks([RED, GREEN, BLUE, WHITE]).save(src)
+        out_root = os.path.join(d.name, 'assets', 'pictures')
+        entry = {'course': 'minecraft', 'slug': 'torch', 'grid': 16, 'source': src}
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(a2p.build([entry], out_root), 0)
+            self.assertEqual(a2p.check([entry], out_root=out_root), 0)
+        self.assertTrue(os.path.exists(os.path.join(d.name, 'assets', 'sideload', 'pictures', 'minecraft', 'torch.png')))
+        self.assertFalse(os.path.exists(os.path.join(out_root, 'minecraft')))
+
+    def test_sideload_courses_are_the_ones_the_app_lists(self):
+        self.assertEqual(a2p.sideload_courses(), {'minecraft', 'vocaloid', 'kpop'})
+        torch = {'course': 'minecraft', 'slug': 'torch'}
+        self.assertEqual(a2p.target_path(torch, a2p.PICTURES), os.path.join(a2p.SIDELOAD_PICTURES, 'minecraft', 'torch.png'))
+        heart = {'course': 'classics', 'slug': 'heart'}
+        self.assertEqual(a2p.target_path(heart, a2p.PICTURES), os.path.join(a2p.PICTURES, 'classics', 'heart.png'))
+
     def test_build_removes_the_old_png_of_a_picture_that_now_fails(self):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)

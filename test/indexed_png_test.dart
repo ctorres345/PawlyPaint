@@ -4,7 +4,8 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart' show ZLibDecoder, ZLibDecoderWeb;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/indexed_png.dart';
-import 'package:pawlypaint/data/pictures.dart' show picturesDir;
+
+import 'support/pictures.dart';
 
 /// A 2x2, 8-bit indexed PNG whose IDAT holds [idat] (zlib data); CRCs are
 /// zero because the reader doesn't check them.
@@ -68,8 +69,7 @@ void main() {
   // only on the VM, so this checks the pure-Dart code there, not a browser
   // build: the browser check is a manual run (PR).
   test('every bundled picture inflates the same as with dart:io, native and pure-Dart', () {
-    final files =
-        io.Directory(picturesDir).listSync(recursive: true).whereType<io.File>().where((f) => f.path.endsWith('.png'));
+    final files = pictureFilesOnDisk();
     expect(files, isNotEmpty);
     for (final f in files) {
       final idat = idatOf(f.readAsBytesSync());

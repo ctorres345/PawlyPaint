@@ -98,6 +98,7 @@ class Course {
     required this.accent,
     required this.levels,
     this.special = false,
+    this.cover,
   });
 
   final String id;
@@ -108,6 +109,11 @@ class Course {
 
   /// Themed fan collections, shown under their own heading.
   final bool special;
+
+  /// Full asset path of the course's cover when its definition names one
+  /// (sideload courses keep theirs under `assets/sideload/`); null takes
+  /// the shared lookup in `courseArt`.
+  final String? cover;
 
   List<Puzzle> get puzzles => [for (final l in levels) ...l.puzzles];
 }

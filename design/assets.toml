@@ -1307,3 +1307,323 @@ fit = "scene"
 prompt = "a pink tea trolley with a teapot and a big strawberry cake, cute sweets and bakery theme, like a food item in a cosy video game, background: a yellow and white striped wallpaper"
 seed = 20016
 scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_grass_block"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_grass_block.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-83 Blocky World Easy (16x16 pixel art): Grass Block"
+course = "minecraft"
+slug = "grass-block"
+grid = 16
+fit = "subject"
+prompt = "a Minecraft grass block cube in isometric view, green grass top and brown dirt sides, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid sky blue background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_creeper_face"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_creeper_face.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-83 Blocky World Easy (16x16 pixel art): Sssurprise"
+course = "minecraft"
+slug = "creeper-face"
+grid = 16
+fit = "subject"
+prompt = "a 3D Minecraft creeper head cube in isometric view, green with dark square eyes and mouth, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid sky blue background"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_diamond"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_diamond.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-83 Blocky World Easy (16x16 pixel art): Shiny Diamond"
+course = "minecraft"
+slug = "diamond"
+grid = 16
+fit = "subject"
+prompt = "a chunky rounded egg-shaped light blue gemstone, narrow rounded top, widest near the bottom, flat wide base, white highlight at the upper left, medium blue lower half, thick dark outline, not pointed at the bottom, Minecraft fan art, like the official Minecraft item and mob sprites, solid dark purple background"
+seed = 16008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_golden_apple"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_golden_apple.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-83 Blocky World Easy (16x16 pixel art): Golden Apple"
+course = "minecraft"
+slug = "golden-apple"
+grid = 16
+fit = "subject"
+prompt = "the Minecraft golden apple item, a shiny gold apple with a brown stem, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid teal background"
+seed = 10016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_torch"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_torch.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-83 Blocky World Easy (16x16 pixel art): Torch"
+course = "minecraft"
+slug = "torch"
+grid = 16
+fit = "subject"
+prompt = "the Minecraft torch, a brown wooden stick with a yellow and orange flame on top, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid dark navy blue background"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_chest"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_chest.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-83 Blocky World Medium (24x24 pixel art): Treasure Chest"
+course = "minecraft"
+slug = "chest"
+grid = 24
+fit = "subject"
+prompt = "the Minecraft wooden chest block in isometric view with a grey latch, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid teal background"
+seed = 5016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_diamond_sword"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_diamond_sword.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-83 Blocky World Medium (24x24 pixel art): Diamond Sword"
+course = "minecraft"
+slug = "diamond-sword"
+grid = 24
+fit = "subject"
+prompt = "the Minecraft diamond sword, long cyan blade diagonal from upper right, teal guard, brown handle, Minecraft fan art, like the official Minecraft item and mob sprites, solid warm orange background"
+seed = 1016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_furnace"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_furnace.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-83 Blocky World Medium (24x24 pixel art): Cozy Furnace"
+course = "minecraft"
+slug = "furnace"
+grid = 24
+fit = "subject"
+prompt = "a grey cobblestone Minecraft furnace block in isometric view with a glowing orange fire opening, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid sky blue background"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_pig_face"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_pig_face.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-83 Blocky World Medium (24x24 pixel art): Oink"
+course = "minecraft"
+slug = "pig-face"
+grid = 24
+fit = "subject"
+prompt = "a Minecraft pig face, pink square with two dark eyes and a wider pink snout with two nostrils, Minecraft fan art, like the official Minecraft item and mob sprites, solid mint green background"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_cake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_cake.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-83 Blocky World Medium (24x24 pixel art): Block Cake"
+course = "minecraft"
+slug = "cake"
+grid = 24
+fit = "subject"
+prompt = "the Minecraft cake block: white frosting with red dots on an orange-brown sponge, isometric view, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, solid lavender purple background"
+seed = 13016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_pig_pen"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_pig_pen.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-83 Blocky World Hard (32x32 pixel art): Pig Pen"
+course = "minecraft"
+slug = "pig-pen"
+grid = 32
+fit = "scene"
+prompt = "a pink Minecraft pig behind an oak fence on grass blocks, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, background: a blocky blue sky"
+seed = 7016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_creeper"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_creeper.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-83 Blocky World Hard (32x32 pixel art): Creeper Sneak"
+course = "minecraft"
+slug = "creeper"
+grid = 32
+fit = "scene"
+prompt = "a mottled green Minecraft creeper from the front: a big square head on a narrow straight column body, no arms at all, smooth sides, four short stubby blocky feet at the bottom in a wide base, black square eyes and a black frowning mouth, Minecraft fan art, like the official Minecraft item and mob sprites, background: plain sky blue with green grass below"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_chicken"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_chicken.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-83 Blocky World Hard (32x32 pixel art): Cluck"
+course = "minecraft"
+slug = "chicken"
+grid = 32
+fit = "scene"
+prompt = "a white blocky Minecraft chicken with an orange beak and red wattle, side view, Minecraft fan art, like the official Minecraft item and mob sprites, background: green grass and blue sky"
+seed = 20008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_sheep"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_sheep.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-83 Blocky World Hard (32x32 pixel art): Woolly"
+course = "minecraft"
+slug = "sheep"
+grid = 32
+fit = "scene"
+prompt = "a white Minecraft sheep standing sideways, boxy fluffy white body, pinkish face, dark eye, Minecraft fan art, like the official Minecraft item and mob sprites, background: green grass and blue sky"
+seed = 12008
+scale = 8
+
+[[asset]]
+name = "puzzle_minecraft_bee"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_bee.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-83 Blocky World Hard (32x32 pixel art): Buzz Buzz"
+course = "minecraft"
+slug = "bee"
+grid = 32
+fit = "scene"
+prompt = "a Minecraft bee seen from the side: one chunky rectangular box body like a loaf, flat square front, honey yellow with three wide vertical dark brown stripes, a big black square eye with one light blue pixel near the front, two tiny antennae, short stub legs, small flat pale wings on top, Minecraft fan art, like the official Minecraft item and mob sprites, background: plain sky blue"
+seed = 15016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_cow"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_cow.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-83 Blocky World Extreme (40x40 pixel art): Moo"
+course = "minecraft"
+slug = "cow"
+grid = 40
+fit = "scene"
+prompt = "a brown and white patched Minecraft cow, full body, side view, Minecraft fan art, like the official Minecraft item and mob sprites, background: green grass, blue sky and one oak tree"
+seed = 4016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_ghast"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_ghast.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-83 Blocky World Extreme (40x40 pixel art): Crying Ghast"
+course = "minecraft"
+slug = "ghast"
+grid = 40
+fit = "scene"
+prompt = "a white cube-shaped Minecraft ghast with closed dark eyes and a sad crying mouth, dangling tentacles, floating, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, background: a red nether sky with lava"
+seed = 24016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_panda"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_panda.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-83 Blocky World Extreme (40x40 pixel art): Bamboo Snack"
+course = "minecraft"
+slug = "panda"
+grid = 40
+fit = "scene"
+prompt = "a black and white blocky Minecraft panda eating bamboo, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, background: a green bamboo jungle"
+seed = 19016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_village_house"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_village_house.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-83 Blocky World Extreme (40x40 pixel art): Village Sunset"
+course = "minecraft"
+slug = "village-house"
+grid = 40
+fit = "scene"
+prompt = "a Minecraft village house of oak planks and cobblestone with a door and windows, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, background: a blocky sunset sky and grass blocks"
+seed = 5016
+scale = 16
+
+[[asset]]
+name = "puzzle_minecraft_fox"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_minecraft_fox.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-83 Blocky World Extreme (40x40 pixel art): Snowy Fox"
+course = "minecraft"
+slug = "fox"
+grid = 40
+fit = "scene"
+prompt = "an orange blocky Minecraft fox sitting in the snow, Minecraft fan art, blocky voxel video game style, square cube shapes, drawn like the official Minecraft 16x16 textures and item icons, background: snowy spruce trees and a pale blue sky"
+seed = 3016
+scale = 16

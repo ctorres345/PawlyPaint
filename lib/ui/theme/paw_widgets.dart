@@ -13,8 +13,11 @@ import 'tokens.dart';
 /// The solid lip under a sticker, [dy] pixels deep.
 List<BoxShadow> lip(PawTokens t, [double dy = 4]) => [BoxShadow(color: t.outline, offset: Offset(0, dy))];
 
-/// The art for a course, under `assets/art/`.
-String courseArt(Course c) => switch (c.id) {
+/// The art for a course: its own cover when its definition names one (a
+/// full asset path), else a path under `assets/art/`.
+String courseArt(Course c) =>
+    c.cover ??
+    switch (c.id) {
       'classics' => 'courses/classics.png',
       'animals' => 'courses/animals.png',
       'garden' => 'courses/garden.png',
@@ -35,7 +38,8 @@ CourseTint courseTintOf(Course c) => switch (c.id) {
 /// Mochi's face for a difficulty, under `assets/art/`.
 String difficultyArt(Difficulty d) => 'difficulty/${d.name}.png';
 
-/// Art from `assets/art/`, decorative unless [label] is set.
+/// Art from `assets/art/`, or from a full asset path (one that starts with
+/// `assets/`), decorative unless [label] is set.
 class Art extends StatelessWidget {
   const Art(this.path, {super.key, required this.size, this.label, this.gray = false});
 
@@ -49,7 +53,7 @@ class Art extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget img = Image.asset(
-      'assets/art/$path',
+      path.startsWith('assets/') ? path : 'assets/art/$path',
       width: size,
       height: size,
       fit: BoxFit.contain,
