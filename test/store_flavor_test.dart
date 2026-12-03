@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pictures.dart';
 
-const _shapeArtCountAndFnv1aOnC64b1b4 = {false: (41, 135770023), true: (1, 2090908620)};
+const _shapeArtCountAndFnv1aOnC64b1b4 = {false: (40, 4026636178), true: (0, 2166136261)};
 
 /// Count and FNV-1a hash of every picture still drawn as shape art: one with
 /// no PNG at its [picturePath].

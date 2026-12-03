@@ -344,45 +344,38 @@ const _shippedSweetsTitles = {
   },
 };
 
-/// The Cat Café pictures as built for PAP-82 (`tool/art_to_puzzle.py --build`).
-/// Tea Party is still shape art, so its signature here is the shape art's.
+/// The Cat Café PNGs as built for PAP-82 (`tool/art_to_puzzle.py --build`).
 const _catcafeSignaturesPap82 = {
-  'catcafe-cafe-cat': 2951315300,
+  'catcafe-cafe-cat': 3228726946,
   'catcafe-yarn-ball': 563699289,
   'catcafe-milk': 3958035020,
-  'catcafe-paw-latte': 4174360401,
+  'catcafe-cat-bell': 133783566,
   'catcafe-fish-treat': 1227520361,
-  'catcafe-cat-nap': 3550254330,
-  'catcafe-tabby': 3327682426,
+  'catcafe-kitten': 1677674740,
+  'catcafe-black-cat': 1777897664,
   'catcafe-kitty-cupcake': 101138493,
-  'catcafe-window-seat': 2506504893,
+  'catcafe-siamese': 2362645331,
   'catcafe-tuxedo': 88789991,
-  'catcafe-cat-loaf': 4214379042,
+  'catcafe-cat-basket': 2129083004,
   'catcafe-box-cat': 2077811930,
   'catcafe-calico': 1316055644,
   'catcafe-barista': 2114727492,
   'catcafe-cuddle-puddle': 2862827343,
   'catcafe-cafe-counter': 4209345158,
   'catcafe-rainy-day': 2630020487,
-  'catcafe-fireside-nap': 2762032732,
-  'catcafe-tea-party': 2020356339,
+  'catcafe-reading-corner': 1388421852,
+  'catcafe-welcome': 1181807472,
   'catcafe-night-cafe': 1083290920,
 };
 
-/// The Cat Café PNG pictures' shape-art signatures at 069869d. Tea Party is left
-/// out: it is still shape art ([_shapeArtHoldouts]).
+/// The Cat Café pictures' shape-art signatures at 069869d.
 const _catcafeSignaturesOn069869d = {
   'catcafe-cafe-cat': 54039001,
   'catcafe-yarn-ball': 1567192369,
   'catcafe-milk': 3516164635,
-  'catcafe-paw-latte': 3914483108,
   'catcafe-fish-treat': 3744888583,
-  'catcafe-cat-nap': 1180510145,
-  'catcafe-tabby': 208815455,
   'catcafe-kitty-cupcake': 2154385300,
-  'catcafe-window-seat': 2715240899,
   'catcafe-tuxedo': 3726690329,
-  'catcafe-cat-loaf': 3795476619,
   'catcafe-box-cat': 424581122,
   'catcafe-calico': 1410362511,
   'catcafe-barista': 2989152693,
@@ -390,8 +383,14 @@ const _catcafeSignaturesOn069869d = {
   'catcafe-cafe-counter': 2183551110,
   'catcafe-rainy-day': 1023770978,
   'catcafe-night-cafe': 54445549,
-  // PAP-82: the swapped slug keeps the shape-art signature of the picture it replaced (Cat Tower).
-  'catcafe-fireside-nap': 2590429846,
+  // PAP-82: these 7 new slugs (Cesar's Nov 30 picks) carry the shape-art signature of the picture they replaced.
+  'catcafe-cat-bell': 3914483108,
+  'catcafe-kitten': 1180510145,
+  'catcafe-black-cat': 208815455,
+  'catcafe-siamese': 2715240899,
+  'catcafe-cat-basket': 3795476619,
+  'catcafe-reading-corner': 2590429846,
+  'catcafe-welcome': 2020356339,
 };
 
 const _shippedCatcafeTitles = {
@@ -399,18 +398,18 @@ const _shippedCatcafeTitles = {
     'catcafe-cafe-cat': 'Café Cat',
     'catcafe-yarn-ball': 'Yarn Ball',
     'catcafe-milk': 'Milk Time',
-    'catcafe-paw-latte': 'Paw Latte',
+    'catcafe-cat-bell': 'Jingle Bell',
     'catcafe-fish-treat': 'Fishy Treat',
   },
   Difficulty.medium: {
-    'catcafe-cat-nap': 'Cat Nap',
-    'catcafe-tabby': 'Tabby',
+    'catcafe-kitten': 'Kitten',
+    'catcafe-black-cat': 'Black Cat',
     'catcafe-kitty-cupcake': 'Kitty Cupcake',
-    'catcafe-window-seat': 'Window Seat',
+    'catcafe-siamese': 'Siamese',
     'catcafe-tuxedo': 'Tuxedo',
   },
   Difficulty.hard: {
-    'catcafe-cat-loaf': 'Cat Loaf',
+    'catcafe-cat-basket': 'Basket Nap',
     'catcafe-box-cat': 'If I Fits',
     'catcafe-calico': 'Calico',
     'catcafe-barista': 'Barista',
@@ -419,17 +418,11 @@ const _shippedCatcafeTitles = {
   Difficulty.extreme: {
     'catcafe-cafe-counter': 'Café Counter',
     'catcafe-rainy-day': 'Rainy Day',
-    'catcafe-fireside-nap': 'Fireside Snooze',
-    'catcafe-tea-party': 'Tea Party',
+    'catcafe-reading-corner': 'Reading Corner',
+    'catcafe-welcome': 'Welcome In',
     'catcafe-night-cafe': 'Night Café',
   },
 };
-
-/// Pictures in a PNG course still drawn as shape art (PAP-82: no usable pixel art yet).
-const _shapeArtHoldouts = {'catcafe-tea-party'};
-
-/// A PNG course's pictures that come from PNGs: all but [_shapeArtHoldouts].
-Iterable<Puzzle> _pngPuzzles(Iterable<Puzzle> puzzles) => puzzles.where((p) => !_shapeArtHoldouts.contains(p.id));
 
 /// The Blocky World PNGs as built for PAP-83 (`tool/art_to_puzzle.py --build`).
 const _minecraftSignaturesPap83 = {
@@ -687,7 +680,7 @@ void main() {
     test('a save made on a shape-art picture is not resumed on its PNG', () {
       for (final MapEntry(key: id, value: (signatures, _)) in _pngCourses.entries) {
         final course = buildCourses().firstWhere((c) => c.id == id);
-        final pngs = _pngPuzzles(course.puzzles);
+        final pngs = course.puzzles;
         expect({for (final p in pngs) p.id}, signatures.keys.toSet(), reason: id);
         for (final p in pngs) {
           final old = signatures[p.id]!;
@@ -1166,7 +1159,7 @@ void main() {
       for (final level in course.levels) {
         final d = level.difficulty;
         expect({for (final p in level.puzzles) p.id: p.title}, titles[d], reason: '$id $d');
-        for (final p in _pngPuzzles(level.puzzles)) {
+        for (final p in level.puzzles) {
           expect((p.width, p.height), (_pngGrid[d], _pngGrid[d]), reason: p.id);
           expect(p.colorCount, inInclusiveRange(3, _pngColorLimit[d]!), reason: p.id);
           final slug = p.id.substring('$id-'.length);

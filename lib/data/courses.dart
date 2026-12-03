@@ -1,7 +1,6 @@
 import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
-import 'art/catcafe.dart';
 import 'build_flavor.dart';
 import 'course_builder.dart';
 import 'pictures.dart';
@@ -178,18 +177,18 @@ List<Course> sharedCourses() => [
             'cafe-cat': pngArt('Café Cat'),
             'yarn-ball': pngArt('Yarn Ball'),
             'milk': pngArt('Milk Time'),
-            'paw-latte': pngArt('Paw Latte'),
+            'cat-bell': pngArt('Jingle Bell'),
             'fish-treat': pngArt('Fishy Treat'),
           },
           Difficulty.medium: {
-            'cat-nap': pngArt('Cat Nap'),
-            'tabby': pngArt('Tabby'),
+            'kitten': pngArt('Kitten'),
+            'black-cat': pngArt('Black Cat'),
             'kitty-cupcake': pngArt('Kitty Cupcake'),
-            'window-seat': pngArt('Window Seat'),
+            'siamese': pngArt('Siamese'),
             'tuxedo': pngArt('Tuxedo'),
           },
           Difficulty.hard: {
-            'cat-loaf': pngArt('Cat Loaf'),
+            'cat-basket': pngArt('Basket Nap'),
             'box-cat': pngArt('If I Fits'),
             'calico': pngArt('Calico'),
             'barista': pngArt('Barista'),
@@ -198,8 +197,8 @@ List<Course> sharedCourses() => [
           Difficulty.extreme: {
             'cafe-counter': pngArt('Café Counter'),
             'rainy-day': pngArt('Rainy Day'),
-            'fireside-nap': pngArt('Fireside Snooze'),
-            'tea-party': xTeaParty,
+            'reading-corner': pngArt('Reading Corner'),
+            'welcome': pngArt('Welcome In'),
             'night-cafe': pngArt('Night Café'),
           },
         },
