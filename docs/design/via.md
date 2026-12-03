@@ -1252,6 +1252,20 @@
       "run": "20261118T223303Z"
     },
     {
+      "id": "VIA-classics-course-84d92596",
+      "status": "new",
+      "first_seen": "2026-12-03T13:13:00",
+      "screen": "classics-course",
+      "rule": "scroll-under-status-bar",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": 53,
+      "issue": "Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112).",
+      "last_seen": "2026-12-03T13:13:00",
+      "run": "20261203T180907Z",
+      "ticket": "PAP-112"
+    },
+    {
       "id": "VIA-completion-sheet-56b8f47f",
       "status": "new",
       "first_seen": "2026-11-18T15:42:45",
@@ -1863,6 +1877,58 @@
       "run": "20261118T204245Z"
     },
     {
+      "id": "VIA-puzzle-board-2b9c3945",
+      "status": "new",
+      "first_seen": "2026-12-03T13:13:00",
+      "screen": "puzzle-board",
+      "rule": "booster-buttons-edge-margin",
+      "severity": "low",
+      "file": "lib/ui/game_screen.dart",
+      "line": 688,
+      "issue": "The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing).",
+      "last_seen": "2026-12-03T13:13:00",
+      "run": "20261203T180907Z"
+    },
+    {
+      "id": "VIA-puzzle-board-54fc0be9",
+      "status": "new",
+      "first_seen": "2026-12-03T13:13:00",
+      "screen": "puzzle-board",
+      "rule": "tray-hidden-colours-no-affordance",
+      "severity": "med",
+      "file": "lib/ui/tray.dart",
+      "line": 102,
+      "issue": "With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade).",
+      "last_seen": "2026-12-03T13:13:00",
+      "run": "20261203T180907Z"
+    },
+    {
+      "id": "VIA-puzzle-board-789bcba1",
+      "status": "new",
+      "first_seen": "2026-12-03T13:13:00",
+      "screen": "puzzle-board",
+      "rule": "title-truncates-short-name",
+      "severity": "med",
+      "file": "lib/ui/game_screen.dart",
+      "line": 605,
+      "issue": "The app bar cuts \"Party Cupcake\" to \"Party Cup...\" because four actions crowd the title (pre-existing).",
+      "last_seen": "2026-12-03T13:13:00",
+      "run": "20261203T180907Z"
+    },
+    {
+      "id": "VIA-puzzle-board-7e3c2523",
+      "status": "new",
+      "first_seen": "2026-12-03T13:13:00",
+      "screen": "puzzle-board",
+      "rule": "board-digit-contrast",
+      "severity": "med",
+      "file": "lib/ui/board.dart",
+      "line": 1,
+      "issue": "Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board).",
+      "last_seen": "2026-12-03T13:13:00",
+      "run": "20261203T180907Z"
+    },
+    {
       "id": "VIA-settings-25814e62",
       "status": "new",
       "first_seen": "2026-11-18T22:50:09",
@@ -2185,6 +2251,7 @@
 | VIA-catcafe-course-806238af | catcafe-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header with Back, title and star count scrolls off, and tiles pass under the status bar with only a light blur. |
 | VIA-catcafe-course-eb869ea2 | catcafe-course | low | rejected | design/assets.toml\:1 | Some picked pictures run to the tile edge, so the rounded mask trims outline cells (Paw Latte mug, Milk Time bowl, Yarn Ball kitten, Calico). |
 | VIA-catch-up-summary-c7b9b25c | catch-up-summary | low | new | lib/ui/unlock\_ui.dart\:116 | The welcome-back summary (PAP-41 AlertDialog) and the new celebration card look different\: tint, title weight, button width. |
+| VIA-classics-course-84d92596 | classics-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-completion-sheet-56b8f47f | completion-sheet | low | new | lib/ui/frame\_picker.dart\:211 | After tapping a locked frame, its tile shows no mark linking it to the hint below. |
 | VIA-completion-sheet-7a4daff4 | completion-sheet | low | open | lib/ui/completion\_sheet.dart\:46 | White Mochi has little contrast on the pale sheet (unchanged from main). |
 | VIA-completion-sheet-b8d5f5eb | completion-sheet | low | open | lib/ui/picture\_export.dart\:207 | Save to Photos is a plain text button (unchanged from main). |
@@ -2229,6 +2296,10 @@
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
 | VIA-picture-viewer-68ee0f44 | picture-viewer | low | new | lib/ui/gallery\_screen.dart\:182 | The gallery fills the frame opening with the canvas theme sheet colour, while saves use the default paper; on non-linen themes the preview and the photo differ (the unframed viewer already did). |
+| VIA-puzzle-board-2b9c3945 | puzzle-board | low | new | lib/ui/game\_screen.dart\:688 | The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing). |
+| VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
+| VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
+| VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
 | VIA-settings-25814e62 | settings | low | new | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
 | VIA-sort-1e27ace6 | sort | low | open | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
