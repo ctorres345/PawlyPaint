@@ -426,6 +426,9 @@ const _shippedCatcafeTitles = {
 /// Pictures in a PNG course still drawn as shape art (PAP-82: no usable pixel art yet).
 const _shapeArtHoldouts = {'catcafe-tea-party'};
 
+/// A PNG course's pictures that come from PNGs: all but [_shapeArtHoldouts].
+Iterable<Puzzle> _pngPuzzles(Iterable<Puzzle> puzzles) => puzzles.where((p) => !_shapeArtHoldouts.contains(p.id));
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -602,7 +605,7 @@ void main() {
     test('a save made on a shape-art picture is not resumed on its PNG', () {
       for (final MapEntry(key: id, value: (signatures, _)) in _pngCourses.entries) {
         final course = buildCourses().firstWhere((c) => c.id == id);
-        final pngs = course.puzzles.where((p) => !_shapeArtHoldouts.contains(p.id));
+        final pngs = _pngPuzzles(course.puzzles);
         expect({for (final p in pngs) p.id}, signatures.keys.toSet(), reason: id);
         for (final p in pngs) {
           final old = signatures[p.id]!;
@@ -1076,7 +1079,7 @@ void main() {
       for (final level in course.levels) {
         final d = level.difficulty;
         expect({for (final p in level.puzzles) p.id: p.title}, titles[d], reason: '$id $d');
-        for (final p in level.puzzles.where((p) => !_shapeArtHoldouts.contains(p.id))) {
+        for (final p in _pngPuzzles(level.puzzles)) {
           expect((p.width, p.height), (_pngGrid[d], _pngGrid[d]), reason: p.id);
           expect(p.colorCount, inInclusiveRange(3, _pngColorLimit[d]!), reason: p.id);
           final slug = p.id.substring('$id-'.length);

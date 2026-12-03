@@ -3,9 +3,7 @@ import 'dart:math' as math;
 import '../../models/puzzle.dart';
 import '../art_canvas.dart';
 
-// The one Cat Café picture still drawn as shape art: Tea Party. The other 19
-// are local pixel art PNGs (PAP-82); pixel_gen.py could not yet make a
-// cat-free or small-cat scene for this slot.
+// PAP-114: Tea Party stays shape art until pixel_gen.py can draw its scene.
 
 /// A mascot-style cat head: wide round face, small ears, dot eyes, blush and
 /// a tiny nose. [r] is the face half-width; the face is a bit wider than tall.
