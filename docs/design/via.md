@@ -1286,7 +1286,7 @@
     },
     {
       "id": "VIA-gallery-8dbee3aa",
-      "status": "new",
+      "status": "rejected",
       "first_seen": "2026-12-02T14:16:53",
       "screen": "gallery",
       "rule": "section-pill-course-colour",
@@ -1295,7 +1295,9 @@
       "line": 125,
       "issue": "Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing).",
       "last_seen": "2026-12-02T14:24:08",
-      "run": "20261202T191108Z"
+      "run": "20261202T191108Z",
+      "reason": "the pink sticker style is deliberate",
+      "rejected_at": "2026-12-02T14:51:57"
     },
     {
       "id": "VIA-gallery-e3d229d0",
@@ -1308,7 +1310,8 @@
       "line": 74,
       "issue": "Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing).",
       "last_seen": "2026-12-02T14:24:08",
-      "run": "20261202T191108Z"
+      "run": "20261202T191108Z",
+      "ticket": "PAP-107"
     },
     {
       "id": "VIA-gallery-fdbb613c",
@@ -1380,7 +1383,8 @@
       "line": 347,
       "issue": "Finished thumbs with very pale backgrounds (carrot, birdhouse, cookie jar) lose their rounded edge on the light card (pre-existing).",
       "last_seen": "2026-12-02T14:24:08",
-      "run": "20261202T191108Z"
+      "run": "20261202T191108Z",
+      "ticket": "PAP-109"
     },
     {
       "id": "VIA-garden-course-832f81a4",
@@ -1839,7 +1843,8 @@
       "line": 217,
       "issue": "Counts use several formats: 60 / 120, 5/5 · 15 of 15 stars, 20 of 20 (pre-existing).",
       "last_seen": "2026-12-02T16:42:34",
-      "run": "20261202T213935Z"
+      "run": "20261202T213935Z",
+      "ticket": "PAP-108"
     },
     {
       "id": "VIA-sweets-course-7b844b0b",
@@ -2029,7 +2034,7 @@
 | VIA-completion-sheet-e71bc830 | completion-sheet | med | fixed | lib/ui/completion\_sheet.dart\:56 | Picking a frame changes only the tile outline; the picture preview above (and the gallery viewer, lib/ui/gallery\_screen.dart\:172) still shows no frame, so she sees the frame only in Photos. |
 | VIA-course-65d0d4fb | course | med | new | lib/ui/theme/tokens.dart\:81 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. The value is the PAP-19 prototype's --star token. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
-| VIA-gallery-8dbee3aa | gallery | low | new | lib/ui/gallery\_screen.dart\:125 | Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing). |
+| VIA-gallery-8dbee3aa | gallery | low | rejected | lib/ui/gallery\_screen.dart\:125 | Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing). |
 | VIA-gallery-e3d229d0 | gallery | low | new | lib/ui/gallery\_screen.dart\:74 | Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing). |
 | VIA-gallery-fdbb613c | gallery | low | fixed | lib/ui/gallery\_screen.dart\:150 | Footer said gray tiles are unfinished pictures, but they are grouped in one ? tile. |
 | VIA-garden-course-0baaeed4 | garden-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses). |
