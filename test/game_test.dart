@@ -527,7 +527,7 @@ const _kpopSignaturesPap86 = {
   'kpop-fan-sign': 3366919377,
 };
 
-/// The K-Pop Stage pictures' shape-art signatures at 15207d0.
+/// Each K-Pop Stage picture's signature before PAP-86 (for a new slug, the shape-art picture it replaced at 15207d0), so a save made on it must not resume on the PNG.
 const _kpopSignaturesOn15207d0 = {
   'kpop-lightstick': 3866318760,
   'kpop-finger-heart': 3001005860,

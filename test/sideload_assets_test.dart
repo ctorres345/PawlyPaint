@@ -113,8 +113,8 @@ void main() {
       addTearDown(preloadPicturesFromDisk);
       for (final id in ['minecraft', 'kpop']) {
         expect(hasPicturesOf(id), isFalse, reason: id);
+        expect(sideloadOnlyCourses().map((c) => c.id), isNot(contains(id)));
       }
-      expect(sideloadOnlyCourses().map((c) => c.id), isNot(anyOf(contains('minecraft'), contains('kpop'))));
       preloadPicturesFromDisk();
       expect(sideloadOnlyCourses().map((c) => c.id), containsAll(['minecraft', 'kpop']));
     });

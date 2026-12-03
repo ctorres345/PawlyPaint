@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/pictures.dart';
 
 // PAP-86 moved K-Pop Stage to PNGs; Virtual Stage's 20 pictures are the shape art left, unchanged since 15207d0.
-const _shapeArtCountAndFnv1aOn15207d0 = {false: (20, 3907494285), true: (0, 2166136261)};
+const _shapeArtCountAndFnv1aPap86 = {false: (20, 3907494285), true: (0, 2166136261)};
 
 /// Count and FNV-1a hash of every picture still drawn as shape art: one with
 /// no PNG at its [picturePath].
@@ -40,8 +40,8 @@ void main() {
   };
 
   test('every shape-art picture still builds as before, picture for picture, in both builds', () {
-    expect(_fnv1aOfShapeArt(sideload), _shapeArtCountAndFnv1aOn15207d0[false]);
-    expect(_fnv1aOfShapeArt(store), _shapeArtCountAndFnv1aOn15207d0[true]);
+    expect(_fnv1aOfShapeArt(sideload), _shapeArtCountAndFnv1aPap86[false]);
+    expect(_fnv1aOfShapeArt(store), _shapeArtCountAndFnv1aPap86[true]);
   });
 
   test('the sideload build lists every course, in the same order as before', () {
