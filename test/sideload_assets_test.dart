@@ -104,17 +104,19 @@ void main() {
       expect(names, ['${picturesDir}classics/heart.png', 'assets/art/mochi/avatar.png']);
     });
 
-    test('a build without the sideload PNGs leaves Blocky World out instead of failing', () {
+    test('a build without the sideload PNGs leaves Blocky World and K-Pop Stage out instead of failing', () {
       final shared = {
         for (final f in pictureFilesOnDisk().where((f) => !f.path.startsWith(sideloadPicturesDir)))
           f.path.replaceAll(r'\', '/'): f.readAsBytesSync(),
       };
       loadPicturesFrom(shared);
       addTearDown(preloadPicturesFromDisk);
-      expect(hasPicturesOf('minecraft'), isFalse);
-      expect(sideloadOnlyCourses().map((c) => c.id), isNot(contains('minecraft')));
+      for (final id in ['minecraft', 'kpop']) {
+        expect(hasPicturesOf(id), isFalse, reason: id);
+      }
+      expect(sideloadOnlyCourses().map((c) => c.id), isNot(anyOf(contains('minecraft'), contains('kpop'))));
       preloadPicturesFromDisk();
-      expect(sideloadOnlyCourses().map((c) => c.id), contains('minecraft'));
+      expect(sideloadOnlyCourses().map((c) => c.id), containsAll(['minecraft', 'kpop']));
     });
   });
 }

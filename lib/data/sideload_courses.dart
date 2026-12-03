@@ -2,7 +2,6 @@ import 'dart:ui' show Color;
 
 import '../models/puzzle.dart';
 import 'art/extreme_vocaloid.dart';
-import 'art/kpop.dart';
 import 'art/vocaloid.dart';
 import 'build_flavor.dart';
 import 'course_builder.dart';
@@ -91,41 +90,42 @@ List<Course> sideloadOnlyCourses() => [
         },
         special: true,
       ),
-      buildCourse(
-        'kpop',
-        'K-Pop Stage',
-        'Lightsticks, photocards and comeback stages',
-        const Color(0xFFB388FF),
-        {
-          Difficulty.easy: {
-            'lightstick': lightstick,
-            'finger-heart': fingerHeart,
-            'photocard': photocard,
-            'album': album,
-            'fan-banner': sloganBanner,
+      if (_hasSideloadArt('kpop'))
+        buildCourse(
+          'kpop',
+          'K-Pop Stage',
+          'Lightsticks, photocards and comeback stages',
+          const Color(0xFFB388FF),
+          {
+            Difficulty.easy: {
+              'lightstick': pngArt('Lightstick'),
+              'earphones': pngArt('Headphones'),
+              'bow': pngArt('Hair Bow'),
+              'dome-lightstick': pngArt('Dome Light'),
+              'finger-heart': pngArt('Finger Heart'),
+            },
+            Difficulty.medium: {
+              'idol-girl': pngArt('Main Vocal'),
+              'rapper': pngArt('Main Rapper'),
+              'bunny-hat': pngArt('Bunny Hat'),
+              'idol-pigtails': pngArt('Pink Twintails'),
+              'idol-blue-hair': pngArt('Blue Hair'),
+            },
+            Difficulty.hard: {
+              'dance-practice': pngArt('Dance Practice'),
+              'comeback': pngArt('Comeback Stage'),
+              'idol-sing': pngArt('Solo'),
+              'idol-heart': pngArt('Big Heart'),
+              'idol-cat-ears': pngArt('Cat Ears'),
+            },
+            Difficulty.extreme: {
+              'award-night': pngArt('Award Night'),
+              'encore': pngArt('Encore Fireworks'),
+              'rooftop': pngArt('Rooftop Stage'),
+              'concert-solo': pngArt('Center Stage'),
+              'fan-sign': pngArt('Fan Sign'),
+            },
           },
-          Difficulty.medium: {
-            'main-vocal': mainVocal,
-            'main-rapper': rapper,
-            'photocard-binder': photocardBinder,
-            'concert-ticket': concertTicket,
-            'fan-letter': fanLetter,
-          },
-          Difficulty.hard: {
-            'dance-practice': dancePractice,
-            'lightstick-ocean': lightOcean,
-            'comeback-stage': comebackStage,
-            'photo-booth': photoBooth,
-            'the-group': idolGroup,
-          },
-          Difficulty.extreme: {
-            'stadium-night': xStadiumNight,
-            'music-show': xMusicShow,
-            'fan-cafe': xFanCafe,
-            'award-night': xAwardNight,
-            'encore-fireworks': xEncoreFireworks,
-          },
-        },
-        special: true,
-      ),
+          special: true,
+        ),
     ];

@@ -503,6 +503,86 @@ const _shippedMinecraftTitles = {
   },
 };
 
+/// The K-Pop Stage PNGs as built for PAP-86 (`tool/art_to_puzzle.py --build`).
+const _kpopSignaturesPap86 = {
+  'kpop-lightstick': 331426135,
+  'kpop-earphones': 3082915623,
+  'kpop-bow': 341192462,
+  'kpop-dome-lightstick': 1998920923,
+  'kpop-finger-heart': 2931019020,
+  'kpop-idol-girl': 2154459466,
+  'kpop-rapper': 4045668656,
+  'kpop-bunny-hat': 1628014571,
+  'kpop-idol-pigtails': 1100616203,
+  'kpop-idol-blue-hair': 723161095,
+  'kpop-dance-practice': 3132895631,
+  'kpop-comeback': 1810934310,
+  'kpop-idol-sing': 1230758944,
+  'kpop-idol-heart': 529345770,
+  'kpop-idol-cat-ears': 3185436304,
+  'kpop-award-night': 2757361223,
+  'kpop-encore': 1111459076,
+  'kpop-rooftop': 1870820687,
+  'kpop-concert-solo': 832320791,
+  'kpop-fan-sign': 3366919377,
+};
+
+/// The K-Pop Stage pictures' shape-art signatures at 15207d0.
+const _kpopSignaturesOn15207d0 = {
+  'kpop-lightstick': 3866318760,
+  'kpop-finger-heart': 3001005860,
+  'kpop-dance-practice': 1435585268,
+  'kpop-award-night': 2439735607,
+  // PAP-86: these 16 new slugs (Cesar's Nov 30 picks) carry the shape-art signature of the picture they replaced.
+  'kpop-earphones': 3325688874,
+  'kpop-bow': 2429751762,
+  'kpop-dome-lightstick': 488750514,
+  'kpop-idol-girl': 796460841,
+  'kpop-rapper': 1705022868,
+  'kpop-bunny-hat': 2354201024,
+  'kpop-idol-pigtails': 2861417607,
+  'kpop-idol-blue-hair': 1431392134,
+  'kpop-comeback': 3169057373,
+  'kpop-idol-sing': 1968964544,
+  'kpop-idol-heart': 3155458004,
+  'kpop-idol-cat-ears': 1871545415,
+  'kpop-encore': 3061424270,
+  'kpop-rooftop': 1208424388,
+  'kpop-concert-solo': 2535749112,
+  'kpop-fan-sign': 2364478683,
+};
+
+const _shippedKpopTitles = {
+  Difficulty.easy: {
+    'kpop-lightstick': 'Lightstick',
+    'kpop-earphones': 'Headphones',
+    'kpop-bow': 'Hair Bow',
+    'kpop-dome-lightstick': 'Dome Light',
+    'kpop-finger-heart': 'Finger Heart',
+  },
+  Difficulty.medium: {
+    'kpop-idol-girl': 'Main Vocal',
+    'kpop-rapper': 'Main Rapper',
+    'kpop-bunny-hat': 'Bunny Hat',
+    'kpop-idol-pigtails': 'Pink Twintails',
+    'kpop-idol-blue-hair': 'Blue Hair',
+  },
+  Difficulty.hard: {
+    'kpop-dance-practice': 'Dance Practice',
+    'kpop-comeback': 'Comeback Stage',
+    'kpop-idol-sing': 'Solo',
+    'kpop-idol-heart': 'Big Heart',
+    'kpop-idol-cat-ears': 'Cat Ears',
+  },
+  Difficulty.extreme: {
+    'kpop-award-night': 'Award Night',
+    'kpop-encore': 'Encore Fireworks',
+    'kpop-rooftop': 'Rooftop Stage',
+    'kpop-concert-solo': 'Center Stage',
+    'kpop-fan-sign': 'Fan Sign',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -510,6 +590,7 @@ const _pngCourses = {
   'sweets': (_sweetsSignaturesOn118e87a, _shippedSweetsTitles),
   'catcafe': (_catcafeSignaturesOn069869d, _shippedCatcafeTitles),
   'minecraft': (_minecraftSignaturesOn069869d, _shippedMinecraftTitles),
+  'kpop': (_kpopSignaturesOn15207d0, _shippedKpopTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -720,6 +801,11 @@ void main() {
     test('the Blocky World PNGs are the converter build pinned for PAP-83', () {
       final minecraft = buildCourses().firstWhere((c) => c.id == 'minecraft');
       expect({for (final p in minecraft.puzzles) p.id: p.signature}, _minecraftSignaturesPap83);
+    });
+
+    test('the K-Pop Stage PNGs are the converter build pinned for PAP-86', () {
+      final kpop = buildCourses().firstWhere((c) => c.id == 'kpop');
+      expect({for (final p in kpop.puzzles) p.id: p.signature}, _kpopSignaturesPap86);
     });
 
     test('saved games and records survive a JSON round trip', () {
