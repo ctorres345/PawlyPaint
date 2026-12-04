@@ -23,8 +23,13 @@ String courseArt(Course c) =>
       'garden' => 'courses/garden.png',
       'sweets' => 'courses/sweets.png',
       'catcafe' => 'courses/cafe.png',
-      _ => 'mochi/avatar.png',
+      'christmas' => 'courses/christmas.png',
+      _ => fallbackArt,
     };
+
+/// Mochi's face, the art for a course with no cover and for any art that
+/// fails to load.
+const fallbackArt = 'mochi/avatar.png';
 
 /// The background tint a course wears.
 CourseTint courseTintOf(Course c) => switch (c.id) {
@@ -59,6 +64,16 @@ class Art extends StatelessWidget {
       fit: BoxFit.contain,
       semanticLabel: label,
       excludeFromSemantics: label == null,
+      // A flavored asset (a sideload cover) is missing from a build or test
+      // run without its flavor, and after a hot restart on iPhone: show Mochi.
+      errorBuilder: (_, __, ___) => Image.asset(
+        'assets/art/$fallbackArt',
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        semanticLabel: label,
+        excludeFromSemantics: label == null,
+      ),
     );
     if (gray) {
       img = Opacity(

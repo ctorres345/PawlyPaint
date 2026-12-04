@@ -56,6 +56,7 @@ List<Course> sideloadOnlyCourses() => [
             },
           },
           special: true,
+          cover: '${sideloadAssetsDir}covers/minecraft.png',
         ),
       if (_hasSideloadArt('vocaloid'))
         buildCourse(
@@ -94,6 +95,7 @@ List<Course> sideloadOnlyCourses() => [
             },
           },
           special: true,
+          cover: '${sideloadAssetsDir}covers/vocaloid.png',
         ),
       if (_hasSideloadArt('kpop'))
         buildCourse(
@@ -132,5 +134,6 @@ List<Course> sideloadOnlyCourses() => [
             },
           },
           special: true,
+          cover: '${sideloadAssetsDir}covers/kpop.png',
         ),
     ];

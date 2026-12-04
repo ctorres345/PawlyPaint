@@ -1,6 +1,6 @@
 # Redesign art
 
-Illustrations for the redesign approved in PAP-19. Cesar made them in Gemini from his Mochi reference art.
+Illustrations for the redesign approved in PAP-19. Cesar made them in Gemini from his Mochi reference art. The Cozy Christmas cover (`courses/christmas.png`, PAP-119) was made with Gemini through agy in the same style and picked by Cesar; the sideload fan covers live in `assets/sideload/covers/`.
 
 - Each file is the original art with its background cut out and scaled down to at most 512 px (1024 px in `app_icon/`). Smaller art is never scaled up. Nothing is redrawn. Don't edit these files by hand; replace one with a new cutout of new art instead.
 - Every PNG has a transparent background, except `app_icon/app_icon.png`, which sits on a solid light pink. Its pixels read `#FDEAF0`, a shade off the launcher's `#FCE4EC` (`adaptive_icon_background`), so the launcher icon ticket should pick one of the two.

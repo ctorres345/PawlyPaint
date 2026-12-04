@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/pictures.dart';
 import 'package:pawlypaint/data/sideload_courses.dart';
 import 'package:pawlypaint/models/puzzle.dart';
@@ -95,6 +96,16 @@ void main() {
       expect(courseArt(course('kpop')), 'mochi/avatar.png');
     });
 
+    test('every course has its own cover on disk, and sideload covers sit under the sideload folder (PAP-119)', () {
+      for (final c in buildCourses()) {
+        final art = courseArt(c);
+        expect(art, isNot('mochi/avatar.png'), reason: '${c.id} falls back to the Mochi cover');
+        final path = art.startsWith('assets/') ? art : 'assets/art/$art';
+        expect(File(path).existsSync(), isTrue, reason: '${c.id}: $path is missing');
+        expect(path.startsWith(sideloadAssetsDir), sideloadOnlyCourseIds.contains(c.id), reason: '${c.id}: $path');
+      }
+    });
+
     testWidgets('Art shows a full asset path as it is and an art path under assets/art/', (tester) async {
       await tester.pumpWidget(const Column(children: [
         Art('${picturesDir}classics/heart.png', size: 10),
@@ -102,6 +113,16 @@ void main() {
       ]));
       final names = tester.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName).toList();
       expect(names, ['${picturesDir}classics/heart.png', 'assets/art/mochi/avatar.png']);
+    });
+
+    testWidgets('art that is not in the bundle (a sideload cover without its flavor) shows Mochi instead', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const Art('${sideloadAssetsDir}covers/minecraft.png', size: 10));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final names = tester.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName);
+      expect(names, contains('assets/art/$fallbackArt'));
     });
 
     test('a build without the sideload PNGs leaves Blocky World, K-Pop Stage and Virtual Stage out instead of failing',
