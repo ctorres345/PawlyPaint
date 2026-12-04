@@ -57,6 +57,8 @@ flutter:
       flavors: [sideload]
     - path: assets/sideload/pictures/kpop/
       flavors: [sideload]
+    - path: assets/sideload/pictures/vocaloid/
+      flavors: [sideload]
   fonts:
     # Variable font (weights 300-700), SIL Open Font License: assets/fonts/OFL.txt
     - family: Quicksand
