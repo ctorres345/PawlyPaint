@@ -31,7 +31,7 @@ class TimeAttackScreen extends StatelessWidget {
   }
 
   void _playDaily(BuildContext context, ProgressStore store) {
-    final today = TimeAttack.daily(DateTime.now(), courses);
+    final today = TimeAttack.daily(ProgressStore.clock(), courses);
     _open(
       context,
       store,
@@ -71,8 +71,8 @@ class TimeAttackScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           _DailyChallengeCard(
-            difficulty: TimeAttack.daily(DateTime.now(), courses).difficulty,
-            record: store.dailyTimeAttack(DateTime.now()),
+            difficulty: TimeAttack.daily(ProgressStore.clock(), courses).difficulty,
+            record: store.dailyTimeAttack(ProgressStore.clock()),
             onPlay: () => _playDaily(context, store),
           ),
           const SizedBox(height: 20),

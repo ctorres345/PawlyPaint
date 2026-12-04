@@ -357,6 +357,16 @@ It prints `true`.
 
 Music, sounds and the icon come from `tool/*.py`; never hand-edit the outputs. Commands are in the README, "Development". Puzzle picture sources come from "Local art generation" below.
 
+## Regenerate the screen catalog
+
+`docs/screens/` holds every screen, light and dark, on a small (360×640) and a large (430×932) phone. `test/screen_catalog/` renders them; the default `flutter test` run skips it (`dart_test.yaml`). Regenerate on a Mac in any PR that changes `lib/ui/`, and commit the PNGs with the change:
+
+```bash
+flutter test --tags catalog --run-skipped --update-goldens
+```
+
+Without `--update-goldens` the same command checks the screens against the committed PNGs. CI does not run it: text renders differently on Linux. The same run rewrites `docs/screens/README.md`, the grid of all images.
+
 ## Local art generation
 
 Puzzle pictures are drawn by Z-Image Turbo with the PIXELART-REDMOND LoRA on ComfyUI, on Cesar's Windows PC (RTX 5070 Ti, 16 GB), and fetched over the home network by `tool/pixel_gen.py` on the Mac. The style and canvas sizes are in `design/brief.md`, "Local generation". No address belongs in this repo: the host lives only in the `PAWLY_COMFY_HOST` environment variable on the Mac (or `--host`).
