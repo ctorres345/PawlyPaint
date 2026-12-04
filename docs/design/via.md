@@ -1275,11 +1275,12 @@
       "line": null,
       "issue": "In dark mode the active Paint segment is close in value to its track (pre-existing, every course).",
       "last_seen": "2026-12-03T22:21:07",
-      "run": "20261204T032059Z"
+      "run": "20261204T032059Z",
+      "ticket": "PAP-121"
     },
     {
       "id": "VIA-christmas-course-976ae685",
-      "status": "new",
+      "status": "rejected",
       "first_seen": "2026-12-03T22:21:07",
       "screen": "christmas-course",
       "rule": "course-header-scrolls-away",
@@ -1288,7 +1289,9 @@
       "line": null,
       "issue": "Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112).",
       "last_seen": "2026-12-03T22:21:07",
-      "run": "20261204T032059Z"
+      "run": "20261204T032059Z",
+      "reason": "Duplicate: already tracked in PAP-112.",
+      "rejected_at": "2026-12-03T22:38:15"
     },
     {
       "id": "VIA-christmas-course-bbe1c38e",
@@ -1301,7 +1304,8 @@
       "line": null,
       "issue": "In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course).",
       "last_seen": "2026-12-03T22:21:07",
-      "run": "20261204T032059Z"
+      "run": "20261204T032059Z",
+      "ticket": "PAP-121"
     },
     {
       "id": "VIA-classics-course-84d92596",
@@ -1639,7 +1643,8 @@
       "line": 910,
       "issue": "The \"Cozy Christmas\" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it.",
       "last_seen": "2026-12-03T22:21:07",
-      "run": "20261204T032059Z"
+      "run": "20261204T032059Z",
+      "ticket": "PAP-120"
     },
     {
       "id": "VIA-home-1cffbe82",
@@ -1681,7 +1686,8 @@
       "line": 26,
       "issue": "Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row.",
       "last_seen": "2026-12-03T22:21:07",
-      "run": "20261204T032059Z"
+      "run": "20261204T032059Z",
+      "ticket": "PAP-119"
     },
     {
       "id": "VIA-home-66983016",
@@ -1860,7 +1866,8 @@
       "line": 888,
       "issue": "Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll).",
       "last_seen": "2026-12-03T22:21:07",
-      "run": "20261204T032059Z"
+      "run": "20261204T032059Z",
+      "ticket": "PAP-120"
     },
     {
       "id": "VIA-minecraft-course-2325af24",
@@ -2346,7 +2353,7 @@
 | VIA-catcafe-course-eb869ea2 | catcafe-course | low | rejected | design/assets.toml\:1 | Some picked pictures run to the tile edge, so the rounded mask trims outline cells (Paw Latte mug, Milk Time bowl, Yarn Ball kitten, Calico). |
 | VIA-catch-up-summary-c7b9b25c | catch-up-summary | low | new | lib/ui/unlock\_ui.dart\:116 | The welcome-back summary (PAP-41 AlertDialog) and the new celebration card look different\: tint, title weight, button width. |
 | VIA-christmas-course-3cb0028e | christmas-course | med | new | lib/ui/course\_screen.dart | In dark mode the active Paint segment is close in value to its track (pre-existing, every course). |
-| VIA-christmas-course-976ae685 | christmas-course | med | new | lib/ui/course\_screen.dart | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
+| VIA-christmas-course-976ae685 | christmas-course | med | rejected | lib/ui/course\_screen.dart | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-christmas-course-bbe1c38e | christmas-course | med | new | lib/ui/course\_screen.dart | In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course). |
 | VIA-classics-course-84d92596 | classics-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-completion-sheet-56b8f47f | completion-sheet | low | new | lib/ui/frame\_picker.dart\:211 | After tapping a locked frame, its tile shows no mark linking it to the hint below. |
