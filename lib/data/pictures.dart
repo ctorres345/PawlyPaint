@@ -20,6 +20,9 @@ const sideloadAssetsDir = 'assets/sideload/';
 /// Picture art of the sideload-only courses, laid out like [picturesDir].
 const sideloadPicturesDir = '${sideloadAssetsDir}pictures/';
 
+/// Course covers of the sideload-only courses.
+const sideloadCoversDir = '${sideloadAssetsDir}covers/';
+
 /// Every folder picture PNGs load from.
 const pictureDirs = [picturesDir, sideloadPicturesDir];
 

@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z"
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -1630,8 +1630,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 833,
       "issue": "Star counters mix '0/120' and '0 / 960' and one course has no star.",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z"
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z"
     },
     {
       "id": "VIA-home-11c0cf1d",
@@ -1643,8 +1643,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 910,
       "issue": "The \"Cozy Christmas\" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it.",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z",
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z",
       "ticket": "PAP-120"
     },
     {
@@ -1701,8 +1701,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 691,
       "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z",
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z",
       "ticket": "PAP-111"
     },
     {
@@ -1715,8 +1715,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 701,
       "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing).",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z",
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z",
       "ticket": "PAP-111"
     },
     {
@@ -1772,8 +1772,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 745,
       "issue": "In dark mode the empty progress track is dark brown on a dark surface.",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z"
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z"
     },
     {
       "id": "VIA-home-8d8818fd",
@@ -1785,8 +1785,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1146,
       "issue": "At the largest font the milestone banner cuts the reward name with an ellipsis.",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z"
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z"
     },
     {
       "id": "VIA-home-98e2f29c",
@@ -1813,8 +1813,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 220,
       "issue": "The raised Home tab nearly touches the progress banner above it (pre-existing).",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z",
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z",
       "ticket": "PAP-111"
     },
     {
@@ -1827,8 +1827,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "The milestone banner cuts the reward name at the default font size too (pre-existing).",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z"
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -1840,8 +1840,8 @@
       "file": "lib/ui/badges_screen.dart",
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off.",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z"
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z"
     },
     {
       "id": "VIA-home-cdfeea20",
@@ -1853,8 +1853,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 471,
       "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing).",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z",
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z",
       "ticket": "PAP-111"
     },
     {
@@ -1867,8 +1867,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 888,
       "issue": "Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll).",
-      "last_seen": "2026-12-04T00:31:06",
-      "run": "20261204T052832Z",
+      "last_seen": "2026-12-04T00:53:41",
+      "run": "20261204T055331Z",
       "ticket": "PAP-120"
     },
     {

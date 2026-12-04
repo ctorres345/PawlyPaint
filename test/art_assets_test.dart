@@ -56,6 +56,15 @@ Future<({List<int> corners, double clearBorder})> _edges(ui.Image image) async {
   );
 }
 
+/// How many pixels of [rgba] (raw RGBA bytes) match [test].
+int _countPixels(ByteData rgba, bool Function(int r, int g, int b, int a) test) {
+  var n = 0;
+  for (var i = 0; i < rgba.lengthInBytes; i += 4) {
+    if (test(rgba.getUint8(i), rgba.getUint8(i + 1), rgba.getUint8(i + 2), rgba.getUint8(i + 3))) n++;
+  }
+  return n;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -180,6 +189,28 @@ void main() {
       expect((await _edges(image)).corners, everyElement(0), reason: name);
       final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
       expect(rgba.getUint8((image.height ~/ 2 * image.width + image.width ~/ 2) * 4 + 3), 0, reason: name);
+    }
+  });
+
+  // PAP-119 covers were cut out of a flat #00FF00 key; a bad cut leaves a green rim.
+  test('new course covers: at most 512 px, clear corners, no key-green left, own greens kept (PAP-119)', () async {
+    // PAP-119: half the share of own opaque green (grass, leek, tree) measured on each picked cover.
+    final minOwnGreen = {
+      'assets/art/courses/christmas.png': 0.05,
+      '${sideloadCoversDir}minecraft.png': 0.025,
+      '${sideloadCoversDir}vocaloid.png': 0.12,
+      '${sideloadCoversDir}kpop.png': 0.0,
+    };
+    for (final MapEntry(key: path, value: minGreen) in minOwnGreen.entries) {
+      final image = await _decode(File(path).readAsBytesSync());
+      expect(image.width <= 512 && image.height <= 512, isTrue, reason: path);
+      expect((await _edges(image)).corners, everyElement(0), reason: '$path corners should be transparent');
+      final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!;
+      final keyGreen = _countPixels(rgba, (r, g, b, a) => a > 40 && g - (r > b ? r : b) > 40);
+      expect(keyGreen, lessThan(image.width * image.height ~/ 2000), reason: '$path keeps $keyGreen key-green pixels');
+      final ownGreen = _countPixels(rgba, (r, g, b, a) => a > 200 && g > r + 10 && g > b + 10);
+      expect(ownGreen / (image.width * image.height), greaterThanOrEqualTo(minGreen),
+          reason: '$path lost its own greens');
     }
   });
 
