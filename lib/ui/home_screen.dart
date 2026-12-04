@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     _open = openNow;
     final totalStars = courses.fold(0, (s, c) => s + store.starsIn(c.puzzles));
     final maxStars = courses.fold(0, (s, c) => s + ProgressStore.maxStarsIn(c.puzzles));
-    final dailyId = store.dailyPuzzleId(DateTime.now(), [for (final c in courses) ...c.puzzles]);
+    final dailyId = store.dailyPuzzleId(ProgressStore.clock(), [for (final c in courses) ...c.puzzles]);
     final inProgress = keepPainting(store, courses, unlocks, dailyId: dailyId);
     final now = nowPainting(inProgress, store, courses, unlocks);
     final settings = SettingsScope.maybeOf(context);
@@ -462,7 +462,7 @@ class _DailyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
-    final today = DateTime.now();
+    final today = ProgressStore.clock();
     final all = [for (final c in courses) ...c.puzzles];
     final id = store.dailyPuzzleId(today, all);
     final puzzle = all.firstWhere((p) => p.id == id);

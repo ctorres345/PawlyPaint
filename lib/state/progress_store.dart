@@ -256,8 +256,9 @@ class ProgressStore extends ChangeNotifier {
   final Set<String> _daysPlayed = {};
   int _streakBonusPaid = 0;
 
-  /// Clock for the days-played count; tests replace it.
-  @visibleForTesting
+  /// Clock for the calendar day: the days-played count, and the day Home and
+  /// Time Attack show (the daily picture and the daily Time Attack). Tests
+  /// replace it.
   static DateTime Function() clock = DateTime.now;
 
   /// Local days (see [dayKey]) she finished a picture on, in Paint or Sort (PAP-42).

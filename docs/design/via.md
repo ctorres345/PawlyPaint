@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z"
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -1630,8 +1630,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 833,
       "issue": "Star counters mix '0/120' and '0 / 960' and one course has no star.",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z"
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z"
     },
     {
       "id": "VIA-home-11c0cf1d",
@@ -1643,8 +1643,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 910,
       "issue": "The \"Cozy Christmas\" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it.",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
       "ticket": "PAP-120"
     },
     {
@@ -1661,6 +1661,20 @@
       "run": "20261122T170918Z",
       "ticket": "PAP-88",
       "fixed_in": "20261123T080123Z"
+    },
+    {
+      "id": "VIA-home-3b3f8bba",
+      "status": "new",
+      "first_seen": "2026-12-04T02:09:45",
+      "screen": "home",
+      "rule": "small-phone-strip-covers-courses",
+      "severity": "med",
+      "file": "lib/ui/home_screen.dart",
+      "line": 216,
+      "issue": "On a 360x640 phone the floating unlock strip (\"3 more 3-star pictures\") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing).",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
+      "ticket": "PAP-123"
     },
     {
       "id": "VIA-home-50f280ae",
@@ -1701,8 +1715,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 691,
       "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
       "ticket": "PAP-111"
     },
     {
@@ -1715,8 +1729,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 701,
       "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing).",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
       "ticket": "PAP-111"
     },
     {
@@ -1772,8 +1786,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 745,
       "issue": "In dark mode the empty progress track is dark brown on a dark surface.",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z"
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z"
     },
     {
       "id": "VIA-home-8d8818fd",
@@ -1785,8 +1799,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1146,
       "issue": "At the largest font the milestone banner cuts the reward name with an ellipsis.",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z"
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z"
     },
     {
       "id": "VIA-home-98e2f29c",
@@ -1813,8 +1827,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 220,
       "issue": "The raised Home tab nearly touches the progress banner above it (pre-existing).",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
       "ticket": "PAP-111"
     },
     {
@@ -1827,8 +1841,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "The milestone banner cuts the reward name at the default font size too (pre-existing).",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z"
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -1840,8 +1854,8 @@
       "file": "lib/ui/badges_screen.dart",
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off.",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z"
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z"
     },
     {
       "id": "VIA-home-cdfeea20",
@@ -1853,8 +1867,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 471,
       "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing).",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
       "ticket": "PAP-111"
     },
     {
@@ -1867,8 +1881,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 888,
       "issue": "Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll).",
-      "last_seen": "2026-12-04T00:53:41",
-      "run": "20261204T055331Z",
+      "last_seen": "2026-12-04T02:09:45",
+      "run": "20261204T070855Z",
       "ticket": "PAP-120"
     },
     {
@@ -2382,6 +2396,7 @@
 | VIA-home-0f256219 | home | low | open | lib/ui/home\_screen.dart\:833 | Star counters mix '0/120' and '0 / 960' and one course has no star. |
 | VIA-home-11c0cf1d | home | med | open | lib/ui/home\_screen.dart\:910 | The "Cozy Christmas" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
+| VIA-home-3b3f8bba | home | med | new | lib/ui/home\_screen.dart\:216 | On a 360x640 phone the floating unlock strip ("3 more 3-star pictures") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing). |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
 | VIA-home-5d313516 | home | med | fixed | lib/ui/theme/paw\_widgets.dart\:26 | Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row. |
 | VIA-home-66983016 | home | low | open | lib/ui/home\_screen.dart\:691 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
