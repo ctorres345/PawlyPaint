@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../data/build_flavor.dart';
+import '../../data/pictures.dart' show sideloadAssetsDir;
 import '../../models/puzzle.dart';
 import '../../state/achievements.dart' show BadgeTier;
 import 'tokens.dart';
@@ -23,8 +25,17 @@ String courseArt(Course c) =>
       'garden' => 'courses/garden.png',
       'sweets' => 'courses/sweets.png',
       'catcafe' => 'courses/cafe.png',
-      _ => 'mochi/avatar.png',
+      'christmas' => 'courses/christmas.png',
+      _ => fallbackArt,
     };
+
+/// Mochi's face, the art for a course with no cover and for sideload art
+/// that is not in the bundle.
+const fallbackArt = 'mochi/avatar.png';
+
+/// The asset path of [art]: a full path (one that starts with `assets/`) as
+/// it is, else a path under `assets/art/`.
+String artAssetPath(String art) => art.startsWith('assets/') ? art : 'assets/art/$art';
 
 /// The background tint a course wears.
 CourseTint courseTintOf(Course c) => switch (c.id) {
@@ -52,14 +63,20 @@ class Art extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget img = Image.asset(
-      path.startsWith('assets/') ? path : 'assets/art/$path',
-      width: size,
-      height: size,
-      fit: BoxFit.contain,
-      semanticLabel: label,
-      excludeFromSemantics: label == null,
-    );
+    Image image(String art, {ImageErrorWidgetBuilder? onError}) => Image.asset(
+          artAssetPath(art),
+          width: size,
+          height: size,
+          fit: BoxFit.contain,
+          semanticLabel: label,
+          excludeFromSemantics: label == null,
+          errorBuilder: onError,
+        );
+    // Sideload art is flavored, so a test run without the flavor lacks it: show
+    // Mochi there. The sideload build and shared art stay strict.
+    Widget img = path.startsWith(sideloadAssetsDir) && !isSideloadBuild
+        ? image(path, onError: (_, __, ___) => image(fallbackArt))
+        : image(path);
     if (gray) {
       img = Opacity(
         opacity: .55,

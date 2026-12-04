@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/pictures.dart';
 import 'package:pawlypaint/data/sideload_courses.dart';
 import 'package:pawlypaint/models/puzzle.dart';
@@ -37,6 +38,9 @@ Map<String, List<String>> _assetEntries(String pubspec) {
   return entries;
 }
 
+List<String> _assetNames(WidgetTester tester) =>
+    tester.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName).toList();
+
 void main() {
   group('sideload assets (PAP-83)', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
@@ -55,6 +59,18 @@ void main() {
           expect(flavors, ['sideload'], reason: '$path must be flavors: [sideload]');
         } else {
           expect(flavors, isEmpty, reason: '$path is shared, so it must not name a flavor');
+        }
+      }
+    });
+
+    test('no shared asset folder holds a file named after a sideload course', () {
+      for (final MapEntry(key: path, value: flavors) in entries.entries) {
+        if (flavors.isNotEmpty || !Directory(path).existsSync()) continue;
+        for (final f in Directory(path).listSync().whereType<File>()) {
+          final name = f.uri.pathSegments.last;
+          for (final id in sideloadOnlyCourseIds) {
+            expect(name, isNot(contains(id)), reason: '$path$name would ship sideload art in the store build');
+          }
         }
       }
     });
@@ -95,13 +111,42 @@ void main() {
       expect(courseArt(course('kpop')), 'mochi/avatar.png');
     });
 
+    test('every course has its own cover on disk, and sideload covers sit under the sideload folder (PAP-119)', () {
+      expect(buildCourses().map((c) => c.id), containsAll(sideloadOnlyCourseIds));
+      for (final c in buildCourses()) {
+        final art = courseArt(c);
+        expect(art, isNot(fallbackArt), reason: '${c.id} falls back to the Mochi cover');
+        final path = artAssetPath(art);
+        expect(File(path).existsSync(), isTrue, reason: '${c.id}: $path is missing');
+        expect(entries[path.substring(0, path.lastIndexOf('/') + 1)],
+            sideloadOnlyCourseIds.contains(c.id) ? ['sideload'] : isEmpty,
+            reason: '${c.id}: the cover folder is not declared in pubspec.yaml with the right flavor');
+        expect(path.startsWith(sideloadAssetsDir), sideloadOnlyCourseIds.contains(c.id), reason: '${c.id}: $path');
+      }
+    });
+
     testWidgets('Art shows a full asset path as it is and an art path under assets/art/', (tester) async {
       await tester.pumpWidget(const Column(children: [
         Art('${picturesDir}classics/heart.png', size: 10),
         Art('mochi/avatar.png', size: 10),
       ]));
-      final names = tester.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName).toList();
-      expect(names, ['${picturesDir}classics/heart.png', 'assets/art/mochi/avatar.png']);
+      expect(_assetNames(tester), ['${picturesDir}classics/heart.png', 'assets/art/mochi/avatar.png']);
+    });
+
+    testWidgets('sideload art that is not in the bundle (a cover without its flavor) shows Mochi instead', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const Art('${sideloadCoversDir}minecraft.png', size: 10));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(_assetNames(tester), contains(artAssetPath(fallbackArt)));
+    });
+
+    testWidgets('missing shared art still fails loudly instead of showing Mochi', (tester) async {
+      await tester.pumpWidget(const Art('courses/missing.png', size: 10));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNotNull);
+      expect(_assetNames(tester), isNot(contains(artAssetPath(fallbackArt))));
     });
 
     test('a build without the sideload PNGs leaves Blocky World, K-Pop Stage and Virtual Stage out instead of failing',

@@ -2912,3 +2912,53 @@ fit = "scene"
 prompt = "one big round glass snow globe on a chunky red-and-gold base filling most of the picture, inside it one small green Christmas tree with a gold star and big white snowflakes, cozy Christmas holiday theme, red green and gold, background: deep teal wall above a warm walnut tabletop"
 seed = 6008
 scale = 8
+
+# PAP-119 course covers. Illustrated stickers in the style of assets/art/courses/*.png, not pixel art.
+# Approve keys out the green into web staging; the bundled cover is that cutout cropped to the art and
+# scaled to at most 512 px: Christmas at assets/art/courses/christmas.png (both builds), the fan covers
+# at assets/sideload/covers/<course>.png (sideload only).
+
+[[asset]]
+name = "course_christmas_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_christmas_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+layout = "one tight cluster of 2 to 4 chunky objects centred with 8% margins, thick dark-brown outline, soft pastel fills, no text, no faces on objects"
+usage = "PAP-119 Home course card for Cozy Christmas (shown at 52 and 84 px): a small decorated Christmas tree, a wrapped gift box and a mug of cocoa, on a flat key-green background"
+
+[[asset]]
+name = "course_minecraft_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_minecraft_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "PAP-119 Home course card for Blocky World, a Minecraft-inspired course (shown at 52 and 84 px): a cube grass-and-dirt block, a pickaxe and a small cube creature, drawn as a smooth sticker illustration not pixel art, on a flat key-green background"
+
+[[asset]]
+name = "course_vocaloid_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_vocaloid_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "PAP-119 Home course card for Virtual Stage, a Vocaloid-inspired course (shown at 52 and 84 px): a teal headset with long teal twin-tail ribbons, a green leek and a music note, on a flat key-green background"
+
+[[asset]]
+name = "course_kpop_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_kpop_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "PAP-119 Home course card for K-Pop Stage (shown at 52 and 84 px): a pastel heart-topped lightstick, a photocard with a heart on it and a small stage microphone, on a flat key-green background"
