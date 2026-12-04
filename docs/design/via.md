@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-03T17:41:13",
-      "run": "20261203T224112Z"
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -1265,6 +1265,49 @@
       "run": "20261118T223303Z"
     },
     {
+      "id": "VIA-christmas-course-3cb0028e",
+      "status": "open",
+      "first_seen": "2026-12-03T22:21:07",
+      "screen": "christmas-course",
+      "rule": "so-dark-segment-contrast",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": null,
+      "issue": "In dark mode the active Paint segment is close in value to its track (pre-existing, every course).",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
+      "ticket": "PAP-121"
+    },
+    {
+      "id": "VIA-christmas-course-976ae685",
+      "status": "rejected",
+      "first_seen": "2026-12-03T22:21:07",
+      "screen": "christmas-course",
+      "rule": "course-header-scrolls-away",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": null,
+      "issue": "Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112).",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
+      "reason": "Duplicate: already tracked in PAP-112.",
+      "rejected_at": "2026-12-03T22:38:15"
+    },
+    {
+      "id": "VIA-christmas-course-bbe1c38e",
+      "status": "open",
+      "first_seen": "2026-12-03T22:21:07",
+      "screen": "christmas-course",
+      "rule": "so-dark-card-surface",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": null,
+      "issue": "In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course).",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
+      "ticket": "PAP-121"
+    },
+    {
       "id": "VIA-classics-course-84d92596",
       "status": "new",
       "first_seen": "2026-12-03T13:13:00",
@@ -1564,7 +1607,7 @@
     },
     {
       "id": "VIA-home-0028738d",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "home",
       "rule": "blocky-world-generic-cover",
@@ -1572,8 +1615,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": null,
       "issue": "Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home.",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
       "ticket": "PAP-113"
     },
     {
@@ -1586,8 +1629,22 @@
       "file": "lib/ui/home_screen.dart",
       "line": 833,
       "issue": "Star counters mix '0/120' and '0 / 960' and one course has no star.",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z"
+    },
+    {
+      "id": "VIA-home-11c0cf1d",
+      "status": "open",
+      "first_seen": "2026-12-03T22:21:07",
+      "screen": "home",
+      "rule": "so-course-label-margin",
+      "severity": "med",
+      "file": "lib/ui/home_screen.dart",
+      "line": 910,
+      "issue": "The \"Cozy Christmas\" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it.",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
+      "ticket": "PAP-120"
     },
     {
       "id": "VIA-home-1cffbe82",
@@ -1619,6 +1676,20 @@
       "fixed_in": "20261118T223303Z"
     },
     {
+      "id": "VIA-home-5d313516",
+      "status": "open",
+      "first_seen": "2026-12-03T22:21:07",
+      "screen": "home",
+      "rule": "so-generic-course-cover",
+      "severity": "med",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": 26,
+      "issue": "Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row.",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
+      "ticket": "PAP-119"
+    },
+    {
       "id": "VIA-home-66983016",
       "status": "open",
       "first_seen": "2026-12-02T16:42:34",
@@ -1628,8 +1699,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 691,
       "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
       "ticket": "PAP-111"
     },
     {
@@ -1642,8 +1713,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 701,
       "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
       "ticket": "PAP-111"
     },
     {
@@ -1699,8 +1770,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 745,
       "issue": "In dark mode the empty progress track is dark brown on a dark surface.",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z"
     },
     {
       "id": "VIA-home-8d8818fd",
@@ -1712,8 +1783,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1146,
       "issue": "At the largest font the milestone banner cuts the reward name with an ellipsis.",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z"
     },
     {
       "id": "VIA-home-98e2f29c",
@@ -1739,14 +1810,14 @@
       "severity": "low",
       "file": "lib/ui/home_screen.dart",
       "line": 220,
-      "issue": "The raised Home dock button sits about 3 pt under the unlock strip (pre-existing).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z",
+      "issue": "The raised Home tab nearly touches the progress banner above it (pre-existing).",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
       "ticket": "PAP-111"
     },
     {
       "id": "VIA-home-a472b982",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "home",
       "rule": "milestone-label-truncates-default",
@@ -1754,8 +1825,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "The milestone banner cuts the reward name at the default font size too (pre-existing).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -1767,8 +1838,8 @@
       "file": "lib/ui/badges_screen.dart",
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off.",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z"
     },
     {
       "id": "VIA-home-cdfeea20",
@@ -1780,22 +1851,23 @@
       "file": "lib/ui/home_screen.dart",
       "line": 471,
       "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
       "ticket": "PAP-111"
     },
     {
       "id": "VIA-home-df3cb321",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "home",
       "rule": "course-row-no-peek",
-      "severity": "low",
+      "severity": "med",
       "file": "lib/ui/home_screen.dart",
       "line": 888,
-      "issue": "The course row fills the width with no partly visible circle, so it is not obvious that it scrolls (pre-existing).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "issue": "Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll).",
+      "last_seen": "2026-12-03T23:11:51",
+      "run": "20261204T040937Z",
+      "ticket": "PAP-120"
     },
     {
       "id": "VIA-minecraft-course-2325af24",
@@ -2280,6 +2352,9 @@
 | VIA-catcafe-course-806238af | catcafe-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header with Back, title and star count scrolls off, and tiles pass under the status bar with only a light blur. |
 | VIA-catcafe-course-eb869ea2 | catcafe-course | low | rejected | design/assets.toml\:1 | Some picked pictures run to the tile edge, so the rounded mask trims outline cells (Paw Latte mug, Milk Time bowl, Yarn Ball kitten, Calico). |
 | VIA-catch-up-summary-c7b9b25c | catch-up-summary | low | new | lib/ui/unlock\_ui.dart\:116 | The welcome-back summary (PAP-41 AlertDialog) and the new celebration card look different\: tint, title weight, button width. |
+| VIA-christmas-course-3cb0028e | christmas-course | med | open | lib/ui/course\_screen.dart | In dark mode the active Paint segment is close in value to its track (pre-existing, every course). |
+| VIA-christmas-course-976ae685 | christmas-course | med | rejected | lib/ui/course\_screen.dart | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
+| VIA-christmas-course-bbe1c38e | christmas-course | med | open | lib/ui/course\_screen.dart | In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course). |
 | VIA-classics-course-84d92596 | classics-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-completion-sheet-56b8f47f | completion-sheet | low | new | lib/ui/frame\_picker.dart\:211 | After tapping a locked frame, its tile shows no mark linking it to the hint below. |
 | VIA-completion-sheet-7a4daff4 | completion-sheet | low | open | lib/ui/completion\_sheet.dart\:46 | White Mochi has little contrast on the pale sheet (unchanged from main). |
@@ -2301,10 +2376,12 @@
 | VIA-garden-course-be01a4e6 | garden-course | med | rejected | design/assets/puzzle\_garden\_apple\_tree.png | Apple tree is a flat neon-green disc; the apples read as red blocks. |
 | VIA-garden-course-efe12d15 | garden-course | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | Strawberry patch reads as a red and green tangle; the fence is cut at both edges. |
 | VIA-garden-course-fd9bcf49 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets. |
-| VIA-home-0028738d | home | med | new | lib/ui/theme/paw\_widgets.dart | Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home. |
+| VIA-home-0028738d | home | med | open | lib/ui/theme/paw\_widgets.dart | Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home. |
 | VIA-home-0f256219 | home | low | open | lib/ui/home\_screen.dart\:833 | Star counters mix '0/120' and '0 / 960' and one course has no star. |
+| VIA-home-11c0cf1d | home | med | open | lib/ui/home\_screen.dart\:910 | The "Cozy Christmas" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
+| VIA-home-5d313516 | home | med | open | lib/ui/theme/paw\_widgets.dart\:26 | Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row. |
 | VIA-home-66983016 | home | low | open | lib/ui/home\_screen.dart\:691 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
 | VIA-home-6c3129fb | home | low | open | lib/ui/theme/paw\_widgets.dart\:701 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, so the icon itself has low contrast (label stays legible; pre-existing). |
 | VIA-home-709d46fe | home | med | fixed | lib/ui/home\_screen.dart\:607 | At the largest font the locked Today's picture and Time Attack cards cut their hint text (fixed-height \_LockedHero). It is the same on main without the new card; the course labels under the tip bar are only the list's scroll edge, since Home is a ListView. |
@@ -2313,11 +2390,11 @@
 | VIA-home-8461cd8d | home | low | open | lib/ui/home\_screen.dart\:745 | In dark mode the empty progress track is dark brown on a dark surface. |
 | VIA-home-8d8818fd | home | low | open | lib/ui/home\_screen.dart\:1146 | At the largest font the milestone banner cuts the reward name with an ellipsis. |
 | VIA-home-98e2f29c | home | low | rejected | lib/ui/home\_screen.dart | Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot. |
-| VIA-home-9a1723e8 | home | low | open | lib/ui/home\_screen.dart\:220 | The raised Home dock button sits about 3 pt under the unlock strip (pre-existing). |
-| VIA-home-a472b982 | home | low | new | lib/ui/home\_screen.dart | The milestone banner cuts the reward name at the default font size too (pre-existing). |
+| VIA-home-9a1723e8 | home | low | open | lib/ui/home\_screen.dart\:220 | The raised Home tab nearly touches the progress banner above it (pre-existing). |
+| VIA-home-a472b982 | home | low | open | lib/ui/home\_screen.dart | The milestone banner cuts the reward name at the default font size too (pre-existing). |
 | VIA-home-b40beffb | home | low | open | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off. |
 | VIA-home-cdfeea20 | home | low | open | lib/ui/home\_screen.dart\:471 | Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing). |
-| VIA-home-df3cb321 | home | low | new | lib/ui/home\_screen.dart\:888 | The course row fills the width with no partly visible circle, so it is not obvious that it scrolls (pre-existing). |
+| VIA-home-df3cb321 | home | med | open | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
 | VIA-minecraft-course-2325af24 | minecraft-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
 | VIA-minecraft-course-beee936b | minecraft-course | low | new | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
 | VIA-minecraft-course-f9b80214 | minecraft-course | low | new | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |

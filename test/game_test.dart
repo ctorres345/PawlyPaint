@@ -663,6 +663,62 @@ const _shippedVocaloidTitles = {
   },
 };
 
+/// The Cozy Christmas PNGs as built for PAP-118 (`tool/art_to_puzzle.py --build`).
+const _christmasSignaturesPap118 = {
+  'christmas-golden-bell': 1871647120,
+  'christmas-holly-sprig': 2244780192,
+  'christmas-gift-box': 2927579077,
+  'christmas-pine-tree': 1252472585,
+  'christmas-knit-mitten': 509520732,
+  'christmas-candle': 3921005402,
+  'christmas-cocoa-mug': 3848962055,
+  'christmas-holiday-wreath': 2630512748,
+  'christmas-gingerbread-cookie': 1355385016,
+  'christmas-yule-stocking': 1375647128,
+  'christmas-gift-box-cat': 143371070,
+  'christmas-winter-reindeer': 1940867786,
+  'christmas-polar-skater': 4017996090,
+  'christmas-twilight-snowman': 711894306,
+  'christmas-yule-hearth': 2955379555,
+  'christmas-tree-nap-cat': 1904623980,
+  'christmas-sleigh-ride': 863126344,
+  'christmas-snow-globe': 1958606043,
+  'christmas-candy-cottage': 3081159682,
+  'christmas-armchair-nap': 3040109666,
+};
+
+/// Cozy Christmas (PAP-118): a new course, so it has no shape-art saves to guard against.
+const _shippedChristmasTitles = {
+  Difficulty.easy: {
+    'christmas-golden-bell': 'Golden Bell',
+    'christmas-holly-sprig': 'Holly Berry',
+    'christmas-gift-box': 'Wrapped Gift',
+    'christmas-pine-tree': 'Mini Tree',
+    'christmas-knit-mitten': 'Cozy Mitten',
+  },
+  Difficulty.medium: {
+    'christmas-candle': 'Holiday Candle',
+    'christmas-cocoa-mug': 'Hot Cocoa',
+    'christmas-holiday-wreath': 'Holiday Wreath',
+    'christmas-gingerbread-cookie': 'Gingerbread Cookie',
+    'christmas-yule-stocking': 'Cat Stocking',
+  },
+  Difficulty.hard: {
+    'christmas-gift-box-cat': 'Surprise Cat',
+    'christmas-winter-reindeer': 'Winter Reindeer',
+    'christmas-polar-skater': 'Ice Bear',
+    'christmas-twilight-snowman': 'Dapper Snowman',
+    'christmas-yule-hearth': 'Cozy Hearth',
+  },
+  Difficulty.extreme: {
+    'christmas-tree-nap-cat': 'Tree Nap',
+    'christmas-sleigh-ride': 'Moonlit Sleigh',
+    'christmas-snow-globe': 'Snow Globe',
+    'christmas-candy-cottage': 'Sweet Cottage',
+    'christmas-armchair-nap': 'Holiday Nap',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -672,6 +728,7 @@ const _pngCourses = {
   'minecraft': (_minecraftSignaturesOn069869d, _shippedMinecraftTitles),
   'kpop': (_kpopSignaturesOn15207d0, _shippedKpopTitles),
   'vocaloid': (_vocaloidSignaturesOnAca5887, _shippedVocaloidTitles),
+  'christmas': (null, _shippedChristmasTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -840,12 +897,13 @@ void main() {
     });
 
     test('a save made on a shape-art picture is not resumed on its PNG', () {
-      for (final MapEntry(key: id, value: (signatures, _)) in _pngCourses.entries) {
+      for (final MapEntry(key: id, value: (shapeArtSignatures, _)) in _pngCourses.entries) {
+        if (shapeArtSignatures == null) continue;
         final course = buildCourses().firstWhere((c) => c.id == id);
         final pngs = course.puzzles;
-        expect({for (final p in pngs) p.id}, signatures.keys.toSet(), reason: id);
+        expect({for (final p in pngs) p.id}, shapeArtSignatures.keys.toSet(), reason: id);
         for (final p in pngs) {
-          final old = signatures[p.id]!;
+          final old = shapeArtSignatures[p.id]!;
           final json = GameController(p).snapshot().toJson()..['signature'] = old;
           final store = ProgressStore.memory()..saveGame(p.id, SavedGame.fromJson(json));
           expect(store.savedFor(p), isNull, reason: p.id);
@@ -892,6 +950,11 @@ void main() {
     test('the Virtual Stage PNGs are the converter build pinned for PAP-85', () {
       final vocaloid = buildCourses().firstWhere((c) => c.id == 'vocaloid');
       expect({for (final p in vocaloid.puzzles) p.id: p.signature}, _vocaloidSignaturesPap85);
+    });
+
+    test('the Cozy Christmas PNGs are the converter build pinned for PAP-118', () {
+      final christmas = buildCourses(store: true).firstWhere((c) => c.id == 'christmas');
+      expect({for (final p in christmas.puzzles) p.id: p.signature}, _christmasSignaturesPap118);
     });
 
     test('saved games and records survive a JSON round trip', () {

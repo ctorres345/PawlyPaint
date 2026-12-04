@@ -2592,3 +2592,323 @@ fit = "scene"
 prompt = "a cat sitting at the open green door of a little café with flower pots, cosy cat café theme, background: a red and white striped awning and a brick wall"
 seed = 14016
 scale = 16
+
+[[asset]]
+name = "puzzle_christmas_gift_box"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_gift_box.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-118 Cozy Christmas Easy (16x16 pixel art): Wrapped Gift (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "gift-box"
+grid = 16
+fit = "subject"
+prompt = "Chunky square royal-blue wrapped present tied neatly with a thick bright gold cross ribbon and a bold double-loop bow perched on top, cozy Christmas holiday theme, red green and gold, solid deep cranberry red background"
+seed = 10016
+scale = 16
+
+[[asset]]
+name = "puzzle_christmas_golden_bell"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_golden_bell.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-118 Cozy Christmas Easy (16x16 pixel art): Golden Bell (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "golden-bell"
+grid = 16
+fit = "subject"
+prompt = "Single large chunky golden brass holiday bell tilted playfully, topped with a bold bright red ribbon bow and a round golden clapper peeking from the bottom rim, cozy Christmas holiday theme, red green and gold, solid deep royal purple background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_holly_sprig"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_holly_sprig.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-118 Cozy Christmas Easy (16x16 pixel art): Holly Berry (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "holly-sprig"
+grid = 16
+fit = "subject"
+prompt = "Two bold spiky dark-green holly leaves fanned outward behind three oversized bright-red round berries clustered tightly in the center, cozy Christmas holiday theme, red green and gold, solid warm golden amber background"
+seed = 29008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_pine_tree"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_pine_tree.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-118 Cozy Christmas Easy (16x16 pixel art): Mini Tree (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "pine-tree"
+grid = 16
+fit = "subject"
+prompt = "Stylized three-tier triangular bright emerald pine tree with a short sturdy brown trunk and a single large golden five-point star on top, cozy Christmas holiday theme, red green and gold, solid deep midnight indigo background"
+seed = 45008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_knit_mitten"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_knit_mitten.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-118 Cozy Christmas Easy (16x16 pixel art): Cozy Mitten (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "knit-mitten"
+grid = 16
+fit = "subject"
+prompt = "Single plump crimson knitted winter mitten angled upright with a wide folded warm-cream cuff and a bold cream band across the center, cozy Christmas holiday theme, red green and gold, solid rich spruce teal background"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_candle"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_candle.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Holiday Candle (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "candle"
+grid = 24
+fit = "subject"
+prompt = "one thick red pillar candle with a bright yellow-orange flame, a sprig of green holly with red berries at its base, cozy Christmas holiday theme, red green and gold, solid solid deep plum-purple background background"
+seed = 30008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_cocoa_mug"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_cocoa_mug.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Hot Cocoa (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "cocoa-mug"
+grid = 24
+fit = "subject"
+prompt = "Sturdy ceramic teal mug with a thick rounded handle, filled with dark chocolate topped by three oversized round white marshmallows and a striped candy cane, cozy Christmas holiday theme, red green and gold, solid deep spiced plum background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_holiday_wreath"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_holiday_wreath.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Holiday Wreath (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "holiday-wreath"
+grid = 24
+fit = "subject"
+prompt = "Thick circular emerald evergreen wreath with a wide open circular center hole showing the background, accented with four large round golden baubles and a chunky bright red bow at the bottom, cozy Christmas holiday theme, red green and gold, solid deep navy blue background"
+seed = 45008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_gingerbread_cookie"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_gingerbread_cookie.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Gingerbread Cookie (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "gingerbread-cookie"
+grid = 24
+fit = "subject"
+prompt = "one big cat-shaped gingerbread cookie, warm brown, with a thick white icing outline and three round red candy buttons, plain with no face, cozy Christmas holiday theme, red green and gold, solid solid deep navy-blue background background"
+seed = 36008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_yule_stocking"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_yule_stocking.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Cat Stocking (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "yule-stocking"
+grid = 24
+fit = "subject"
+prompt = "Chunky forest-green knitted Christmas stocking with a wide folded cream cuff, bright red heel and toe patches, and a bold golden paw-print motif in the center, cozy Christmas holiday theme, red green and gold, solid warm burnt terracotta background"
+seed = 41008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_gift_box_cat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_gift_box_cat.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-118 Cozy Christmas Hard (32x32 pixel art): Surprise Cat (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "gift-box-cat"
+grid = 32
+fit = "scene"
+prompt = "Cheerful cream-and-ginger cat popping head and paws out of a large red wrapped gift box with a gold ribbon, flanked by two small green presents on wooden floorboards, cozy Christmas holiday theme, red green and gold, background: forest-green vertical striped wallpaper above a warm honey-oak wooden floor"
+seed = 1008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_winter_reindeer"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_winter_reindeer.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-118 Cozy Christmas Hard (32x32 pixel art): Winter Reindeer (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "winter-reindeer"
+grid = 32
+fit = "scene"
+prompt = "Cute warm-brown reindeer calf with wide tan antlers, a bright round red nose, and a chunky emerald knit scarf standing beside a small pine sapling beneath a golden crescent moon, cozy Christmas holiday theme, red green and gold, background: deep cobalt night sky above a smooth mid-lavender snowbank"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_polar_skater"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_polar_skater.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-118 Cozy Christmas Hard (32x32 pixel art): Ice Bear (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "polar-skater"
+grid = 32
+fit = "scene"
+prompt = "Plump cream-white polar bear cub wearing a chunky red beanie and matching knit scarf, gliding joyfully on dark boots across a smooth frozen pond beside a small snow-topped pine tree, cozy Christmas holiday theme, red green and gold, background: deep twilight teal sky above a rich cornflower-blue ice pond"
+seed = 27008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_twilight_snowman"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_twilight_snowman.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-118 Cozy Christmas Hard (32x32 pixel art): Dapper Snowman (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "twilight-snowman"
+grid = 32
+fit = "scene"
+prompt = "Plump warm-white snowman with dark coal eyes, a cheerful smile, a tall charcoal top hat with a red band, bright orange carrot nose, and chunky red-and-gold striped scarf beside a small wooden stump, cozy Christmas holiday theme, red green and gold, background: deep indigo night sky above a mid steel-blue snow slope"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_yule_hearth"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_yule_hearth.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-118 Cozy Christmas Hard (32x32 pixel art): Cozy Hearth (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "yule-hearth"
+grid = 32
+fit = "scene"
+prompt = "Warm terracotta brick fireplace arch with a bright golden-orange log fire inside, topped by a dark timber mantel holding two chunky red-and-cream striped stockings, cozy Christmas holiday theme, red green and gold, background: warm sage upper wall, terracotta brick surround, and dark walnut floorboards"
+seed = 29016
+scale = 16
+
+[[asset]]
+name = "puzzle_christmas_tree_nap_cat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_tree_nap_cat.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Tree Nap (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "tree-nap-cat"
+grid = 40
+fit = "scene"
+prompt = "one big plump black-and-white tuxedo cat curled up asleep in the front, filling the lower half of the picture, under a small Christmas tree with big red and gold baubles and a gold star, one red gift, cozy Christmas holiday theme, red green and gold, background: deep midnight-blue striped wallpaper above a dark wood wainscot band and warm walnut floorboards"
+seed = 33008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_sleigh_ride"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_sleigh_ride.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Moonlit Sleigh (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "sleigh-ride"
+grid = 40
+fit = "scene"
+prompt = "one big plump ginger cat in a red holiday hat sitting in a big chunky red sleigh with gold runners, filling the lower half of the picture, one green gift sack, a big round golden moon behind, cozy Christmas holiday theme, red green and gold, background: deep indigo night sky above a smooth pale periwinkle snow hill"
+seed = 39008
+scale = 8
+
+[[asset]]
+name = "puzzle_christmas_candy_cottage"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_candy_cottage.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Sweet Cottage (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "candy-cottage"
+grid = 40
+fit = "scene"
+prompt = "Chunky caramel-brown cookie cottage with thick scalloped cream icing eaves, a bold arched red door, two oversized red-and-white swirl medallions on the gable, and two candy-cane porch pillars, cozy Christmas holiday theme, red green and gold, background: deep plum night sky with a large golden star above a cool mint-teal snowdrifted yard"
+seed = 17016
+scale = 16
+
+[[asset]]
+name = "puzzle_christmas_armchair_nap"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_armchair_nap.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Holiday Nap (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "armchair-nap"
+grid = 40
+fit = "scene"
+prompt = "Plush forest-green wingback armchair draped with a bold red-and-gold tartan throw, with one large plump ginger tabby cat curled contentedly asleep across the seat cushion, cozy Christmas holiday theme, red green and gold, background: warm cream vertical-striped upper wall above a dark wood wainscot band and rich mahogany floorboards"
+seed = 11016
+scale = 16
+
+[[asset]]
+name = "puzzle_christmas_snow_globe"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_christmas_snow_globe.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Snow Globe (Claude's pick with agy, overnight style; not reproducible with --entry)"
+course = "christmas"
+slug = "snow-globe"
+grid = 40
+fit = "scene"
+prompt = "one big round glass snow globe on a chunky red-and-gold base filling most of the picture, inside it one small green Christmas tree with a gold star and big white snowflakes, cozy Christmas holiday theme, red green and gold, background: deep teal wall above a warm walnut tabletop"
+seed = 6008
+scale = 8
