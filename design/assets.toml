@@ -2674,19 +2674,19 @@ seed = 21008
 scale = 8
 
 [[asset]]
-name = "puzzle_christmas_santa_cat"
+name = "puzzle_christmas_candle"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_christmas_santa_cat.png"
+source = "design/assets/puzzle_christmas_candle.png"
 platforms = ["web"]
 size = "192x192"
-usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Festive Cat (Claude's pick with agy, overnight style; not reproducible with --entry)"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Holiday Candle (Claude's pick with agy, overnight style; not reproducible with --entry)"
 course = "christmas"
-slug = "santa-cat"
+slug = "candle"
 grid = 24
 fit = "subject"
-prompt = "Plump ginger tabby cat head facing forward, wearing a tilted bright red holiday hat with a thick white brim and round pom-pom, dark eyes and tiny pink nose, cozy Christmas holiday theme, red green and gold, solid deep pine green background"
-seed = 10008
+prompt = "one thick red pillar candle with a bright yellow-orange flame, a sprig of green holly with red berries at its base, cozy Christmas holiday theme, red green and gold, solid solid deep plum-purple background background"
+seed = 30008
 scale = 8
 
 [[asset]]
@@ -2712,7 +2712,7 @@ maker = "local"
 source = "design/assets/puzzle_christmas_holiday_wreath.png"
 platforms = ["web"]
 size = "192x192"
-usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Berry Wreath (Claude's pick with agy, overnight style; not reproducible with --entry)"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Holiday Wreath (Claude's pick with agy, overnight style; not reproducible with --entry)"
 course = "christmas"
 slug = "holiday-wreath"
 grid = 24
@@ -2722,19 +2722,19 @@ seed = 45008
 scale = 8
 
 [[asset]]
-name = "puzzle_christmas_winter_robin"
+name = "puzzle_christmas_gingerbread_cookie"
 kind = "image"
 maker = "local"
-source = "design/assets/puzzle_christmas_winter_robin.png"
+source = "design/assets/puzzle_christmas_gingerbread_cookie.png"
 platforms = ["web"]
 size = "192x192"
-usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Winter Robin (Claude's pick with agy, overnight style; not reproducible with --entry)"
+usage = "PAP-118 Cozy Christmas Medium (24x24 pixel art): Gingerbread Cookie (Claude's pick with agy, overnight style; not reproducible with --entry)"
 course = "christmas"
-slug = "winter-robin"
+slug = "gingerbread-cookie"
 grid = 24
 fit = "subject"
-prompt = "Plump round chestnut-brown and cream winter robin with a bright crimson breast perched upright, wearing a chunky emerald-green knitted scarf with a dangling tail, cozy Christmas holiday theme, red green and gold, solid deep slate blue background"
-seed = 1008
+prompt = "one big cat-shaped gingerbread cookie, warm brown, with a thick white icing outline and three round red candy buttons, plain with no face, cozy Christmas holiday theme, red green and gold, solid solid deep navy-blue background background"
+seed = 36008
 scale = 8
 
 [[asset]]
@@ -2856,7 +2856,7 @@ maker = "local"
 source = "design/assets/puzzle_christmas_sleigh_ride.png"
 platforms = ["web"]
 size = "320x320"
-usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Starlit Sleigh (Claude's pick with agy, overnight style; not reproducible with --entry)"
+usage = "PAP-118 Cozy Christmas Extreme (40x40 pixel art): Moonlit Sleigh (Claude's pick with agy, overnight style; not reproducible with --entry)"
 course = "christmas"
 slug = "sleigh-ride"
 grid = 40

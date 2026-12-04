@@ -217,10 +217,10 @@ List<Course> sharedCourses() => [
             'knit-mitten': pngArt('Cozy Mitten'),
           },
           Difficulty.medium: {
-            'santa-cat': pngArt('Festive Cat'),
+            'candle': pngArt('Holiday Candle'),
             'cocoa-mug': pngArt('Hot Cocoa'),
-            'holiday-wreath': pngArt('Berry Wreath'),
-            'winter-robin': pngArt('Winter Robin'),
+            'holiday-wreath': pngArt('Holiday Wreath'),
+            'gingerbread-cookie': pngArt('Gingerbread Cookie'),
             'yule-stocking': pngArt('Cat Stocking'),
           },
           Difficulty.hard: {
@@ -232,7 +232,7 @@ List<Course> sharedCourses() => [
           },
           Difficulty.extreme: {
             'tree-nap-cat': pngArt('Tree Nap'),
-            'sleigh-ride': pngArt('Starlit Sleigh'),
+            'sleigh-ride': pngArt('Moonlit Sleigh'),
             'snow-globe': pngArt('Snow Globe'),
             'candy-cottage': pngArt('Sweet Cottage'),
             'armchair-nap': pngArt('Holiday Nap'),
