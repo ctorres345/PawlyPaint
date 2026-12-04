@@ -28,7 +28,7 @@ String courseArt(Course c) =>
 
 /// The background tint a course wears.
 CourseTint courseTintOf(Course c) => switch (c.id) {
-      'classics' || 'kpop' => CourseTint.pink,
+      'classics' || 'kpop' || 'christmas' => CourseTint.pink,
       'animals' => CourseTint.orange,
       'garden' || 'minecraft' => CourseTint.green,
       'sweets' || 'vocaloid' => CourseTint.purple,

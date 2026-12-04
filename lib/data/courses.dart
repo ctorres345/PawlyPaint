@@ -203,6 +203,42 @@ List<Course> sharedCourses() => [
           },
         },
       ),
+      buildCourse(
+        'christmas',
+        'Cozy Christmas',
+        'Gifts, snow and warm fireside nights',
+        const Color(0xFFE57373),
+        {
+          Difficulty.easy: {
+            'golden-bell': pngArt('Golden Bell'),
+            'holly-sprig': pngArt('Holly Berry'),
+            'gift-box': pngArt('Wrapped Gift'),
+            'pine-tree': pngArt('Mini Tree'),
+            'knit-mitten': pngArt('Cozy Mitten'),
+          },
+          Difficulty.medium: {
+            'santa-cat': pngArt('Festive Cat'),
+            'cocoa-mug': pngArt('Hot Cocoa'),
+            'holiday-wreath': pngArt('Berry Wreath'),
+            'winter-robin': pngArt('Winter Robin'),
+            'yule-stocking': pngArt('Cat Stocking'),
+          },
+          Difficulty.hard: {
+            'gift-box-cat': pngArt('Surprise Cat'),
+            'winter-reindeer': pngArt('Winter Reindeer'),
+            'polar-skater': pngArt('Ice Bear'),
+            'twilight-snowman': pngArt('Dapper Snowman'),
+            'yule-hearth': pngArt('Cozy Hearth'),
+          },
+          Difficulty.extreme: {
+            'tree-nap-cat': pngArt('Tree Nap'),
+            'sleigh-ride': pngArt('Starlit Sleigh'),
+            'snow-globe': pngArt('Snow Globe'),
+            'candy-cottage': pngArt('Sweet Cottage'),
+            'armchair-nap': pngArt('Holiday Nap'),
+          },
+        },
+      ),
     ];
 
 /// Every course for tests: the store list, or the sideload list with all.
