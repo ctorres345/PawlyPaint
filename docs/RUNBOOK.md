@@ -359,7 +359,7 @@ Music, sounds and the icon come from `tool/*.py`; never hand-edit the outputs. C
 
 ## Regenerate the screen catalog
 
-`docs/screens/` holds every screen, light and dark, on a small (360×640) and a large (430×932) phone. `test/screen_catalog/` renders them; the default `flutter test` run skips it (`dart_test.yaml`). Regenerate on a Mac in any PR that changes `lib/ui/`, and commit the PNGs with the change:
+`docs/screens/` holds every screen, and every dialog and sheet over the screen that opens it, light and dark, on a small (360×640) and a large (430×932) phone. `test/screen_catalog/` renders them; the default `flutter test` run skips it (`dart_test.yaml`). Regenerate on a Mac in any PR that changes `lib/ui/`, and commit the PNGs with the change:
 
 ```bash
 flutter test --tags catalog --run-skipped --update-goldens
