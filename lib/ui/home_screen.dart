@@ -488,7 +488,7 @@ class _DailyCard extends StatelessWidget {
     final done = store.dailyDoneToday(today);
     final streak = store.streak(today);
     if (!unlocks.isModeOpen(UnlockTables.modeDaily)) return const _LockedHero.daily();
-    void play() => _pickDailyMode(context, store, puzzle, sortOpen: unlocks.isModeOpen(UnlockTables.modeSort));
+    void play() => _pickDailyMode(context, store, puzzle);
     return Semantics(
       container: true,
       label: done ? "Today's picture is done. Streak: $streak days" : "Today's surprise picture. Streak: $streak days",
@@ -1078,7 +1078,7 @@ class _KeepPaintingCard extends StatelessWidget {
 }
 
 /// Asks whether to play today's picture in Paint or Sort mode.
-void _pickDailyMode(BuildContext context, ProgressStore store, Puzzle puzzle, {required bool sortOpen}) {
+void _pickDailyMode(BuildContext context, ProgressStore store, Puzzle puzzle) {
   void play(PlayMode mode) => openWithTutorial(
         context,
         mode: mode,
@@ -1111,18 +1111,12 @@ void _pickDailyMode(BuildContext context, ProgressStore store, Puzzle puzzle, {r
             },
           ),
           ListTile(
-            leading: Icon(sortOpen ? Icons.swap_horiz_rounded : Icons.lock_rounded),
+            leading: const Icon(Icons.swap_horiz_rounded),
             title: const Text('Sort'),
-            subtitle: Text(
-              sortOpen ? 'Unscramble the picture using the tray' : unlockCondition(UnlockTables.modeSort),
-            ),
+            subtitle: const Text('Unscramble the picture using the tray'),
             onTap: () {
               Navigator.pop(sheet);
-              if (sortOpen) {
-                play(PlayMode.sort);
-              } else {
-                showLockedHint(context, unlockCondition(UnlockTables.modeSort));
-              }
+              play(PlayMode.sort);
             },
           ),
           const SizedBox(height: PawSpace.sm),
