@@ -9,6 +9,7 @@ import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/ui/course_screen.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
+import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/unlock_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -91,10 +92,41 @@ void main() {
         expect(find.byType(CourseScreen), findsOneWidget);
       });
 
+      testWidgets('a new player can open Sort, and the course reopens on it (PAP-131)', (tester) async {
+        final store = await _load(courses, null);
+        final first = courses.first;
+        Finder tabsOn(PlayMode m) => find.byWidgetPredicate((w) => w is PawSegmented<PlayMode> && w.selected == m);
+        Future<void> openCourse() async {
+          await tester.tap(find.text(first.title));
+          await tester.pumpAndSettle();
+        }
+
+        Future<void> selectTab(String label) async {
+          await tester.tap(find.text(label));
+          await tester.pumpAndSettle();
+        }
+
+        await pumpHome(tester, store, courses);
+        await openCourse();
+        await selectTab('Paint');
+        expect(tabsOn(PlayMode.paint), findsOneWidget);
+        expect(find.descendant(of: tabsOn(PlayMode.paint), matching: find.byIcon(Icons.lock_rounded)), findsNothing);
+
+        await selectTab('Sort');
+        expect(find.byType(SnackBar), findsNothing, reason: 'no locked hint');
+        expect(tabsOn(PlayMode.sort), findsOneWidget);
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await openCourse();
+        expect(tabsOn(PlayMode.sort), findsOneWidget, reason: 'the remembered Sort tab stays open');
+        expect(find.text('Play next'), findsOneWidget, reason: 'the first Sort picture is playable');
+        await selectTab('Paint');
+      });
+
       testWidgets('every gate opens at its condition and not before', (tester) async {
         // [id, finished Paint, finished Sort, stars per picture]
         final gates = <(String, int, int, int)>[
-          (UnlockTables.modeSort, 1, 0, 0),
           (UnlockTables.modeDaily, 1, 0, 0),
           (UnlockTables.modeTimeAttack, 3, 3, 0),
           ('booster.bomb', 1, 0, 0),
@@ -133,7 +165,6 @@ void main() {
       testWidgets('gates open at their conditions', (tester) async {
         var store = await _load(courses, _save(courses, paint: 1, stars: 3));
         var s = store.unlockState(courses);
-        expect(s.isModeOpen(UnlockTables.modeSort), isTrue);
         expect(s.isModeOpen(UnlockTables.modeTimeAttack), isFalse);
         expect(s.isCourseOpen('garden'), isFalse);
 
@@ -177,7 +208,7 @@ void main() {
           final store = await _load(courses, _save(courses, version: version, paint: 20, sort: 3));
           final s = store.unlockState(courses);
           expect(s.isCourseOpen('catcafe'), isFalse, reason: 'version $version');
-          expect(s.isModeOpen(UnlockTables.modeSort), isFalse, reason: 'version $version');
+          expect(s.isModeOpen(UnlockTables.modeTimeAttack), isFalse, reason: 'version $version');
           expect(s.summary, isEmpty, reason: 'nothing to announce, version $version');
         }
       });

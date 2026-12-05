@@ -13,9 +13,6 @@ String picturesWord(int n) => n == 1 ? 'picture' : 'pictures';
 String unlockCondition(String id, {int starsLeft = 0}) {
   if (id.startsWith('course.')) return 'Earn $starsLeft more ${starsLeft == 1 ? 'star' : 'stars'} to open';
   switch (id) {
-    case UnlockTables.modeSort:
-      return 'Finish ${UnlockTables.sortAfterPaint} Paint ${UnlockTables.sortAfterPaint == 1 ? 'picture' : 'pictures'}'
-          ' to open Sort';
     case UnlockTables.modeTimeAttack:
       return 'Finish ${UnlockTables.timeAttackAfterSort} Sort pictures to open Time Attack';
     case UnlockTables.modeDaily:
@@ -40,8 +37,6 @@ String unlockLabel(String id, List<Course> courses) {
     return 'A new course';
   }
   switch (id) {
-    case UnlockTables.modeSort:
-      return 'Sort mode';
     case UnlockTables.modeTimeAttack:
       return 'Time Attack';
     case UnlockTables.modeDaily:
@@ -53,14 +48,13 @@ String unlockLabel(String id, List<Course> courses) {
   return id;
 }
 
-/// "6 courses, Sort, Time Attack, 4 boosters and 2 rewards", or '' when nothing is named.
+/// "6 courses, Time Attack, 4 boosters and 2 rewards", or '' when nothing is named.
 String unlockPhrase(Set<String> ids) {
   final courses = ids.where((i) => i.startsWith('course.')).length;
   final boosters = ids.where((i) => i.startsWith('booster.')).length;
   final rewards = ids.where((i) => i.startsWith('reward.')).length;
   final parts = <String>[
     if (courses > 0) '$courses ${courses == 1 ? 'course' : 'courses'}',
-    if (ids.contains(UnlockTables.modeSort)) 'Sort',
     if (ids.contains(UnlockTables.modeTimeAttack)) 'Time Attack',
     if (ids.contains(UnlockTables.modeDaily)) "today's picture",
     if (boosters > 0) '$boosters ${boosters == 1 ? 'booster' : 'boosters'}',
