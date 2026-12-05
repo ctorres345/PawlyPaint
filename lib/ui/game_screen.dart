@@ -158,6 +158,7 @@ class _GameScreenState extends State<_GamePage>
         context,
         title: 'New: ${b.label}!',
         message: '${b.help} Here is one to try, on me.',
+        art: 'mochi/happy.png',
       );
       await store.markIntroduced(id);
     }
