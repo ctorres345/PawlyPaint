@@ -31,8 +31,9 @@ flutter:
     - assets/music/
     - assets/sfx/
     # Redesign art (PAP-19), transparent PNGs. See assets/art/README.md.
-    # assets/art/app_icon/ is not listed: it is source art for a later launcher
-    # icon ticket, like assets/icon/, and the app never loads it.
+    # assets/art/app_icon/ is not listed: it is source art for the launcher
+    # icon and launch screen (flutter_launcher_icons, tool/make_launch_image.py),
+    # and the app never loads it.
     - assets/art/badges/
     - assets/art/brand/
     - assets/art/courses/
@@ -70,10 +71,13 @@ flutter:
         - asset: assets/fonts/Quicksand.ttf
 
 flutter_launcher_icons:
-  # Icon art is drawn by tool/make_icon.py.
+  # Mochi icon art, used as supplied (see assets/art/README.md).
   android: true
   ios: true
-  image_path: assets/icon/icon.png
+  image_path: assets/art/app_icon/app_icon.png
   remove_alpha_ios: true
   adaptive_icon_background: "#FCE4EC"
-  adaptive_icon_foreground: assets/icon/icon_foreground.png
+  adaptive_icon_foreground: assets/art/app_icon/app_icon_foreground.png
+  # The foreground art is already padded; 8% (default 16%) keeps Mochi as large
+  # as the 66 dp safe zone allows (test/launcher_icon_test.dart checks it).
+  adaptive_icon_foreground_inset: 8

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launch screen: the app's blush background with the jewel in the middle. -->
+<!-- Launch screen: the Mochi icon art centred on its own tile colour (assets/art/README.md). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
-        <color android:color="#FCE4EC" />
+        <color android:color="#FDEAF0" />
     </item>
     <item>
         <bitmap
             android:gravity="center"
-            android:src="@mipmap/ic_launcher" />
+            android:src="@drawable/launch_mochi" />
     </item>
 </layer-list>

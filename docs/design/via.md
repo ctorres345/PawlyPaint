@@ -1925,6 +1925,32 @@
       "ticket": "PAP-120"
     },
     {
+      "id": "VIA-launch-screen-06e297c9",
+      "status": "open",
+      "first_seen": "2026-12-04T22:20:11",
+      "screen": "launch-screen",
+      "rule": "spec-launch-background-color",
+      "severity": "low",
+      "file": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "line": 22,
+      "issue": "The iOS launch screen and the Android 11-and-older launch background use #FDEAF0 instead of the spec's #FCE4EC: the opaque app_icon.png tile (#FDEAF0) showed a visible square edge on #FCE4EC. Android 12+ splash and the adaptive icon keep #FCE4EC.",
+      "last_seen": "2026-12-04T22:39:23",
+      "run": "20261205T033922Z"
+    },
+    {
+      "id": "VIA-launch-screen-7c88fe00",
+      "status": "open",
+      "first_seen": "2026-12-04T22:20:11",
+      "screen": "launch-screen",
+      "rule": "ios-launch-status-bar-dark",
+      "severity": "low",
+      "file": "ios/Runner/Info.plist",
+      "line": 1,
+      "issue": "In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing: the background was blush before PAP-125 too).",
+      "last_seen": "2026-12-04T22:39:23",
+      "run": "20261205T033922Z"
+    },
+    {
       "id": "VIA-minecraft-course-2325af24",
       "status": "new",
       "first_seen": "2026-12-03T10:12:43",
@@ -2454,6 +2480,8 @@
 | VIA-home-b40beffb | home | low | open | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock; at very large text, or with no strip, the gap may be off. |
 | VIA-home-cdfeea20 | home | low | open | lib/ui/home\_screen.dart\:471 | Today's picture mystery thumb keeps a light checkerboard in dark mode, a bright patch with a pale gift icon (pre-existing). |
 | VIA-home-df3cb321 | home | med | open | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
+| VIA-launch-screen-06e297c9 | launch-screen | low | open | ios/Runner/Base.lproj/LaunchScreen.storyboard\:22 | The iOS launch screen and the Android 11-and-older launch background use \#FDEAF0 instead of the spec's \#FCE4EC\: the opaque app\_icon.png tile (\#FDEAF0) showed a visible square edge on \#FCE4EC. Android 12+ splash and the adaptive icon keep \#FCE4EC. |
+| VIA-launch-screen-7c88fe00 | launch-screen | low | open | ios/Runner/Info.plist\:1 | In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing\: the background was blush before PAP-125 too). |
 | VIA-minecraft-course-2325af24 | minecraft-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
 | VIA-minecraft-course-beee936b | minecraft-course | low | new | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
 | VIA-minecraft-course-f9b80214 | minecraft-course | low | new | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |
