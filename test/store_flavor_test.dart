@@ -10,9 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pictures.dart';
 
-/// Ids of every picture still drawn as shape art: one with no PNG at its
-/// [picturePath].
-List<String> _shapeArtIds(List<Course> courses) => [
+/// Ids of every picture with no PNG at its [picturePath].
+List<String> _idsWithoutPng(List<Course> courses) => [
       for (final c in courses)
         for (final p in c.puzzles)
           if (!File(picturePath(c.id, p.id.substring(c.id.length + 1))).existsSync()) p.id,
@@ -26,9 +25,9 @@ void main() {
       if (sideloadOnlyCourseIds.contains(c.id)) ...c.puzzles.map((p) => p.id),
   };
 
-  test('every picture comes from its PNG in both builds (PAP-85 moved the last shape-art course)', () {
-    expect(_shapeArtIds(sideload), isEmpty);
-    expect(_shapeArtIds(store), isEmpty);
+  test('every picture comes from its PNG in both builds (PAP-87 removed shape art)', () {
+    expect(_idsWithoutPng(sideload), isEmpty);
+    expect(_idsWithoutPng(store), isEmpty);
   });
 
   test('the sideload build lists every course, in the same order as before', () {

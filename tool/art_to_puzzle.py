@@ -13,7 +13,7 @@ So this tool works in four steps:
    plain border colour, with one game cell of margin. Full scenes with no
    plain border keep the whole frame.
 4. Cut the palette to the level's colour limit and its CIEDE2000 colour gap
-   (the game's, lib/data/simplify.dart), shrink to the game grid (16, 24, 32
+   (the game's minColorGap, lib/data/course_builder.dart), shrink to the game grid (16, 24, 32
    or 40), then cut the palette again. A merge keeps the colour of its biggest
    member, so a pale subject doesn't drift into the background. Each cell
    takes the colour that covers most of it, except that a colour rare in the
@@ -85,8 +85,7 @@ PICTURES = os.path.join(REPO, 'assets', 'pictures')
 # carries none of their PNGs (PAP-83, docs/RUNBOOK.md "Build flavors").
 SIDELOAD_PICTURES = os.path.join(REPO, 'assets', 'sideload', 'pictures')
 SIDELOAD_COURSES_DART = os.path.join(REPO, 'lib', 'data', 'sideload_courses.dart')
-# Same floor as separateColors (lib/data/simplify.dart): colours closer than
-# this in plain RGB look alike as drill colours.
+# Colours closer than this in plain RGB look alike as drill colours.
 MIN_RGB_GAP = 24.0
 MAX_SHARE = 0.95  # --check: most of one colour means the subject vanished
 PLAIN_BORDER = 0.6
@@ -484,7 +483,7 @@ def min_gap(colours):
 
 @lru_cache(maxsize=None)
 def lab(rgb):
-    """sRGB (0-255) to CIE Lab (D65), as _lab in lib/data/simplify.dart."""
+    """sRGB (0-255) to CIE Lab (D65), as _lab in lib/data/color_distance.dart."""
     def lin(v):
         v /= 255
         return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4

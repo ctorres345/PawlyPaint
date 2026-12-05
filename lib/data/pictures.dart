@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, visibleFor
 import 'package:flutter/services.dart' show AssetBundle, AssetManifest, rootBundle;
 
 import '../models/puzzle.dart';
-import 'artworks.dart';
 import 'indexed_png.dart';
 
 /// Bundled picture art: `assets/pictures/<course>/<slug>.png`, one indexed PNG
@@ -66,8 +65,8 @@ void resetPicturesForTest() => _pictures = null;
 
 Map<String, IndexedPng> get _loaded =>
     _pictures ??
-    (throw StateError('The course list was read before loadPictures() finished, so pictures would '
-        'stay on shape art. Await loadPictures() first (main.dart; tests: test/flutter_test_config.dart).'));
+    (throw StateError('The course list was read before loadPictures() finished. '
+        'Await loadPictures() first (main.dart; tests: test/flutter_test_config.dart).'));
 
 /// Picture [id] from its PNG, titled [title], or null when it has no PNG.
 /// Throws [StateError] if the pictures are not loaded yet.
@@ -87,10 +86,3 @@ Puzzle? picturePuzzle(String id, String title) {
 /// Whether any picture PNG of [course] is loaded. Throws [StateError] if the
 /// pictures are not loaded yet.
 bool hasPicturesOf(String course) => _loaded.keys.any((id) => id.startsWith('$course-'));
-
-/// A picture that exists only as a PNG: no shape art to fall back to, so a
-/// missing PNG (not built, or its folder missing from pubspec.yaml) throws.
-Artwork pngArt(String title) => (id, size) =>
-    picturePuzzle(id, title) ??
-    (throw StateError('$id has no PNG in ${pictureDirs.join(' or ')}: build it with tool/art_to_puzzle.py --build '
-        'and declare its course folder in pubspec.yaml'));
