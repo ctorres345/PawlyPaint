@@ -8,6 +8,7 @@ import 'package:pawlypaint/logic/unlocks.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
+import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
 import 'package:pawlypaint/ui/unlock_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -77,7 +78,7 @@ void main() {
         _expectFullHeight(tester, hint);
         final text = tester.getRect(find.text(hint));
         final card = tester.getRect(_cardAround(hint));
-        expect(text.bottom, lessThanOrEqualTo(card.bottom - 14 + 0.5), reason: '$hint runs out of its card');
+        expect(text.bottom, lessThanOrEqualTo(card.bottom - PawSpace.md + 0.5), reason: '$hint runs out of its card');
       }
       final daily = tester.getRect(_cardAround(dailyHint));
       final race = tester.getRect(_cardAround(raceHint));
@@ -92,12 +93,48 @@ void main() {
     expect(find.text(dailyHint), findsNothing, reason: "one finished picture opens Today's picture");
     _expectFullHeight(tester, raceHint);
     final text = tester.getRect(find.text(raceHint));
-    expect(text.bottom, lessThanOrEqualTo(tester.getRect(_cardAround(raceHint)).bottom - 14 + 0.5));
+    expect(text.bottom, lessThanOrEqualTo(tester.getRect(_cardAround(raceHint)).bottom - PawSpace.md + 0.5));
     final race = tester.getRect(_cardAround(raceHint));
     final row = tester.getRect(find.ancestor(of: find.text(raceHint), matching: find.byType(IntrinsicHeight)).first);
     expect(race.height, closeTo(row.height, 0.5), reason: 'the open card stretches to the same height');
     expect(race.height, greaterThan(176));
   });
+
+  // PAP-127: Home spacing from the PawSpace scale.
+  for (final (size, section) in [(const Size(360, 640), PawSpace.lg), (const Size(390, 844), PawSpace.xl)]) {
+    testWidgets('Home gaps on ${size.width.round()}x${size.height.round()}', (tester) async {
+      await launch(tester, size: size, painted: 1);
+      expect(tester.takeException(), isNull);
+      final nameplate = tester.getRect(find.byType(Nameplate));
+      final tag = tester.getRect(find.byType(TagPill).first);
+      expect(tag.top - nameplate.bottom, greaterThanOrEqualTo(PawSpace.md), reason: 'the hero tags clear the top bar');
+      final hero = tester.getRect(_cardAround(raceHint));
+      final header = tester.getRect(find.byType(StickerHeader).first);
+      final now = tester.getRect(find.ancestor(of: find.text('Now painting'), matching: find.byType(HeroCard)));
+      expect(header.top - hero.bottom, closeTo(section, 0.5), reason: 'hero row to the Courses header');
+      expect(now.top - header.bottom, closeTo(PawSpace.lg, 0.5), reason: 'Courses header to its card');
+    });
+  }
+
+  testWidgets('top-bar buttons sit a small gap apart', (tester) async {
+    await launch(tester);
+    final nameplate = tester.getRect(find.byType(Nameplate));
+    final music = tester.getRect(find.byType(SquareButton).at(0));
+    final settings = tester.getRect(find.byType(SquareButton).at(1));
+    expect(music.left - nameplate.right, closeTo(PawSpace.sm, 0.5));
+    expect(settings.left - music.right, closeTo(PawSpace.sm, 0.5));
+  });
+
+  for (final (width, shows) in [(390.0, false), (397.0, false), (398.0, true)]) {
+    testWidgets('the wordmark ${shows ? 'shows' : 'hides'} at $width pt without overflow', (tester) async {
+      await launch(tester, size: Size(width, 844));
+      expect(tester.takeException(), isNull);
+      final wordmark = find.byWidgetPredicate(
+        (w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.contains('wordmark'),
+      );
+      expect(wordmark, shows ? findsOneWidget : findsNothing);
+    });
+  }
 
   testWidgets('at normal text the hero row stays 176 pt tall', (tester) async {
     await launch(tester);

@@ -66,8 +66,12 @@ void main() {
         expect(s.isCourseOpen('garden'), isFalse);
         expect(find.byType(AlertDialog), findsNothing);
         // Locked cards show their star progress, and Time Attack shows a lock.
-        expect(find.text('★ 0/15'), findsOneWidget);
-        expect(find.text('★ 0/35'), findsOneWidget);
+        expect(find.text('0/15'), findsOneWidget);
+        expect(find.text('0/35'), findsOneWidget);
+        // The star is an icon, not a ★ glyph Quicksand can't draw (PAP-127).
+        final garden = find.ancestor(of: find.text('0/15'), matching: find.byType(Row)).first;
+        expect(find.descendant(of: garden, matching: find.byIcon(Icons.star_rounded)), findsOneWidget);
+        expect(find.textContaining('★'), findsNothing);
         expect(find.text('Time Attack'), findsOneWidget);
         expect(find.byIcon(Icons.lock_rounded), findsWidgets);
         // The locked course says what opens it.
@@ -116,14 +120,14 @@ void main() {
       testWidgets('locked cards turn into open cards as stars arrive', (tester) async {
         var store = await _load(courses, _save(courses, paint: 1));
         await pumpHome(tester, store, courses);
-        expect(find.text('★ 3/15'), findsOneWidget);
-        expect(find.text('★ 3/35'), findsOneWidget);
+        expect(find.text('3/15'), findsOneWidget);
+        expect(find.text('3/35'), findsOneWidget);
         store = await _load(courses, _save(courses, paint: 5));
         await tester.pumpWidget(const SizedBox());
         await pumpHome(tester, store, courses);
         // Garden (15 stars) is open now: its locked card is gone, Sweets still shows progress.
-        expect(find.text('★ 15/15'), findsNothing);
-        expect(find.text('★ 15/35'), findsOneWidget);
+        expect(find.text('15/15'), findsNothing);
+        expect(find.text('15/35'), findsOneWidget);
       });
 
       testWidgets('gates open at their conditions', (tester) async {
