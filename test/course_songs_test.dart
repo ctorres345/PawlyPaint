@@ -211,6 +211,40 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    for (final brightness in Brightness.values) {
+      testWidgets('course rows fit a 320 pt phone with text at 200% ($brightness)', (tester) async {
+        final store = (await tester.runAsync(() => ProgressStore.load(pictureCount: 160)))!;
+        music.setOpenCourses({'kpop'});
+        tester.view.physicalSize = const Size(320, 640) * 3;
+        tester.view.devicePixelRatio = 3;
+        tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(MusicScope(
+          music: music,
+          child: ProgressScope(
+            store: store,
+            child: MaterialApp(
+              theme: pawTheme(brightness == Brightness.dark ? PawTokens.espresso : PawTokens.latte, brightness),
+              home: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => showMusicSheet(context, courses: courses),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ));
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        for (final text in ['Skyline Encore', 'Chrome Rush', 'Sound effects']) {
+          await showRow(tester, text);
+          expect(tester.takeException(), isNull, reason: text);
+        }
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
+
     testWidgets('a build without course songs shows no course rows', (tester) async {
       final plain = (await tester.runAsync(() => MusicController.load()))!;
       addTearDown(plain.dispose);
