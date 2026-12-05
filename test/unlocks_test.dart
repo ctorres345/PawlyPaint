@@ -3,6 +3,7 @@ import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/logic/boosters.dart';
 import 'package:pawlypaint/logic/unlocks.dart';
 import 'package:pawlypaint/state/progress_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 UnlockState eval({
   Set<String> threeStar = const {},
@@ -235,6 +236,52 @@ void main() {
 
     test('a celebrated unlock never locks again', () {
       expect(eval(celebrated: {'course.garden'}).isCourseOpen('garden'), isTrue);
+    });
+  });
+
+  group('special course songs (PAP-132)', () {
+    final courses = {
+      for (final c in sideload)
+        if (c.special) c.id: [for (final p in c.puzzles) p.id],
+    };
+
+    test('open only when every picture of the course has 3 stars; one missing keeps them locked', () {
+      expect(courses.keys, containsAll(['minecraft', 'vocaloid', 'kpop']));
+      final all = courses['minecraft']!;
+      expect(masteredCourses(courses, all.toSet()), {'minecraft'});
+      expect(masteredCourses(courses, all.skip(1).toSet()), isEmpty);
+      expect(masteredCourses(courses, {}), isEmpty);
+    });
+
+    test('courses open on their own', () {
+      final both = {...courses['minecraft']!, ...courses['kpop']!};
+      expect(masteredCourses(courses, both), {'minecraft', 'kpop'});
+      expect(masteredCourses(courses, {...courses['vocaloid']!, ...courses['kpop']!.skip(1)}), {'vocaloid'});
+    });
+
+    test('a course with no pictures never opens', () {
+      expect(masteredCourses({'empty': const []}, {'x'}), isEmpty);
+    });
+
+    test('3 stars in Paint or in Sort both count, each picture once, and 2 stars do not', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await ProgressStore.load(pictureCount: 160);
+      final pictures = courses['vocaloid']!;
+      for (final (i, id) in pictures.indexed) {
+        // Even pictures with 3 stars in Paint, odd ones in Sort (Paint only 2 stars).
+        if (i.isEven) {
+          await store.recordCompletion(PlayMode.paint.key(id), score: 100, stars: 3, seconds: 60);
+        } else {
+          await store.recordCompletion(PlayMode.paint.key(id), score: 100, stars: 2, seconds: 60);
+          if (i != pictures.length - 1) {
+            await store.recordCompletion(PlayMode.sort.key(id), score: 100, stars: 3, seconds: 60);
+          }
+        }
+      }
+      expect(masteredCourses(courses, store.threeStarPictures), isEmpty, reason: 'the last one has 2 stars');
+      await store.recordCompletion(PlayMode.sort.key(pictures.last), score: 100, stars: 3, seconds: 60);
+      expect(masteredCourses(courses, store.threeStarPictures), {'vocaloid'});
+      expect(store.threeStarPictures.where(pictures.contains), hasLength(pictures.length));
     });
   });
 }

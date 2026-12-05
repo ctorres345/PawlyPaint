@@ -1,19 +1,33 @@
 import 'package:flutter/material.dart';
 
+import '../data/courses.dart';
+import '../models/puzzle.dart';
 import '../state/music.dart';
+import '../state/progress_store.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
+import 'unlock_ui.dart';
 
-/// Opens the music and sound settings.
-void showMusicSheet(BuildContext context) {
+/// Opens the music and sound settings. [courses] is the build's course list (tests pass their own).
+void showMusicSheet(BuildContext context, {List<Course>? courses}) {
   final music = MusicScope.read(context);
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
-    builder: (_) => MusicScope(music: music, child: const _MusicSheet()),
+    // The course songs make the sheet tall: keep it under the status bar and notch.
+    useSafeArea: true,
+    builder: (_) => MusicScope(music: music, child: _MusicSheet(courses ?? allCourses)),
   );
 }
+
+/// The icon of a special course's songs, from its tint (no course id here: this file is in the store build).
+IconData _songIcon(CourseTint tint) => switch (tint) {
+      CourseTint.green => Icons.grass_rounded,
+      CourseTint.purple => Icons.mic_rounded,
+      CourseTint.pink => Icons.auto_awesome_rounded,
+      _ => Icons.album_rounded,
+    };
 
 /// App bar button that opens the music settings.
 class MusicButton extends StatelessWidget {
@@ -33,15 +47,23 @@ class MusicButton extends StatelessWidget {
 }
 
 class _MusicSheet extends StatelessWidget {
-  const _MusicSheet();
+  const _MusicSheet(this.courses);
+
+  final List<Course> courses;
 
   @override
   Widget build(BuildContext context) {
     final music = MusicScope.of(context);
     final t = context.paw;
+    // Read once for all locked rows, and only when there is one: a build without course songs needs no progress.
+    late final threeStar = ProgressScope.of(context).threeStarPictures;
     final text = Theme.of(context).textTheme;
-    Widget option(MusicTheme? theme, IconData icon, String title, String subtitle) {
-      final selected = music.choice == theme;
+    Widget header(String label) => Semantics(
+          header: true,
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.muted)),
+        );
+    Widget option(Song? theme, IconData icon, String title, String subtitle, {Color? background}) {
+      final selected = music.effectiveChoice == theme;
       final fg = selected ? t.onSoft : t.ink;
       return Padding(
         padding: const EdgeInsets.only(bottom: 8),
@@ -52,7 +74,7 @@ class _MusicSheet extends StatelessWidget {
           label: '$title, $subtitle',
           excludeSemantics: true,
           child: Material(
-            color: selected ? t.soft : t.tint,
+            color: selected ? t.soft : background ?? t.tint,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
               side: selected ? BorderSide(color: t.accent, width: 2) : BorderSide.none,
@@ -113,12 +135,9 @@ class _MusicSheet extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               // PAP-19 "Music" board: the theme first, then the volumes, then the switches.
-              Semantics(
-                header: true,
-                child: Text('Theme', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.muted)),
-              ),
+              header('Theme'),
               const SizedBox(height: 8),
-              option(null, Icons.shuffle_rounded, 'Random', 'A random theme for each picture'),
+              option(null, Icons.shuffle_rounded, 'Random', 'A random song for each picture'),
               for (final m in MusicTheme.values)
                 option(
                   m,
@@ -130,7 +149,27 @@ class _MusicSheet extends StatelessWidget {
                   m.label,
                   m.blurb,
                 ),
-              const SizedBox(height: 4),
+              // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars;
+              // until then one locked card per course, so the sheet stays short.
+              for (final course in courses)
+                if (music.songsOf(course.id) case final songs when songs.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  header('${course.title} songs'),
+                  const SizedBox(height: 8),
+                  if (music.openCourses.contains(course.id))
+                    for (final song in songs)
+                      option(song, _songIcon(courseTintOf(course)), song.label, song.blurb,
+                          background: t.courseTint(courseTintOf(course)))
+                  else
+                    _LockedCourse(
+                      course: course,
+                      songs: songs,
+                      done: course.puzzles.where((p) => threeStar.contains(p.id)).length,
+                      muted: music.muted,
+                    ),
+                ],
+              const SizedBox(height: 8),
+              header('Sound'),
               _VolumeSlider(
                 icon: Icons.music_note_rounded,
                 label: 'Music',
@@ -157,6 +196,62 @@ class _MusicSheet extends StatelessWidget {
               _SwitchRow(
                   icon: Icons.graphic_eq_rounded, label: 'Sound effects', value: music.sfxOn, onChanged: music.setSfx),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A special course's songs before the course is mastered: one lock card naming them, and what it needs.
+class _LockedCourse extends StatelessWidget {
+  const _LockedCourse({required this.course, required this.songs, required this.done, required this.muted});
+
+  final Course course;
+  final List<CourseSong> songs;
+
+  /// How many of the course's pictures have 3 stars.
+  final int done;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.paw;
+    final names = songs.map((s) => s.label).join(', ');
+    final progress = '$done of ${course.puzzles.length}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Semantics(
+        button: true,
+        enabled: false,
+        label: '${course.title} songs, locked: $names. Get 3 stars on every ${course.title} picture, $progress',
+        excludeSemantics: true,
+        child: Opacity(
+          opacity: muted ? .5 : 1,
+          child: LockedSurface(
+            radius: 16,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(Icons.lock_rounded, size: 22, color: t.muted),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(names, style: TextStyle(color: t.muted, fontSize: 15, fontWeight: FontWeight.w600)),
+                          Text('Get 3 stars on every picture · $progress',
+                              style: TextStyle(color: t.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),

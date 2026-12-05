@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
+import 'package:pawlypaint/data/sideload_songs.dart';
 import 'package:pawlypaint/logic/unlocks.dart';
 import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/state/achievements.dart';
@@ -88,6 +89,15 @@ void main() {
     'music-sheet': _Dialog(shows: 'Music & sounds', 'home', screens['home']!, (tester, _) async {
       showMusicSheet(tester.element(find.byType(HomeScreen)));
     }),
+    // PAP-132: Blocky World mastered (its songs open, one picked), the other courses still locked.
+    'music-sheet-songs': _Dialog(shows: 'Blocky World songs', 'home', screens['home']!, (tester, _) async {
+      final music = MusicScope.read(tester.element(find.byType(HomeScreen)));
+      music.setOpenCourses({'minecraft'});
+      await tester.runAsync(() => music.setChoice(music.songsOf('minecraft').first));
+      showMusicSheet(tester.element(find.byType(HomeScreen)));
+      await _settle(tester);
+      await tester.ensureVisible(find.text('Blocky World songs'));
+    }),
     'paint-restart': _Dialog(shows: 'Start over?', 'paint', screens['paint']!, _startOver),
     'finish-sheet':
         _Dialog(shows: 'New best score', 'paint', screens['paint']!, (tester, _) async => openFinishSheet(tester)),
@@ -145,7 +155,7 @@ void main() {
   late MusicController music;
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    music = await MusicController.load();
+    music = await MusicController.load(courseSongs: sideloadCourseSongs(sideloadOnlyCourseIds));
   });
   tearDown(() => music.dispose());
 

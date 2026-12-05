@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import check_music_loops  # noqa: E402
 import compose_music  # noqa: E402
+import course_music  # noqa: E402
 
 N = 16000  # half a second at 32 kHz
 
@@ -145,6 +146,117 @@ class MasteringTest(unittest.TestCase):
     def test_check_flags_a_seam_jump_and_full_scale(self):
         self.assertEqual(len(check_music_loops.problems(-3.0, 0, 5000, 100)), 1)
         self.assertEqual(len(check_music_loops.problems(-0.1, 4, 0, 100)), 2)
+
+
+class CoursePresetTest(unittest.TestCase):
+    """PAP-132: the new instrument presets give clean, repeatable notes."""
+
+    VOICES = [
+        (course_music.voice_felt_piano, {}),
+        (course_music.voice_air_pad, {}),
+        (course_music.voice_supersaw, {}),
+        (course_music.voice_vocal_lead, {'vowel': 'ah'}),
+        (course_music.voice_vocal_lead, {'vowel': 'ee'}),
+        (course_music.voice_breathy_lead, {}),
+        (course_music.voice_sparkle_pluck, {}),
+        (course_music.voice_grit_bass, {}),
+    ]
+
+    def test_every_voice_is_finite_audible_and_repeatable(self):
+        for voice, opts in self.VOICES:
+            with self.subTest(voice=voice.__name__, **opts):
+                a = voice(compose_music.midi_to_freq(64), 0.3, **opts)
+                b = voice(compose_music.midi_to_freq(64), 0.3, **opts)
+                self.assertEqual(a, b)
+                self.assertTrue(all(math.isfinite(v) for v in a))
+                peak = max(abs(v) for v in a)
+                self.assertGreater(peak, 0.05)
+                self.assertLess(peak, 4.0)
+                # Fades out: no click when the note ends.
+                self.assertLess(abs(a[-1]), 0.01 * peak + 1e-6)
+
+    def test_vowels_shape_the_lead(self):
+        ah = course_music.vowel_table(compose_music.midi_to_freq(67), 'ah')
+        ee = course_music.vowel_table(compose_music.midi_to_freq(67), 'ee')
+        self.assertGreater(_max_diff(ah, ee), 0.1)
+
+    def test_grit_bass_stays_inside_full_scale(self):
+        bass = course_music.voice_grit_bass(compose_music.midi_to_freq(30), 0.4, drive=3.0)
+        self.assertLessEqual(max(abs(v) for v in bass), 1.0 + 1e-9)
+
+    def test_drums_are_normalized(self):
+        rng = compose_music.random.Random(1)
+        for hit in (course_music.make_clap(rng), course_music.make_chant_hit(rng, 220.0),
+                    course_music.make_club_kick()):
+            self.assertAlmostEqual(max(abs(v) for v in hit), 1.0, delta=0.35)
+
+
+class CourseMelodyTest(unittest.TestCase):
+    """The seeded motif generator that writes the course songs' melodies."""
+
+    def test_chords_parse(self):
+        self.assertEqual(course_music.parse_chord('F#m7'), (6, [0, 3, 7, 10]))
+        self.assertEqual(course_music.parse_chord('Bbmaj7'), (10, [0, 4, 7, 11]))
+        self.assertEqual(course_music.voicing('C', low=60), [60, 64, 67])
+        self.assertEqual(course_music.voicing('C', low=60, shift=2), [62, 66, 69])
+
+    def test_strong_beats_land_on_chord_tones_and_stay_in_range(self):
+        rng = compose_music.random.Random(3)
+        bars = ['C', 'Am', 'F', 'G'] * 2
+        notes = course_music.melody(rng, bars, 'ABACABAD', course_music._CHOPPY_RHYTHMS, 0, 'major', 64, 81)
+        self.assertTrue(notes)
+        for beat, _, midi in notes:
+            self.assertTrue(64 <= midi <= 81)
+            if beat == int(beat) and int(beat) % 2 == 0:
+                bar = int(beat // 4)
+                self.assertIn(midi % 12, course_music.chord_pcs(bars[bar]), (beat, midi))
+
+    def test_a_key_change_moves_the_melody(self):
+        bars = ['C', 'G'] * 4
+
+        def tune(shift_at):
+            rng = compose_music.random.Random(9)
+            return course_music.melody(rng, bars, 'ABABABAB', course_music._CHOPPY_RHYTHMS, 0, 'major', 60, 84,
+                                       shift_at=shift_at)
+
+        plain, changed = tune(None), tune(lambda b: 2 if b >= 4 else 0)
+        first = [n for n in plain if n[0] < 16]
+        self.assertEqual(first, [n for n in changed if n[0] < 16])
+        self.assertTrue(all((m - 2) % 12 in {0, 2, 4, 5, 7, 9, 11} for b, _, m in changed if b >= 16))
+
+    def test_a_three_four_melody_stays_inside_its_bars(self):
+        bars = ['Fmaj7', 'G', 'Am7', 'Csus2'] * 2
+        notes = course_music.melody(compose_music.random.Random(5), bars, 'ABACABAC', course_music._AMBIENT_RHYTHMS,
+                                    5, 'lydian', 65, 84, beats_per_bar=3)
+        self.assertTrue(notes)
+        for beat, dur, midi in notes:
+            bar = int(beat // 3)
+            self.assertLess(bar, len(bars), (beat, midi))
+            self.assertLessEqual(beat + dur, (bar + 1) * 3 + 1e-9, (beat, dur))
+            if beat - bar * 3 in (0.0, 2.0):
+                self.assertIn(midi % 12, course_music.chord_pcs(bars[bar]), (beat, midi))
+
+    def test_the_same_seed_gives_the_same_melody(self):
+        def tune(seed):
+            return course_music.melody(compose_music.random.Random(seed), ['Dm9', 'G13'] * 2, 'ABAC',
+                                       course_music._BREATHY_RHYTHMS, 0, 'major', 67, 81)
+        self.assertEqual(tune(1), tune(1))
+        self.assertNotEqual(tune(1), tune(2))
+
+
+class CourseSongsTest(unittest.TestCase):
+    def test_nine_songs_three_per_course_with_their_own_seed(self):
+        ids = [name for name, _ in course_music.SONGS]
+        self.assertEqual(len(ids), 9)
+        self.assertEqual(len(set(ids)), 9)
+        self.assertEqual([n for n, _ in compose_music.all_songs()], ['menu', 'chill', 'fever', 'hip'] + ids)
+
+    def test_a_song_renders_a_passing_loop(self):
+        with tempfile.TemporaryDirectory() as d:
+            seconds = course_music.sugar_bounce(d)
+            result = check_music_loops.measure(os.path.join(d, 'sugar-bounce.wav'))
+        self.assertAlmostEqual(seconds, 16 * 4 * 60 / 125.0, places=2)
+        self.assertEqual(check_music_loops.problems(*result), [], result)
 
 
 if __name__ == '__main__':
