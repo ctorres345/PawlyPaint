@@ -98,8 +98,9 @@ Future<void> showCompletionSheet(
                     if (isBest && !relaxed) ...[
                       const SizedBox(height: 8),
                       Chip(
-                        avatar: const Icon(Icons.emoji_events_rounded, size: 18),
+                        avatar: Icon(Icons.emoji_events_rounded, size: 18, color: scheme.onTertiaryContainer),
                         label: const Text('New best score'),
+                        labelStyle: TextStyle(color: scheme.onTertiaryContainer),
                         backgroundColor: scheme.tertiaryContainer,
                       ),
                     ],

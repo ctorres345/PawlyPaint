@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:pawlypaint/state/settings.dart';
 import 'package:pawlypaint/ui/completion_sheet.dart';
 import 'package:pawlypaint/ui/game_screen.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
+import 'package:pawlypaint/ui/theme/paw_widgets.dart' show artAssetPath;
 import 'package:pawlypaint/ui/unlock_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,7 +24,8 @@ void main() {
   final puzzle = courses.first.puzzles.first;
 
   /// The asset of the Mochi pose in the dialog (or the sheet, with [sheet]):
-  /// its one image whose path is under `mochi/`.
+  /// its one image whose path is under `mochi/`. Fails if that file is not
+  /// in the bundle, since a missing pose would draw an error box.
   String pose(WidgetTester tester, {bool sheet = false}) {
     final images = find.descendant(of: find.byType(sheet ? BottomSheet : AlertDialog), matching: find.byType(Image));
     final names = [
@@ -30,6 +33,7 @@ void main() {
         if (image.image case final AssetImage a when a.assetName.contains('/mochi/')) a.assetName,
     ];
     expect(names, hasLength(1), reason: 'one Mochi pose on screen: $names');
+    expect(File(names.single).existsSync(), isTrue, reason: '${names.single} is on disk');
     return names.single;
   }
 
@@ -40,6 +44,10 @@ void main() {
   });
   tearDown(() => music.dispose());
 
+  /// Saved as the `introduced` list so every intro shows: a save with no
+  /// list counts everything open as introduced.
+  const nothingIntroducedYet = <String>[];
+
   /// A store from a save with [paint] Paint and [sort] Sort pictures finished.
   Future<ProgressStore> load(WidgetTester tester, {int paint = 0, int sort = 0}) async {
     SharedPreferences.setMockInitialValues({
@@ -47,8 +55,7 @@ void main() {
         'version': 3,
         'seenTutorial': true,
         'seenSortTutorial2': true,
-        // Nothing introduced yet, so each intro shows (a save without the key counts all as introduced).
-        'introduced': <String>[],
+        'introduced': nothingIntroducedYet,
         'records': {
           for (final id in ids.take(paint)) id: {'score': 900, 'stars': 3, 'seconds': 80},
           for (final id in ids.take(sort)) 'sort:$id': {'score': 700, 'stars': 3, 'seconds': 90},
@@ -67,8 +74,6 @@ void main() {
     if (store != null) app = ProgressScope(store: store, child: app);
     await tester.pumpWidget(SettingsScope(settings: settings, child: MusicScope(music: music, child: app)));
     await tester.pump();
-    // Unmount before the music controller is disposed.
-    addTearDown(() => tester.pumpWidget(const SizedBox()));
     return tester.element(find.byType(MaterialApp));
   }
 
@@ -78,14 +83,14 @@ void main() {
     await pumpApp(tester);
     showMochiDialog(inside(tester), title: 'Hi', message: 'Hello');
     await tester.pumpAndSettle();
-    expect(pose(tester), 'assets/art/mochi/waving.png');
+    expect(pose(tester), artAssetPath('mochi/waving.png'));
     expect(tester.widget<Image>(find.byType(Image)).width, 72);
     await tester.tap(find.text('Got it'));
     await tester.pumpAndSettle();
 
     showMochiDialog(inside(tester), title: 'Hi', message: 'Hello', art: 'mochi/happy.png');
     await tester.pumpAndSettle();
-    expect(pose(tester), 'assets/art/mochi/happy.png');
+    expect(pose(tester), artAssetPath('mochi/happy.png'));
   });
 
   testWidgets('"Welcome back!" celebrates', (tester) async {
@@ -94,7 +99,7 @@ void main() {
     showCatchUp(inside(tester), store, catchUpIds(store.unlockState(courses)));
     await tester.pumpAndSettle();
     expect(find.text('Welcome back!'), findsOneWidget);
-    expect(pose(tester), 'assets/art/mochi/celebrate.png');
+    expect(pose(tester), artAssetPath('mochi/celebrate.png'));
   });
 
   testWidgets('the Time Attack intro holds the stopwatch', (tester) async {
@@ -110,30 +115,23 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Time Attack!'), findsOneWidget);
-    expect(pose(tester), 'assets/art/mochi/stopwatch.png');
+    expect(pose(tester), artAssetPath('mochi/stopwatch.png'));
   });
 
   testWidgets('a new booster is introduced by a happy Mochi', (tester) async {
     final store = await load(tester, paint: 1);
     await pumpApp(tester, store: store);
-    final original = FlutterError.onError;
-    FlutterError.onError = (details) {
-      // GameScreen starts the music mid-build: a known debug-only assertion.
-      if (details.context.toString().contains('MusicController')) return;
-      original?.call(details);
-    };
-    addTearDown(() => FlutterError.onError = original);
     Navigator.of(inside(tester)).push(MaterialPageRoute(builder: (_) => GameScreen(puzzle: puzzle, store: store)));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.textContaining('New: '), findsOneWidget);
-    expect(pose(tester), 'assets/art/mochi/happy.png');
+    expect(pose(tester), artAssetPath('mochi/happy.png'));
   });
 
   testWidgets('the finish sheet shows Mochi with the trophy', (tester) async {
     await pumpApp(tester, store: await load(tester));
     showCompletionSheet(inside(tester), puzzle: puzzle, score: 900, stars: 3, seconds: 80, mistakes: 0, isBest: true);
     await tester.pumpAndSettle();
-    expect(pose(tester, sheet: true), 'assets/art/mochi/trophy.png');
+    expect(pose(tester, sheet: true), artAssetPath('mochi/trophy.png'));
   });
 }
