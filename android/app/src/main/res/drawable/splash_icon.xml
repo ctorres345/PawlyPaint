@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ splash icon: the Mochi foreground with the launcher's 8% inset, so it
+     matches the adaptive icon's size inside the splash's 192 dp circle. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_mochi"
+    android:inset="8%" />

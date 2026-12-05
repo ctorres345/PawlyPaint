@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// The app logo: a paw made of jewels, four round gem toes over a faceted
-/// pink jewel. Same geometry as the launcher icon drawn by tool/make_icon.py,
-/// in a 1024-unit square without the background tile.
+/// pink jewel, drawn in a 1024-unit square.
 class JewelPawPainter extends CustomPainter {
   const JewelPawPainter();
 
