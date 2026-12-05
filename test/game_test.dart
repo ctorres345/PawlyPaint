@@ -795,7 +795,7 @@ void main() {
       expect(close, isEmpty);
     });
 
-    test('the tutorial heart keeps its cells and colors (PAP-87 moved it off the shape-art canvas)', () {
+    test('the tutorial heart keeps its cells and colors', () {
       const rows = [
         '11111111',
         '10000001',

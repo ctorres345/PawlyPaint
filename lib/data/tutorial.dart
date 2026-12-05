@@ -12,10 +12,10 @@ Puzzle tutorialPuzzle() {
   final cells = Uint8List(size * size);
   for (var y = 0; y < size; y++) {
     for (var x = 0; x < size; x++) {
-      cells[y * size + x] = _inHeart((x + 0.5) / size, (y + 0.5) / size, 0.5, 0.52, 0.42) ? red : bg;
+      cells[y * size + x] = _inHeart((x + 0.5) / size, (y + 0.5) / size) ? red : bg;
     }
   }
-  cells[(0.35 * size).floor() * size + (0.3 * size).floor()] = shine;
+  cells[2 * size + 2] = shine;
   return Puzzle(
     id: 'tutorial-heart',
     title: 'First Heart',
@@ -26,11 +26,12 @@ Puzzle tutorialPuzzle() {
   );
 }
 
-/// Classic implicit heart centered on ([cx], [cy]); [size] is roughly its
-/// half width. Coordinates are normalized to 0..1.
-bool _inHeart(double x, double y, double cx, double cy, double size) {
-  final u = (x - cx) / size * 1.14;
-  final v = -(y - cy) / size * 1.14 + 0.12;
+/// Whether a point (normalized to 0..1) is inside the classic implicit heart
+/// centered at (0.5, 0.52), about 0.42 wide on each side of its center.
+bool _inHeart(double x, double y) {
+  const cx = 0.5, cy = 0.52, halfWidth = 0.42;
+  final u = (x - cx) / halfWidth * 1.14;
+  final v = -(y - cy) / halfWidth * 1.14 + 0.12;
   final a = u * u + v * v - 1;
   return a * a * a - u * u * v * v * v <= 0;
 }

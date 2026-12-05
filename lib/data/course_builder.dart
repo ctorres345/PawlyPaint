@@ -3,8 +3,7 @@ import 'dart:ui' show Color;
 import '../models/puzzle.dart';
 import 'pictures.dart';
 
-/// Grid size for each difficulty.
-const _sizes = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
+const _gridSizes = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
 
 /// Smallest CIEDE2000 difference between any two drill colors. LEVEL_GAP in
 /// tool/art_to_puzzle.py holds the same values (test/pictures_test.dart).
@@ -48,7 +47,7 @@ Course buildCourse(
     );
 
 Puzzle _picture(String id, String title, Difficulty difficulty) {
-  final size = _sizes[difficulty]!;
+  final size = _gridSizes[difficulty]!;
   final png = picturePuzzle(id, title) ??
       (throw StateError('$id has no PNG in ${pictureDirs.join(' or ')}: build it with tool/art_to_puzzle.py --build '
           'and declare its course folder in pubspec.yaml'));

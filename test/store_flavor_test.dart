@@ -10,7 +10,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pictures.dart';
 
-/// Ids of every picture with no PNG at its [picturePath].
 List<String> _idsWithoutPng(List<Course> courses) => [
       for (final c in courses)
         for (final p in c.puzzles)
@@ -25,7 +24,7 @@ void main() {
       if (sideloadOnlyCourseIds.contains(c.id)) ...c.puzzles.map((p) => p.id),
   };
 
-  test('every picture comes from its PNG in both builds (PAP-87 removed shape art)', () {
+  test('every picture comes from its PNG in both builds', () {
     expect(_idsWithoutPng(sideload), isEmpty);
     expect(_idsWithoutPng(store), isEmpty);
   });
