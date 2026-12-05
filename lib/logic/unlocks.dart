@@ -52,14 +52,12 @@ abstract final class UnlockTables {
   /// every save they wrote keeps the legacy gates in `keptOpen` and stays fully open.
   static const gatesEnforced = true;
 
-  static const sortAfterPaint = 1;
   static const timeAttackAfterSort = 3;
   static const dailyAfterFinished = 1;
 
   /// Finished Paint pictures each booster needs.
   static const boosterAfterPaint = {Booster.bomb: 1, Booster.wand: 3, Booster.brush: 6};
 
-  static const modeSort = 'mode.sort';
   static const modeTimeAttack = 'mode.timeAttack';
   static const modeDaily = 'mode.daily';
 
@@ -74,7 +72,6 @@ abstract final class UnlockTables {
   static Set<String> get legacyIds => {
         for (final id in courseStars.keys)
           if (!futureCourseIds.contains(id)) courseId(id),
-        modeSort,
         modeTimeAttack,
         modeDaily,
         for (final b in Booster.values) boosterId(b),
@@ -83,7 +80,6 @@ abstract final class UnlockTables {
   /// Every id [UnlockState.unlocked] can hold.
   static Set<String> get gatedIds => {
         for (final id in courseStars.keys) courseId(id),
-        modeSort,
         modeTimeAttack,
         modeDaily,
         for (final b in Booster.values) boosterId(b),
@@ -219,7 +215,6 @@ abstract final class Unlocks {
     for (final e in UnlockTables.courseStars.entries) {
       if (i.gateStars >= e.value) met.add(UnlockTables.courseId(e.key));
     }
-    if (i.finishedPaint >= UnlockTables.sortAfterPaint) met.add(UnlockTables.modeSort);
     if (i.finishedSort >= UnlockTables.timeAttackAfterSort) met.add(UnlockTables.modeTimeAttack);
     if (i.finishedAny >= UnlockTables.dailyAfterFinished) met.add(UnlockTables.modeDaily);
     for (final e in UnlockTables.boosterAfterPaint.entries) {

@@ -1401,17 +1401,56 @@
       "fixed_in": "20261118T195952Z"
     },
     {
-      "id": "VIA-course-65d0d4fb",
+      "id": "VIA-course-2e3f0ddc",
       "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "locked-level-double-lock",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 236,
+      "issue": "A locked difficulty shows a Locked chip with a lock and a second lock icon in the dashed card right below it. Pre-existing.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
+      "id": "VIA-course-49ab48ad",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "segmented-selected-contrast-dark",
+      "severity": "low",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": 779,
+      "issue": "In dark mode the selected Paint/Sort pill is a slightly lighter brown on the track, so the pill shape barely reads; the pink label and icon still mark the selection. Pre-existing shared component.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
+      "id": "VIA-course-57f9c3be",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "sort-tab-icon",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 85,
+      "issue": "Swap arrows may not say 'sort' to young players.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
+      "id": "VIA-course-65d0d4fb",
+      "status": "open",
       "first_seen": "2026-11-18T22:50:09",
       "screen": "course",
       "rule": "filled-star-contrast",
       "severity": "med",
       "file": "lib/ui/theme/tokens.dart",
-      "line": 81,
+      "line": 87,
       "issue": "Light-theme star #E0A21B on surface #FFFDF9 is about 2.25:1, under the 3:1 non-text minimum. The value is the PAP-19 prototype's --star token.",
-      "last_seen": "2026-11-18T22:50:09",
-      "run": "20261119T034952Z",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z",
       "ticket": "PAP-63"
     },
     {
@@ -1427,6 +1466,32 @@
       "last_seen": "2026-11-18T19:04:51",
       "run": "20261118T234807Z",
       "fixed_in": "20261119T002037Z"
+    },
+    {
+      "id": "VIA-course-941196d2",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "mystery-cards-lock-state",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 157,
+      "issue": "On a fresh install cards 2-5 are locked (isPuzzleUnlocked opens them one by one) but look like the open first card apart from its border; only the semantics label says locked. Pre-existing, not from this change.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
+      "id": "VIA-course-dc07034a",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "fraction-spacing",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 207,
+      "issue": "Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong: it is a standard 48dp BackButton.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -2595,8 +2660,13 @@
 | VIA-completion-sheet-ca163f7b | completion-sheet | low | new | lib/logic/photo\_frames.dart\:28 | The hidden frame is labelled "Secret", which reads like a placeholder next to Wood or Lace. |
 | VIA-completion-sheet-d2363e50 | completion-sheet | low | open | lib/ui/frame\_picker.dart\:150 | The unlock hint appearing pushes Save to Photos and the main button down (animated by AnimatedSize). |
 | VIA-completion-sheet-e71bc830 | completion-sheet | med | fixed | lib/ui/completion\_sheet.dart\:56 | Picking a frame changes only the tile outline; the picture preview above (and the gallery viewer, lib/ui/gallery\_screen.dart\:172) still shows no frame, so she sees the frame only in Photos. |
-| VIA-course-65d0d4fb | course | med | new | lib/ui/theme/tokens.dart\:81 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. The value is the PAP-19 prototype's --star token. |
+| VIA-course-2e3f0ddc | course | low | new | lib/ui/course\_screen.dart\:236 | A locked difficulty shows a Locked chip with a lock and a second lock icon in the dashed card right below it. Pre-existing. |
+| VIA-course-49ab48ad | course | low | new | lib/ui/theme/paw\_widgets.dart\:779 | In dark mode the selected Paint/Sort pill is a slightly lighter brown on the track, so the pill shape barely reads; the pink label and icon still mark the selection. Pre-existing shared component. |
+| VIA-course-57f9c3be | course | low | new | lib/ui/course\_screen.dart\:85 | Swap arrows may not say 'sort' to young players. |
+| VIA-course-65d0d4fb | course | med | open | lib/ui/theme/tokens.dart\:87 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. The value is the PAP-19 prototype's --star token. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
+| VIA-course-941196d2 | course | low | new | lib/ui/course\_screen.dart\:157 | On a fresh install cards 2-5 are locked (isPuzzleUnlocked opens them one by one) but look like the open first card apart from its border; only the semantics label says locked. Pre-existing, not from this change. |
+| VIA-course-dc07034a | course | low | new | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |

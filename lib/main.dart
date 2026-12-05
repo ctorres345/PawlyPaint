@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'data/build_flavor.dart';
 import 'data/courses.dart';
@@ -15,6 +16,7 @@ import 'ui/theme/tokens.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // The course list needs the pictures, and the music needs the course list.
   final pictures = loadPictures();
   final (store, music, settings) = await (

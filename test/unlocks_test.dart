@@ -106,7 +106,6 @@ void main() {
         final s = eval(pictures: courses.fold(0, (n, c) => n + c.puzzles.length));
         expect(s.unlocked, isEmpty);
         expect(s.catchUp, isEmpty);
-        expect(s.isModeOpen(UnlockTables.modeSort), isFalse);
         expect(s.isModeOpen(UnlockTables.modeTimeAttack), isFalse);
         expect(s.isModeOpen(UnlockTables.modeDaily), isFalse);
         for (final b in Booster.values) {
@@ -162,9 +161,12 @@ void main() {
       }
     });
 
-    test('Sort, Time Attack and the daily picture open after finished pictures', () {
-      expect(eval(paint: 0).isModeOpen(UnlockTables.modeSort), isFalse);
-      expect(eval(paint: 1).isModeOpen(UnlockTables.modeSort), isTrue);
+    test('Sort has no gate: it is open from the start, like Paint', () {
+      expect(UnlockTables.gatedIds, isNot(contains('mode.sort')));
+      expect(eval(paint: 1).catchUp, isNot(contains('mode.sort')), reason: 'nothing to celebrate');
+    });
+
+    test('Time Attack and the daily picture open after finished pictures', () {
       expect(eval(sort: 2).isModeOpen(UnlockTables.modeTimeAttack), isFalse);
       expect(eval(sort: 3).isModeOpen(UnlockTables.modeTimeAttack), isTrue);
       expect(eval(any: 0).isModeOpen(UnlockTables.modeDaily), isFalse);
@@ -191,7 +193,6 @@ void main() {
         expect(s.isCourseOpen('sweets'), isTrue);
         expect(s.isCourseOpen('catcafe'), isFalse);
         expect(s.unlocked, contains('reward.palette.matcha'));
-        expect(s.isModeOpen(UnlockTables.modeSort), isTrue);
       }
     });
 
