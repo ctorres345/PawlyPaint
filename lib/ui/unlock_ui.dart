@@ -4,7 +4,7 @@ import '../logic/boosters.dart';
 import '../logic/unlocks.dart';
 import '../models/puzzle.dart';
 import '../state/progress_store.dart';
-import 'cat_mascot.dart';
+import 'theme/paw_widgets.dart';
 
 /// "picture" or "pictures" for [n].
 String picturesWord(int n) => n == 1 ? 'picture' : 'pictures';
@@ -105,21 +105,24 @@ Future<void> showCatchUp(BuildContext context, ProgressStore store, Set<String> 
     title: 'Welcome back!',
     message: "You've unlocked $list.$where",
     button: "Let's paint",
+    art: 'mochi/celebrate.png',
   );
   await store.markCelebrated(ids);
 }
 
-/// A short, friendly dialog from Mochi with one button.
+/// A short, friendly dialog from Mochi with one button. [art] is the Mochi
+/// pose, a path under `assets/art/`.
 Future<void> showMochiDialog(
   BuildContext context, {
   required String title,
   required String message,
   String button = 'Got it',
+  String art = 'mochi/waving.png',
 }) {
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
-      icon: const CatMascot(size: 72),
+      icon: Art(art, size: 72),
       title: Text(title, textAlign: TextAlign.center),
       content: Text(message, textAlign: TextAlign.center),
       actionsAlignment: MainAxisAlignment.center,

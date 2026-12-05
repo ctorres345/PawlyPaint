@@ -81,6 +81,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
         title: 'Time Attack!',
         message: 'Race the clock: finish a picture before time runs out. Every second counts, so be speedy!',
         button: "I'm ready",
+        art: 'mochi/stopwatch.png',
       );
       await store.markIntroduced(UnlockTables.modeTimeAttack);
     }

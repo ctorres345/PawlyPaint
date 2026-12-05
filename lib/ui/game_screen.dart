@@ -158,6 +158,7 @@ class _GameScreenState extends State<_GamePage>
         context,
         title: 'New: ${b.label}!',
         message: '${b.help} Here is one to try, on me.',
+        art: 'mochi/happy.png',
       );
       await store.markIntroduced(id);
     }
@@ -172,8 +173,8 @@ class _GameScreenState extends State<_GamePage>
     final shape = SettingsScope.of(context).shape;
     if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
     if (_music == null) {
-      _music = MusicScope.read(context);
-      _music!.enterGame();
+      final music = _music = MusicScope.read(context);
+      Future.microtask(music.enterGame);
     }
     // Still with "remove animations", resting while another screen covers this one.
     _effects.follow(context);

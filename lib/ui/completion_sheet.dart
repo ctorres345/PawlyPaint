@@ -11,6 +11,7 @@ import 'booster_bar.dart' show boosterIcon;
 import 'gem_style.dart';
 import 'picture_export.dart';
 import 'replay.dart';
+import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 
 Future<void> showCompletionSheet(
@@ -50,7 +51,7 @@ Future<void> showCompletionSheet(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CatMascot(size: 72, mood: MascotMood.cheer),
+                    const Art('mochi/trophy.png', size: 72),
                     const SizedBox(height: 6),
                     Text(
                       title == 'Masterpiece complete!' ? completionPun(puzzle.id) : title,
@@ -97,8 +98,9 @@ Future<void> showCompletionSheet(
                     if (isBest && !relaxed) ...[
                       const SizedBox(height: 8),
                       Chip(
-                        avatar: const Icon(Icons.emoji_events_rounded, size: 18),
+                        avatar: Icon(Icons.emoji_events_rounded, size: 18, color: scheme.onTertiaryContainer),
                         label: const Text('New best score'),
+                        labelStyle: TextStyle(color: scheme.onTertiaryContainer),
                         backgroundColor: scheme.tertiaryContainer,
                       ),
                     ],
