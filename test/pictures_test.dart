@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/course_builder.dart' show minColorGap;
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/pictures.dart';
-import 'package:pawlypaint/data/simplify.dart' show colorDistance;
+import 'package:pawlypaint/data/color_distance.dart';
 import 'package:pawlypaint/models/puzzle.dart';
 
 import 'support/pictures.dart';

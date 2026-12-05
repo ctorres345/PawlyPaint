@@ -9,7 +9,8 @@ import 'package:audio_session/audio_session.dart' as session;
 import 'package:audioplayers/audioplayers.dart' show AVAudioSessionCategory, AndroidAudioFocus;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
-import 'package:pawlypaint/data/simplify.dart';
+import 'package:pawlypaint/data/tutorial.dart';
+import 'package:pawlypaint/data/color_distance.dart';
 import 'package:pawlypaint/logic/boosters.dart';
 import 'package:pawlypaint/logic/line.dart';
 import 'package:pawlypaint/logic/patches.dart';
@@ -794,37 +795,21 @@ void main() {
       expect(close, isEmpty);
     });
 
-    test('simplifying flattens backdrop dots and merges look-alike shades, but keeps shapes', () {
-      // 0 background, 1 dots, 2 and 3 nearly the same red, 4 white shape.
+    test('the tutorial heart keeps its cells and colors', () {
       const rows = [
-        '01000100',
-        '00000000',
-        '00222200',
-        '00233300',
-        '00000000',
-        '00444400',
+        '11111111',
         '10000001',
-        '00000000',
+        '10200001',
+        '10000001',
+        '10000001',
+        '11000011',
+        '11100111',
+        '11111111',
       ];
-      final p = Puzzle(
-        id: 's',
-        title: 'S',
-        width: 8,
-        height: 8,
-        cells: Uint8List.fromList([for (final r in rows) ...r.split('').map(int.parse)]),
-        palette: const [
-          Color(0xFFFCE4EC),
-          Color(0xFFF8BBD0),
-          Color(0xFFE53950),
-          Color(0xFFE8455A),
-          Color(0xFF3949AB),
-        ],
-      );
-      final s = simplifyPicture(p, minDistance: 22);
-      expect(s.colorCount, 3);
-      expect(s.cells[1], s.cells[0], reason: 'dots join the background');
-      expect(s.cells[2 * 8 + 2], s.cells[3 * 8 + 4], reason: 'look-alike reds merge');
-      expect(s.cells[5 * 8 + 2], isNot(s.cells[0]), reason: 'shapes stay');
+      final p = tutorialPuzzle();
+      expect((p.id, p.title, p.width, p.height), ('tutorial-heart', 'First Heart', 8, 8));
+      expect(p.cells, [for (final r in rows) ...r.split('').map(int.parse)]);
+      expect([for (final c in p.palette) c.toARGB32()], [0xFFE53950, 0xFFFCE4EC, 0xFFFFB3C1]);
     });
 
     test('puzzle ids are unique', () {
