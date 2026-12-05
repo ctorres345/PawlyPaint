@@ -312,10 +312,12 @@ def realize(motif, chord, key_pc, mode, anchor, lo, hi, shift=0, offset=0):
     return notes
 
 
-def melody(rng, bars, form, rhythms, key_pc, mode, lo, hi, shift_at=None, start=None):
+def melody(rng, bars, form, rhythms, key_pc, mode, lo, hi, shift_at=None, start=None, beats_per_bar=4):
     """A melody over `bars` (one chord symbol per bar) following `form` (one letter per bar, '-' rests).
     Each letter gets one motif and one rhythm; a repeat lands on its new chord, so phrases come back as
-    sequences. `shift_at(bar)` gives the key change in semitones. Returns [(beat, dur_beats, midi)]."""
+    sequences. `shift_at(bar)` gives the key change in semitones. Rhythms are written in 4/4: in a shorter
+    bar, notes past its end are dropped and the last one is cut at the bar line, so every note stays over
+    its own chord. Returns [(beat, dur_beats, midi)]."""
     motifs = {}
     out = []
     anchor = start if start is not None else (lo + hi) // 2
@@ -327,8 +329,9 @@ def melody(rng, bars, form, rhythms, key_pc, mode, lo, hi, shift_at=None, start=
         shift = shift_at(b) if shift_at else 0
         offset = 1 if letter.isupper() and form[:b].count(letter) % 2 == 1 else 0
         notes = realize(motifs[letter], chord, key_pc, mode, anchor, lo, hi, shift=shift, offset=offset)
+        notes = [(off, min(dur, beats_per_bar - off), m) for off, dur, m in notes if off < beats_per_bar]
         for off, dur, m in notes:
-            out.append((b * 4.0 + off, dur, m))
+            out.append((bar_beats(b, beats_per_bar) + off, dur, m))
         anchor = notes[-1][2]
     return out
 
@@ -368,7 +371,7 @@ def _ambient(out_dir, name, seed, bpm, key, mode, bars, form, lo, hi, arp, beats
                            start + k * (beats / len(order)), 2.2, gain=0.11, pan=0.12 - 0.08 * k)
         pad = voicing(chord, low=52)[:3]
         track.add_chord(voice_air_pad, pad, start, beats - 0.2, gain=0.050, strum_sec=0.0, pan_spread=0.7)
-    for beat, dur, m in melody(rng, bars, form, _AMBIENT_RHYTHMS, key, mode, lo, hi):
+    for beat, dur, m in melody(rng, bars, form, _AMBIENT_RHYTHMS, key, mode, lo, hi, beats_per_bar=beats):
         track.add_note(voice_felt_piano, m, beat, dur + 1.0, gain=0.17, pan=0.05)
     track.add_delay(delay_beats=1.5, feedback=0.30, wet=0.12, damp=0.55)
     track.add_reverb(feedback=0.82, damp=0.45, wet=0.36)

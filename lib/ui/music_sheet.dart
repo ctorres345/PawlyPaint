@@ -15,6 +15,8 @@ void showMusicSheet(BuildContext context, {List<Course>? courses}) {
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
+    // The course songs make the sheet tall: keep it under the status bar and notch.
+    useSafeArea: true,
     builder: (_) => MusicScope(music: music, child: _MusicSheet(courses ?? allCourses)),
   );
 }
@@ -53,13 +55,15 @@ class _MusicSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final music = MusicScope.of(context);
     final t = context.paw;
+    // Read once for all locked rows, and only when there is one: a build without course songs needs no progress.
+    late final threeStar = ProgressScope.of(context).threeStarPictures;
     final text = Theme.of(context).textTheme;
     Widget header(String label) => Semantics(
           header: true,
           child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.muted)),
         );
     Widget option(Song? theme, IconData icon, String title, String subtitle, {Color? background}) {
-      final selected = music.choice == theme;
+      final selected = music.effectiveChoice == theme;
       final fg = selected ? t.onSoft : t.ink;
       return Padding(
         padding: const EdgeInsets.only(bottom: 8),
@@ -133,7 +137,7 @@ class _MusicSheet extends StatelessWidget {
               // PAP-19 "Music" board: the theme first, then the volumes, then the switches.
               header('Theme'),
               const SizedBox(height: 8),
-              option(null, Icons.shuffle_rounded, 'Random', 'A random theme for each picture'),
+              option(null, Icons.shuffle_rounded, 'Random', 'A random song for each picture'),
               for (final m in MusicTheme.values)
                 option(
                   m,
@@ -145,21 +149,27 @@ class _MusicSheet extends StatelessWidget {
                   m.label,
                   m.blurb,
                 ),
-              // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars.
-              for (final course in [
-                for (final id in music.songCourses) ...courses.where((c) => c.id == id),
-              ]) ...[
-                const SizedBox(height: 8),
-                header('${course.title} songs'),
-                const SizedBox(height: 8),
-                for (final song in music.songsOf(course.id))
-                  if (music.isOpen(song))
-                    option(song, _songIcon(courseTintOf(course)), song.label, song.blurb,
-                        background: t.courseTint(courseTintOf(course)))
+              // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars;
+              // until then one locked card per course, so the sheet stays short.
+              for (final course in courses)
+                if (music.songsOf(course.id) case final songs when songs.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  header('${course.title} songs'),
+                  const SizedBox(height: 8),
+                  if (music.openCourses.contains(course.id))
+                    for (final song in songs)
+                      option(song, _songIcon(courseTintOf(course)), song.label, song.blurb,
+                          background: t.courseTint(courseTintOf(course)))
                   else
-                    _LockedSong(song: song, course: course, muted: music.muted),
-              ],
-              const SizedBox(height: 4),
+                    _LockedCourse(
+                      course: course,
+                      songs: songs,
+                      done: course.puzzles.where((p) => threeStar.contains(p.id)).length,
+                      muted: music.muted,
+                    ),
+                ],
+              const SizedBox(height: 8),
+              header('Sound'),
               _VolumeSlider(
                 icon: Icons.music_note_rounded,
                 label: 'Music',
@@ -193,28 +203,28 @@ class _MusicSheet extends StatelessWidget {
   }
 }
 
-/// A special course's song before the course is mastered: the lock look, and what it needs.
-class _LockedSong extends StatelessWidget {
-  const _LockedSong({required this.song, required this.course, required this.muted});
+/// A special course's songs before the course is mastered: one lock card naming them, and what it needs.
+class _LockedCourse extends StatelessWidget {
+  const _LockedCourse({required this.course, required this.songs, required this.done, required this.muted});
 
-  final CourseSong song;
   final Course course;
+  final List<CourseSong> songs;
+
+  /// How many of the course's pictures have 3 stars.
+  final int done;
   final bool muted;
 
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
-    final threeStar = ProgressScope.of(context).threeStarPictures;
-    final pictures = course.puzzles;
-    final done = pictures.where((p) => threeStar.contains(p.id)).length;
-    final need = '3-star every ${course.title} picture';
-    final progress = '$done of ${pictures.length}';
+    final names = songs.map((s) => s.label).join(', ');
+    final progress = '$done of ${course.puzzles.length}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Semantics(
         button: true,
         enabled: false,
-        label: '${song.label}, locked. $need, $progress',
+        label: '${course.title} songs, locked: $names. Get 3 stars on every ${course.title} picture, $progress',
         excludeSemantics: true,
         child: Opacity(
           opacity: muted ? .5 : 1,
@@ -232,8 +242,8 @@ class _LockedSong extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(song.label, style: TextStyle(color: t.muted, fontSize: 15, fontWeight: FontWeight.w600)),
-                          Text('$need · $progress',
+                          Text(names, style: TextStyle(color: t.muted, fontSize: 15, fontWeight: FontWeight.w600)),
+                          Text('Get 3 stars on every picture · $progress',
                               style: TextStyle(color: t.muted, fontSize: 12, fontWeight: FontWeight.w600)),
                         ],
                       ),

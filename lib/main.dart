@@ -4,8 +4,8 @@ import 'data/build_flavor.dart';
 import 'data/courses.dart';
 import 'data/pictures.dart';
 import 'data/sideload_songs.dart';
-import 'logic/unlocks.dart';
 import 'state/achievements.dart';
+import 'state/course_song_unlocks.dart';
 import 'state/music.dart';
 import 'state/progress_store.dart';
 import 'state/settings.dart';
@@ -24,24 +24,13 @@ Future<void> main() async {
   ).wait;
   registerFrameBadge();
   await baselineBadges(allCourses, store);
-  _keepCourseSongsInStep(store, music);
+  bindCourseSongs(store, music, allCourses);
   runApp(PawlyPaintApp(store: store, music: music, settings: settings));
   music.playMenu();
 }
 
 /// The special courses' songs. Behind the const store check, so the store binary carries none of their ids.
 List<CourseSong> _courseSongs() => isStoreBuild ? const [] : sideloadCourseSongs([for (final c in allCourses) c.id]);
-
-/// Opens a course's songs once every picture in it has 3 stars, and keeps that in step with the progress.
-void _keepCourseSongsInStep(ProgressStore store, MusicController music) {
-  final pictures = {
-    for (final c in allCourses)
-      if (music.songCourses.contains(c.id)) c.id: [for (final p in c.puzzles) p.id],
-  };
-  void sync() => music.setOpenCourses(masteredCourses(pictures, store.threeStarPictures));
-  store.addListener(sync);
-  sync();
-}
 
 class PawlyPaintApp extends StatelessWidget {
   PawlyPaintApp({super.key, required this.store, required this.music, required this.settings});

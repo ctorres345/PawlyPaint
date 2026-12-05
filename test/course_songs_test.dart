@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/sideload_songs.dart';
+import 'package:pawlypaint/state/course_song_unlocks.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/ui/music_sheet.dart';
@@ -126,6 +127,30 @@ void main() {
     });
   });
 
+  group('progress binding', () {
+    test('3 stars on every picture opens the course, Paint or Sort; one short keeps another closed', () async {
+      final courses = buildCourses();
+      final store = await ProgressStore.load(pictureCount: 160);
+      final unbind = bindCourseSongs(store, music, courses);
+      addTearDown(unbind);
+      expect(music.openCourses, isEmpty);
+
+      final blocky = courses.firstWhere((c) => c.id == 'minecraft').puzzles;
+      for (final (i, p) in blocky.indexed) {
+        final key = i.isEven ? p.id : PlayMode.sort.key(p.id);
+        await store.recordCompletion(key, score: 1, stars: 3, seconds: 1);
+      }
+      final stage = courses.firstWhere((c) => c.id == 'vocaloid').puzzles;
+      for (final (i, p) in stage.indexed) {
+        await store.recordCompletion(p.id, score: 1, stars: i == 0 ? 2 : 3, seconds: 1);
+      }
+      expect(music.openCourses, {'minecraft'});
+
+      await store.recordCompletion(PlayMode.sort.key(stage.first.id), score: 1, stars: 3, seconds: 1);
+      expect(music.openCourses, {'minecraft', 'vocaloid'});
+    });
+  });
+
   group('music sheet', () {
     final courses = buildCourses();
 
@@ -159,22 +184,26 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('locked rows show what they need and cannot be picked; open ones can', (tester) async {
+    testWidgets('a locked course shows one card with its songs and what it needs; open songs can be picked',
+        (tester) async {
       final store = (await tester.runAsync(() => ProgressStore.load(pictureCount: 160)))!;
       await openSheet(tester, store);
       for (final title in ['Blocky World', 'Virtual Stage', 'K-Pop Stage']) {
         await showRow(tester, '$title songs');
       }
-      await showRow(tester, 'Moss Morning');
+      const blocky = 'Moss Morning, Lantern Path, Snowy Ridge';
+      await showRow(tester, blocky);
       final total = courses.firstWhere((c) => c.id == 'minecraft').puzzles.length;
-      expect(find.text('3-star every Blocky World picture · 0 of $total'), findsNWidgets(3));
-      await tester.tap(find.text('Moss Morning'));
+      expect(find.text('Get 3 stars on every picture · 0 of $total'), findsNWidgets(3));
+      expect(find.text('Moss Morning'), findsNothing);
+      await tester.tap(find.text(blocky));
       await tester.pumpAndSettle();
       expect(music.choice, isNull);
 
       music.setOpenCourses({'minecraft'});
       await tester.pumpAndSettle();
-      expect(find.text('3-star every Blocky World picture · 0 of $total'), findsNothing);
+      expect(find.text(blocky), findsNothing);
+      expect(find.text('Get 3 stars on every picture · 0 of $total'), findsNWidgets(2));
       expect(find.text('Soft piano and slow pads'), findsOneWidget);
       await tester.runAsync(() async {
         await tester.tap(find.text('Moss Morning'));
@@ -186,16 +215,18 @@ void main() {
         tester.getSemantics(find.bySemanticsLabel('Moss Morning, Soft piano and slow pads')),
         isSemantics(isSelected: true, isButton: true, isEnabled: true),
       );
-      // Still locked: Virtual Stage.
-      await showRow(tester, 'Neon Sprint');
+      // Still locked: Virtual Stage, read out with its course and songs.
+      await showRow(tester, 'Neon Sprint, Pixel Petals, Skyline Encore');
       expect(
-        tester.getSemantics(find.bySemanticsLabel(RegExp(r'^Neon Sprint, locked'))),
+        tester.getSemantics(
+            find.bySemanticsLabel('Virtual Stage songs, locked: Neon Sprint, Pixel Petals, Skyline Encore. '
+                'Get 3 stars on every Virtual Stage picture, 0 of $total')),
         isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
       );
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('locked rows count her 3-star pictures', (tester) async {
+    testWidgets('a locked course counts her 3-star pictures', (tester) async {
       final store = (await tester.runAsync(() async {
         final s = await ProgressStore.load(pictureCount: 160);
         final kpop = courses.firstWhere((c) => c.id == 'kpop').puzzles;
@@ -206,8 +237,23 @@ void main() {
       }))!;
       await openSheet(tester, store);
       final total = courses.firstWhere((c) => c.id == 'kpop').puzzles.length;
-      await showRow(tester, 'Chrome Rush');
-      expect(find.text('3-star every K-Pop Stage picture · 4 of $total'), findsNWidgets(3));
+      await showRow(tester, 'Sneaker Club, Sugar Bounce, Chrome Rush');
+      expect(find.text('Get 3 stars on every picture · 4 of $total'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a picked song whose course is locked again shows Random as the selected row', (tester) async {
+      await tester.runAsync(() async {
+        music.setOpenCourses({'kpop'});
+        await music.setChoice(song('chrome-rush'));
+      });
+      music.setOpenCourses({});
+      final store = (await tester.runAsync(() => ProgressStore.load(pictureCount: 160)))!;
+      await openSheet(tester, store);
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('Random, A random song for each picture')),
+        isSemantics(isSelected: true, isButton: true),
+      );
       await tester.pumpWidget(const SizedBox());
     });
 
@@ -237,7 +283,7 @@ void main() {
         ));
         await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
-        for (final text in ['Skyline Encore', 'Chrome Rush', 'Sound effects']) {
+        for (final text in ['Neon Sprint, Pixel Petals, Skyline Encore', 'Chrome Rush', 'Sound effects']) {
           await showRow(tester, text);
           expect(tester.takeException(), isNull, reason: text);
         }

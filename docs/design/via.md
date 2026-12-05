@@ -2102,17 +2102,31 @@
       "fixed_in": "20261205T071425Z"
     },
     {
-      "id": "VIA-music-sheet-a18aa9bd",
+      "id": "VIA-music-sheet-5d84789f",
       "status": "new",
+      "first_seen": "2026-12-05T13:23:21",
+      "screen": "music-sheet",
+      "rule": "sheet-header-scrolls-away",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 172,
+      "issue": "Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone.",
+      "last_seen": "2026-12-05T13:23:21",
+      "run": "20261205T182321Z"
+    },
+    {
+      "id": "VIA-music-sheet-a18aa9bd",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:48:25",
       "screen": "music-sheet",
       "rule": "sheet-length",
       "severity": "low",
       "file": "lib/ui/music_sheet.dart",
-      "line": 184,
+      "line": 169,
       "issue": "With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone.",
-      "last_seen": "2026-12-05T12:48:33",
-      "run": "20261205T174737Z"
+      "last_seen": "2026-12-05T13:07:22",
+      "run": "20261205T180714Z",
+      "fixed_in": "20261205T182321Z"
     },
     {
       "id": "VIA-music-sheet-bf7f6c05",
@@ -2122,10 +2136,10 @@
       "rule": "theme-row-subtitle-contrast",
       "severity": "low",
       "file": "lib/ui/music_sheet.dart",
-      "line": 78,
+      "line": 67,
       "issue": "Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark.",
-      "last_seen": "2026-12-05T12:48:33",
-      "run": "20261205T174737Z",
+      "last_seen": "2026-12-05T13:23:21",
+      "run": "20261205T182321Z",
       "ticket": "PAP-130"
     },
     {
@@ -2631,8 +2645,9 @@
 | VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | rejected | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
 | VIA-music-sheet-017acbdb | music-sheet | med | fixed | lib/state/music.dart\:15 | Fever and Hip blurbs use production jargon ('arps', 'swung', 'chip licks') that casual players may not understand; 'chip licks' reads oddly in a cat game. |
 | VIA-music-sheet-27527944 | music-sheet | med | fixed | lib/state/music.dart\:16 | Hip's blurb is a comma fragment while Chill and Fever use '&lt;thing&gt; and a &lt;beat&gt;', so the three rows do not scan as a set. |
-| VIA-music-sheet-a18aa9bd | music-sheet | low | new | lib/ui/music\_sheet.dart\:184 | With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone. |
-| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:78 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
+| VIA-music-sheet-5d84789f | music-sheet | low | new | lib/ui/music\_sheet.dart\:172 | Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone. |
+| VIA-music-sheet-a18aa9bd | music-sheet | low | fixed | lib/ui/music\_sheet.dart\:169 | With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone. |
+| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:67 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |

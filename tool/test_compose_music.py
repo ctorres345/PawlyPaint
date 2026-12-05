@@ -224,6 +224,18 @@ class CourseMelodyTest(unittest.TestCase):
         self.assertEqual(first, [n for n in changed if n[0] < 16])
         self.assertTrue(all((m - 2) % 12 in {0, 2, 4, 5, 7, 9, 11} for b, _, m in changed if b >= 16))
 
+    def test_a_three_four_melody_stays_inside_its_bars(self):
+        bars = ['Fmaj7', 'G', 'Am7', 'Csus2'] * 2
+        notes = course_music.melody(compose_music.random.Random(5), bars, 'ABACABAC', course_music._AMBIENT_RHYTHMS,
+                                    5, 'lydian', 65, 84, beats_per_bar=3)
+        self.assertTrue(notes)
+        for beat, dur, midi in notes:
+            bar = int(beat // 3)
+            self.assertLess(bar, len(bars), (beat, midi))
+            self.assertLessEqual(beat + dur, (bar + 1) * 3 + 1e-9, (beat, dur))
+            if beat - bar * 3 in (0.0, 2.0):
+                self.assertIn(midi % 12, course_music.chord_pcs(bars[bar]), (beat, midi))
+
     def test_the_same_seed_gives_the_same_melody(self):
         def tune(seed):
             return course_music.melody(compose_music.random.Random(seed), ['Dm9', 'G13'] * 2, 'ABAC',

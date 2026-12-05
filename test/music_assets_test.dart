@@ -37,4 +37,24 @@ void main() {
     final files = Directory('assets/sideload/music').listSync().map((f) => f.uri.pathSegments.last).toSet();
     expect(files, {for (final s in songs) '${s.id}.m4a'});
   });
+
+  test('only the sideload song list names the songs, and only main calls it behind the store check (PAP-132)', () {
+    // The store binary drops the list because main calls it behind the const isStoreBuild check. A song id or
+    // path anywhere else in lib/ would ship in the store binary even though the files stay out of it.
+    final needles = [
+      'sideload/music',
+      for (final s in sideloadCourseSongs(sideloadOnlyCourseIds)) s.id,
+    ];
+    for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      final path = file.path.replaceAll(r'\', '/');
+      if (!path.endsWith('.dart') || path == 'lib/data/sideload_songs.dart') continue;
+      final text = file.readAsStringSync();
+      for (final n in needles) {
+        expect(text.contains(n), isFalse, reason: '$n in $path');
+      }
+      if (path != 'lib/main.dart') expect(text.contains('sideloadCourseSongs('), isFalse, reason: path);
+    }
+    final main = File('lib/main.dart').readAsStringSync();
+    expect(main, contains('isStoreBuild ? const [] : sideloadCourseSongs('));
+  });
 }

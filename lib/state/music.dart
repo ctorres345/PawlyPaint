@@ -251,9 +251,6 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  /// The ids of the courses that have songs, in order.
-  List<String> get songCourses => {for (final s in courseSongs) s.courseId}.toList();
-
   List<CourseSong> songsOf(String courseId) => [
         for (final s in courseSongs)
           if (s.courseId == courseId) s
