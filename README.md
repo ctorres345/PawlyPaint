@@ -30,7 +30,7 @@ If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/pandavelop
 - **Courses**: Cozy Classics, Animal Friends, Garden, Sweet Treats, Cat Café and Cozy Christmas, plus three special collections in the sideload build only (Blocky World, Virtual Stage and K-Pop Stage). Each has 5 Easy (16 px), 5 Medium (24 px), 5 Hard (32 px) and 5 Extreme (40 px) mystery pictures: 180 in all, 120 in the store build. Every picture is a bundled pixel-art PNG. Paint and Sort progress are tracked separately, picross style: a picture stays a silhouette until you finish it.
 - **Daily picture** with a streak, a **gallery** of finished pictures (save any of them to Photos), and **15 badges** to earn.
 - **Guided tutorials** for both modes the first time you play them (replay from "How to play").
-- **Music and sounds**: a menu song and three painting themes (Chill, Fever, Hip), random or chosen, plus sound effects that rise in pitch with your streak. All composed for the app (`tool/compose_music.py`, `tool/compose_sfx.py`), with volume sliders and on/off switches.
+- **Music and sounds**: the Pixel café soundtrack (soft chiptune with warm keys): a menu song and three painting themes (Chill, Fever, Hip), random or chosen, plus sound effects that rise in pitch with your streak. All composed for the app (`tool/compose_music.py`, `tool/compose_sfx.py`), with volume sliders and on/off switches.
 - **Settings**: relaxed mode (no timer, score or counted mistakes), vibration, canvas background (linen, wooden desk, night sky), square or round drills, and whether misplaced beads are marked in Sort.
 - Stars, best scores, boosters, badges and half-finished pictures are saved on the phone.
 
@@ -120,7 +120,9 @@ flutter analyze
 Regenerating assets (all made from scratch, no third-party art or audio):
 
 ```bash
-python3 tool/compose_music.py <out-dir>   # WAV loops, then convert to .m4a into assets/music/
+python3 tool/compose_music.py <out-dir>   # WAV loops (menu, chill, fever, hip)
+python3 tool/check_music_loops.py <out-dir>   # level, clipping and loop seam; exit 1 means don't ship
+for s in menu chill fever hip; do afconvert -f m4af -d aac -b 128000 <out-dir>/$s.wav assets/music/$s.m4a; done
 python3 tool/compose_sfx.py assets/sfx
 python3 tool/make_launch_image.py && dart run flutter_launcher_icons
 ```

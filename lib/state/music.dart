@@ -8,11 +8,12 @@ import 'package:flutter/widgets.dart';
 import 'package:just_audio/just_audio.dart' as ja;
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The three in-game themes, Dr. Mario style.
+/// The three in-game themes of the Pixel café soundtrack, Dr. Mario style.
+/// The ids are the saved choice (`MusicController` stores `name`), so never rename them.
 enum MusicTheme {
-  chill('Chill', 'Mellow keys and a lazy beat', 'music/chill.m4a'),
-  fever('Fever', 'Bouncy and upbeat', 'music/fever.m4a'),
-  hip('Hip', 'Swingy, with a groovy bass', 'music/hip.m4a');
+  chill('Chill', 'Pixel keys and a lazy beat', 'music/chill.m4a'),
+  fever('Fever', 'Sunny tunes and a bouncy beat', 'music/fever.m4a'),
+  hip('Hip', 'Retro riffs and a groovy bass', 'music/hip.m4a');
 
   const MusicTheme(this.label, this.blurb, this.asset);
 
