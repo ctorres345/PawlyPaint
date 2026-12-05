@@ -89,18 +89,18 @@ void main() {
     });
 
     test('a locked song cannot be picked; an open one can, and it survives a restart', () async {
-      await music.setChoice(song('neon-sprint'));
+      await music.setChoice(song('glow-bounce'));
       expect(music.choice, isNull);
       music.setOpenCourses({'vocaloid'});
-      await music.setChoice(song('neon-sprint'));
-      expect(music.choice, song('neon-sprint'));
+      await music.setChoice(song('glow-bounce'));
+      expect(music.choice, song('glow-bounce'));
       music.enterGame('garden-tulip');
-      expect(music.current, song('neon-sprint'));
+      expect(music.current, song('glow-bounce'));
       music.leaveGame();
 
       final again = await MusicController.load(courseSongs: songs);
       addTearDown(again.dispose);
-      expect(again.choice, song('neon-sprint'));
+      expect(again.choice, song('glow-bounce'));
     });
 
     test('a saved song this build does not have falls back to Random', () async {
@@ -114,16 +114,16 @@ void main() {
     });
 
     test('a picked song whose course is locked again plays as Random', () async {
-      SharedPreferences.setMockInitialValues({'music_choice': 'chrome-rush'});
+      SharedPreferences.setMockInitialValues({'music_choice': 'summer-snap'});
       final m = await MusicController.load(courseSongs: songs);
       addTearDown(m.dispose);
-      expect(m.choice, song('chrome-rush'));
+      expect(m.choice, song('summer-snap'));
       expect(m.effectiveChoice, isNull);
       m.enterGame('garden-tulip');
       expect(MusicTheme.values, contains(m.current));
       m.leaveGame();
       m.setOpenCourses({'kpop'});
-      expect(m.effectiveChoice, song('chrome-rush'));
+      expect(m.effectiveChoice, song('summer-snap'));
     });
   });
 
@@ -191,11 +191,11 @@ void main() {
       for (final title in ['Blocky World', 'Virtual Stage', 'K-Pop Stage']) {
         await showRow(tester, '$title songs');
       }
-      const blocky = 'Moss Morning, Lantern Path, Snowy Ridge';
+      const blocky = 'Meadow Hop, Cozy Cabin, Berry Trail';
       await showRow(tester, blocky);
       final total = courses.firstWhere((c) => c.id == 'minecraft').puzzles.length;
       expect(find.text('Get 3 stars on every picture · 0 of $total'), findsNWidgets(3));
-      expect(find.text('Moss Morning'), findsNothing);
+      expect(find.text('Meadow Hop'), findsNothing);
       await tester.tap(find.text(blocky));
       await tester.pumpAndSettle();
       expect(music.choice, isNull);
@@ -204,22 +204,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(blocky), findsNothing);
       expect(find.text('Get 3 stars on every picture · 0 of $total'), findsNWidgets(2));
-      expect(find.text('Soft piano and slow pads'), findsOneWidget);
+      expect(find.text('Marimba and soft guitar'), findsOneWidget);
       await tester.runAsync(() async {
-        await tester.tap(find.text('Moss Morning'));
+        await tester.tap(find.text('Meadow Hop'));
         await Future<void>.delayed(const Duration(milliseconds: 10));
       });
       await tester.pumpAndSettle();
-      expect(music.choice, song('moss-morning'));
+      expect(music.choice, song('meadow-hop'));
       expect(
-        tester.getSemantics(find.bySemanticsLabel('Moss Morning, Soft piano and slow pads')),
+        tester.getSemantics(find.bySemanticsLabel('Meadow Hop, Marimba and soft guitar')),
         isSemantics(isSelected: true, isButton: true, isEnabled: true),
       );
       // Still locked: Virtual Stage, read out with its course and songs.
-      await showRow(tester, 'Neon Sprint, Pixel Petals, Skyline Encore');
+      await showRow(tester, 'Glow Bounce, Starlight Swing, Skyline Encore');
       expect(
         tester.getSemantics(
-            find.bySemanticsLabel('Virtual Stage songs, locked: Neon Sprint, Pixel Petals, Skyline Encore. '
+            find.bySemanticsLabel('Virtual Stage songs, locked: Glow Bounce, Starlight Swing, Skyline Encore. '
                 'Get 3 stars on every Virtual Stage picture, 0 of $total')),
         isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
       );
@@ -237,7 +237,7 @@ void main() {
       }))!;
       await openSheet(tester, store);
       final total = courses.firstWhere((c) => c.id == 'kpop').puzzles.length;
-      await showRow(tester, 'Sneaker Club, Sugar Bounce, Chrome Rush');
+      await showRow(tester, 'Sneaker Club, Sugar Bounce, Summer Snap');
       expect(find.text('Get 3 stars on every picture · 4 of $total'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
@@ -245,7 +245,7 @@ void main() {
     testWidgets('a picked song whose course is locked again shows Random as the selected row', (tester) async {
       await tester.runAsync(() async {
         music.setOpenCourses({'kpop'});
-        await music.setChoice(song('chrome-rush'));
+        await music.setChoice(song('summer-snap'));
       });
       music.setOpenCourses({});
       final store = (await tester.runAsync(() => ProgressStore.load(pictureCount: 160)))!;
@@ -283,7 +283,7 @@ void main() {
         ));
         await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
-        for (final text in ['Neon Sprint, Pixel Petals, Skyline Encore', 'Chrome Rush', 'Sound effects']) {
+        for (final text in ['Glow Bounce, Starlight Swing, Skyline Encore', 'Summer Snap', 'Sound effects']) {
           await showRow(tester, text);
           expect(tester.takeException(), isNull, reason: text);
         }

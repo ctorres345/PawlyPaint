@@ -159,7 +159,13 @@ class CoursePresetTest(unittest.TestCase):
         (course_music.voice_vocal_lead, {'vowel': 'ee'}),
         (course_music.voice_breathy_lead, {}),
         (course_music.voice_sparkle_pluck, {}),
-        (course_music.voice_grit_bass, {}),
+        # PAP-135
+        (course_music.voice_marimba, {}),
+        (course_music.voice_music_box, {}),
+        (course_music.voice_soft_guitar, {}),
+        (course_music.voice_soft_guitar, {'mute': True}),
+        (course_music.voice_brass, {}),
+        (course_music.voice_pulse_stab, {}),
     ]
 
     def test_every_voice_is_finite_audible_and_repeatable(self):
@@ -180,13 +186,27 @@ class CoursePresetTest(unittest.TestCase):
         ee = course_music.vowel_table(compose_music.midi_to_freq(67), 'ee')
         self.assertGreater(_max_diff(ah, ee), 0.1)
 
-    def test_grit_bass_stays_inside_full_scale(self):
-        bass = course_music.voice_grit_bass(compose_music.midi_to_freq(30), 0.4, drive=3.0)
-        self.assertLessEqual(max(abs(v) for v in bass), 1.0 + 1e-9)
+    def test_a_muted_guitar_chop_dies_faster_than_an_open_pluck(self):
+        f = compose_music.midi_to_freq(64)
+        open_, muted = (course_music.voice_soft_guitar(f, 0.5, mute=m) for m in (False, True))
+        late = int(0.25 * compose_music.SR)
+
+        def tail(x):
+            return max(abs(v) for v in x[late:late + 400])
+
+        self.assertLess(tail(muted), 0.05 * tail(open_))
+
+    def test_mallets_and_plucks_ring_out_without_sustain(self):
+        f = compose_music.midi_to_freq(72)
+        for voice in (course_music.voice_marimba, course_music.voice_music_box, course_music.voice_soft_guitar):
+            with self.subTest(voice=voice.__name__):
+                note = voice(f, 3.0)
+                peak = max(abs(v) for v in note)
+                self.assertLess(max(abs(v) for v in note[int(2.5 * compose_music.SR):][:2000]), 0.2 * peak)
 
     def test_drums_are_normalized(self):
         rng = compose_music.random.Random(1)
-        for hit in (course_music.make_clap(rng), course_music.make_chant_hit(rng, 220.0),
+        for hit in (course_music.make_clap(rng), course_music.make_shaker(rng),
                     course_music.make_club_kick()):
             self.assertAlmostEqual(max(abs(v) for v in hit), 1.0, delta=0.35)
 
@@ -226,7 +246,7 @@ class CourseMelodyTest(unittest.TestCase):
 
     def test_a_three_four_melody_stays_inside_its_bars(self):
         bars = ['Fmaj7', 'G', 'Am7', 'Csus2'] * 2
-        notes = course_music.melody(compose_music.random.Random(5), bars, 'ABACABAC', course_music._AMBIENT_RHYTHMS,
+        notes = course_music.melody(compose_music.random.Random(5), bars, 'ABACABAC', course_music._HUM_RHYTHMS,
                                     5, 'lydian', 65, 84, beats_per_bar=3)
         self.assertTrue(notes)
         for beat, dur, midi in notes:
@@ -242,6 +262,14 @@ class CourseMelodyTest(unittest.TestCase):
                                        course_music._BREATHY_RHYTHMS, 0, 'major', 67, 81)
         self.assertEqual(tune(1), tune(1))
         self.assertNotEqual(tune(1), tune(2))
+
+    def test_the_hummable_melody_moves_by_small_steps(self):
+        bars = ['G', 'C', 'G', 'D'] * 4
+        notes = course_music.melody(compose_music.random.Random(3), bars, course_music._HUM_FORM,
+                                    course_music._HUM_RHYTHMS, 7, 'major', 67, 86, moves=course_music._HUM_MOVES)
+        leaps = [abs(b[2] - a[2]) for a, b in zip(notes, notes[1:])]
+        self.assertGreater(len(notes), 40)  # few rests
+        self.assertLessEqual(sum(1 for d in leaps if d > 5) / len(leaps), 0.2, leaps)
 
 
 class CourseSongsTest(unittest.TestCase):
