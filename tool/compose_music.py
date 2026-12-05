@@ -9,6 +9,7 @@ loops seamlessly. Fixed seeds: a re-run gives identical files.
 
 Usage:
     python3 tool/compose_music.py <out-dir> [menu chill fever hip]
+    python3 tool/compose_music.py <out-dir> <special course song ids from tool/course_music.py>
 """
 
 import array
@@ -1595,17 +1596,27 @@ def hip(out_dir):
 SONGS = [('menu', menu), ('chill', chill), ('fever', fever), ('hip', hip)]
 
 
+def all_songs():
+    """The Pixel café loops, then the special courses' loops from course_music.py (PAP-132)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)  # python3 -I leaves the script's folder off the path
+    import course_music
+    return SONGS + course_music.SONGS
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        raise SystemExit('usage: compose_music.py <out-dir> [menu chill fever hip]')
+        raise SystemExit('usage: compose_music.py <out-dir> [song ids; default: the four Pixel café loops]')
     out = sys.argv[1]
-    names = [name for name, _ in SONGS]
-    wanted = sys.argv[2:] or names
+    songs = all_songs()
+    names = [name for name, _ in songs]
+    wanted = sys.argv[2:] or [name for name, _ in SONGS]
     unknown = [w for w in wanted if w not in names]
     if unknown:
         raise SystemExit(f"unknown song {', '.join(unknown)}; choose from {', '.join(names)}")
     os.makedirs(out, exist_ok=True)
-    for name, fn in SONGS:
+    for name, fn in songs:
         if name not in wanted:
             continue
         seconds = fn(out)

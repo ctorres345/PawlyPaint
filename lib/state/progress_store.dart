@@ -364,6 +364,12 @@ class ProgressStore extends ChangeNotifier {
   /// hidden courses included, so this reads the records and not the course lists.
   UnlockState unlockState(List<Course> courses) => _evaluate(_countPictures(courses));
 
+  /// Pictures with 3 stars in Paint or Sort, each counted once.
+  Set<String> get threeStarPictures => {
+        for (final MapEntry(:key, value: r) in _records.entries)
+          if (r.bestStars >= 3) key.startsWith('sort:') ? key.substring(5) : key,
+      };
+
   /// What is unlocked for the build this store was made for.
   UnlockState get currentUnlocks => _evaluate(_pictureCount);
 

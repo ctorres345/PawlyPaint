@@ -3,28 +3,66 @@ import 'dart:math' as math;
 
 import 'package:audio_session/audio_session.dart' as session;
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, visibleForTesting;
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, setEquals, visibleForTesting;
 import 'package:flutter/widgets.dart';
 import 'package:just_audio/just_audio.dart' as ja;
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// A song the game can play while painting: a Pixel café theme or a special course's song.
+abstract interface class Song {
+  /// The saved choice (`MusicController` stores it), so never rename one.
+  String get id;
+  String get label;
+  String get blurb;
+
+  /// Path under `assets/`.
+  String get asset;
+}
+
 /// The three in-game themes of the Pixel café soundtrack, Dr. Mario style.
 /// The ids are the saved choice (`MusicController` stores `name`), so never rename them.
-enum MusicTheme {
+enum MusicTheme implements Song {
   chill('Chill', 'Pixel keys and a lazy beat', 'music/chill.m4a'),
   fever('Fever', 'Sunny tunes and a bouncy beat', 'music/fever.m4a'),
   hip('Hip', 'Retro riffs and a groovy bass', 'music/hip.m4a');
 
   const MusicTheme(this.label, this.blurb, this.asset);
 
+  @override
+  String get id => name;
+  @override
   final String label;
+  @override
   final String blurb;
+  @override
   final String asset;
 }
 
-/// Picks a random theme for the next picture: never the same one twice in a row.
-MusicTheme nextShuffleTheme(MusicTheme? last, math.Random rng) {
-  final options = MusicTheme.values.where((t) => t != last).toList();
+/// One of a special course's songs (PAP-132). They play while one of the course's pictures is played, and can
+/// be picked anywhere once every picture of the course has 3 stars. Only the sideload build has any: the list
+/// lives in `lib/data/sideload_songs.dart`, so the store binary carries no course id.
+class CourseSong implements Song {
+  const CourseSong(this.id, this.label, this.blurb, this.asset, {required this.courseId});
+
+  @override
+  final String id;
+  @override
+  final String label;
+  @override
+  final String blurb;
+  @override
+  final String asset;
+
+  /// The course whose pictures play it and whose 3 stars unlock it.
+  final String courseId;
+
+  /// Whether [pictureId] belongs to this song's course (picture ids start with `<course>-`).
+  bool playsFor(String pictureId) => pictureId.startsWith('$courseId-');
+}
+
+/// Picks a random song from [pool] for the next picture: never the one that just played, unless it is the only one.
+Song nextShuffle(List<Song> pool, Song? last, math.Random rng) {
+  final options = pool.length > 1 ? pool.where((t) => t != last).toList() : pool;
   return options[rng.nextInt(options.length)];
 }
 
@@ -139,6 +177,7 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     required this.sfxOn,
     required this.musicVolume,
     required this.sfxVolume,
+    required this.courseSongs,
   }) {
     WidgetsBinding.instance.addObserver(this);
   }
@@ -149,7 +188,8 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
   static const _musicVolumeKey = 'music_volume';
   static const _sfxVolumeKey = 'sfx_volume';
 
-  static Future<MusicController> load() async {
+  /// [courseSongs]: the special courses' songs this build ships (none in the store build).
+  static Future<MusicController> load({List<CourseSong> courseSongs = const []}) async {
     SharedPreferences? prefs;
     try {
       prefs = await SharedPreferences.getInstance();
@@ -168,10 +208,12 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     return MusicController._(
       prefs,
       muted: prefs?.getBool(_mutedKey) ?? false,
-      choice: MusicTheme.values.where((t) => t.name == name).firstOrNull,
+      // A choice this build doesn't have (a special song in the store build) falls back to Random.
+      choice: <Song>[...MusicTheme.values, ...courseSongs].where((t) => t.id == name).firstOrNull,
       sfxOn: prefs?.getBool(_sfxKey) ?? true,
       musicVolume: prefs?.getDouble(_musicVolumeKey) ?? 0.55,
       sfxVolume: prefs?.getDouble(_sfxVolumeKey) ?? 0.5,
+      courseSongs: courseSongs,
     );
   }
 
@@ -187,12 +229,50 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
 
   bool muted;
 
-  /// The theme picked in settings, or null to shuffle between all three.
-  MusicTheme? choice;
+  /// The song picked in settings, or null to shuffle. A course song stays picked while its course is locked
+  /// (it can only be picked when open), but then plays as Random: see [effectiveChoice].
+  Song? choice;
 
   /// What is playing (or would be, when muted).
-  MusicTheme? current;
-  MusicTheme? _lastGameTheme;
+  Song? current;
+  Song? _lastGameSong;
+
+  /// The special courses' songs this build ships.
+  final List<CourseSong> courseSongs;
+
+  Set<String> _openCourses = const {};
+
+  /// Courses whose songs are unlocked (every picture has 3 stars). The app keeps it in step with the progress.
+  Set<String> get openCourses => _openCourses;
+
+  void setOpenCourses(Set<String> courses) {
+    if (setEquals(courses, _openCourses)) return;
+    _openCourses = Set.unmodifiable(courses);
+    notifyListeners();
+  }
+
+  /// The ids of the courses that have songs, in order.
+  List<String> get songCourses => {for (final s in courseSongs) s.courseId}.toList();
+
+  List<CourseSong> songsOf(String courseId) => [
+        for (final s in courseSongs)
+          if (s.courseId == courseId) s
+      ];
+
+  bool isOpen(Song song) => song is! CourseSong || _openCourses.contains(song.courseId);
+
+  /// The picked song when it can play, else null (Random).
+  Song? get effectiveChoice => choice != null && isOpen(choice!) ? choice : null;
+
+  /// What Random shuffles: the Pixel café themes and every unlocked course song.
+  List<Song> get shufflePool => [
+        ...MusicTheme.values,
+        for (final s in courseSongs)
+          if (isOpen(s)) s
+      ];
+
+  /// The course of the picture being played, when that course has songs.
+  String? _gameCourse;
 
   /// Sound effects on or off, separate from the music.
   bool sfxOn;
@@ -246,9 +326,11 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
 
   int _openGames = 0;
 
-  /// Called when a picture opens; starts a theme.
-  void enterGame() {
+  /// Called when a picture opens; starts a theme. A picture of a special course plays that course's songs
+  /// instead of the picked one (PAP-132).
+  void enterGame([String? pictureId]) {
     _openGames++;
+    _gameCourse = pictureId == null ? null : courseSongs.where((s) => s.playsFor(pictureId)).firstOrNull?.courseId;
     playGame();
   }
 
@@ -256,13 +338,19 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
   /// (a restart replaces the screen, so briefly two are open).
   void leaveGame() {
     _openGames = math.max(0, _openGames - 1);
-    if (_openGames == 0) playMenu();
+    if (_openGames == 0) {
+      _gameCourse = null;
+      playMenu();
+    }
   }
 
   void playGame() {
     _inGame = true;
-    current = choice ?? nextShuffleTheme(_lastGameTheme, _rng);
-    _lastGameTheme = current;
+    final course = _gameCourse;
+    current = course != null
+        ? nextShuffle(songsOf(course), _lastGameSong, _rng)
+        : effectiveChoice ?? nextShuffle(shufflePool, _lastGameSong, _rng);
+    _lastGameSong = current;
     _start();
   }
 
@@ -304,16 +392,18 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     _start();
   }
 
-  Future<void> setChoice(MusicTheme? value) async {
-    if (value == choice) return;
+  /// Picks a song, or null for Random. A locked course song can't be picked.
+  Future<void> setChoice(Song? value) async {
+    if (value == choice || (value != null && !isOpen(value))) return;
     choice = value;
     notifyListeners();
     if (value == null) {
       await _prefs?.remove(_choiceKey);
     } else {
-      await _prefs?.setString(_choiceKey, value.name);
+      await _prefs?.setString(_choiceKey, value.id);
     }
-    if (_inGame) playGame();
+    // A special course keeps its own songs whatever is picked.
+    if (_inGame && _gameCourse == null) playGame();
   }
 
   Future<void> _setUpSession() async {

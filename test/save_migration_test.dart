@@ -178,7 +178,7 @@ void main() {
         SharedPreferences.setMockInitialValues({'music_choice': id});
         final m = await MusicController.load();
         addTearDown(m.dispose);
-        expect(m.choice?.name, id);
+        expect(m.choice?.id, id);
       }
     });
 

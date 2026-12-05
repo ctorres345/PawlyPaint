@@ -248,3 +248,11 @@ abstract final class Unlocks {
     return UnlockState._(unlocked, nextReward, nextCourse, i.celebrated, i.gateStars, threeStars, i.pictureCount);
   }
 }
+
+/// The courses in [picturesByCourse] (course id to its picture ids) whose every picture has 3 stars, in Paint or
+/// Sort. A special course's songs open this way (PAP-132). Computed from the records, never saved, so a course
+/// that gets a new picture closes again until that one has 3 stars. A course with no pictures stays closed.
+Set<String> masteredCourses(Map<String, Iterable<String>> picturesByCourse, Set<String> threeStarPictures) => {
+      for (final MapEntry(key: id, value: pictures) in picturesByCourse.entries)
+        if (pictures.isNotEmpty && pictures.every(threeStarPictures.contains)) id,
+    };
