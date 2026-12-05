@@ -23,7 +23,6 @@ import 'package:pawlypaint/ui/gallery_screen.dart';
 import 'package:pawlypaint/ui/game_screen.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
 import 'package:pawlypaint/ui/music_sheet.dart';
-import 'package:pawlypaint/ui/replay.dart';
 import 'package:pawlypaint/ui/settings_screen.dart';
 import 'package:pawlypaint/ui/sort_screen.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
@@ -64,23 +63,7 @@ void main() {
     'settings': (_) => const SettingsScreen(),
   };
 
-  // Each dialog and sheet from `git grep -nE "showDialog|showModalBottomSheet" lib/ui`,
-  // opened the way the app opens it. Left out: the Paint and Sort tutorials'
-  // "You're ready!" dialogs, which only open at the end of a played tutorial.
-  final dialogs = <String, _Dialog>{
-    'time-attack-intro': _Dialog(
-      'home',
-      screens['home']!,
-      (tester, _) => _tapText(tester, 'Race'),
-      notIntroduced: {UnlockTables.modeTimeAttack},
-    ),
-    'daily-mode-sheet': _Dialog('home', screens['home']!, (tester, _) => _tapText(tester, 'Paint')),
-    'music-sheet': _Dialog('home', screens['home']!, (tester, _) async {
-      showMusicSheet(tester.element(find.byType(HomeScreen)));
-    }),
-    'paint-restart': _Dialog('paint', screens['paint']!, _startOver),
-    'finish-sheet': _Dialog('paint', screens['paint']!, (tester, _) async {
-      unawaited(showCompletionSheet(
+  void openFinishSheet(WidgetTester tester) => unawaited(showCompletionSheet(
         tester.element(find.byType(GameScreen)),
         puzzle: puzzle,
         score: 1200,
@@ -89,39 +72,49 @@ void main() {
         mistakes: 1,
         isBest: true,
         bestCombo: 9,
-        replayOrder: _colorByColor(puzzle),
+        replayOrder: _oldSaveReplayOrder(puzzle),
       ));
+
+  final dialogs = <String, _Dialog>{
+    'time-attack-intro': _Dialog(
+      shows: 'Time Attack!',
+      'home',
+      screens['home']!,
+      (tester, _) => _tapText(tester, 'Race'),
+      notIntroduced: {UnlockTables.modeTimeAttack},
+    ),
+    'daily-mode-sheet': _Dialog(
+        shows: 'How do you want to play today?', 'home', screens['home']!, (tester, _) => _tapText(tester, 'Paint')),
+    'music-sheet': _Dialog(shows: 'Music & sounds', 'home', screens['home']!, (tester, _) async {
+      showMusicSheet(tester.element(find.byType(HomeScreen)));
     }),
-    'replay': _Dialog('paint', screens['paint']!, (tester, _) async {
-      unawaited(showReplay(tester.element(find.byType(GameScreen)), puzzle: puzzle, order: _colorByColor(puzzle)));
+    'paint-restart': _Dialog(shows: 'Start over?', 'paint', screens['paint']!, _startOver),
+    'finish-sheet':
+        _Dialog(shows: 'New best score', 'paint', screens['paint']!, (tester, _) async => openFinishSheet(tester)),
+    'replay': _Dialog(shows: 'How you painted it', 'finish sheet', screens['paint']!, (tester, _) async {
+      openFinishSheet(tester);
+      await _settle(tester);
+      await _tapText(tester, 'Watch replay');
     }),
-    'unlock-celebration': _Dialog('paint', screens['paint']!, (tester, store) async {
-      // Paints more pictures until the next reward opens, as a finish would.
-      await tester.runAsync(() async {
-        for (final p in all.skip(12)) {
-          if (store.currentUnlocks.newRewards.isNotEmpty) break;
-          await store.recordCompletion(p.id, score: 100, stars: 3, seconds: 60);
-        }
-      });
+    'unlock-celebration': _Dialog(shows: 'New unlock', 'paint', screens['paint']!, (tester, store) async {
+      await tester.runAsync(() => _paintUntilNextReward(store, all.skip(12)));
       expect(store.currentUnlocks.newRewards, isNotEmpty, reason: 'a reward opened');
       unawaited(celebrateNewRewards(tester.element(find.byType(GameScreen)), store));
     }),
-    'sort-restart': _Dialog('sort', screens['sort']!, _startOver),
+    'sort-restart': _Dialog(shows: 'Start over?', 'sort', screens['sort']!, _startOver),
     'sort-time-up': _Dialog(
+      shows: "Time's up!",
       'Time Attack Sort',
       (store) => SortScreen(puzzle: puzzle, store: store, seed: 1, timeAttack: Difficulty.easy),
       (tester, _) async {
         // No sound under `flutter test`; the buzzer would fail the test.
         MusicScope.read(tester.element(find.byType(SortScreen))).sfxOn = false;
-        // The round's clock runs on the test's fake time, so the screen never rests before the dialog.
-        for (var second = 0; find.text("Time's up!").evaluate().isEmpty; second++) {
-          if (second == 900) fail('time never ran out');
-          await tester.pump(const Duration(seconds: 1));
-        }
+        await _pumpUntilTimeUp(tester);
       },
       settleHost: false,
     ),
     'gallery-save-dialog': _Dialog(
+      shows: 'PawlyPaint needs permission to add photos. You can allow it in Settings.',
       'gallery picture',
       (_) => PictureViewer(puzzle: puzzle, course: courses.first),
       (tester, _) async {
@@ -132,9 +125,10 @@ void main() {
         await _tapText(tester, 'Save to Photos');
       },
     ),
-    'how-to-play-sheet': _Dialog('settings', screens['settings']!, (tester, _) => _tapText(tester, 'How to play')),
-    'name-dialog': _Dialog('badges', screens['badges']!, (tester, _) async {
-      // The cursor would blink forever.
+    'how-to-play-sheet': _Dialog(
+        shows: 'Paint tutorial', 'settings', screens['settings']!, (tester, _) => _tapText(tester, 'How to play')),
+    'name-dialog': _Dialog(shows: 'Your name', 'badges', screens['badges']!, (tester, _) async {
+      // EditableText's cursor timer asks for a frame every half second, so the dialog would never rest.
       EditableText.debugDeterministicCursor = true;
       addTearDown(() => EditableText.debugDeterministicCursor = false);
       await _tapText(tester, 'Name');
@@ -183,7 +177,7 @@ void main() {
   /// Renders [screen] on [fixture]'s save, opens [open] over it if given,
   /// and compares the result with `docs/screens/<file>`.
   void capture(String file, Widget Function(ProgressStore store) screen, Size size, Brightness brightness,
-      {_Open? open, bool settleHost = true, Set<String> notIntroduced = const {}}) {
+      {_Open? open, String? shows, bool settleHost = true, Set<String> notIntroduced = const {}}) {
     testWidgets(file, timeout: const Timeout(Duration(minutes: 2)), (tester) async {
       ProgressStore.clock = () => day;
       SharedPreferences.setMockInitialValues({
@@ -223,11 +217,14 @@ void main() {
       if (open != null) {
         await open(tester, store);
         await _settle(tester);
-        expect(find.byWidgetPredicate((w) => w is Dialog || w is BottomSheet), findsOneWidget,
-            reason: '$file shows its dialog or sheet');
+        final dialog = find.byWidgetPredicate((w) => w is Dialog || w is BottomSheet);
+        expect(dialog, findsWidgets, reason: '$file shows a dialog or sheet');
+        expect(find.descendant(of: dialog.last, matching: find.text(shows!)), findsOneWidget,
+            reason: '$file shows "$shows" on top');
       }
       expect(tester.takeException(), isNull, reason: '$file renders without errors');
       await expectLater(find.byKey(const ValueKey('catalog')), matchesGoldenFile('../../docs/screens/$file'));
+      expect(_pngSize(File('docs/screens/$file')), size, reason: '$file is saved at DPR 1');
       await tester.pumpWidget(const SizedBox());
     });
   }
@@ -239,7 +236,7 @@ void main() {
       }
       for (final MapEntry(key: name, value: d) in dialogs.entries) {
         capture('$name-$themeName-$sizeName.png', d.host, size, brightness,
-            open: d.open, settleHost: d.settleHost, notIntroduced: d.notIntroduced);
+            open: d.open, shows: d.shows, settleHost: d.settleHost, notIntroduced: d.notIntroduced);
       }
     }
   }
@@ -247,13 +244,16 @@ void main() {
 
 typedef _Open = Future<void> Function(WidgetTester tester, ProgressStore store);
 
-/// A dialog or sheet in the catalog: the screen it opens over, and how to open it.
 class _Dialog {
-  const _Dialog(this.hostName, this.host, this.open, {this.settleHost = true, this.notIntroduced = const {}});
+  const _Dialog(this.hostName, this.host, this.open,
+      {required this.shows, this.settleHost = true, this.notIntroduced = const {}});
 
   final String hostName;
   final Widget Function(ProgressStore store) host;
   final _Open open;
+
+  /// Text only this dialog or sheet shows, so a wrong tap fails the test.
+  final String shows;
 
   /// False for a host that never rests, such as a running Time Attack clock.
   final bool settleHost;
@@ -262,22 +262,34 @@ class _Dialog {
   final Set<String> notIntroduced;
 }
 
-/// Scrolls the first [text] into view and taps it.
 Future<void> _tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(find.text(text).first);
   await tester.pump();
   await tester.tap(find.text(text).first);
 }
 
-/// Opens the play screen's menu and picks "Start over".
 Future<void> _startOver(WidgetTester tester, ProgressStore _) async {
   await tester.tap(find.byType(PopupMenuButton<String>));
   await _settle(tester);
   await tester.tap(find.text('Start over').last);
 }
 
-/// Every drill of [puzzle], color by color: the replay order of an old save.
-List<int> _colorByColor(Puzzle puzzle) => [for (final cells in puzzle.cellsByColor) ...cells];
+List<int> _oldSaveReplayOrder(Puzzle puzzle) => [for (final cells in puzzle.cellsByColor) ...cells];
+
+Future<void> _paintUntilNextReward(ProgressStore store, Iterable<Puzzle> unpainted) async {
+  for (final p in unpainted) {
+    if (store.currentUnlocks.newRewards.isNotEmpty) return;
+    await store.recordCompletion(p.id, score: 100, stars: 3, seconds: 60);
+  }
+}
+
+/// Fails if time has not run out after 900 pumped seconds.
+Future<void> _pumpUntilTimeUp(WidgetTester tester) async {
+  for (var second = 0; find.text("Time's up!").evaluate().isEmpty; second++) {
+    if (second == 900) fail('time never ran out');
+    await tester.pump(const Duration(seconds: 1));
+  }
+}
 
 /// Pumps a second at a time, decoding every image, until the screen asks
 /// for no more frames: entry animations and shimmer have stopped. Fails if an
@@ -324,6 +336,11 @@ void _pinEffectClocksTo(WidgetTester tester, DateTime day) {
   };
   final t0 = tester.binding.clock.now();
   EffectClock.wallNow = () => day.add(tester.binding.clock.now().difference(t0));
+}
+
+Size _pngSize(File png) {
+  final header = ByteData.sublistView(png.readAsBytesSync(), 16, 24);
+  return Size(header.getUint32(0).toDouble(), header.getUint32(4).toDouble());
 }
 
 void _ignoreDebugMusicScopeAssertion() {
@@ -380,7 +397,9 @@ String _readme(Iterable<String> screens, Map<String, String> dialogs) {
     '',
     '## Dialogs and sheets',
     '',
-    'Left out: the Paint and Sort tutorials\' "You\'re ready!" dialogs, which only open at the end of a played tutorial.',
+    'Left out: the Paint and Sort tutorials\' "You\'re ready!" dialogs, which only open at the end of a played tutorial,',
+    'and the new-badge variant of the save dialog (the same dialog with a badge line), which needs a framed save',
+    'that earns a badge.',
     '',
     '| Dialog or sheet | Over | $header |',
     '| --- | --- |${' --- |' * columns.length}',

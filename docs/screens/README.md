@@ -27,7 +27,9 @@ flutter test --tags catalog --run-skipped --update-goldens
 
 ## Dialogs and sheets
 
-Left out: the Paint and Sort tutorials' "You're ready!" dialogs, which only open at the end of a played tutorial.
+Left out: the Paint and Sort tutorials' "You're ready!" dialogs, which only open at the end of a played tutorial,
+and the new-badge variant of the save dialog (the same dialog with a badge line), which needs a framed save
+that earns a badge.
 
 | Dialog or sheet | Over | light, small | dark, small | light, large | dark, large |
 | --- | --- | --- | --- | --- | --- |
@@ -36,7 +38,7 @@ Left out: the Paint and Sort tutorials' "You're ready!" dialogs, which only open
 | music-sheet | home | <img src="music-sheet-light-small.png" width="160"> | <img src="music-sheet-dark-small.png" width="160"> | <img src="music-sheet-light-large.png" width="160"> | <img src="music-sheet-dark-large.png" width="160"> |
 | paint-restart | paint | <img src="paint-restart-light-small.png" width="160"> | <img src="paint-restart-dark-small.png" width="160"> | <img src="paint-restart-light-large.png" width="160"> | <img src="paint-restart-dark-large.png" width="160"> |
 | finish-sheet | paint | <img src="finish-sheet-light-small.png" width="160"> | <img src="finish-sheet-dark-small.png" width="160"> | <img src="finish-sheet-light-large.png" width="160"> | <img src="finish-sheet-dark-large.png" width="160"> |
-| replay | paint | <img src="replay-light-small.png" width="160"> | <img src="replay-dark-small.png" width="160"> | <img src="replay-light-large.png" width="160"> | <img src="replay-dark-large.png" width="160"> |
+| replay | finish sheet | <img src="replay-light-small.png" width="160"> | <img src="replay-dark-small.png" width="160"> | <img src="replay-light-large.png" width="160"> | <img src="replay-dark-large.png" width="160"> |
 | unlock-celebration | paint | <img src="unlock-celebration-light-small.png" width="160"> | <img src="unlock-celebration-dark-small.png" width="160"> | <img src="unlock-celebration-light-large.png" width="160"> | <img src="unlock-celebration-dark-large.png" width="160"> |
 | sort-restart | sort | <img src="sort-restart-light-small.png" width="160"> | <img src="sort-restart-dark-small.png" width="160"> | <img src="sort-restart-light-large.png" width="160"> | <img src="sort-restart-dark-large.png" width="160"> |
 | sort-time-up | Time Attack Sort | <img src="sort-time-up-light-small.png" width="160"> | <img src="sort-time-up-dark-small.png" width="160"> | <img src="sort-time-up-light-large.png" width="160"> | <img src="sort-time-up-dark-large.png" width="160"> |
