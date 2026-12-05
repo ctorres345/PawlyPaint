@@ -2074,6 +2074,48 @@
       "rejected_at": "2026-12-04T23:19:28"
     },
     {
+      "id": "VIA-music-sheet-017acbdb",
+      "status": "fixed",
+      "first_seen": "2026-12-05T01:43:30",
+      "screen": "music-sheet",
+      "rule": "theme-blurb-jargon",
+      "severity": "med",
+      "file": "lib/state/music.dart",
+      "line": 15,
+      "issue": "Fever and Hip blurbs use production jargon ('arps', 'swung', 'chip licks') that casual players may not understand; 'chip licks' reads oddly in a cat game.",
+      "last_seen": "2026-12-05T01:43:30",
+      "run": "20261205T064134Z",
+      "fixed_in": "20261205T071425Z"
+    },
+    {
+      "id": "VIA-music-sheet-27527944",
+      "status": "fixed",
+      "first_seen": "2026-12-05T01:43:30",
+      "screen": "music-sheet",
+      "rule": "theme-blurb-pattern",
+      "severity": "med",
+      "file": "lib/state/music.dart",
+      "line": 16,
+      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '\u003cthing> and a \u003cbeat>', so the three rows do not scan as a set.",
+      "last_seen": "2026-12-05T01:43:30",
+      "run": "20261205T064134Z",
+      "fixed_in": "20261205T071425Z"
+    },
+    {
+      "id": "VIA-music-sheet-bf7f6c05",
+      "status": "open",
+      "first_seen": "2026-12-05T01:43:30",
+      "screen": "music-sheet",
+      "rule": "theme-row-subtitle-contrast",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 78,
+      "issue": "Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark.",
+      "last_seen": "2026-12-05T02:14:25",
+      "run": "20261205T071425Z",
+      "ticket": "PAP-130"
+    },
+    {
       "id": "VIA-paint-1ff2fb53",
       "status": "open",
       "first_seen": "2026-11-16T12:35:22",
@@ -2574,6 +2616,9 @@
 | VIA-minecraft-course-beee936b | minecraft-course | low | new | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
 | VIA-minecraft-course-f9b80214 | minecraft-course | low | new | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |
 | VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | rejected | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
+| VIA-music-sheet-017acbdb | music-sheet | med | fixed | lib/state/music.dart\:15 | Fever and Hip blurbs use production jargon ('arps', 'swung', 'chip licks') that casual players may not understand; 'chip licks' reads oddly in a cat game. |
+| VIA-music-sheet-27527944 | music-sheet | med | fixed | lib/state/music.dart\:16 | Hip's blurb is a comma fragment while Chill and Fever use '&lt;thing&gt; and a &lt;beat&gt;', so the three rows do not scan as a set. |
+| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:78 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |

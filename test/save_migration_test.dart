@@ -171,6 +171,17 @@ void main() {
       expect([m.muted, m.choice, m.sfxOn, m.musicVolume, m.sfxVolume], [true, MusicTheme.hip, false, 0.2, 0.9]);
     });
 
+    test('saved theme ids load by name', () async {
+      // The saved choice is the enum name. Renaming an id would quietly reset players to Random.
+      expect(MusicTheme.values.map((t) => t.name), ['chill', 'fever', 'hip']);
+      for (final id in ['chill', 'fever', 'hip']) {
+        SharedPreferences.setMockInitialValues({'music_choice': id});
+        final m = await MusicController.load();
+        addTearDown(m.dispose);
+        expect(m.choice?.name, id);
+      }
+    });
+
     test('a version 1 save ends in the same state and its old copy is not rewritten', () async {
       final fresh = await freshInstallSave();
       for (final version in [1, null]) {
