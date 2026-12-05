@@ -190,6 +190,16 @@ abstract final class PawRadius {
   static const pill = 999.0;
 }
 
+/// The spacing scale (PAP-127): every gap and padding picks one of these.
+abstract final class PawSpace {
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 24.0;
+  static const xxl = 32.0;
+}
+
 /// Builds the app theme for [t], with Quicksand and the PAP-19 type scale.
 ThemeData pawTheme(PawTokens t, Brightness brightness) {
   final scheme = ColorScheme(

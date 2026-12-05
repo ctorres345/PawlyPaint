@@ -135,8 +135,9 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     final settings = SettingsScope.maybeOf(context);
     final dailyOpen = unlocks.isModeOpen(UnlockTables.modeDaily);
     final timeAttackOpen = unlocks.isModeOpen(UnlockTables.modeTimeAttack);
-    const gap = SizedBox(height: 10);
-    const sectionGap = SizedBox(height: 18);
+    final sectionGap = MediaQuery.sizeOf(context).height >= _tallPhone
+        ? const SizedBox(height: PawSpace.xl)
+        : const SizedBox(height: PawSpace.lg);
     return Scaffold(
       body: Stack(
         children: [
@@ -152,10 +153,14 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                 ),
                 Expanded(
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(16, 12, 16, 184 + MediaQuery.paddingOf(context).bottom),
+                    padding: EdgeInsets.fromLTRB(
+                      PawSpace.lg,
+                      _heroTagRoom,
+                      PawSpace.lg,
+                      _listBottomClearance + MediaQuery.paddingOf(context).bottom,
+                    ),
                     children: [
-                      if (store.isReadOnly) ...[const _ReadOnlyBanner(), const SizedBox(height: 16)],
-                      const SizedBox(height: 4),
+                      if (store.isReadOnly) ...[const _ReadOnlyBanner(), const SizedBox(height: PawSpace.xl)],
                       _Collapse(
                         child: store.freshPaintPending
                             ? Column(
@@ -183,8 +188,11 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                           semanticLabel: '$totalStars of $maxStars stars',
                         ),
                       ),
-                      gap,
-                      if (now != null) ...[_NowPaintingCard(course: now, store: store), gap],
+                      const SizedBox(height: PawSpace.lg),
+                      if (now != null) ...[
+                        _NowPaintingCard(course: now, store: store),
+                        const SizedBox(height: PawSpace.sm)
+                      ],
                       _CourseShelf(
                         courses: [
                           for (final c in courses)
@@ -200,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                           title: const StickerTitle(art: 'icons/brush.png', text: 'Keep painting', artSize: 30),
                           trailing: MiniChip(label: '${inProgress.length} in progress'),
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: PawSpace.lg),
                         _KeepPaintingRow(
                           items: inProgress.take(3).toList(),
                           store: store,
@@ -214,15 +222,15 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
             ),
           ),
           Positioned(
-            left: 12,
-            right: 12,
-            bottom: 96 + MediaQuery.paddingOf(context).bottom,
+            left: PawSpace.md,
+            right: PawSpace.md,
+            bottom: _unlockStripBottom + MediaQuery.paddingOf(context).bottom,
             child: _UnlockStrip(unlocks: unlocks),
           ),
           Positioned(
-            left: 12,
-            right: 12,
-            bottom: 12 + MediaQuery.paddingOf(context).bottom,
+            left: PawSpace.md,
+            right: PawSpace.md,
+            bottom: PawSpace.md + MediaQuery.paddingOf(context).bottom,
             child: PawDock(
               onSelect: _go,
               dots: {if (unlocks.newRewards.isNotEmpty) DockItem.unlocks},
@@ -294,7 +302,7 @@ class _TopBar extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final mode = dark ? 'dark' : 'light';
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 8, 0),
+      padding: const EdgeInsets.fromLTRB(PawSpace.md, PawSpace.sm, PawSpace.sm, PawSpace.md),
       child: LayoutBuilder(
         builder: (context, box) => Row(
           children: [
@@ -305,13 +313,12 @@ class _TopBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset('assets/art/brand/mark_$mode.png', width: 34, height: 32, fit: BoxFit.contain),
-                  // The wordmark needs about 90 pt; on narrow phones the mark stands alone.
-                  if (box.maxWidth >= 372) ...[
-                    const SizedBox(width: 6),
+                  Image.asset('assets/art/brand/mark_$mode.png', width: _markWidth, height: 32, fit: BoxFit.contain),
+                  if (box.maxWidth >= _wordmarkMinBarWidth) ...[
+                    const SizedBox(width: PawSpace.xs),
                     Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Image.asset('assets/art/brand/wordmark_$mode.png', width: 82, height: 15),
+                      padding: const EdgeInsets.only(top: PawSpace.xs),
+                      child: Image.asset('assets/art/brand/wordmark_$mode.png', width: _wordmarkWidth, height: 15),
                     ),
                   ],
                 ],
@@ -319,8 +326,9 @@ class _TopBar extends StatelessWidget {
             ),
             const Spacer(),
             Nameplate(name: name, title: title.title, tier: title.tier, onTap: onNameplate),
-            const SizedBox(width: 2),
+            const SizedBox(width: PawSpace.sm),
             const MusicButton(sticker: true),
+            const SizedBox(width: PawSpace.sm),
             SquareButton(
               icon: Icons.settings_rounded,
               tooltip: 'Settings',
@@ -343,7 +351,7 @@ class _ReadOnlyBanner extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(PawSpace.md),
         decoration: BoxDecoration(
           color: t.soft,
           borderRadius: BorderRadius.circular(PawRadius.tile),
@@ -352,7 +360,7 @@ class _ReadOnlyBanner extends StatelessWidget {
         child: Row(
           children: [
             Icon(Icons.info_rounded, color: t.onSoft),
-            const SizedBox(width: 10),
+            const SizedBox(width: PawSpace.sm),
             Expanded(
               child: Text(
                 'This progress comes from a newer PawlyPaint, so changes are not saved. '
@@ -367,7 +375,17 @@ class _ReadOnlyBanner extends StatelessWidget {
   }
 }
 
-const _gapAboveTaggedCard = SizedBox(height: 26);
+const _gapAboveTaggedCard = SizedBox(height: PawSpace.xl);
+
+const _tallPhone = 800.0;
+const _heroTagRoom = PawSpace.lg;
+const _listBottomClearance = 184.0;
+const _unlockStripBottom = 96.0;
+
+const _markWidth = 34.0;
+const _wordmarkWidth = 82.0;
+const _wordmarkMinBarWidth =
+    _markWidth + PawSpace.xs + _wordmarkWidth + PawSpace.sm + Nameplate.width + 2 * (PawSpace.sm + SquareButton.size);
 
 /// Shrinks and fades out a child that leaves, so the cards below glide up
 /// instead of jumping. Closes at once with reduce motion. Each child
@@ -425,7 +443,7 @@ class _FreshPaintCard extends StatelessWidget {
     return HeroCard(
       color: t.soft,
       tag: TagPill(icon: Icons.auto_awesome_rounded, label: 'Fresh paint!', color: t.accent, foreground: t.onAccent),
-      padding: const EdgeInsets.fromLTRB(16, 20, 12, 12),
+      padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xl, PawSpace.md, PawSpace.md),
       child: Row(
         children: [
           Expanded(
@@ -440,7 +458,7 @@ class _FreshPaintCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: PawSpace.sm),
           Semantics(
             container: true,
             child: SquareButton(icon: Icons.close_rounded, tooltip: 'Dismiss', onPressed: onClose),
@@ -492,7 +510,7 @@ class _DailyCard extends StatelessWidget {
                   return Row(
                     children: [
                       _TiltedThumb(puzzle: puzzle, done: done, placed: store.savedFor(puzzle)?.placed, size: thumb),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: PawSpace.sm),
                       Flexible(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
@@ -510,7 +528,7 @@ class _DailyCard extends StatelessWidget {
                 },
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: PawSpace.sm),
             ChunkyButton(
               label: done ? 'Done' : 'Paint',
               icon: done ? Icons.check_rounded : Icons.brush_rounded,
@@ -543,7 +561,7 @@ class _TiltedThumb extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           Container(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.all(PawSpace.xs),
             decoration: BoxDecoration(
               color: t.surface,
               borderRadius: BorderRadius.circular(14),
@@ -599,7 +617,7 @@ class _TimeAttackCard extends StatelessWidget {
               child: Row(
                 children: [
                   Transform.rotate(angle: .17, child: const Art('mochi/stopwatch.png', size: 52)),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: PawSpace.sm),
                   // Shrinks on narrow phones and big text instead of overflowing.
                   Expanded(
                     child: FittedBox(
@@ -619,7 +637,7 @@ class _TimeAttackCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: PawSpace.sm),
             ChunkyButton(
               label: 'Race',
               icon: Icons.play_arrow_rounded,
@@ -658,7 +676,7 @@ class _HeroRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(flex: 12, child: sized(daily, dailyOpen)),
-        const SizedBox(width: 12),
+        const SizedBox(width: PawSpace.md),
         Expanded(flex: 10, child: sized(timeAttack, timeAttackOpen)),
       ],
     );
@@ -714,7 +732,7 @@ class _LockedHero extends StatelessWidget {
         child: InkWell(
           onTap: () => showLockedHint(context, condition),
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(PawSpace.md),
             // The hero row grows to fit this, so nothing here is cut.
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -725,13 +743,13 @@ class _LockedHero extends StatelessWidget {
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     Icon(Icons.lock_rounded, size: 20, color: t.muted),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: PawSpace.sm),
                     Flexible(
                       child: Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: t.ink)),
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: PawSpace.sm),
                 Text(condition, style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
@@ -759,31 +777,31 @@ class _NowPaintingCard extends StatelessWidget {
       excludeSemantics: true,
       child: HeroCard(
         color: t.courseTint(courseTintOf(course)),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(PawSpace.md),
         onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CourseScreen(course: course))),
         child: Row(
           children: [
             Art(courseArt(course), size: 84),
-            const SizedBox(width: 12),
+            const SizedBox(width: PawSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Now painting', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: t.onSoft)),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: PawSpace.xs),
                   Text(
                     course.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: t.ink),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: PawSpace.sm),
                   PawBar(value: max == 0 ? 0 : stars / max, track: t.surface, height: 7),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: PawSpace.xs),
                   Row(
                     children: [
                       Icon(Icons.star_rounded, size: 15, color: t.star),
-                      const SizedBox(width: 2),
+                      const SizedBox(width: PawSpace.xs),
                       Text('$stars/$max', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
                     ],
                   ),
@@ -816,9 +834,9 @@ class _CourseShelf extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.only(top: 2),
+        padding: EdgeInsets.zero,
         itemCount: courses.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 6),
+        separatorBuilder: (_, __) => const SizedBox(width: PawSpace.sm),
         itemBuilder: (context, i) => _ShelfCourse(
           course: courses[i],
           store: store,
@@ -857,7 +875,7 @@ class _ShelfCourse extends StatelessWidget {
       final need = UnlockTables.courseStars[course.id] ?? 0;
       final have = unlocks.gateStars.clamp(0, need);
       final condition = '${unlockCondition(UnlockTables.courseId(course.id), starsLeft: need - have)} ${course.title}';
-      caption = '★ $have/$need';
+      caption = '$have/$need';
       label = '${course.title}, locked. $have of $need stars. $condition';
       onTap = () => showLockedHint(context, condition);
     }
@@ -904,7 +922,7 @@ class _ShelfCourse extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: PawSpace.sm),
               Text(
                 course.title,
                 maxLines: 1,
@@ -914,11 +932,21 @@ class _ShelfCourse extends StatelessWidget {
               ),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  caption,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: t.muted),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // An icon, not a text star: Quicksand has no star glyph.
+                    if (!open) ...[
+                      Icon(Icons.star_rounded, size: 13, color: t.muted),
+                      const SizedBox(width: PawSpace.xs),
+                    ],
+                    Text(
+                      caption,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: t.muted),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -953,12 +981,12 @@ class _KeepPaintingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, box) {
-        final w = (box.maxWidth - 20) / 3;
+        final w = (box.maxWidth - 2 * PawSpace.sm) / 3;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (var i = 0; i < items.length; i++) ...[
-              if (i > 0) const SizedBox(width: 10),
+              if (i > 0) const SizedBox(width: PawSpace.sm),
               SizedBox(
                 width: w,
                 child: _KeepPaintingCard(item: items[i], store: store, daily: items[i].puzzle.id == dailyId),
@@ -1004,7 +1032,7 @@ class _KeepPaintingCard extends StatelessWidget {
                   MaterialPageRoute(builder: (_) => GameScreen(puzzle: item.puzzle, store: store, daily: daily)),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+                  padding: const EdgeInsets.all(PawSpace.sm),
                   child: Column(
                     children: [
                       LayoutBuilder(
@@ -1013,7 +1041,7 @@ class _KeepPaintingCard extends StatelessWidget {
                           return Container(
                             width: side,
                             height: side,
-                            padding: const EdgeInsets.all(4),
+                            padding: const EdgeInsets.all(PawSpace.xs),
                             decoration: BoxDecoration(
                               color: t.surface,
                               borderRadius: BorderRadius.circular(12),
@@ -1026,9 +1054,9 @@ class _KeepPaintingCard extends StatelessWidget {
                           );
                         },
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: PawSpace.sm),
                       PawBar(value: item.progress),
-                      const SizedBox(height: 5),
+                      const SizedBox(height: PawSpace.xs),
                       Text(
                         item.course.title,
                         maxLines: 1,
@@ -1069,7 +1097,7 @@ void _pickDailyMode(BuildContext context, ProgressStore store, Puzzle puzzle, {r
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+            padding: const EdgeInsets.fromLTRB(PawSpace.xl, 0, PawSpace.xl, PawSpace.sm),
             child: Text('How do you want to play today?', style: Theme.of(sheet).textTheme.titleMedium),
           ),
           ListTile(
@@ -1096,7 +1124,7 @@ void _pickDailyMode(BuildContext context, ProgressStore store, Puzzle puzzle, {r
               }
             },
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: PawSpace.sm),
         ],
       ),
     ),
@@ -1131,11 +1159,11 @@ class _UnlockStrip extends StatelessWidget {
           child: InkWell(
             onTap: () => openUnlocks(Navigator.of(context)),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
+              padding: const EdgeInsets.fromLTRB(PawSpace.sm, PawSpace.sm, PawSpace.md, PawSpace.sm),
               child: Row(
                 children: [
                   const Art('mochi/avatar.png', size: 40),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: PawSpace.sm),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1147,12 +1175,12 @@ class _UnlockStrip extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: PawSpace.xs),
                         PawBar(value: value),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: PawSpace.sm),
                   Icon(Icons.chevron_right_rounded, color: t.muted),
                 ],
               ),

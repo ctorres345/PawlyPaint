@@ -336,6 +336,9 @@ class ChunkyButton extends StatelessWidget {
 class SquareButton extends StatelessWidget {
   const SquareButton({super.key, required this.icon, required this.tooltip, required this.onPressed});
 
+  /// The touch box; the sticker inside draws 40 pt.
+  static const size = 44.0;
+
   final IconData icon;
   final String tooltip;
   final VoidCallback onPressed;
@@ -349,9 +352,8 @@ class SquareButton extends StatelessWidget {
         button: true,
         label: tooltip,
         excludeSemantics: true,
-        // 44 pt to touch, 40 pt to see.
         child: SizedBox.square(
-          dimension: 44,
+          dimension: size,
           child: Center(
             child: Container(
               width: 40,
