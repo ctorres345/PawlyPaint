@@ -1470,7 +1470,7 @@
     },
     {
       "id": "VIA-finish-sheet-d62a6b7a",
-      "status": "open",
+      "status": "rejected",
       "first_seen": "2026-12-04T22:49:06",
       "screen": "finish-sheet",
       "rule": "mochi-pose-style",
@@ -1479,7 +1479,9 @@
       "line": null,
       "issue": "The trophy and stopwatch poses differ in line weight and shading. Both are Cesar's supplied Mochi art, used as-is.",
       "last_seen": "2026-12-04T22:54:40",
-      "run": "20261205T035440Z"
+      "run": "20261205T035440Z",
+      "reason": "Cesar's supplied Mochi art is used unchanged (Cesar, 2026-12-04)",
+      "rejected_at": "2026-12-04T23:19:28"
     },
     {
       "id": "VIA-finish-sheet-da55eace",
@@ -1993,7 +1995,7 @@
     },
     {
       "id": "VIA-mochi-dialog-6cc4dd27",
-      "status": "open",
+      "status": "rejected",
       "first_seen": "2026-12-04T22:49:06",
       "screen": "mochi-dialog",
       "rule": "dialog-button-width",
@@ -2002,7 +2004,9 @@
       "line": 127,
       "issue": "'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope.",
       "last_seen": "2026-12-04T22:54:40",
-      "run": "20261205T035440Z"
+      "run": "20261205T035440Z",
+      "reason": "Dialog layout is out of PAP-124's scope; 48 pt minimum kept (Cesar, 2026-12-04)",
+      "rejected_at": "2026-12-04T23:19:28"
     },
     {
       "id": "VIA-paint-1ff2fb53",
@@ -2462,7 +2466,7 @@
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |
-| VIA-finish-sheet-d62a6b7a | finish-sheet | med | open | assets/art/mochi/trophy.png | The trophy and stopwatch poses differ in line weight and shading. Both are Cesar's supplied Mochi art, used as-is. |
+| VIA-finish-sheet-d62a6b7a | finish-sheet | med | rejected | assets/art/mochi/trophy.png | The trophy and stopwatch poses differ in line weight and shading. Both are Cesar's supplied Mochi art, used as-is. |
 | VIA-finish-sheet-da55eace | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip has a filled, shadowed button-like look (pre-existing). |
 | VIA-gallery-8dbee3aa | gallery | low | rejected | lib/ui/gallery\_screen.dart\:125 | Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing). |
 | VIA-gallery-e3d229d0 | gallery | low | new | lib/ui/gallery\_screen.dart\:74 | Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing). |
@@ -2499,7 +2503,7 @@
 | VIA-minecraft-course-2325af24 | minecraft-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
 | VIA-minecraft-course-beee936b | minecraft-course | low | new | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
 | VIA-minecraft-course-f9b80214 | minecraft-course | low | new | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |
-| VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | open | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
+| VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | rejected | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
