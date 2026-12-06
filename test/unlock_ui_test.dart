@@ -261,6 +261,47 @@ void main() {
         reason: 'Garden is no longer marked to pop in, so a new cell would not replay it');
   });
 
+  testWidgets('with reduce motion a course that opens shows at once, with no pop-in', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final courses = buildCourses();
+    final store = await _load(courses, null);
+    await pumpHome(tester, store, courses);
+    double gardenOpacity() => tester
+        .widget<Opacity>(find
+            .ancestor(
+              of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
+              matching: find.byType(Opacity),
+            )
+            .first)
+        .opacity;
+
+    await tester.runAsync(() async {
+      for (final p in courses.first.puzzles.take(5)) {
+        await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+    });
+    await tester.pump();
+    expect(store.unlockState(courses).isCourseOpen('garden'), isTrue);
+    expect(gardenOpacity(), 1.0, reason: 'no fade or scale with reduce motion, not even its first frame');
+
+    store.notifyListeners();
+    await tester.pump();
+    expect(find.byKey(const ValueKey(('garden', false))), findsOneWidget,
+        reason: 'the pop-in still counts as shown, so it never plays later');
+  });
+
+  testWidgets('Home scroll content is its own repaint layer', (tester) async {
+    final courses = buildCourses();
+    final store = await _load(courses, null);
+    await pumpHome(tester, store, courses);
+    final scroll = tester.widget<SingleChildScrollView>(
+        find.descendant(of: find.byType(HomeScreen), matching: find.byType(SingleChildScrollView)).first);
+    expect(scroll.child, isA<ConstrainedBox>());
+    expect((scroll.child! as ConstrainedBox).child, isA<RepaintBoundary>(),
+        reason: 'without its own layer every card repaints on each scroll frame');
+  });
+
   // PAP-137: a grid cell keeps its locked and open behavior.
   testWidgets('a locked grid course shows its lock and hint; once open it shows stars and opens', (tester) async {
     final courses = buildCourses();
