@@ -1402,16 +1402,16 @@
     },
     {
       "id": "VIA-course-65d0d4fb",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-18T22:50:09",
       "screen": "course",
       "rule": "filled-star-contrast",
       "severity": "med",
       "file": "lib/ui/theme/tokens.dart",
-      "line": 81,
-      "issue": "Light-theme star #E0A21B on surface #FFFDF9 is about 2.25:1, under the 3:1 non-text minimum. The value is the PAP-19 prototype's --star token.",
-      "last_seen": "2026-11-18T22:50:09",
-      "run": "20261119T034952Z",
+      "line": 87,
+      "issue": "Light-theme star #E0A21B on surface #FFFDF9 is about 2.25:1, under the 3:1 non-text minimum. Still present; PAP-63 owns it.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z",
       "ticket": "PAP-63"
     },
     {
@@ -1427,6 +1427,45 @@
       "last_seen": "2026-11-18T19:04:51",
       "run": "20261118T234807Z",
       "fixed_in": "20261119T002037Z"
+    },
+    {
+      "id": "VIA-course-a4ceab64",
+      "status": "open",
+      "first_seen": "2026-12-05T12:24:54",
+      "screen": "course",
+      "rule": "play-next-card-neutral",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 353,
+      "issue": "The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. PAP-133 made locked cards flat, which widens the gap. Pre-existing.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
+    },
+    {
+      "id": "VIA-course-ab103da4",
+      "status": "open",
+      "first_seen": "2026-12-05T12:24:54",
+      "screen": "course",
+      "rule": "level-chip-format-and-hard-contrast",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 211,
+      "issue": "Argon suggests a terser level chip pattern and says dark text on the Hard purple sticker reads weaker than Easy and Medium. Fractions are now one 'a / b' format (PAP-133); the sticker colors are difficultyColors, pre-existing.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
+    },
+    {
+      "id": "VIA-course-bfeff287",
+      "status": "open",
+      "first_seen": "2026-12-05T12:24:54",
+      "screen": "course",
+      "rule": "locked-chip-loud",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 224,
+      "issue": "The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. Pre-existing; PAP-133 kept it as the one lock cue.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -2220,17 +2259,56 @@
       "run": "20261203T180907Z"
     },
     {
+      "id": "VIA-settings-2504a3fc",
+      "status": "open",
+      "first_seen": "2026-12-05T12:24:54",
+      "screen": "settings",
+      "rule": "canvas-label-truncated",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 295,
+      "issue": "On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing, not from PAP-133.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
+    },
+    {
       "id": "VIA-settings-25814e62",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-18T22:50:09",
       "screen": "settings",
       "rule": "canvas-swatch-edge",
       "severity": "low",
       "file": "lib/ui/settings_screen.dart",
       "line": 330,
-      "issue": "Night sky swatch blends into the dark card; Linen has a faint edge on the light card.",
-      "last_seen": "2026-11-18T22:50:09",
-      "run": "20261119T034952Z"
+      "issue": "Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon saw it too).",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
+    },
+    {
+      "id": "VIA-settings-30672869",
+      "status": "open",
+      "first_seen": "2026-12-05T12:24:54",
+      "screen": "settings",
+      "rule": "system-theme-icon",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 41,
+      "issue": "The System theme icon (brightness_auto) is a small scalloped 'A' that reads as Auto. Pre-existing.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
+    },
+    {
+      "id": "VIA-settings-975fc607",
+      "status": "open",
+      "first_seen": "2026-12-05T12:24:54",
+      "screen": "settings",
+      "rule": "option-tile-bounds",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 315,
+      "issue": "Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing.",
+      "last_seen": "2026-12-05T12:41:06",
+      "run": "20261205T174106Z"
     },
     {
       "id": "VIA-settings-af984119",
@@ -2568,8 +2646,11 @@
 | VIA-completion-sheet-ca163f7b | completion-sheet | low | new | lib/logic/photo\_frames.dart\:28 | The hidden frame is labelled "Secret", which reads like a placeholder next to Wood or Lace. |
 | VIA-completion-sheet-d2363e50 | completion-sheet | low | open | lib/ui/frame\_picker.dart\:150 | The unlock hint appearing pushes Save to Photos and the main button down (animated by AnimatedSize). |
 | VIA-completion-sheet-e71bc830 | completion-sheet | med | fixed | lib/ui/completion\_sheet.dart\:56 | Picking a frame changes only the tile outline; the picture preview above (and the gallery viewer, lib/ui/gallery\_screen.dart\:172) still shows no frame, so she sees the frame only in Photos. |
-| VIA-course-65d0d4fb | course | med | new | lib/ui/theme/tokens.dart\:81 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. The value is the PAP-19 prototype's --star token. |
+| VIA-course-65d0d4fb | course | med | open | lib/ui/theme/tokens.dart\:87 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. Still present; PAP-63 owns it. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
+| VIA-course-a4ceab64 | course | low | open | lib/ui/course\_screen.dart\:353 | The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. PAP-133 made locked cards flat, which widens the gap. Pre-existing. |
+| VIA-course-ab103da4 | course | low | open | lib/ui/course\_screen.dart\:211 | Argon suggests a terser level chip pattern and says dark text on the Hard purple sticker reads weaker than Easy and Medium. Fractions are now one 'a / b' format (PAP-133); the sticker colors are difficultyColors, pre-existing. |
+| VIA-course-bfeff287 | course | low | open | lib/ui/course\_screen.dart\:224 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. Pre-existing; PAP-133 kept it as the one lock cue. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |
@@ -2627,7 +2708,10 @@
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
 | VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
 | VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
-| VIA-settings-25814e62 | settings | low | new | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. |
+| VIA-settings-2504a3fc | settings | low | open | lib/ui/settings\_screen.dart\:295 | On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing, not from PAP-133. |
+| VIA-settings-25814e62 | settings | low | open | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon saw it too). |
+| VIA-settings-30672869 | settings | low | open | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
+| VIA-settings-975fc607 | settings | low | open | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing. |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
 | VIA-sort-1e27ace6 | sort | low | open | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |

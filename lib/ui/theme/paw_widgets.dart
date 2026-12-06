@@ -787,9 +787,16 @@ class PawSegmented<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
+    // PAP-133: no shadow (dark), so an accent ring marks the pill and an outline bounds the track.
+    final flat = t.shadow.isEmpty;
+    final edge = flat ? BorderSide(color: t.accent, width: 1.5) : BorderSide.none;
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: t.tint, borderRadius: BorderRadius.circular(PawRadius.pill)),
+      decoration: BoxDecoration(
+        color: t.tint,
+        borderRadius: BorderRadius.circular(PawRadius.pill),
+        border: flat ? Border.all(color: t.outline) : null,
+      ),
       child: Row(
         children: [
           for (final (value, label, icon) in items)
@@ -808,7 +815,7 @@ class PawSegmented<T> extends StatelessWidget {
                     ),
                     child: Material(
                       color: value == selected ? t.raised : Colors.transparent,
-                      shape: const StadiumBorder(),
+                      shape: StadiumBorder(side: value == selected ? edge : BorderSide.none),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
                         onTap: () => onSelect(value),
@@ -817,7 +824,7 @@ class PawSegmented<T> extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(icon, size: 18, color: value == selected ? t.accent : t.ink),
+                              Icon(icon, size: 18, color: value == selected ? t.accent : t.muted),
                               const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
@@ -827,7 +834,7 @@ class PawSegmented<T> extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
-                                    color: value == selected ? t.accent : t.ink,
+                                    color: value == selected ? t.accent : t.muted,
                                   ),
                                 ),
                               ),
