@@ -2,6 +2,15 @@
 
 Every PawlyPaint version, newest first. Android APKs are on the [Releases page](https://github.com/ctorres345/PawlyPaint/releases); installing a newer APK over an older one keeps all progress.
 
+## 0.12.0 (2026-12-06)
+
+- Fresh paint: every course now uses bundled pixel-art pictures (180 in all, including the new Cozy Christmas course) with hand-picked covers. Existing saves reset cleanly once on first launch (keeping a raw backup and tutorial flags) so every picture starts fresh.
+- Unlocks and photo frames: three-star pictures earn rewards along the way, including Polaroid, lace, wood and paw print frames for saving finished pictures to Photos, plus courses that open as your star total grows.
+- Badges and titles: 53 badges (43 in the store build) across bronze, silver and gold tiers, plus painter titles you can wear on the Home nameplate.
+- Pixel café soundtrack: new menu and painting themes (Chill, Fever, Hip) plus 9 special-course songs that shuffle while you paint Blocky World, Virtual Stage or K-Pop Stage and unlock in the music sheet when you earn 3 stars on every picture in that course.
+- Redesigned Home, courses and mascot: Mochi poses and launcher icon, 4-column course grid with an in-flow unlock strip, star meter showing mistakes left before a star drops, Sort mode unlocked from the start, and portrait lock on phones.
+- Smoother and safer: ProMotion capped on iPhone, lighter repaints and image decoding across Sort, Home, Gallery and Replay, reduce-motion and large-text polish, and safer handling of corrupt local saves.
+
 ## 0.10.0 (2026-10-24)
 
 - New special course, K-Pop Stage: 20 fandom pictures with generic cartoon idols, from a lightstick and a finger heart on Easy to a stadium night and encore fireworks on Extreme.
