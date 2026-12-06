@@ -1438,8 +1438,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 88,
       "issue": "Swap arrows may not say 'sort' to young players. Out of PAP-133 scope.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-course-65d0d4fb",
@@ -1451,8 +1451,8 @@
       "file": "lib/ui/theme/tokens.dart",
       "line": 87,
       "issue": "Light-theme star #E0A21B on surface #FFFDF9 is about 2.25:1, under the 3:1 non-text minimum. Still present; PAP-63 owns it.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z",
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z",
       "ticket": "PAP-63"
     },
     {
@@ -1493,8 +1493,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 343,
       "issue": "The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. Argon sees it too. Pre-existing; not in PAP-133's criteria.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-course-ab103da4",
@@ -1506,8 +1506,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 211,
       "issue": "Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-course-bfeff287",
@@ -1519,8 +1519,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 214,
       "issue": "The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5:1 is wrong: muted on tint is checked at 4.5:1 or more by test/course_polish_test.dart.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-course-dc07034a",
@@ -1538,7 +1538,7 @@
     },
     {
       "id": "VIA-course-f4145d0d",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-05T19:45:55",
       "screen": "course",
       "rule": "segmented-dark-fill",
@@ -1546,8 +1546,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 818,
       "issue": "In dark mode the selected pill's fill (raised #4A3B35) is close to the track (tint #372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -2369,7 +2369,7 @@
     },
     {
       "id": "VIA-settings-20443350",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-05T19:45:55",
       "screen": "settings",
       "rule": "drills-wording",
@@ -2377,8 +2377,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 69,
       "issue": "Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-settings-2504a3fc",
@@ -2390,8 +2390,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 295,
       "issue": "On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-settings-25814e62",
@@ -2403,8 +2403,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 330,
       "issue": "Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again).",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-settings-30672869",
@@ -2416,8 +2416,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 41,
       "issue": "The System theme icon (brightness_auto) is a small scalloped 'A' that reads as Auto. Pre-existing.",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-settings-975fc607",
@@ -2429,8 +2429,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 315,
       "issue": "Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again).",
-      "last_seen": "2026-12-05T19:45:55",
-      "run": "20261206T004248Z"
+      "last_seen": "2026-12-05T23:35:08",
+      "run": "20261206T043508Z"
     },
     {
       "id": "VIA-settings-af984119",
@@ -2778,7 +2778,7 @@
 | VIA-course-ab103da4 | course | low | open | lib/ui/course\_screen.dart\:211 | Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice. |
 | VIA-course-bfeff287 | course | low | open | lib/ui/course\_screen.dart\:214 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5\:1 is wrong\: muted on tint is checked at 4.5\:1 or more by test/course\_polish\_test.dart. |
 | VIA-course-dc07034a | course | low | fixed | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
-| VIA-course-f4145d0d | course | low | new | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
+| VIA-course-f4145d0d | course | low | open | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |
@@ -2838,7 +2838,7 @@
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
 | VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
 | VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
-| VIA-settings-20443350 | settings | low | new | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
+| VIA-settings-20443350 | settings | low | open | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
 | VIA-settings-2504a3fc | settings | low | open | lib/ui/settings\_screen.dart\:295 | On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing. |
 | VIA-settings-25814e62 | settings | low | open | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again). |
 | VIA-settings-30672869 | settings | low | open | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
