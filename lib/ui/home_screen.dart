@@ -320,13 +320,15 @@ class _FooterScroll extends StatelessWidget {
         padding: padding,
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: math.max(0, constraints.maxHeight - padding.vertical)),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-              footer,
-            ],
+          child: RepaintBoundary(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+                footer,
+              ],
+            ),
           ),
         ),
       ),
@@ -885,6 +887,9 @@ class _CourseShelf extends StatelessWidget {
   final Set<String> justOpened;
 
   /// Called once a course's pop-in has played, so it never plays again.
+  ///
+  /// With Reduce motion the pop-in has no duration, so this runs during build:
+  /// it must not call `setState` or anything else that marks a widget dirty.
   final void Function(String courseId) onCelebrated;
 
   static const columns = 4;
@@ -935,6 +940,9 @@ class _ShelfCourse extends StatelessWidget {
 
   /// True when the course opened while she was playing: it pops in once.
   final bool celebrate;
+
+  /// Called when the pop-in ends. It can run during build (Reduce motion
+  /// makes the pop-in instant), so it must not call `setState`.
   final VoidCallback onCelebrated;
 
   @override
@@ -1034,7 +1042,7 @@ class _ShelfCourse extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: celebrate ? 0 : 1, end: 1),
       onEnd: celebrate ? onCelebrated : null,
-      duration: const Duration(milliseconds: 700),
+      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
       curve: Curves.easeOutBack,
       builder: (context, v, child) => Opacity(
         opacity: v.clamp(0.0, 1.0),
