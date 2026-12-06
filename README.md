@@ -34,7 +34,7 @@ If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/pandavelop
 - **Unlocks**: three-star pictures earn 16 rewards along the way, from the Polaroid, lace and paw print photo frames (usable now) to canvases, palettes, drill shapes and a secret song (shown as coming soon). Garden, Sweet Treats and Cat Café open as your star total grows.
 - **Badges**: 53 to earn (43 in the store build), most in bronze, silver and gold series, plus Pawly Master for earning every other one. Some badges give painter titles (like Sparkle Kitten or Speedy Paws) to show on the Home nameplate.
 - **Guided tutorials** for both modes the first time you play them (replay from "How to play").
-- **Music and sounds**: the Pixel café soundtrack (soft chiptune with warm keys): a menu song and three painting themes (Chill, Fever, Hip), random or chosen, plus sound effects that rise in pitch with your streak. All composed for the app (`tool/compose_music.py`, `tool/compose_sfx.py`), with volume sliders and on/off switches.
+- **Music and sounds**: the Pixel café soundtrack (soft chiptune with warm keys): a menu song and three painting themes (Chill, Fever, Hip), random or chosen, plus sound effects that rise in pitch with your streak. In the sideload build each special course has three songs of its own that shuffle while you paint it; earning 3 stars on every picture of the course adds them to the music sheet. All composed for the app (`tool/compose_music.py`, `tool/course_music.py`, `tool/compose_sfx.py`), with volume sliders and on/off switches.
 - **Settings**: relaxed mode (no timer, score or counted mistakes), vibration, canvas background (linen, wooden desk, night sky), square or round drills, and whether misplaced beads are marked in Sort.
 - Stars, best scores, boosters, badges, unlocks and half-finished pictures are saved on the phone.
 
@@ -133,7 +133,7 @@ python3 tool/check_music_loops.py <out-dir>
 for s in meadow-hop cozy-cabin berry-trail glow-bounce starlight-swing skyline-encore sneaker-club sugar-bounce summer-snap; do afconvert -f m4af -d aac -b 128000 <out-dir>/$s.wav assets/sideload/music/$s.m4a; done
 python3 tool/compose_sfx.py assets/sfx
 python3 tool/make_launch_image.py && dart run flutter_launcher_icons
-python3 tool/make_social_preview.py docs/social-preview.png   # upload by hand in the repo Settings
+python3 tool/make_social_preview.py docs/social-preview.png   # needs Pillow; upload by hand in the repo Settings
 ```
 
 ### Layout
@@ -143,7 +143,7 @@ python3 tool/make_social_preview.py docs/social-preview.png   # upload by hand i
 - `lib/state`: game and sort controllers, saved progress, music and sounds, settings, achievements.
 - `lib/ui`: screens, the canvas painters, tray, booster bar, mini-map, replay, picture export, gallery, settings and tutorials.
 - `test`: rules, scoring, sort solvability, progress, badges, unlocks, and the screen catalog that renders `docs/screens/`.
-- `tool`: generators for the pictures (`pixel_gen.py`, `art_to_puzzle.py`, `contact_sheet.py`), music (`compose_music.py`, `check_music_loops.py`), sound effects (`compose_sfx.py`), the launch image (`make_launch_image.py`) and the GitHub social preview (`make_social_preview.py`), with their tests.
+- `tool`: generators for the pictures (`pixel_gen.py`, `art_to_puzzle.py`, `contact_sheet.py`), music (`compose_music.py`, `course_music.py`, `check_music_loops.py`), sound effects (`compose_sfx.py`), the launch image (`make_launch_image.py`) and the GitHub social preview (`make_social_preview.py`), with their tests.
 
 ## Changelog
 

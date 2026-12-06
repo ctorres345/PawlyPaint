@@ -42,7 +42,6 @@ def _font(size, weight):
 
 
 def _phone(path):
-    """One screen, scaled to the phone height, with rounded corners and a light border."""
     shot = Image.open(path).convert('RGB')
     width = round(shot.width * PHONE_HEIGHT / shot.height)
     shot = shot.resize((width, PHONE_HEIGHT), Image.LANCZOS)
