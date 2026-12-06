@@ -19,6 +19,10 @@ class CourseScreen extends StatefulWidget {
 
   @override
   State<CourseScreen> createState() => _CourseScreenState();
+
+  /// Puts the remembered Paint/Sort tab back to Paint, for tests that switch to Sort.
+  @visibleForTesting
+  static void resetMode() => _CourseScreenState._lastMode = PlayMode.paint;
 }
 
 class _CourseScreenState extends State<CourseScreen> {
@@ -122,7 +126,8 @@ class _CourseScreenState extends State<CourseScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: _LockedLevel(
-              message: 'Finish $unlockAfter ${previous.difficulty.label} pictures to open ${level.difficulty.label}',
+              message:
+                  'Finish $unlockAfter ${previous.difficulty.label} ${mode.label} pictures to open ${level.difficulty.label}',
               have: have,
               need: unlockAfter,
             ),
@@ -203,7 +208,7 @@ class _LevelHeader extends StatelessWidget {
       ),
       trailing: open
           ? MiniChip(
-              label: stars > 0 ? '$completed/$total · $stars of ${total * 3} stars' : '$completed/$total',
+              label: stars > 0 ? '$completed / $total · $stars of ${total * 3} stars' : '$completed / $total',
               semanticLabel: '$completed of $total finished, $stars of ${total * 3} stars',
             )
           : PawChip(icon: Icons.lock_rounded, iconColor: t.ink, label: 'Locked'),
@@ -230,25 +235,17 @@ class _LockedLevel extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(color: t.tint, borderRadius: BorderRadius.circular(PawRadius.tile)),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.lock_rounded, color: t.muted),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(message, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Expanded(child: PawBar(value: have / need, track: t.surface)),
-                        const SizedBox(width: 8),
-                        Text('$have / $need', style: Theme.of(context).textTheme.bodySmall),
-                      ],
-                    ),
-                  ],
-                ),
+              Text(message, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Expanded(child: PawBar(value: have / need, track: t.muted.withValues(alpha: .4))),
+                  const SizedBox(width: 8),
+                  Text('$have / $need', style: Theme.of(context).textTheme.bodySmall),
+                ],
               ),
             ],
           ),
@@ -317,9 +314,13 @@ class _PuzzleTile extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Container(
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(PawRadius.tile), boxShadow: t.shadow),
+        // PAP-133: locked cards are empty slots (no fill, no shadow), quieter than open cards in both themes.
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(PawRadius.tile),
+          boxShadow: unlocked ? t.shadow : null,
+        ),
         child: Material(
-          color: t.surface,
+          color: unlocked ? t.surface : Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(PawRadius.tile),
             side: BorderSide(color: next ? t.accent : t.outline, width: next ? 2 : 1),
@@ -341,7 +342,11 @@ class _PuzzleTile extends StatelessWidget {
                             )
                           : ColoredBox(
                               color: t.tint,
-                              child: Center(child: Icon(Icons.help_rounded, size: 36, color: t.muted)),
+                              child: Center(
+                                child: unlocked
+                                    ? Icon(Icons.help_rounded, size: 36, color: t.muted)
+                                    : Icon(Icons.lock_rounded, size: 32, color: t.muted),
+                              ),
                             ),
                     ),
                   ),

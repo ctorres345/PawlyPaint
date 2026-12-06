@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/logic/unlocks.dart';
+import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
@@ -34,11 +35,28 @@ void main() {
     Brightness brightness = Brightness.light,
     bool reduceMotion = false,
     int painted = 0,
+    List<Course>? shown,
+    bool inProgress = false,
   }) async {
     final store = await ProgressStore.load(pictureCount: courses.fold<int>(0, (n, c) => n + c.puzzles.length));
     await tester.runAsync(() async {
       for (final p in courses.first.puzzles.take(painted)) {
         await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+      if (inProgress) {
+        final openPuzzle = courses.first.puzzles.first;
+        final half = openPuzzle.cellCount ~/ 2;
+        await store.saveGame(
+          openPuzzle.id,
+          SavedGame(
+            signature: openPuzzle.signature,
+            placed: '1' * half + '0' * (openPuzzle.cellCount - half),
+            score: 100,
+            combo: 0,
+            mistakes: 0,
+            seconds: 30,
+          ),
+        );
       }
     });
     tester.view.physicalSize = size * 3;
@@ -55,13 +73,15 @@ void main() {
         music: music,
         child: ProgressScope(
           store: store,
-          child: MaterialApp(theme: pawTheme(tokens, brightness), home: HomeScreen(courses: courses)),
+          child: MaterialApp(theme: pawTheme(tokens, brightness), home: HomeScreen(courses: shown ?? courses)),
         ),
       ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 900));
   }
+
+  const dockClearance = 96.0;
 
   const tightest = (Size(320, 640), 2.0);
   const others = [(Size(360, 740), 2.0), (Size(412, 915), 2.0), (Size(360, 740), 1.3)];
@@ -115,6 +135,99 @@ void main() {
       expect(now.top - header.bottom, closeTo(PawSpace.lg, 0.5), reason: 'Courses header to its card');
     });
   }
+
+  // PAP-137: every course but Now painting, four to a row, short last row centered.
+  for (final (size, storeBuild, scale, extra, mode) in [
+    (const Size(360, 640), false, 1.0, 0, ''),
+    (const Size(430, 932), false, 1.0, 0, ''),
+    (const Size(360, 640), true, 1.0, 0, ''),
+    (const Size(430, 932), true, 1.0, 0, ''),
+    (const Size(360, 640), false, 1.3, 0, ' (FM1: rows grow at large text)'),
+    (const Size(430, 932), false, 1.0, 2, ' (FM3: a third row)'),
+  ]) {
+    testWidgets(
+        'the ${storeBuild ? 'store' : 'sideload'} course grid on ${size.width.round()}x${size.height.round()}, '
+        'text ${scale}x, $extra extra$mode', (tester) async {
+      final base = buildCourses(store: storeBuild);
+      final list = [
+        ...base,
+        for (var i = 0; i < extra; i++)
+          Course(
+            id: 'extra$i',
+            title: 'Extra $i',
+            subtitle: '',
+            accent: base[i].accent,
+            levels: base[i].levels,
+          ),
+      ];
+      await launch(tester, size: size, scale: scale, shown: list);
+      expect(tester.takeException(), isNull);
+      final shelf = list.skip(1).toList();
+      final cells = [
+        for (final c in shelf)
+          tester.getRect(find.ancestor(of: find.text(c.title), matching: find.byType(InkWell)).first),
+      ];
+      for (final (i, r) in cells.indexed) {
+        final row = i ~/ 4;
+        expect(r.top - cells.first.top, closeTo(row * (cells.first.height + PawSpace.lg), 0.5), reason: 'cell $i row');
+      }
+      expect(cells.first.left, closeTo(PawSpace.lg, 0.5), reason: 'a row starts at the page margin');
+      expect(cells[3].right, closeTo(size.width - PawSpace.lg, 0.5), reason: 'and ends at it');
+      final lastRow = cells.sublist((cells.length - 1) ~/ 4 * 4);
+      final mid = (lastRow.first.left + lastRow.last.right) / 2;
+      expect(mid, closeTo(size.width / 2, 0.5), reason: 'the last row is centered');
+      for (final (i, c) in shelf.indexed) {
+        final title = tester.renderObject<RenderParagraph>(find.text(c.title));
+        expect(title.size.width, closeTo(title.getMaxIntrinsicWidth(double.infinity), 0.5),
+            reason: '${c.title} is laid out in full, not clipped');
+        expect(tester.getRect(find.text(c.title)).width, lessThanOrEqualTo(cells[i].width + 0.5),
+            reason: '${c.title} is drawn inside its cell');
+      }
+      final captions = [
+        for (final c in shelf)
+          tester.getRect(find.ancestor(of: find.text(c.title), matching: find.byType(FittedBox)).first).bottom,
+      ];
+      for (final (i, b) in captions.indexed) {
+        expect(b, closeTo(captions[i - i % 4], 0.5), reason: 'titles in a row line up');
+      }
+      expect(find.byType(ListView), findsNothing, reason: 'no sideways shelf');
+    });
+  }
+
+  // PAP-137: the unlock strip scrolls with the page and never covers a course.
+  for (final (size, short) in [(const Size(360, 640), false), (const Size(430, 932), true)]) {
+    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}', (tester) async {
+      await launch(tester, size: size);
+      final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
+      for (final c in courses.skip(1)) {
+        final cell = tester.getRect(find.ancestor(of: find.text(c.title), matching: find.byType(InkWell)).first);
+        expect(strip.overlaps(cell), isFalse, reason: 'the strip never covers ${c.title}');
+        expect(strip.top, greaterThan(cell.bottom), reason: 'the strip follows ${c.title}');
+      }
+      if (short) {
+        expect(strip.bottom, closeTo(size.height - dockClearance, 0.5),
+            reason: 'a short page puts the strip just above the dock');
+      } else {
+        expect(strip.bottom, greaterThan(size.height - dockClearance),
+            reason: 'a long page scrolls the strip below the fold');
+      }
+    });
+  }
+
+  testWidgets('with Keep painting the strip comes last and clears the dock at the end (FM2, FM4)', (tester) async {
+    const size = Size(360, 640);
+    await launch(tester, size: size, inProgress: true);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Keep painting'), findsOneWidget);
+    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    final keep = tester.getRect(find.bySemanticsLabel(RegExp(r'percent painted$')));
+    final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
+    final dock = tester.getRect(find.byType(PawDock));
+    expect(strip.top, greaterThan(keep.bottom), reason: 'the strip follows Keep painting');
+    expect(strip.bottom, closeTo(size.height - dockClearance, 0.5), reason: 'scrolled to the end, above the dock');
+    expect(strip.bottom, lessThan(dock.top), reason: 'the dock never covers the last item');
+  });
 
   testWidgets('top-bar buttons sit a small gap apart', (tester) async {
     await launch(tester);

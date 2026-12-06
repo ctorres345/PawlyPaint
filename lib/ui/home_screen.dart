@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
@@ -43,7 +45,16 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
 
   /// Courses that were open at the last build, to spot one that just opened.
   Set<String>? _open;
+
+  /// Courses to pop in on the shelf; each leaves once its pop-in has played.
+  /// Never holds the Now painting course: its card stands in for the pop-in.
   final Set<String> _justOpened = {};
+
+  /// Courses that opened while another screen or dialog covered Home. Its
+  /// tickers may be muted then (also during a cancelled back swipe), so a
+  /// pop-in would run out unseen; they join [_justOpened] once Home is the
+  /// current route with tickers on, and both changes rebuild Home.
+  final Set<String> _openedUnseen = {};
   bool _caughtUp = false;
 
   @override
@@ -126,19 +137,23 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       for (final c in courses)
         if (unlocks.isCourseOpen(c.id)) c.id,
     };
-    _justOpened.addAll(openNow.difference(_open ?? openNow));
+    _openedUnseen.addAll(openNow.difference(_open ?? openNow));
     _open = openNow;
+    if (TickerMode.valuesOf(context).enabled && (ModalRoute.of(context)?.isCurrent ?? true)) {
+      _justOpened.addAll(_openedUnseen);
+      _openedUnseen.clear();
+    }
     final totalStars = courses.fold(0, (s, c) => s + store.starsIn(c.puzzles));
     final maxStars = courses.fold(0, (s, c) => s + ProgressStore.maxStarsIn(c.puzzles));
     final dailyId = store.dailyPuzzleId(ProgressStore.clock(), [for (final c in courses) ...c.puzzles]);
     final inProgress = keepPainting(store, courses, unlocks, dailyId: dailyId);
     final now = nowPainting(inProgress, store, courses, unlocks);
+    _justOpened.remove(now?.id);
     final settings = SettingsScope.maybeOf(context);
     final dailyOpen = unlocks.isModeOpen(UnlockTables.modeDaily);
     final timeAttackOpen = unlocks.isModeOpen(UnlockTables.modeTimeAttack);
-    final sectionGap = MediaQuery.sizeOf(context).height >= _tallPhone
-        ? const SizedBox(height: PawSpace.xl)
-        : const SizedBox(height: PawSpace.lg);
+    final sectionGapHeight = MediaQuery.sizeOf(context).height >= _tallPhone ? PawSpace.xl : PawSpace.lg;
+    final sectionGap = SizedBox(height: sectionGapHeight);
     return Scaffold(
       body: Stack(
         children: [
@@ -153,12 +168,16 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                   onNameplate: () => _go(DockItem.badges),
                 ),
                 Expanded(
-                  child: ListView(
+                  child: _FooterScroll(
                     padding: EdgeInsets.fromLTRB(
                       PawSpace.lg,
                       _heroTagRoom,
                       PawSpace.lg,
-                      _listBottomClearance + MediaQuery.paddingOf(context).bottom,
+                      _dockClearance + MediaQuery.paddingOf(context).bottom,
+                    ),
+                    footer: Padding(
+                      padding: EdgeInsets.only(top: sectionGapHeight),
+                      child: _UnlockStrip(unlocks: unlocks),
                     ),
                     children: [
                       if (store.isReadOnly) ...[const _ReadOnlyBanner(), const SizedBox(height: PawSpace.xl)],
@@ -202,6 +221,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                         store: store,
                         unlocks: unlocks,
                         justOpened: _justOpened,
+                        onCelebrated: _justOpened.remove,
                       ),
                       if (inProgress.isNotEmpty) ...[
                         sectionGap,
@@ -221,12 +241,6 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                 ),
               ],
             ),
-          ),
-          Positioned(
-            left: PawSpace.md,
-            right: PawSpace.md,
-            bottom: _unlockStripBottom + MediaQuery.paddingOf(context).bottom,
-            child: _UnlockStrip(unlocks: unlocks),
           ),
           Positioned(
             left: PawSpace.md,
@@ -287,6 +301,39 @@ Course? nowPainting(List<InProgress> inProgress, ProgressStore store, List<Cours
   if (latest != null) return latest.course;
   final open = courses.where((c) => unlocks.isCourseOpen(c.id));
   return open.where((c) => store.completedIn(c.puzzles) < c.puzzles.length).firstOrNull ?? open.firstOrNull;
+}
+
+/// Scrolls [children] with [footer] after them. When they are shorter than
+/// the screen the footer sits at the bottom, just above the dock; when longer
+/// it follows the last child (PAP-137).
+class _FooterScroll extends StatelessWidget {
+  const _FooterScroll({required this.padding, required this.footer, required this.children});
+
+  final EdgeInsets padding;
+  final Widget footer;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: padding,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: math.max(0, constraints.maxHeight - padding.vertical)),
+          child: RepaintBoundary(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+                footer,
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _TopBar extends StatelessWidget {
@@ -380,8 +427,9 @@ const _gapAboveTaggedCard = SizedBox(height: PawSpace.xl);
 
 const _tallPhone = 800.0;
 const _heroTagRoom = PawSpace.lg;
-const _listBottomClearance = 184.0;
-const _unlockStripBottom = 96.0;
+
+const _dockClearance = 96.0;
+const _wrapRoundingSlack = 0.01;
 
 const _markWidth = 34.0;
 const _wordmarkWidth = 82.0;
@@ -799,12 +847,17 @@ class _NowPaintingCard extends StatelessWidget {
                   const SizedBox(height: PawSpace.sm),
                   PawBar(value: max == 0 ? 0 : stars / max, track: t.surface, height: 7),
                   const SizedBox(height: PawSpace.xs),
-                  Row(
-                    children: [
-                      Icon(Icons.star_rounded, size: 15, color: t.star),
-                      const SizedBox(width: PawSpace.xs),
-                      Text('$stars/$max', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
-                    ],
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star_rounded, size: 15, color: t.star),
+                        const SizedBox(width: PawSpace.xs),
+                        Text('$stars/$max', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -817,47 +870,80 @@ class _NowPaintingCard extends StatelessWidget {
   }
 }
 
-/// Every other course as a round sticker in one sideways row.
+/// Every course but the Now painting one, four to a row, so none hides past
+/// the screen edge (PAP-137). A short last row is centered.
 class _CourseShelf extends StatelessWidget {
-  const _CourseShelf({required this.courses, required this.store, required this.unlocks, required this.justOpened});
+  const _CourseShelf({
+    required this.courses,
+    required this.store,
+    required this.unlocks,
+    required this.justOpened,
+    required this.onCelebrated,
+  });
 
   final List<Course> courses;
   final ProgressStore store;
   final UnlockState unlocks;
   final Set<String> justOpened;
 
+  /// Called once a course's pop-in has played, so it never plays again.
+  ///
+  /// With Reduce motion the pop-in has no duration, so this runs during build:
+  /// it must not call `setState` or anything else that marks a widget dirty.
+  final void Function(String courseId) onCelebrated;
+
+  static const columns = 4;
+
   @override
   Widget build(BuildContext context) {
-    // Art and gaps, plus two caption lines that grow with the text size.
-    final captions = MediaQuery.textScalerOf(context).scale(32);
-    return SizedBox(
-      height: 86 + captions,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        padding: EdgeInsets.zero,
-        itemCount: courses.length,
-        separatorBuilder: (_, __) => const SizedBox(width: PawSpace.sm),
-        itemBuilder: (context, i) => _ShelfCourse(
-          course: courses[i],
-          store: store,
-          unlocks: unlocks,
-          celebrate: justOpened.contains(courses[i].id),
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cell = math.max(0.0, (constraints.maxWidth - (columns - 1) * PawSpace.sm) / columns - _wrapRoundingSlack);
+        return Wrap(
+          alignment: WrapAlignment.center,
+          spacing: PawSpace.sm,
+          runSpacing: PawSpace.lg,
+          children: [
+            for (final c in courses)
+              _ShelfCourse(
+                // TweenAnimationBuilder ignores a new begin value, so an opened course needs a new element to pop in.
+                key: ValueKey((c.id, justOpened.contains(c.id))),
+                course: c,
+                store: store,
+                unlocks: unlocks,
+                width: cell,
+                celebrate: justOpened.contains(c.id),
+                onCelebrated: () => onCelebrated(c.id),
+              ),
+          ],
+        );
+      },
     );
   }
 }
 
 class _ShelfCourse extends StatelessWidget {
-  const _ShelfCourse({required this.course, required this.store, required this.unlocks, required this.celebrate});
+  const _ShelfCourse({
+    super.key,
+    required this.course,
+    required this.store,
+    required this.unlocks,
+    required this.width,
+    required this.celebrate,
+    required this.onCelebrated,
+  });
 
   final Course course;
   final ProgressStore store;
   final UnlockState unlocks;
+  final double width;
 
   /// True when the course opened while she was playing: it pops in once.
   final bool celebrate;
+
+  /// Called when the pop-in ends. It can run during build (Reduce motion
+  /// makes the pop-in instant), so it must not call `setState`.
+  final VoidCallback onCelebrated;
 
   @override
   Widget build(BuildContext context) {
@@ -888,49 +974,47 @@ class _ShelfCourse extends StatelessWidget {
         borderRadius: BorderRadius.circular(PawRadius.tile),
         onTap: onTap,
         child: SizedBox(
-          width: 88,
+          width: width,
           child: Column(
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Container(
-                    width: 68,
-                    height: 68,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: t.courseTint(courseTintOf(course)),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: t.outline, width: 3),
-                      boxShadow: lip(t, 3),
-                    ),
-                    child: Art(courseArt(course), size: 52, gray: !open),
-                  ),
-                  if (!open)
-                    Positioned(
-                      right: -6,
-                      bottom: -8,
-                      child: Container(
-                        width: 26,
-                        height: 26,
-                        decoration: BoxDecoration(
-                          color: t.surface,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: t.outline, width: 2),
-                        ),
-                        child: Icon(Icons.lock_rounded, size: 15, color: t.ink),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: 68,
+                      height: 68,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: t.courseTint(courseTintOf(course)),
+                        shape: BoxShape.circle,
+                        border: Border.all(color: t.outline, width: 3),
+                        boxShadow: lip(t, 3),
                       ),
+                      child: Art(courseArt(course), size: 52, gray: !open),
                     ),
-                ],
+                    if (!open)
+                      Positioned(
+                        right: -6,
+                        bottom: -8,
+                        child: Container(
+                          width: 26,
+                          height: 26,
+                          decoration: BoxDecoration(
+                            color: t.surface,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: t.outline, width: 2),
+                          ),
+                          child: Icon(Icons.lock_rounded, size: 15, color: t.ink),
+                        ),
+                      ),
+                  ],
+                ),
               ),
               const SizedBox(height: PawSpace.sm),
-              Text(
-                course.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: t.ink),
-              ),
+              _FitTitle(course.title,
+                  width: width, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: t.ink)),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Row(
@@ -957,13 +1041,45 @@ class _ShelfCourse extends StatelessWidget {
     );
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: celebrate ? 0 : 1, end: 1),
-      duration: const Duration(milliseconds: 700),
+      onEnd: celebrate ? onCelebrated : null,
+      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
       curve: Curves.easeOutBack,
       builder: (context, v, child) => Opacity(
         opacity: v.clamp(0.0, 1.0),
         child: Transform.scale(scale: 0.9 + 0.1 * v, child: child),
       ),
       child: item,
+    );
+  }
+}
+
+/// A course name on one line, in full: it scales down as a whole when a
+/// narrow cell needs it, inside a box of the 11 pt line's height, so every
+/// caption in a grid row lines up (PAP-137).
+class _FitTitle extends StatelessWidget {
+  const _FitTitle(this.text, {required this.width, required this.style});
+
+  final String text;
+  final double width;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final line = TextPainter(
+      text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final height = line.height;
+    line.dispose();
+    return SizedBox(
+      width: width,
+      height: height,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(text, maxLines: 1, softWrap: false, style: style),
+      ),
     );
   }
 }

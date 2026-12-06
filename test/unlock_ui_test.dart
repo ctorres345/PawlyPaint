@@ -228,4 +228,155 @@ void main() {
       });
     });
   }
+
+  // PAP-137: the grid keeps the pop-in for a course that opens while Home is up.
+  testWidgets('a course that opens while Home is up pops in once', (tester) async {
+    final courses = buildCourses();
+    final store = await _load(courses, null);
+    await pumpHome(tester, store, courses);
+    Finder gardenFade() => find.ancestor(
+          of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
+          matching: find.byType(Opacity),
+        );
+    double gardenOpacity() => tester.widget<Opacity>(gardenFade().first).opacity;
+    expect(gardenOpacity(), 1.0, reason: 'a locked course sits still');
+
+    await tester.runAsync(() async {
+      for (final p in courses.first.puzzles.take(5)) {
+        await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+    });
+    expect(store.unlockState(courses).isCourseOpen('garden'), isTrue, reason: '15 stars open Garden');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(gardenOpacity(), lessThan(1.0), reason: 'Garden pops in');
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(gardenOpacity(), 1.0, reason: 'and settles');
+
+    store.notifyListeners();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(gardenOpacity(), 1.0, reason: 'a later rebuild does not replay it');
+    expect(find.byKey(const ValueKey(('garden', false))), findsOneWidget,
+        reason: 'Garden is no longer marked to pop in, so a new cell would not replay it');
+  });
+
+  testWidgets('with reduce motion a course that opens shows at once, with no pop-in', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final courses = buildCourses();
+    final store = await _load(courses, null);
+    await pumpHome(tester, store, courses);
+    double gardenOpacity() => tester
+        .widget<Opacity>(find
+            .ancestor(
+              of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
+              matching: find.byType(Opacity),
+            )
+            .first)
+        .opacity;
+
+    await tester.runAsync(() async {
+      for (final p in courses.first.puzzles.take(5)) {
+        await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+    });
+    await tester.pump();
+    expect(store.unlockState(courses).isCourseOpen('garden'), isTrue);
+    expect(gardenOpacity(), 1.0, reason: 'no fade or scale with reduce motion, not even its first frame');
+
+    store.notifyListeners();
+    await tester.pump();
+    expect(find.byKey(const ValueKey(('garden', false))), findsOneWidget,
+        reason: 'the pop-in still counts as shown, so it never plays later');
+  });
+
+  testWidgets('Home scroll content is its own repaint layer', (tester) async {
+    final courses = buildCourses();
+    final store = await _load(courses, null);
+    await pumpHome(tester, store, courses);
+    final scroll = tester.widget<SingleChildScrollView>(
+        find.descendant(of: find.byType(HomeScreen), matching: find.byType(SingleChildScrollView)).first);
+    expect(scroll.child, isA<ConstrainedBox>());
+    expect((scroll.child! as ConstrainedBox).child, isA<RepaintBoundary>(),
+        reason: 'without its own layer every card repaints on each scroll frame');
+  });
+
+  // PAP-137: a grid cell keeps its locked and open behavior.
+  testWidgets('a locked grid course shows its lock and hint; once open it shows stars and opens', (tester) async {
+    final courses = buildCourses();
+    final garden = courses.firstWhere((c) => c.id == 'garden');
+    final store = await _load(courses, null);
+    await pumpHome(tester, store, courses);
+    Finder gardenCell() => find
+        .ancestor(
+          of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
+          matching: find.byType(InkWell),
+        )
+        .first;
+
+    expect(find.descendant(of: gardenCell(), matching: find.byIcon(Icons.lock_rounded)), findsOneWidget);
+    expect(find.descendant(of: gardenCell(), matching: find.text('0/15')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^Garden, locked\. 0 of 15 stars\. ')), findsOneWidget);
+    await tester.tap(gardenCell());
+    await tester.pump();
+    expect(find.descendant(of: find.byType(SnackBar), matching: find.textContaining('Garden')), findsOneWidget);
+
+    await tester.runAsync(() async {
+      for (final p in courses.first.puzzles.take(5)) {
+        await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+    });
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    final max = ProgressStore.maxStarsIn(garden.puzzles);
+    expect(find.descendant(of: gardenCell(), matching: find.byIcon(Icons.lock_rounded)), findsNothing);
+    expect(find.descendant(of: gardenCell(), matching: find.text('0/$max')), findsOneWidget);
+    expect(find.bySemanticsLabel('Garden, 0 of $max stars'), findsOneWidget);
+    await tester.tap(gardenCell());
+    await tester.pumpAndSettle();
+    expect(find.byWidgetPredicate((w) => w is CourseScreen && w.course.id == 'garden'), findsOneWidget);
+  });
+
+  // PAP-137: the usual case: the course opens during a game, with Home covered.
+  testWidgets('a course that opens while another screen covers Home pops in when she comes back', (tester) async {
+    final courses = buildCourses();
+    final store = await _load(courses, null);
+    tester.view.physicalSize = const Size(900, 7000);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MusicScope(
+        music: music,
+        child: ProgressScope(
+          store: store,
+          child: MaterialApp(navigatorObservers: [homeRouteObserver], home: HomeScreen(courses: courses)),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 900));
+    Finder gardenFade() => find.ancestor(
+          of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
+          matching: find.byType(Opacity),
+        );
+    double gardenOpacity() => tester.widget<Opacity>(gardenFade().first).opacity;
+
+    final nav = Navigator.of(tester.element(find.byType(HomeScreen)));
+    nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('Painting'))));
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      for (final p in courses.first.puzzles.take(5)) {
+        await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+    });
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+
+    nav.pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(gardenOpacity(), lessThan(1.0), reason: 'Garden pops in once Home is back on top');
+    await tester.pumpAndSettle();
+    expect(gardenOpacity(), 1.0, reason: 'and settles');
+  });
 }

@@ -38,7 +38,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// and a large phone, into `docs/screens/`. Not part of the default
 /// run (`dart_test.yaml`). Regenerate with:
 ///
-///     flutter test --tags catalog --run-skipped --update-goldens
+///     flutter test --flavor sideload --tags catalog --run-skipped --update-goldens
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -396,7 +396,7 @@ String _readme(Iterable<String> screens, Map<String, String> dialogs) {
     'Regenerate on a Mac, with any PR that changes `lib/ui/`:',
     '',
     '```bash',
-    'flutter test --tags catalog --run-skipped --update-goldens',
+    'flutter test --flavor sideload --tags catalog --run-skipped --update-goldens',
     '```',
     '',
     '## Screens',

@@ -8,7 +8,7 @@ Paint, Sort and Time Attack keep the light play theme in dark mode, as in the ap
 Regenerate on a Mac, with any PR that changes `lib/ui/`:
 
 ```bash
-flutter test --tags catalog --run-skipped --update-goldens
+flutter test --flavor sideload --tags catalog --run-skipped --update-goldens
 ```
 
 ## Screens
