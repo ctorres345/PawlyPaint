@@ -362,10 +362,10 @@ Music, sounds and the icon come from `tool/*.py`; never hand-edit the outputs. C
 `docs/screens/` holds every screen, and every dialog and sheet over the screen that opens it, light and dark, on a small (360×640) and a large (430×932) phone. `test/screen_catalog/` renders them; the default `flutter test` run skips it (`dart_test.yaml`). Regenerate on a Mac in any PR that changes `lib/ui/`, and commit the PNGs with the change:
 
 ```bash
-flutter test --tags catalog --run-skipped --update-goldens
+flutter test --flavor sideload --tags catalog --run-skipped --update-goldens
 ```
 
-Without `--update-goldens` the same command checks the screens against the committed PNGs. CI does not run it: text renders differently on Linux. The same run rewrites `docs/screens/README.md`, the grid of all images.
+`--flavor sideload` bundles the sideload course covers, which Home shows in its course grid. Without `--update-goldens` the same command checks the screens against the committed PNGs. CI does not run it: text renders differently on Linux. The same run rewrites `docs/screens/README.md`, the grid of all images.
 
 ## Local art generation
 
