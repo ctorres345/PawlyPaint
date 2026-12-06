@@ -29,9 +29,12 @@ import 'unlocks_screen.dart';
 /// Home C from the PAP-19 canvas: top bar with the nameplate, today's picture
 /// and Time Attack, the courses, Keep painting, the unlock strip and the dock.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.courses});
+  const HomeScreen({super.key, required this.courses, this.initialTab = DockItem.home});
 
   final List<Course> courses;
+
+  /// The tab shown first.
+  final DockItem initialTab;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -42,6 +45,8 @@ final homeRouteObserver = RouteObserver<PageRoute<dynamic>>();
 
 class _HomeScreenState extends State<HomeScreen> with RouteAware {
   List<Course> get courses => widget.courses;
+
+  late DockItem _tab = widget.initialTab;
 
   /// Courses that were open at the last build, to spot one that just opened.
   Set<String>? _open;
@@ -116,18 +121,18 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   }
 
   void _go(DockItem item) {
-    final nav = Navigator.of(context);
-    switch (item) {
-      case DockItem.home:
-        return;
-      case DockItem.gallery:
-        nav.push(MaterialPageRoute(builder: (_) => GalleryScreen(courses: courses)));
-      case DockItem.unlocks:
-        openUnlocks(nav);
-      case DockItem.badges:
-        nav.push(MaterialPageRoute(builder: (_) => BadgesScreen(courses: courses)));
-    }
+    if (item == _tab) return;
+    _summary?.close();
+    _summary = null;
+    setState(() => _tab = item);
   }
+
+  Widget _tabBody() => switch (_tab) {
+        DockItem.home => const SizedBox.shrink(),
+        DockItem.gallery => GalleryScreen(courses: courses, embedded: true),
+        DockItem.unlocks => const UnlocksScreen(embedded: true),
+        DockItem.badges => BadgesScreen(courses: courses, embedded: true),
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     };
     _openedUnseen.addAll(openNow.difference(_open ?? openNow));
     _open = openNow;
-    if (TickerMode.valuesOf(context).enabled && (ModalRoute.of(context)?.isCurrent ?? true)) {
+    if (_tab == DockItem.home && TickerMode.valuesOf(context).enabled && (ModalRoute.of(context)?.isCurrent ?? true)) {
       _justOpened.addAll(_openedUnseen);
       _openedUnseen.clear();
     }
@@ -154,104 +159,115 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     final timeAttackOpen = unlocks.isModeOpen(UnlockTables.modeTimeAttack);
     final sectionGapHeight = MediaQuery.sizeOf(context).height >= _tallPhone ? PawSpace.xl : PawSpace.lg;
     final sectionGap = SizedBox(height: sectionGapHeight);
-    return Scaffold(
-      body: Stack(
-        children: [
-          const Positioned.fill(child: PawPattern()),
-          SafeArea(
-            bottom: false,
-            child: Column(
-              children: [
-                _TopBar(
-                  name: settings?.playerName ?? AppSettings.defaultPlayerName,
-                  title: currentTitleChoice(courses, store, chosen: settings?.playerTitle),
-                  onNameplate: () => _go(DockItem.badges),
-                ),
-                Expanded(
-                  child: _FooterScroll(
-                    padding: EdgeInsets.fromLTRB(
-                      PawSpace.lg,
-                      _heroTagRoom,
-                      PawSpace.lg,
-                      _dockClearance + MediaQuery.paddingOf(context).bottom,
+    return PopScope(
+      canPop: _tab == DockItem.home,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = DockItem.home);
+      },
+      child: Scaffold(
+        body: Stack(
+          children: [
+            if (_tab != DockItem.home)
+              Positioned.fill(child: _tabBody())
+            else ...[
+              const Positioned.fill(child: PawPattern()),
+              SafeArea(
+                bottom: false,
+                child: Column(
+                  children: [
+                    _TopBar(
+                      name: settings?.playerName ?? AppSettings.defaultPlayerName,
+                      title: currentTitleChoice(courses, store, chosen: settings?.playerTitle),
+                      onNameplate: () => _go(DockItem.badges),
                     ),
-                    footer: Padding(
-                      padding: EdgeInsets.only(top: sectionGapHeight),
-                      child: _UnlockStrip(unlocks: unlocks),
-                    ),
-                    children: [
-                      if (store.isReadOnly) ...[const _ReadOnlyBanner(), const SizedBox(height: PawSpace.xl)],
-                      _Collapse(
-                        child: store.freshPaintPending
-                            ? Column(
-                                key: const ValueKey('freshPaint'),
-                                children: [_FreshPaintCard(onClose: store.dismissFreshPaint), _gapAboveTaggedCard],
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                      _HeroRow(
-                        daily: _DailyCard(courses: courses, store: store, unlocks: unlocks),
-                        timeAttack: _TimeAttackCard(
-                          store: store,
-                          open: timeAttackOpen,
-                          onRace: () => _openTimeAttack(store),
+                    Expanded(
+                      child: _FooterScroll(
+                        padding: EdgeInsets.fromLTRB(
+                          PawSpace.lg,
+                          _heroTagRoom,
+                          PawSpace.lg,
+                          PawDock.clearance + MediaQuery.paddingOf(context).bottom,
                         ),
-                        dailyOpen: dailyOpen,
-                        timeAttackOpen: timeAttackOpen,
-                      ),
-                      sectionGap,
-                      StickerHeader(
-                        title: const StickerTitle(art: 'icons/gem_paw.png', text: 'Courses', artSize: 30),
-                        trailing: MiniChip(
-                          icon: Icons.star_rounded,
-                          label: '$totalStars / $maxStars',
-                          semanticLabel: '$totalStars of $maxStars stars',
+                        footer: Padding(
+                          padding: EdgeInsets.only(top: sectionGapHeight),
+                          child: _UnlockStrip(unlocks: unlocks, onTap: () => _go(DockItem.unlocks)),
                         ),
-                      ),
-                      const SizedBox(height: PawSpace.lg),
-                      if (now != null) ...[
-                        _NowPaintingCard(course: now, store: store),
-                        const SizedBox(height: PawSpace.sm)
-                      ],
-                      _CourseShelf(
-                        courses: [
-                          for (final c in courses)
-                            if (c != now) c,
+                        children: [
+                          if (store.isReadOnly) ...[const _ReadOnlyBanner(), const SizedBox(height: PawSpace.xl)],
+                          _Collapse(
+                            child: store.freshPaintPending
+                                ? Column(
+                                    key: const ValueKey('freshPaint'),
+                                    children: [_FreshPaintCard(onClose: store.dismissFreshPaint), _gapAboveTaggedCard],
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                          _HeroRow(
+                            daily: _DailyCard(courses: courses, store: store, unlocks: unlocks),
+                            timeAttack: _TimeAttackCard(
+                              store: store,
+                              open: timeAttackOpen,
+                              onRace: () => _openTimeAttack(store),
+                            ),
+                            dailyOpen: dailyOpen,
+                            timeAttackOpen: timeAttackOpen,
+                          ),
+                          sectionGap,
+                          StickerHeader(
+                            title: const StickerTitle(art: 'icons/gem_paw.png', text: 'Courses', artSize: 30),
+                            trailing: MiniChip(
+                              icon: Icons.star_rounded,
+                              label: '$totalStars / $maxStars',
+                              semanticLabel: '$totalStars of $maxStars stars',
+                            ),
+                          ),
+                          const SizedBox(height: PawSpace.lg),
+                          if (now != null) ...[
+                            _NowPaintingCard(course: now, store: store),
+                            const SizedBox(height: PawSpace.lg)
+                          ],
+                          _CourseShelf(
+                            courses: [
+                              for (final c in courses)
+                                if (c != now) c,
+                            ],
+                            store: store,
+                            unlocks: unlocks,
+                            justOpened: _justOpened,
+                            onCelebrated: _justOpened.remove,
+                          ),
+                          if (inProgress.isNotEmpty) ...[
+                            sectionGap,
+                            StickerHeader(
+                              title: const StickerTitle(art: 'icons/brush.png', text: 'Keep painting', artSize: 30),
+                              trailing: MiniChip(label: '${inProgress.length} in progress'),
+                            ),
+                            const SizedBox(height: PawSpace.lg),
+                            _KeepPaintingRow(
+                              items: inProgress.take(3).toList(),
+                              store: store,
+                              dailyId: dailyId,
+                            ),
+                          ],
                         ],
-                        store: store,
-                        unlocks: unlocks,
-                        justOpened: _justOpened,
-                        onCelebrated: _justOpened.remove,
                       ),
-                      if (inProgress.isNotEmpty) ...[
-                        sectionGap,
-                        StickerHeader(
-                          title: const StickerTitle(art: 'icons/brush.png', text: 'Keep painting', artSize: 30),
-                          trailing: MiniChip(label: '${inProgress.length} in progress'),
-                        ),
-                        const SizedBox(height: PawSpace.lg),
-                        _KeepPaintingRow(
-                          items: inProgress.take(3).toList(),
-                          store: store,
-                          dailyId: dailyId,
-                        ),
-                      ],
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
+            ],
+            Positioned(
+              left: PawSpace.md,
+              right: PawSpace.md,
+              bottom: PawSpace.md + MediaQuery.paddingOf(context).bottom,
+              child: PawDock(
+                onSelect: _go,
+                selected: _tab,
+                dots: {if (unlocks.newRewards.isNotEmpty) DockItem.unlocks},
+              ),
             ),
-          ),
-          Positioned(
-            left: PawSpace.md,
-            right: PawSpace.md,
-            bottom: PawSpace.md + MediaQuery.paddingOf(context).bottom,
-            child: PawDock(
-              onSelect: _go,
-              dots: {if (unlocks.newRewards.isNotEmpty) DockItem.unlocks},
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -440,7 +456,6 @@ const _gapAboveTaggedCard = SizedBox(height: PawSpace.xl);
 const _tallPhone = 800.0;
 const _heroTagRoom = PawSpace.lg;
 
-const _dockClearance = 96.0;
 const _wrapRoundingSlack = 0.01;
 
 const _markWidth = 34.0;
@@ -1002,7 +1017,6 @@ class _ShelfCourse extends StatelessWidget {
                         color: t.courseTint(courseTintOf(course)),
                         shape: BoxShape.circle,
                         border: Border.all(color: t.outline, width: 3),
-                        boxShadow: lip(t, 3),
                       ),
                       child: Art(courseArt(course), size: 52, gray: !open),
                     ),
@@ -1051,9 +1065,10 @@ class _ShelfCourse extends StatelessWidget {
         ),
       ),
     );
+    if (!celebrate) return item;
     return TweenAnimationBuilder<double>(
-      tween: Tween(begin: celebrate ? 0 : 1, end: 1),
-      onEnd: celebrate ? onCelebrated : null,
+      tween: Tween(begin: 0, end: 1),
+      onEnd: onCelebrated,
       duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
       curve: Curves.easeOutBack,
       builder: (context, v, child) => Opacity(
@@ -1256,9 +1271,10 @@ void _pickDailyMode(BuildContext context, ProgressStore store, Puzzle puzzle) {
 
 /// The next 3-star reward and how close it is; opens Unlocks (PAP-38).
 class _UnlockStrip extends StatelessWidget {
-  const _UnlockStrip({required this.unlocks});
+  const _UnlockStrip({required this.unlocks, required this.onTap});
 
   final UnlockState unlocks;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -1280,7 +1296,7 @@ class _UnlockStrip extends StatelessWidget {
           shape: StadiumBorder(side: BorderSide(color: t.outline, width: 2)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () => openUnlocks(Navigator.of(context)),
+            onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(PawSpace.sm, PawSpace.sm, PawSpace.md, PawSpace.sm),
               child: Row(

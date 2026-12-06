@@ -17,7 +17,10 @@ Future<void> openUnlocks(NavigatorState nav) =>
 /// The 3-star rewards: what she has earned, the next one and how far it is,
 /// and the rest as mystery boxes (PAP-38, PAP-19 board "Unlocks screen").
 class UnlocksScreen extends StatelessWidget {
-  const UnlocksScreen({super.key});
+  const UnlocksScreen({super.key, this.embedded = false});
+
+  /// Shown as a Home tab: no back arrow, and room for the dock at the bottom.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
@@ -34,23 +37,24 @@ class UnlocksScreen extends StatelessWidget {
     }
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: !embedded,
         title: const Text('Unlocks'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: PawSpace.md),
             child: Semantics(
               label: '${unlocks.threeStars} three-star ${picturesWord(unlocks.threeStars)}',
               excludeSemantics: true,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 32),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.xs),
                 decoration:
                     BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.star_rounded, size: 18, color: context.paw.star),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: PawSpace.xs),
                     Text('${unlocks.threeStars} three-star',
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ],
@@ -62,21 +66,23 @@ class UnlocksScreen extends StatelessWidget {
       ),
       body: SafeArea(
         top: false,
+        bottom: !embedded,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xs, PawSpace.lg,
+              embedded ? PawDock.clearance + MediaQuery.paddingOf(context).bottom : PawSpace.xxl),
           children: [
             if (next != null) _NextCard(reward: next, unlocks: unlocks) else const _AllEarnedCard(),
-            const SizedBox(height: 16),
+            const SizedBox(height: PawSpace.lg),
             const StickerTitle(art: 'icons/gift.png', text: 'Earned'),
-            const SizedBox(height: 12),
+            const SizedBox(height: PawSpace.lg),
             _EarnedList(rewards: earned, unlocks: unlocks, firstAt: next == null ? null : unlocks.threshold(next)),
             if (hidden.isNotEmpty) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: PawSpace.lg),
               const StickerTitle(art: 'icons/lock.png', text: 'Still hidden'),
-              const SizedBox(height: 12),
+              const SizedBox(height: PawSpace.lg),
               for (final r in hidden) ...[
                 _MysteryRow(at: unlocks.threshold(r)),
-                const SizedBox(height: 12),
+                const SizedBox(height: PawSpace.md),
               ],
             ],
           ],
@@ -134,7 +140,7 @@ class _NextCard extends StatelessWidget {
         color: scheme.primaryContainer,
         radius: 28,
         child: Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(PawSpace.lg),
           decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(28)),
           child: DefaultTextStyle.merge(
             style: TextStyle(color: scheme.onPrimaryContainer),
@@ -142,11 +148,11 @@ class _NextCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Next unlock', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
+                const SizedBox(height: PawSpace.sm),
                 Row(
                   children: [
                     ArtTile(art: info.art, color: scheme.surface),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: PawSpace.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,7 +164,7 @@ class _NextCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: PawSpace.md),
                 Row(
                   children: [
                     Expanded(
@@ -172,7 +178,7 @@ class _NextCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: PawSpace.sm),
                     Text('$have / $need', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ],
                 ),
@@ -195,7 +201,7 @@ class _AllEarnedCard extends StatelessWidget {
       color: scheme.primaryContainer,
       radius: 28,
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(PawSpace.lg),
         decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(28)),
         child: Row(
           children: [
@@ -206,7 +212,7 @@ class _AllEarnedCard extends StatelessWidget {
               cacheWidth: math.max(1, (64 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
               excludeFromSemantics: true,
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: PawSpace.md),
             Expanded(
               child: Text(
                 'Every reward is yours. You found them all!',
@@ -241,7 +247,7 @@ class _EarnedList extends StatelessWidget {
       ),
       child: rewards.isEmpty
           ? Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(PawSpace.lg),
               child: Text(
                 'Nothing yet. Finish pictures with 3 stars to earn your first reward'
                 '${firstAt == null ? '' : ' at $firstAt'}.',
@@ -276,11 +282,11 @@ class _EarnedRow extends StatelessWidget {
       label: '${info.name}, ${info.kind}, earned at $at three-star ${picturesWord(at)}${ready ? '' : ', coming soon'}',
       excludeSemantics: true,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.md),
         child: Row(
           children: [
             ArtTile(art: info.art),
-            const SizedBox(width: 14),
+            const SizedBox(width: PawSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,7 +305,7 @@ class _EarnedRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.schedule_rounded, size: 16, color: scheme.onSurfaceVariant),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: PawSpace.xs),
                   Text(
                     'Coming soon',
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: scheme.onSurfaceVariant),
@@ -328,11 +334,11 @@ class _MysteryRow extends StatelessWidget {
       child: LockedSurface(
         radius: 20,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.md),
           child: Row(
             children: [
               ArtTile(art: 'icons/mystery.png', color: scheme.surface),
-              const SizedBox(width: 14),
+              const SizedBox(width: PawSpace.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -239,7 +239,9 @@ void main() {
           of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
           matching: find.byType(Opacity),
         );
-    double gardenOpacity() => tester.widget<Opacity>(gardenFade().first).opacity;
+    // A course that is not popping in has no fade layer at all.
+    double gardenOpacity() =>
+        gardenFade().evaluate().isEmpty ? 1.0 : tester.widget<Opacity>(gardenFade().first).opacity;
     expect(gardenOpacity(), 1.0, reason: 'a locked course sits still');
 
     await tester.runAsync(() async {
@@ -268,14 +270,12 @@ void main() {
     final courses = buildCourses();
     final store = await _load(courses, null);
     await pumpHome(tester, store, courses);
-    double gardenOpacity() => tester
-        .widget<Opacity>(find
-            .ancestor(
-              of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
-              matching: find.byType(Opacity),
-            )
-            .first)
-        .opacity;
+    Finder gardenFade() => find.ancestor(
+          of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
+          matching: find.byType(Opacity),
+        );
+    double gardenOpacity() =>
+        gardenFade().evaluate().isEmpty ? 1.0 : tester.widget<Opacity>(gardenFade().first).opacity;
 
     await tester.runAsync(() async {
       for (final p in courses.first.puzzles.take(5)) {
@@ -360,7 +360,9 @@ void main() {
           of: find.descendant(of: find.byType(HomeScreen), matching: find.text('Garden')),
           matching: find.byType(Opacity),
         );
-    double gardenOpacity() => tester.widget<Opacity>(gardenFade().first).opacity;
+    // A course that is not popping in has no fade layer at all.
+    double gardenOpacity() =>
+        gardenFade().evaluate().isEmpty ? 1.0 : tester.widget<Opacity>(gardenFade().first).opacity;
 
     final nav = Navigator.of(tester.element(find.byType(HomeScreen)));
     nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('Painting'))));

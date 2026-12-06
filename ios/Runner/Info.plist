@@ -64,6 +64,6 @@
 	<key>UIRequiresFullScreen</key>
 	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<false/>
+	<true/>
 </dict>
 </plist>

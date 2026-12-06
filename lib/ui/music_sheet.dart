@@ -66,7 +66,7 @@ class _MusicSheet extends StatelessWidget {
       final selected = music.effectiveChoice == theme;
       final fg = selected ? t.onSoft : t.ink;
       return Padding(
-        padding: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.only(bottom: PawSpace.sm),
         child: Semantics(
           selected: selected,
           button: true,
@@ -87,11 +87,11 @@ class _MusicSheet extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 56),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.sm),
                     child: Row(
                       children: [
                         Icon(icon, size: 22, color: fg),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: PawSpace.md),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,7 +116,7 @@ class _MusicSheet extends StatelessWidget {
     return SafeArea(
       child: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          padding: const EdgeInsets.fromLTRB(PawSpace.lg, 0, PawSpace.lg, PawSpace.xl),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +124,7 @@ class _MusicSheet extends StatelessWidget {
               Row(
                 children: [
                   const Art('mochi/music.png', size: 52),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: PawSpace.md),
                   Expanded(child: Text('Music & sounds', style: text.titleLarge)),
                   IconButton(
                     tooltip: 'Close',
@@ -133,10 +133,10 @@ class _MusicSheet extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: PawSpace.sm),
               // PAP-19 "Music" board: the theme first, then the volumes, then the switches.
               header('Theme'),
-              const SizedBox(height: 8),
+              const SizedBox(height: PawSpace.sm),
               option(null, Icons.shuffle_rounded, 'Random', 'A random song for each picture'),
               for (final m in MusicTheme.values)
                 option(
@@ -153,9 +153,9 @@ class _MusicSheet extends StatelessWidget {
               // until then one locked card per course, so the sheet stays short.
               for (final course in courses)
                 if (music.songsOf(course.id) case final songs when songs.isNotEmpty) ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: PawSpace.sm),
                   header('${course.title} songs'),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: PawSpace.sm),
                   if (music.openCourses.contains(course.id))
                     for (final song in songs)
                       option(song, _songIcon(courseTintOf(course)), song.label, song.blurb,
@@ -168,7 +168,7 @@ class _MusicSheet extends StatelessWidget {
                       muted: music.muted,
                     ),
                 ],
-              const SizedBox(height: 8),
+              const SizedBox(height: PawSpace.sm),
               header('Sound'),
               _VolumeSlider(
                 icon: Icons.music_note_rounded,
@@ -220,7 +220,7 @@ class _LockedCourse extends StatelessWidget {
     final names = songs.map((s) => s.label).join(', ');
     final progress = '$done of ${course.puzzles.length}';
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: PawSpace.sm),
       child: Semantics(
         button: true,
         enabled: false,
@@ -233,11 +233,11 @@ class _LockedCourse extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 56),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.sm),
                 child: Row(
                   children: [
                     Icon(Icons.lock_rounded, size: 22, color: t.muted),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: PawSpace.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,7 +276,7 @@ class _SwitchRow extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, color: t.ink),
-            const SizedBox(width: 14),
+            const SizedBox(width: PawSpace.md),
             Expanded(child: Text(label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: t.ink))),
             Switch(value: value, onChanged: onChanged),
           ],
@@ -309,7 +309,7 @@ class _VolumeSlider extends StatelessWidget {
       child: Row(
         children: [
           Icon(icon, size: 22, color: enabled ? t.ink : t.muted),
-          const SizedBox(width: 14),
+          const SizedBox(width: PawSpace.md),
           SizedBox(
             width: 64,
             child: FittedBox(

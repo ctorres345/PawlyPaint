@@ -166,7 +166,7 @@ void main() {
       final with_ = tester.getTopLeft(find.text('Pawly Master')).dy;
       expect(tester.getTopLeft(rainbow).dy, lessThan(with_));
       final slot = find.ancestor(of: rainbow, matching: find.byType(Semantics)).first;
-      expect(with_ - without, closeTo(tester.getSize(slot).height + 10, 0.01));
+      expect(with_ - without, closeTo(tester.getSize(slot).height + PawSpace.md, 0.01));
     });
 
     testWidgets('the rainbow frame turns, and holds still with reduced motion', (tester) async {

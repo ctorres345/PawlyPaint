@@ -42,26 +42,26 @@ Future<void> showCompletionSheet(
       final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
       return SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 24),
+          padding: const EdgeInsets.only(bottom: PawSpace.xl),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: PawSpace.xl),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Art('mochi/trophy.png', size: 72),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: PawSpace.sm),
                     Text(
                       title == 'Masterpiece complete!' ? completionPun(puzzle.id) : title,
                       textAlign: TextAlign.center,
                       style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: PawSpace.xs),
                     Text(puzzle.title,
                         textAlign: TextAlign.center, style: text.titleMedium?.copyWith(color: scheme.primary)),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: PawSpace.lg),
                     Builder(builder: (context) {
                       final frame = usableFrame(context);
                       // One size with or without a frame, so picking one doesn't move the picker.
@@ -77,7 +77,7 @@ Future<void> showCompletionSheet(
                         ),
                       );
                     }),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: PawSpace.lg),
                     if (relaxed) Text('Painted at your own pace.', style: text.titleMedium),
                     if (!relaxed && secondsLeft == null)
                       Builder(
@@ -103,7 +103,7 @@ Future<void> showCompletionSheet(
                         },
                       ),
                     if (isBest && !relaxed) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: PawSpace.sm),
                       Chip(
                         avatar: Icon(Icons.emoji_events_rounded, size: 18, color: scheme.onTertiaryContainer),
                         label: const Text('New best score'),
@@ -111,7 +111,7 @@ Future<void> showCompletionSheet(
                         backgroundColor: scheme.tertiaryContainer,
                       ),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox(height: PawSpace.lg),
                     if (!relaxed)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -130,10 +130,10 @@ Future<void> showCompletionSheet(
                         ],
                       ),
                     if (boosters.isNotEmpty) ...[
-                      const SizedBox(height: 16),
+                      const SizedBox(height: PawSpace.lg),
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: PawSpace.sm,
+                        runSpacing: PawSpace.sm,
                         alignment: WrapAlignment.center,
                         children: [
                           for (final MapEntry(key: b, value: n) in boosters.entries)
@@ -146,10 +146,10 @@ Future<void> showCompletionSheet(
                       ),
                     ],
                     if (unlocked.isNotEmpty) ...[
-                      const SizedBox(height: 16),
+                      const SizedBox(height: PawSpace.lg),
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: PawSpace.sm,
+                        runSpacing: PawSpace.sm,
                         alignment: WrapAlignment.center,
                         children: [
                           for (final name in unlocked)
@@ -162,10 +162,10 @@ Future<void> showCompletionSheet(
                       ),
                     ],
                     if (badges.isNotEmpty) ...[
-                      const SizedBox(height: 16),
+                      const SizedBox(height: PawSpace.lg),
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: PawSpace.sm,
+                        runSpacing: PawSpace.sm,
                         alignment: WrapAlignment.center,
                         children: [
                           for (final (b, tier) in [for (final b in badges) (b, context.paw.tiers[b.tier]!)])
@@ -179,7 +179,7 @@ Future<void> showCompletionSheet(
                         ],
                       ),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox(height: PawSpace.lg),
                   ],
                 ),
               ),
@@ -187,14 +187,14 @@ Future<void> showCompletionSheet(
               // doesn't fit peeks out and can be tapped.
               const FramePicker(),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: PawSpace.xl),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const SizedBox(height: 4),
+                    const SizedBox(height: PawSpace.xs),
                     Wrap(
                       alignment: WrapAlignment.center,
-                      spacing: 4,
+                      spacing: PawSpace.xs,
                       children: [
                         if (replayOrder != null && replayOrder.isNotEmpty)
                           TextButton.icon(
@@ -205,7 +205,7 @@ Future<void> showCompletionSheet(
                         SavePictureButton(puzzle: puzzle),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: PawSpace.sm),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(

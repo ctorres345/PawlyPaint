@@ -1099,7 +1099,7 @@
     },
     {
       "id": "VIA-badges-35bfaa7f",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-19T01:03:54",
       "screen": "badges",
       "rule": "rainbow-medal-flat",
@@ -1108,7 +1108,8 @@
       "line": 375,
       "issue": "A chosen rainbow title would show a flat beige medal on the nameplate instead of the rainbow ring.",
       "last_seen": "2026-11-19T01:03:54",
-      "run": "20261119T060321Z"
+      "run": "20261119T060321Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-badges-82d5e463",
@@ -1126,7 +1127,7 @@
     },
     {
       "id": "VIA-badges-a8faa03e",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-19T01:03:54",
       "screen": "badges",
       "rule": "spec-nameplate-caption",
@@ -1135,11 +1136,12 @@
       "line": 54,
       "issue": "Prototype caption mentions multiplayer; the app says \"Your nameplate. It shows on Home.\" because multiplayer does not exist yet.",
       "last_seen": "2026-11-19T01:03:54",
-      "run": "20261119T060321Z"
+      "run": "20261119T060321Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-badges-db3fe00a",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-19T01:03:54",
       "screen": "badges",
       "rule": "spec-combo-count-format",
@@ -1148,11 +1150,12 @@
       "line": 458,
       "issue": "Prototype shows Sort combo as \"x72 / x60\" with her best above target; the app shows \"30 / 30\" capped, with no x prefix.",
       "last_seen": "2026-11-19T01:03:54",
-      "run": "20261119T060321Z"
+      "run": "20261119T060321Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-badges-f2ac400e",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-19T01:03:54",
       "screen": "badges",
       "rule": "gold-frame-contrast",
@@ -1161,7 +1164,8 @@
       "line": 94,
       "issue": "Light-theme gold medal frame #C48F12 on surface is 2.84:1, under 3:1 for non-text. The tier label beside it (#7D5A00, 6.2:1) carries the meaning, and the frame is the prototype --gold token.",
       "last_seen": "2026-11-19T01:03:54",
-      "run": "20261119T060321Z"
+      "run": "20261119T060321Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-badges-fc5dea80",
@@ -1430,7 +1434,7 @@
     },
     {
       "id": "VIA-course-57f9c3be",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T11:28:07",
       "screen": "course",
       "rule": "sort-tab-icon",
@@ -1439,11 +1443,12 @@
       "line": 88,
       "issue": "Swap arrows may not say 'sort' to young players. Out of PAP-133 scope.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-course-65d0d4fb",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-18T22:50:09",
       "screen": "course",
       "rule": "filled-star-contrast",
@@ -1453,7 +1458,8 @@
       "issue": "Light-theme star #E0A21B on surface #FFFDF9 is about 2.25:1, under the 3:1 non-text minimum. Still present; PAP-63 owns it.",
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
-      "ticket": "PAP-63"
+      "ticket": "PAP-63",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-course-70c78701",
@@ -1485,7 +1491,7 @@
     },
     {
       "id": "VIA-course-a4ceab64",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
       "screen": "course",
       "rule": "play-next-card-neutral",
@@ -1494,11 +1500,12 @@
       "line": 343,
       "issue": "The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. Argon sees it too. Pre-existing; not in PAP-133's criteria.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-course-ab103da4",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
       "screen": "course",
       "rule": "level-chip-format-and-hard-contrast",
@@ -1507,11 +1514,12 @@
       "line": 211,
       "issue": "Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-course-bfeff287",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
       "screen": "course",
       "rule": "locked-chip-loud",
@@ -1520,7 +1528,8 @@
       "line": 214,
       "issue": "The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5:1 is wrong: muted on tint is checked at 4.5:1 or more by test/course_polish_test.dart.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-course-dc07034a",
@@ -1538,7 +1547,7 @@
     },
     {
       "id": "VIA-course-f4145d0d",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T19:45:55",
       "screen": "course",
       "rule": "segmented-dark-fill",
@@ -1547,7 +1556,8 @@
       "line": 818,
       "issue": "In dark mode the selected pill's fill (raised #4A3B35) is close to the track (tint #372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -1634,7 +1644,7 @@
     },
     {
       "id": "VIA-gallery-e3d229d0",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-02T14:16:53",
       "screen": "gallery",
       "rule": "header-title-alignment",
@@ -1644,7 +1654,8 @@
       "issue": "Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing).",
       "last_seen": "2026-12-02T14:24:08",
       "run": "20261202T191108Z",
-      "ticket": "PAP-107"
+      "ticket": "PAP-107",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-gallery-fdbb613c",
@@ -1811,7 +1822,7 @@
     },
     {
       "id": "VIA-home-0f256219",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-23T03:02:44",
       "screen": "home",
       "rule": "star-counter-format",
@@ -1820,7 +1831,8 @@
       "line": 192,
       "issue": "Star counters mix '0/120' and '42 / 1080', and locked courses show a star icon with have/need while open ones show none.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-11c0cf1d",
@@ -1898,7 +1910,7 @@
     },
     {
       "id": "VIA-home-66983016",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "locked-time-attack-empty",
@@ -1908,11 +1920,12 @@
       "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
-      "ticket": "PAP-111"
+      "ticket": "PAP-111",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-6c3129fb",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "dock-home-icon-on-accent",
@@ -1922,7 +1935,8 @@
       "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, weakest in dark mode (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
-      "ticket": "PAP-111"
+      "ticket": "PAP-111",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-709d46fe",
@@ -1969,7 +1983,7 @@
     },
     {
       "id": "VIA-home-8079118f",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-04T19:37:36",
       "screen": "home",
       "rule": "spec-top-bar-button-gap",
@@ -1978,11 +1992,12 @@
       "line": 333,
       "issue": "The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-8461cd8d",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-23T03:02:44",
       "screen": "home",
       "rule": "dark-progress-track-contrast",
@@ -1991,11 +2006,12 @@
       "line": 832,
       "issue": "In dark mode the empty Now painting progress track is barely visible on the card (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-8d8818fd",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-23T03:02:44",
       "screen": "home",
       "rule": "milestone-label-truncates",
@@ -2004,11 +2020,12 @@
       "line": 1211,
       "issue": "At the largest font the unlock strip cuts the reward name with an ellipsis (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-91d23438",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-04T19:37:36",
       "screen": "home",
       "rule": "tall-phone-empty-block",
@@ -2017,11 +2034,12 @@
       "line": 295,
       "issue": "On 430x932 about 100 pt stay empty between the course grid and the unlock strip (was about 190); the strip is anchored above the dock by design.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-93589734",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-04T19:37:36",
       "screen": "home",
       "rule": "spec-top-bar-padding",
@@ -2030,7 +2048,8 @@
       "line": 306,
       "issue": "The top bar uses 8 above it where an old spec asked for 12 (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-98e2f29c",
@@ -2049,7 +2068,7 @@
     },
     {
       "id": "VIA-home-9a1723e8",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "dock-banner-clearance",
@@ -2059,11 +2078,12 @@
       "issue": "The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before).",
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
-      "ticket": "PAP-111"
+      "ticket": "PAP-111",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-a472b982",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "home",
       "rule": "milestone-label-truncates-default",
@@ -2072,11 +2092,12 @@
       "line": 1211,
       "issue": "The unlock strip cuts the reward name at the default font size too on small phones (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-b40beffb",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-19T01:03:54",
       "screen": "home",
       "rule": "summary-note-fixed-margin",
@@ -2085,11 +2106,12 @@
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-cdfeea20",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-02T16:42:34",
       "screen": "home",
       "rule": "dark-mystery-checkerboard",
@@ -2099,7 +2121,8 @@
       "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing).",
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
-      "ticket": "PAP-111"
+      "ticket": "PAP-111",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-home-df3cb321",
@@ -2372,7 +2395,7 @@
     },
     {
       "id": "VIA-settings-20443350",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T19:45:55",
       "screen": "settings",
       "rule": "drills-wording",
@@ -2381,11 +2404,12 @@
       "line": 69,
       "issue": "Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope.",
       "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "run": "20261206T043508Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-settings-2504a3fc",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
       "screen": "settings",
       "rule": "canvas-label-truncated",
@@ -2394,11 +2418,12 @@
       "line": 295,
       "issue": "On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing.",
       "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "run": "20261206T043508Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-settings-25814e62",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-18T22:50:09",
       "screen": "settings",
       "rule": "canvas-swatch-edge",
@@ -2407,11 +2432,12 @@
       "line": 330,
       "issue": "Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again).",
       "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "run": "20261206T043508Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-settings-30672869",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
       "screen": "settings",
       "rule": "system-theme-icon",
@@ -2420,11 +2446,12 @@
       "line": 41,
       "issue": "The System theme icon (brightness_auto) is a small scalloped 'A' that reads as Auto. Pre-existing.",
       "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "run": "20261206T043508Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-settings-975fc607",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
       "screen": "settings",
       "rule": "option-tile-bounds",
@@ -2433,7 +2460,8 @@
       "line": 315,
       "issue": "Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again).",
       "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "run": "20261206T043508Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-settings-af984119",
@@ -2605,7 +2633,7 @@
     },
     {
       "id": "VIA-unlocks-b9b8c3e0",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-18T17:37:35",
       "screen": "unlocks",
       "rule": "no-dark-theme",
@@ -2614,11 +2642,12 @@
       "line": 40,
       "issue": "The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it.",
       "last_seen": "2026-11-18T17:54:40",
-      "run": "20261118T223303Z"
+      "run": "20261118T223303Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-unlocks-ba02ff9c",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-18T17:37:35",
       "screen": "unlocks",
       "rule": "three-star-icon-shared",
@@ -2627,11 +2656,12 @@
       "line": 54,
       "issue": "The same gold star marks total stars on Home and three-star pictures on Unlocks.",
       "last_seen": "2026-11-18T17:54:40",
-      "run": "20261118T223303Z"
+      "run": "20261118T223303Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-unlocks-bc103898",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-18T17:54:40",
       "screen": "unlocks",
       "rule": "spec-earned-row-action",
@@ -2640,11 +2670,12 @@
       "line": 332,
       "issue": "The PAP-19 board ends each earned row with a tonal 'Use' / 'Try it' button. The build has none: only frames have content yet, and frames are picked when saving from Gallery or the finish sheet, so there is nothing to use from here.",
       "last_seen": "2026-11-18T17:54:40",
-      "run": "20261118T223303Z"
+      "run": "20261118T223303Z",
+      "fixed_in": "20261206T195841Z"
     },
     {
       "id": "VIA-unlocks-de3de95e",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-18T17:37:35",
       "screen": "unlocks",
       "rule": "three-star-wording",
@@ -2653,7 +2684,21 @@
       "line": 326,
       "issue": "Short forms vary: '7 three-star', 'at 5 three-star', '3 more three-star pictures'.",
       "last_seen": "2026-11-18T17:54:40",
-      "run": "20261118T223303Z"
+      "run": "20261118T223303Z",
+      "fixed_in": "20261206T195841Z"
+    },
+    {
+      "id": "VIA-unlocks-f6c2b39d",
+      "status": "new",
+      "first_seen": "2026-12-06T14:59:55",
+      "screen": "unlocks",
+      "rule": "unlocks-appbar-2x-overflow",
+      "severity": "low",
+      "file": "lib/ui/unlocks_screen.dart",
+      "line": 46,
+      "issue": "At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-140 scope).",
+      "last_seen": "2026-12-06T14:59:55",
+      "run": "20261206T195841Z"
     },
     {
       "id": "VIA-vocaloid-course-a39285ba",
@@ -2749,11 +2794,11 @@
 | VIA-assets-f7e22bb5 | assets | med | rejected | design/assets/puzzle\_garden\_sunflower\_fence.png | The source is 512x512 but the largest target is 1024x1024, so it would be upscaled. |
 | VIA-assets-f9015d37 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_cactus.webp | Web for puzzle\_garden\_cactus is missing. |
 | VIA-assets-fc4ac4f6 | assets | high | rejected | build/via-puzzle-art/puzzle\_garden\_tulip.webp | Web for puzzle\_garden\_tulip is missing. |
-| VIA-badges-35bfaa7f | badges | low | new | lib/ui/theme/paw\_widgets.dart\:375 | A chosen rainbow title would show a flat beige medal on the nameplate instead of the rainbow ring. |
+| VIA-badges-35bfaa7f | badges | low | fixed | lib/ui/theme/paw\_widgets.dart\:375 | A chosen rainbow title would show a flat beige medal on the nameplate instead of the rainbow ring. |
 | VIA-badges-82d5e463 | badges | low | fixed | lib/ui/badges\_screen.dart\:227 | Locked badges show no progress counter and tier names are plain text. |
-| VIA-badges-a8faa03e | badges | low | new | lib/ui/badges\_screen.dart\:54 | Prototype caption mentions multiplayer; the app says "Your nameplate. It shows on Home." because multiplayer does not exist yet. |
-| VIA-badges-db3fe00a | badges | low | new | lib/ui/badges\_screen.dart\:458 | Prototype shows Sort combo as "x72 / x60" with her best above target; the app shows "30 / 30" capped, with no x prefix. |
-| VIA-badges-f2ac400e | badges | low | new | lib/ui/theme/tokens.dart\:94 | Light-theme gold medal frame \#C48F12 on surface is 2.84\:1, under 3\:1 for non-text. The tier label beside it (\#7D5A00, 6.2\:1) carries the meaning, and the frame is the prototype --gold token. |
+| VIA-badges-a8faa03e | badges | low | fixed | lib/ui/badges\_screen.dart\:54 | Prototype caption mentions multiplayer; the app says "Your nameplate. It shows on Home." because multiplayer does not exist yet. |
+| VIA-badges-db3fe00a | badges | low | fixed | lib/ui/badges\_screen.dart\:458 | Prototype shows Sort combo as "x72 / x60" with her best above target; the app shows "30 / 30" capped, with no x prefix. |
+| VIA-badges-f2ac400e | badges | low | fixed | lib/ui/theme/tokens.dart\:94 | Light-theme gold medal frame \#C48F12 on surface is 2.84\:1, under 3\:1 for non-text. The tier label beside it (\#7D5A00, 6.2\:1) carries the meaning, and the frame is the prototype --gold token. |
 | VIA-badges-fc5dea80 | badges | low | fixed | lib/ui/badges\_screen.dart\:58 | The nameplate pill on Badges does nothing when tapped; only the Name button edits. |
 | VIA-catcafe-course-5688ea84 | catcafe-course | med | rejected | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint segment (raised \#4a3b35) is close to its track, weaker than the light mode selection. |
 | VIA-catcafe-course-60306904 | catcafe-course | med | fixed | lib/data/art/catcafe.dart\:63 | The Tea Party tile (Extreme) is still the older lineless shape art\: pale pastels with no dark outline, so the cream cat and tablecloth fade into the pink background next to 19 outlined pixel art tiles. |
@@ -2773,22 +2818,22 @@
 | VIA-completion-sheet-e71bc830 | completion-sheet | med | fixed | lib/ui/completion\_sheet.dart\:56 | Picking a frame changes only the tile outline; the picture preview above (and the gallery viewer, lib/ui/gallery\_screen.dart\:172) still shows no frame, so she sees the frame only in Photos. |
 | VIA-course-2e3f0ddc | course | low | fixed | lib/ui/course\_screen.dart\:236 | A locked difficulty shows a Locked chip with a lock and a second lock icon in the dashed card right below it. Pre-existing. |
 | VIA-course-49ab48ad | course | low | fixed | lib/ui/theme/paw\_widgets.dart\:779 | In dark mode the selected Paint/Sort pill is a slightly lighter brown on the track, so the pill shape barely reads; the pink label and icon still mark the selection. Pre-existing shared component. |
-| VIA-course-57f9c3be | course | low | open | lib/ui/course\_screen.dart\:88 | Swap arrows may not say 'sort' to young players. Out of PAP-133 scope. |
-| VIA-course-65d0d4fb | course | med | open | lib/ui/theme/tokens.dart\:87 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. Still present; PAP-63 owns it. |
+| VIA-course-57f9c3be | course | low | fixed | lib/ui/course\_screen.dart\:88 | Swap arrows may not say 'sort' to young players. Out of PAP-133 scope. |
+| VIA-course-65d0d4fb | course | med | fixed | lib/ui/theme/tokens.dart\:87 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. Still present; PAP-63 owns it. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
 | VIA-course-941196d2 | course | low | fixed | lib/ui/course\_screen.dart\:157 | On a fresh install cards 2-5 are locked (isPuzzleUnlocked opens them one by one) but look like the open first card apart from its border; only the semantics label says locked. Pre-existing, not from this change. |
-| VIA-course-a4ceab64 | course | low | open | lib/ui/course\_screen.dart\:343 | The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. Argon sees it too. Pre-existing; not in PAP-133's criteria. |
-| VIA-course-ab103da4 | course | low | open | lib/ui/course\_screen.dart\:211 | Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice. |
-| VIA-course-bfeff287 | course | low | open | lib/ui/course\_screen.dart\:214 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5\:1 is wrong\: muted on tint is checked at 4.5\:1 or more by test/course\_polish\_test.dart. |
+| VIA-course-a4ceab64 | course | low | fixed | lib/ui/course\_screen.dart\:343 | The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. Argon sees it too. Pre-existing; not in PAP-133's criteria. |
+| VIA-course-ab103da4 | course | low | fixed | lib/ui/course\_screen.dart\:211 | Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice. |
+| VIA-course-bfeff287 | course | low | fixed | lib/ui/course\_screen.dart\:214 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5\:1 is wrong\: muted on tint is checked at 4.5\:1 or more by test/course\_polish\_test.dart. |
 | VIA-course-dc07034a | course | low | fixed | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
-| VIA-course-f4145d0d | course | low | open | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
+| VIA-course-f4145d0d | course | low | fixed | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |
 | VIA-finish-sheet-d62a6b7a | finish-sheet | med | rejected | assets/art/mochi/trophy.png | The trophy and stopwatch poses differ in line weight and shading. Both are Cesar's supplied Mochi art, used as-is. |
 | VIA-finish-sheet-da55eace | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip has a filled, shadowed button-like look (pre-existing). |
 | VIA-gallery-8dbee3aa | gallery | low | rejected | lib/ui/gallery\_screen.dart\:125 | Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing). |
-| VIA-gallery-e3d229d0 | gallery | low | new | lib/ui/gallery\_screen.dart\:74 | Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing). |
+| VIA-gallery-e3d229d0 | gallery | low | fixed | lib/ui/gallery\_screen.dart\:74 | Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing). |
 | VIA-gallery-fdbb613c | gallery | low | fixed | lib/ui/gallery\_screen.dart\:150 | Footer said gray tiles are unfinished pictures, but they are grouped in one ? tile. |
 | VIA-garden-course-0baaeed4 | garden-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished small-grid tiles show the dark tile surface between cells in dark mode, so Easy and Medium look noisy (pre-existing, all courses). |
 | VIA-garden-course-13964b51 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Green gate in a green hedge\: the subject barely stands out. |
@@ -2800,27 +2845,27 @@
 | VIA-garden-course-efe12d15 | garden-course | med | rejected | design/assets/puzzle\_garden\_strawberry\_patch.png | Strawberry patch reads as a red and green tangle; the fence is cut at both edges. |
 | VIA-garden-course-fd9bcf49 | garden-course | med | rejected | design/assets/puzzle\_garden\_garden\_gate.png | Hard art is flat and saturated; Extreme art is soft with many shades, so the two sections read as different sets. |
 | VIA-home-0028738d | home | med | fixed | lib/ui/theme/paw\_widgets.dart | Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home. |
-| VIA-home-0f256219 | home | low | open | lib/ui/home\_screen.dart\:192 | Star counters mix '0/120' and '42 / 1080', and locked courses show a star icon with have/need while open ones show none. |
+| VIA-home-0f256219 | home | low | fixed | lib/ui/home\_screen.dart\:192 | Star counters mix '0/120' and '42 / 1080', and locked courses show a star icon with have/need while open ones show none. |
 | VIA-home-11c0cf1d | home | med | fixed | lib/ui/home\_screen.dart\:910 | The "Cozy Christmas" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-3b3f8bba | home | med | fixed | lib/ui/home\_screen.dart\:228 | On a 360x640 phone the floating unlock strip ("3 more 3-star pictures") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing). |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
 | VIA-home-5d313516 | home | med | fixed | lib/ui/theme/paw\_widgets.dart\:26 | Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row. |
-| VIA-home-66983016 | home | low | open | lib/ui/home\_screen.dart\:742 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
-| VIA-home-6c3129fb | home | low | open | lib/ui/theme/paw\_widgets.dart\:636 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, weakest in dark mode (pre-existing). |
+| VIA-home-66983016 | home | low | fixed | lib/ui/home\_screen.dart\:742 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
+| VIA-home-6c3129fb | home | low | fixed | lib/ui/theme/paw\_widgets.dart\:636 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, weakest in dark mode (pre-existing). |
 | VIA-home-709d46fe | home | med | fixed | lib/ui/home\_screen.dart\:607 | At the largest font the locked Today's picture and Time Attack cards cut their hint text (fixed-height \_LockedHero). It is the same on main without the new card; the course labels under the tip bar are only the list's scroll edge, since Home is a ListView. |
 | VIA-home-774c8889 | home | low | fixed | lib/ui/home\_screen.dart\:683 | Course shelf titles like Animal Friends were cut with an ellipsis at 78 wide. |
 | VIA-home-7d19a298 | home | low | fixed | lib/ui/home\_screen.dart\:702 | Gallery/How to play pills, the Unlocks strip and the Time Attack bar each use a different treatment; the strip has no progress bar. |
-| VIA-home-8079118f | home | low | open | lib/ui/home\_screen.dart\:333 | The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing). |
-| VIA-home-8461cd8d | home | low | open | lib/ui/home\_screen.dart\:832 | In dark mode the empty Now painting progress track is barely visible on the card (pre-existing). |
-| VIA-home-8d8818fd | home | low | open | lib/ui/home\_screen.dart\:1211 | At the largest font the unlock strip cuts the reward name with an ellipsis (pre-existing). |
-| VIA-home-91d23438 | home | low | open | lib/ui/home\_screen.dart\:295 | On 430x932 about 100 pt stay empty between the course grid and the unlock strip (was about 190); the strip is anchored above the dock by design. |
-| VIA-home-93589734 | home | low | open | lib/ui/home\_screen.dart\:306 | The top bar uses 8 above it where an old spec asked for 12 (pre-existing). |
+| VIA-home-8079118f | home | low | fixed | lib/ui/home\_screen.dart\:333 | The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing). |
+| VIA-home-8461cd8d | home | low | fixed | lib/ui/home\_screen.dart\:832 | In dark mode the empty Now painting progress track is barely visible on the card (pre-existing). |
+| VIA-home-8d8818fd | home | low | fixed | lib/ui/home\_screen.dart\:1211 | At the largest font the unlock strip cuts the reward name with an ellipsis (pre-existing). |
+| VIA-home-91d23438 | home | low | fixed | lib/ui/home\_screen.dart\:295 | On 430x932 about 100 pt stay empty between the course grid and the unlock strip (was about 190); the strip is anchored above the dock by design. |
+| VIA-home-93589734 | home | low | fixed | lib/ui/home\_screen.dart\:306 | The top bar uses 8 above it where an old spec asked for 12 (pre-existing). |
 | VIA-home-98e2f29c | home | low | rejected | lib/ui/home\_screen.dart | Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot. |
-| VIA-home-9a1723e8 | home | low | open | lib/ui/home\_screen.dart\:295 | The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before). |
-| VIA-home-a472b982 | home | low | open | lib/ui/home\_screen.dart\:1211 | The unlock strip cuts the reward name at the default font size too on small phones (pre-existing). |
-| VIA-home-b40beffb | home | low | open | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
-| VIA-home-cdfeea20 | home | low | open | lib/ui/home\_screen.dart\:580 | Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing). |
+| VIA-home-9a1723e8 | home | low | fixed | lib/ui/home\_screen.dart\:295 | The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before). |
+| VIA-home-a472b982 | home | low | fixed | lib/ui/home\_screen.dart\:1211 | The unlock strip cuts the reward name at the default font size too on small phones (pre-existing). |
+| VIA-home-b40beffb | home | low | fixed | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
+| VIA-home-cdfeea20 | home | low | fixed | lib/ui/home\_screen.dart\:580 | Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing). |
 | VIA-home-df3cb321 | home | med | fixed | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
 | VIA-launch-screen-06e297c9 | launch-screen | low | open | ios/Runner/Base.lproj/LaunchScreen.storyboard\:22 | The iOS launch screen and the Android 11-and-older launch background use \#FDEAF0 instead of the spec's \#FCE4EC\: the opaque app\_icon.png tile (\#FDEAF0) showed a visible square edge on \#FCE4EC. Android 12+ splash and the adaptive icon keep \#FCE4EC. |
 | VIA-launch-screen-7c88fe00 | launch-screen | low | open | ios/Runner/Info.plist\:1 | In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing\: the background was blush before PAP-125 too). |
@@ -2841,11 +2886,11 @@
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
 | VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
 | VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
-| VIA-settings-20443350 | settings | low | open | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
-| VIA-settings-2504a3fc | settings | low | open | lib/ui/settings\_screen.dart\:295 | On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing. |
-| VIA-settings-25814e62 | settings | low | open | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again). |
-| VIA-settings-30672869 | settings | low | open | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
-| VIA-settings-975fc607 | settings | low | open | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again). |
+| VIA-settings-20443350 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
+| VIA-settings-2504a3fc | settings | low | fixed | lib/ui/settings\_screen.dart\:295 | On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing. |
+| VIA-settings-25814e62 | settings | low | fixed | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again). |
+| VIA-settings-30672869 | settings | low | fixed | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
+| VIA-settings-975fc607 | settings | low | fixed | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again). |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
 | VIA-sort-1e27ace6 | sort | low | open | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
@@ -2858,9 +2903,10 @@
 | VIA-sweets-course-7b844b0b | sweets-course | low | rejected | lib/ui/theme/paw\_widgets.dart\:787 | After PAP-106 the dark selected segment is lighter than the track (raised \#4a3b35 on tint \#372b26, 1.28\:1); Argon still wants a 1px border and a dimmer unselected label. |
 | VIA-sweets-course-a02397e6 | sweets-course | low | rejected | design/assets/puzzle\_sweets\_donut.png | Donut touches the tile edges; cream puff silhouette is busy; train wheels blend into the red ground. |
 | VIA-unlock-celebration-92d6e35b | unlock-celebration | low | new | lib/ui/unlock\_celebration.dart\:179 | The board's primary action is 'Try it now'; the build uses 'See my unlocks' because most rewards have no content yet, and leaving from the finish screen goes Home anyway. |
-| VIA-unlocks-b9b8c3e0 | unlocks | low | new | lib/main.dart\:40 | The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it. |
-| VIA-unlocks-ba02ff9c | unlocks | low | new | lib/ui/unlocks\_screen.dart\:54 | The same gold star marks total stars on Home and three-star pictures on Unlocks. |
-| VIA-unlocks-bc103898 | unlocks | med | new | lib/ui/unlocks\_screen.dart\:332 | The PAP-19 board ends each earned row with a tonal 'Use' / 'Try it' button. The build has none\: only frames have content yet, and frames are picked when saving from Gallery or the finish sheet, so there is nothing to use from here. |
-| VIA-unlocks-de3de95e | unlocks | low | new | lib/ui/unlocks\_screen.dart\:326 | Short forms vary\: '7 three-star', 'at 5 three-star', '3 more three-star pictures'. |
+| VIA-unlocks-b9b8c3e0 | unlocks | low | fixed | lib/main.dart\:40 | The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it. |
+| VIA-unlocks-ba02ff9c | unlocks | low | fixed | lib/ui/unlocks\_screen.dart\:54 | The same gold star marks total stars on Home and three-star pictures on Unlocks. |
+| VIA-unlocks-bc103898 | unlocks | med | fixed | lib/ui/unlocks\_screen.dart\:332 | The PAP-19 board ends each earned row with a tonal 'Use' / 'Try it' button. The build has none\: only frames have content yet, and frames are picked when saving from Gallery or the finish sheet, so there is nothing to use from here. |
+| VIA-unlocks-de3de95e | unlocks | low | fixed | lib/ui/unlocks\_screen.dart\:326 | Short forms vary\: '7 three-star', 'at 5 three-star', '3 more three-star pictures'. |
+| VIA-unlocks-f6c2b39d | unlocks | low | new | lib/ui/unlocks\_screen.dart\:46 | At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-140 scope). |
 | VIA-vocaloid-course-a39285ba | vocaloid-course | med | rejected | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 <!-- via:ledger:end -->

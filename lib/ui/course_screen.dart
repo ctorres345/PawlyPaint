@@ -14,6 +14,9 @@ import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 import 'unlock_ui.dart';
 
+/// Height of the footer line under a picture tile.
+const _tileFooterHeight = 18.0;
+
 class CourseScreen extends StatefulWidget {
   const CourseScreen({super.key, required this.course});
 
@@ -59,7 +62,8 @@ class _CourseScreenState extends State<CourseScreen> {
                 color: t.courseTint(courseTintOf(course)),
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(PawRadius.hero)),
               ),
-              padding: EdgeInsets.fromLTRB(4, MediaQuery.paddingOf(context).top + 4, 4, 16),
+              padding: EdgeInsets.fromLTRB(
+                  PawSpace.xs, MediaQuery.paddingOf(context).top + PawSpace.xs, PawSpace.xs, PawSpace.lg),
               child: Column(
                 children: [
                   Row(
@@ -72,7 +76,7 @@ class _CourseScreenState extends State<CourseScreen> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(right: 12),
+                        padding: const EdgeInsets.only(right: PawSpace.md),
                         child: PawChip(
                           color: context.paw.surface,
                           icon: Icons.star_rounded,
@@ -83,7 +87,7 @@ class _CourseScreenState extends State<CourseScreen> {
                     ],
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                    padding: const EdgeInsets.fromLTRB(PawSpace.md, PawSpace.sm, PawSpace.md, 0),
                     child: PawSegmented<PlayMode>(
                       items: [
                         (PlayMode.paint, 'Paint', Icons.brush_rounded),
@@ -98,7 +102,7 @@ class _CourseScreenState extends State<CourseScreen> {
             ),
           ),
           for (var l = 0; l < course.levels.length; l++) ..._level(context, store, l),
-          const SliverToBoxAdapter(child: SizedBox(height: 32)),
+          const SliverToBoxAdapter(child: SizedBox(height: PawSpace.xxl)),
         ],
       ),
     );
@@ -111,7 +115,7 @@ class _CourseScreenState extends State<CourseScreen> {
     final previous = l == 0 ? null : course.levels[l - 1];
     final header = SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16, l == 0 ? 18 : 24, 16, 12),
+        padding: EdgeInsets.fromLTRB(PawSpace.lg, l == 0 ? PawSpace.lg : PawSpace.xl, PawSpace.lg, PawSpace.lg),
         child: _LevelHeader(
           level: level,
           open: open,
@@ -126,7 +130,7 @@ class _CourseScreenState extends State<CourseScreen> {
         header,
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg),
             child: _LockedLevel(
               message:
                   'Finish $unlockAfter ${previous.difficulty.label} ${mode.label} pictures to open ${level.difficulty.label}',
@@ -145,12 +149,12 @@ class _CourseScreenState extends State<CourseScreen> {
     return [
       header,
       SliverPadding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg),
         sliver: SliverGrid.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
+            mainAxisSpacing: PawSpace.md,
+            crossAxisSpacing: PawSpace.md,
             childAspectRatio: .8,
           ),
           itemCount: level.puzzles.length,
@@ -221,7 +225,7 @@ class _LevelHeader extends StatelessWidget {
               constraints: BoxConstraints(maxWidth: math.max(0, box.maxWidth - 96)),
               child: title,
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: PawSpace.sm),
             Expanded(
               child: Align(
                 alignment: Alignment.centerRight,
@@ -252,17 +256,17 @@ class _LockedLevel extends StatelessWidget {
       child: CustomPaint(
         foregroundPainter: DashedBorder(t.outline, PawRadius.tile, width: 2),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.md),
           decoration: BoxDecoration(color: t.tint, borderRadius: BorderRadius.circular(PawRadius.tile)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(message, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
-              const SizedBox(height: 6),
+              const SizedBox(height: PawSpace.sm),
               Row(
                 children: [
                   Expanded(child: PawBar(value: have / need, track: t.muted.withValues(alpha: .4))),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: PawSpace.sm),
                   Text('$have / $need', style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
@@ -348,7 +352,7 @@ class _PuzzleTile extends StatelessWidget {
           child: InkWell(
             onTap: unlocked ? onOpen : () => showLockedHint(context, lockedHint),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+              padding: const EdgeInsets.fromLTRB(PawSpace.sm, PawSpace.sm, PawSpace.sm, PawSpace.sm),
               child: Column(
                 children: [
                   Expanded(
@@ -369,8 +373,8 @@ class _PuzzleTile extends StatelessWidget {
                             ),
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  SizedBox(height: 18, child: FittedBox(fit: BoxFit.scaleDown, child: foot)),
+                  const SizedBox(height: PawSpace.xs),
+                  SizedBox(height: _tileFooterHeight, child: FittedBox(fit: BoxFit.scaleDown, child: foot)),
                 ],
               ),
             ),

@@ -10,14 +10,23 @@ import 'badges.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 
+/// Thickness of the rainbow frame around a badge.
+const _rainbowFrameWidth = 3.0;
+
+/// Lifts the badge summary note above Home's unlock strip and dock.
+const _homeSnackBarBottomMargin = 164.0;
+
 /// Badges on their own screen (PAP-19 "Badges" board): the overall hero, the
 /// nameplate with name editing and the title picker, the rainbow slot when a
 /// rainbow badge is registered, platinum, then each series with its tier frame
 /// and a bar toward its next step (PAP-48).
 class BadgesScreen extends StatelessWidget {
-  const BadgesScreen({super.key, required this.courses});
+  const BadgesScreen({super.key, required this.courses, this.embedded = false});
 
   final List<Course> courses;
+
+  /// Shown as a Home tab: no back arrow, and room for the dock at the bottom.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
@@ -34,14 +43,15 @@ class BadgesScreen extends StatelessWidget {
     final title = currentTitleChoice(courses, store, chosen: settings?.playerTitle, earned: earned, shown: shown);
     final rows = badgeRows(shown, earned);
     return Scaffold(
-      appBar: AppBar(title: const Text('Badges')),
+      appBar: AppBar(automaticallyImplyLeading: !embedded, title: const Text('Badges')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        padding: EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xs, PawSpace.lg,
+            embedded ? PawDock.clearance + MediaQuery.paddingOf(context).bottom : PawSpace.xxl),
         children: [
           _OverallHero(percent: pct, done: done, total: counted.length),
-          const SizedBox(height: 12),
+          const SizedBox(height: PawSpace.md),
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.md, PawSpace.lg, PawSpace.sm),
             decoration: BoxDecoration(
               color: t.surface,
               borderRadius: BorderRadius.circular(PawRadius.tile),
@@ -52,13 +62,13 @@ class BadgesScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Your nameplate. It shows on Home.', style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 10),
+                const SizedBox(height: PawSpace.md),
                 // Wraps the button under the nameplate on narrow phones and big text.
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 12,
-                  runSpacing: 8,
+                  spacing: PawSpace.md,
+                  runSpacing: PawSpace.sm,
                   children: [
                     Nameplate(name: name, title: title.title, tier: title.tier),
                     if (settings != null)
@@ -71,9 +81,9 @@ class BadgesScreen extends StatelessWidget {
                   ],
                 ),
                 if (settings != null) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: PawSpace.md),
                   Text('Pick a title', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: PawSpace.xs),
                   for (final c in titleChoices(shown, earned))
                     _TitleRow(
                       choice: c,
@@ -85,32 +95,32 @@ class BadgesScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: PawSpace.lg),
           for (final a in shown)
             if (a.tier == BadgeTier.rainbow) ...[
               _RainbowRow(badge: a, earned: earned.contains(a.id)),
-              const SizedBox(height: 10),
+              const SizedBox(height: PawSpace.md),
             ],
           for (final a in shown)
             if (a.tier == BadgeTier.platinum) ...[
               _BadgeRow(row: BadgeRowView([a], earned), facts: facts, courses: courses),
-              const SizedBox(height: 10),
+              const SizedBox(height: PawSpace.md),
             ],
-          const SizedBox(height: 10),
+          const SizedBox(height: PawSpace.md),
           const StickerTitle(art: 'icons/badge.png', text: 'Series', artSize: 30),
-          const SizedBox(height: 14),
+          const SizedBox(height: PawSpace.lg),
           for (final r in rows)
             if (r.isSeries) ...[
               _BadgeRow(row: r, facts: facts, courses: courses),
-              const SizedBox(height: 10),
+              const SizedBox(height: PawSpace.md),
             ],
-          const SizedBox(height: 10),
+          const SizedBox(height: PawSpace.md),
           const StickerTitle(icon: Icons.military_tech_rounded, text: 'Milestones'),
-          const SizedBox(height: 14),
+          const SizedBox(height: PawSpace.lg),
           for (final r in rows)
             if (!r.isSeries) ...[
               _BadgeRow(row: r, facts: facts, courses: courses),
-              const SizedBox(height: 10),
+              const SizedBox(height: PawSpace.md),
             ],
         ],
       ),
@@ -133,7 +143,7 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showEarnedBadgesSummar
       content: Text(text),
       // Floats above Home's dock and unlock strip, like the app's other notes, instead of covering them.
       behavior: SnackBarBehavior.floating,
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 164),
+      margin: const EdgeInsets.fromLTRB(PawSpace.lg, 0, PawSpace.lg, _homeSnackBarBottomMargin),
       persist: false,
       duration: const Duration(seconds: 6),
       action: SnackBarAction(label: 'See badges', onPressed: onOpen),
@@ -203,19 +213,19 @@ class _OverallHero extends StatelessWidget {
       label: 'Overall: $percent percent. $done of $total badges',
       excludeSemantics: true,
       child: Padding(
-        padding: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.only(top: PawSpace.sm),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             Positioned(left: 30, top: -7, child: _Ear(color: t.soft)),
             Positioned(right: 30, top: -7, child: _Ear(color: t.soft)),
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(PawSpace.lg),
               decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(PawRadius.hero)),
               child: Row(
                 children: [
                   const Art('mochi/waving.png', size: 64),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: PawSpace.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,7 +235,7 @@ class _OverallHero extends StatelessWidget {
                         Row(
                           children: [
                             Expanded(child: PawBar(value: percent / 100, track: t.surface, height: 8)),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: PawSpace.sm),
                             Text(
                               '$done / $total',
                               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.onSoft),
@@ -301,7 +311,7 @@ class _TitleRow extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.sm),
               child: Row(
                 children: [
                   Icon(
@@ -313,14 +323,14 @@ class _TitleRow extends StatelessWidget {
                     size: 20,
                     color: selected ? t.onSoft : t.muted,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: PawSpace.md),
                   Expanded(
                     child: Text(
                       choice.title,
                       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: color),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: PawSpace.sm),
                   Flexible(
                     child: Text(
                       from,
@@ -406,7 +416,7 @@ class _BadgeRow extends StatelessWidget {
       label: '$_name, $status. $caption.${bar == null ? '' : ' ${bar.current} of ${bar.target}'}',
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.md),
         decoration: BoxDecoration(
           color: t.surface,
           borderRadius: BorderRadius.circular(PawRadius.tile),
@@ -416,7 +426,7 @@ class _BadgeRow extends StatelessWidget {
         child: Row(
           children: [
             _TierFrame(icon: badgeIcon(row.steps.first.id), tier: top?.tier),
-            const SizedBox(width: 14),
+            const SizedBox(width: PawSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,16 +436,16 @@ class _BadgeRow extends StatelessWidget {
                       Expanded(
                         child: Text(_name, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: t.ink)),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: PawSpace.sm),
                       Text(
                         status,
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: tier?.text ?? t.muted),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: PawSpace.xs),
                   Text(caption, style: Theme.of(context).textTheme.bodySmall),
-                  if (bar != null) ...[const SizedBox(height: 6), _CountBar(progress: bar)],
+                  if (bar != null) ...[const SizedBox(height: PawSpace.sm), _CountBar(progress: bar)],
                 ],
               ),
             ),
@@ -471,11 +481,11 @@ class _CountBar extends StatelessWidget {
       final countWidth = painter.width;
       painter.dispose();
       if (box.maxWidth >= countWidth + 8 + 48) {
-        return Row(children: [Expanded(child: bar), const SizedBox(width: 8), label]);
+        return Row(children: [Expanded(child: bar), const SizedBox(width: PawSpace.sm), label]);
       }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.end,
-        children: [bar, const SizedBox(height: 4), label],
+        children: [bar, const SizedBox(height: PawSpace.xs), label],
       );
     });
   }
@@ -522,7 +532,7 @@ class _RainbowRowState extends State<_RainbowRow> with SingleTickerProviderState
       label: '$name, rainbow tier. $caption',
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.md),
         decoration: BoxDecoration(
           color: t.surface,
           borderRadius: BorderRadius.circular(PawRadius.tile),
@@ -537,7 +547,7 @@ class _RainbowRowState extends State<_RainbowRow> with SingleTickerProviderState
                 builder: (context, child) => Container(
                   width: 60,
                   height: 60,
-                  padding: const EdgeInsets.all(3),
+                  padding: const EdgeInsets.all(_rainbowFrameWidth),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(PawRadius.tile),
                     gradient: SweepGradient(
@@ -560,7 +570,7 @@ class _RainbowRowState extends State<_RainbowRow> with SingleTickerProviderState
                 ),
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: PawSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -568,7 +578,7 @@ class _RainbowRowState extends State<_RainbowRow> with SingleTickerProviderState
                   Text(name,
                       style:
                           TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: widget.earned ? t.ink : t.muted)),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: PawSpace.xs),
                   Text(caption, style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),

@@ -16,7 +16,6 @@ import 'package:pawlypaint/state/achievements.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/state/settings.dart';
-import 'package:pawlypaint/ui/badges_screen.dart';
 import 'package:pawlypaint/ui/completion_sheet.dart';
 import 'package:pawlypaint/ui/course_screen.dart';
 import 'package:pawlypaint/ui/effect_clock.dart';
@@ -26,11 +25,11 @@ import 'package:pawlypaint/ui/home_screen.dart';
 import 'package:pawlypaint/ui/music_sheet.dart';
 import 'package:pawlypaint/ui/settings_screen.dart';
 import 'package:pawlypaint/ui/sort_screen.dart';
+import 'package:pawlypaint/ui/theme/paw_widgets.dart' show DockItem;
 import 'package:pawlypaint/ui/theme/tokens.dart';
 import 'package:pawlypaint/ui/time_attack_screen.dart';
 import 'package:pawlypaint/ui/unlock_celebration.dart';
 import 'package:pawlypaint/ui/unlock_ui.dart';
-import 'package:pawlypaint/ui/unlocks_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// PAP-122: the screen catalog. Renders every screen, and every dialog and
@@ -58,9 +57,9 @@ void main() {
     'paint': (store) => GameScreen(puzzle: puzzle, store: store),
     'sort': (store) => SortScreen(puzzle: puzzle, store: store, seed: 1),
     'time-attack': (_) => TimeAttackScreen(courses: courses),
-    'gallery': (_) => GalleryScreen(courses: courses),
-    'badges': (_) => BadgesScreen(courses: courses),
-    'unlocks': (_) => const UnlocksScreen(),
+    'gallery': (_) => HomeScreen(courses: courses, initialTab: DockItem.gallery),
+    'badges': (_) => HomeScreen(courses: courses, initialTab: DockItem.badges),
+    'unlocks': (_) => HomeScreen(courses: courses, initialTab: DockItem.unlocks),
     'settings': (_) => const SettingsScreen(),
   };
 
