@@ -124,9 +124,9 @@ python3 tool/compose_music.py <out-dir>   # WAV loops (menu, chill, fever, hip)
 python3 tool/check_music_loops.py <out-dir>   # level, clipping and loop seam; exit 1 means don't ship
 for s in menu chill fever hip; do afconvert -f m4af -d aac -b 128000 <out-dir>/$s.wav assets/music/$s.m4a; done
 # The special courses' songs (sideload only): the ids are in tool/course_music.py's SONGS
-python3 tool/compose_music.py <out-dir> moss-morning lantern-path snowy-ridge neon-sprint pixel-petals skyline-encore sneaker-club sugar-bounce chrome-rush
+python3 tool/compose_music.py <out-dir> meadow-hop cozy-cabin berry-trail glow-bounce starlight-swing skyline-encore sneaker-club sugar-bounce summer-snap
 python3 tool/check_music_loops.py <out-dir>
-for s in moss-morning lantern-path snowy-ridge neon-sprint pixel-petals skyline-encore sneaker-club sugar-bounce chrome-rush; do afconvert -f m4af -d aac -b 128000 <out-dir>/$s.wav assets/sideload/music/$s.m4a; done
+for s in meadow-hop cozy-cabin berry-trail glow-bounce starlight-swing skyline-encore sneaker-club sugar-bounce summer-snap; do afconvert -f m4af -d aac -b 128000 <out-dir>/$s.wav assets/sideload/music/$s.m4a; done
 python3 tool/compose_sfx.py assets/sfx
 python3 tool/make_launch_image.py && dart run flutter_launcher_icons
 ```

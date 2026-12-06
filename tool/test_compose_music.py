@@ -1,17 +1,22 @@
 """Tests for tool/compose_music.py loop processing and tool/check_music_loops.py.
 
-Fast: processes short synthetic loops instead of rendering a song. Run by hand:
+Mostly short synthetic loops. CourseSongsTest renders the 9 course songs once with compose_music.py (about
+25 s), checks each loop and, on macOS, compares it with the shipped file. Run by hand:
   python3 -m unittest tool/test_compose_music.py
 """
 import array
+import hashlib
 import math
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 import wave
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 
 import check_music_loops  # noqa: E402
 import compose_music  # noqa: E402
@@ -159,8 +164,17 @@ class CoursePresetTest(unittest.TestCase):
         (course_music.voice_vocal_lead, {'vowel': 'ee'}),
         (course_music.voice_breathy_lead, {}),
         (course_music.voice_sparkle_pluck, {}),
-        (course_music.voice_grit_bass, {}),
+        (course_music.voice_marimba, {}),
+        (course_music.voice_music_box, {}),
+        (course_music.voice_soft_guitar, {}),
+        (course_music.voice_soft_guitar, {'mute': True}),
+        (course_music.voice_brass, {}),
+        (course_music.voice_pulse_stab, {}),
     ]
+
+    def test_every_course_voice_is_in_the_list(self):
+        voices = {name for name in dir(course_music) if name.startswith('voice_')}
+        self.assertEqual(voices, {voice.__name__ for voice, _ in self.VOICES})
 
     def test_every_voice_is_finite_audible_and_repeatable(self):
         for voice, opts in self.VOICES:
@@ -180,14 +194,30 @@ class CoursePresetTest(unittest.TestCase):
         ee = course_music.vowel_table(compose_music.midi_to_freq(67), 'ee')
         self.assertGreater(_max_diff(ah, ee), 0.1)
 
-    def test_grit_bass_stays_inside_full_scale(self):
-        bass = course_music.voice_grit_bass(compose_music.midi_to_freq(30), 0.4, drive=3.0)
-        self.assertLessEqual(max(abs(v) for v in bass), 1.0 + 1e-9)
+    def test_a_muted_guitar_chop_dies_faster_than_an_open_pluck(self):
+        f = compose_music.midi_to_freq(64)
+        open_, muted = (course_music.voice_soft_guitar(f, 0.5, mute=m) for m in (False, True))
+        late = int(0.25 * compose_music.SR)
+
+        def tail(x):
+            return max(abs(v) for v in x[late:late + 400])
+
+        self.assertLess(tail(muted), 0.05 * tail(open_))
+
+    def test_mallets_and_plucks_ring_out_without_sustain(self):
+        f = compose_music.midi_to_freq(72)
+        for voice in (course_music.voice_marimba, course_music.voice_music_box, course_music.voice_soft_guitar):
+            with self.subTest(voice=voice.__name__):
+                note = voice(f, 3.0)
+                peak = max(abs(v) for v in note)
+                self.assertLess(max(abs(v) for v in note[int(2.5 * compose_music.SR):][:2000]), 0.2 * peak)
 
     def test_drums_are_normalized(self):
         rng = compose_music.random.Random(1)
-        for hit in (course_music.make_clap(rng), course_music.make_chant_hit(rng, 220.0),
-                    course_music.make_club_kick()):
+        drums = {'make_clap': course_music.make_clap(rng), 'make_shaker': course_music.make_shaker(rng),
+                 'make_club_kick': course_music.make_club_kick()}
+        self.assertEqual(set(drums), {name for name in dir(course_music) if name.startswith('make_')} - {'make_motif'})
+        for hit in drums.values():
             self.assertAlmostEqual(max(abs(v) for v in hit), 1.0, delta=0.35)
 
 
@@ -226,7 +256,7 @@ class CourseMelodyTest(unittest.TestCase):
 
     def test_a_three_four_melody_stays_inside_its_bars(self):
         bars = ['Fmaj7', 'G', 'Am7', 'Csus2'] * 2
-        notes = course_music.melody(compose_music.random.Random(5), bars, 'ABACABAC', course_music._AMBIENT_RHYTHMS,
+        notes = course_music.melody(compose_music.random.Random(5), bars, 'ABACABAC', course_music._HUM_RHYTHMS,
                                     5, 'lydian', 65, 84, beats_per_bar=3)
         self.assertTrue(notes)
         for beat, dur, midi in notes:
@@ -243,6 +273,26 @@ class CourseMelodyTest(unittest.TestCase):
         self.assertEqual(tune(1), tune(1))
         self.assertNotEqual(tune(1), tune(2))
 
+    def test_the_hummable_melody_moves_by_small_steps(self):
+        bars = ['G', 'C', 'G', 'D'] * 4
+        notes = course_music.melody(compose_music.random.Random(3), bars, course_music._HUM_FORM,
+                                    course_music._HUM_RHYTHMS, 7, 'major', 67, 86, moves=course_music._HUM_MOVES)
+        leaps = [abs(b[2] - a[2]) for a, b in zip(notes, notes[1:])]
+        self.assertGreater(len(notes), 40, 'a hummable melody has few rests')
+        self.assertLessEqual(sum(1 for d in leaps if d > 5) / len(leaps), 0.2, leaps)
+
+
+def _decoded(path, tmp, tag):
+    """The 16-bit PCM of `path` after an AAC 128 kbps round trip (a .m4a is only decoded), as the README makes it."""
+    m4a = path
+    if path.endswith('.wav'):
+        m4a = os.path.join(tmp, f'{tag}.m4a')
+        subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '128000', path, m4a], check=True)
+    out = os.path.join(tmp, f'{tag}.pcm.wav')
+    subprocess.run(['afconvert', '-f', 'WAVE', '-d', 'LEI16', m4a, out], check=True)
+    with open(out, 'rb') as f:
+        return f.read()
+
 
 class CourseSongsTest(unittest.TestCase):
     def test_nine_songs_three_per_course_with_their_own_seed(self):
@@ -251,13 +301,44 @@ class CourseSongsTest(unittest.TestCase):
         self.assertEqual(len(set(ids)), 9)
         self.assertEqual([n for n, _ in compose_music.all_songs()], ['menu', 'chill', 'fever', 'hip'] + ids)
 
-    def test_a_song_renders_a_passing_loop(self):
-        with tempfile.TemporaryDirectory() as d:
-            seconds = course_music.sugar_bounce(d)
-            result = check_music_loops.measure(os.path.join(d, 'sugar-bounce.wav'))
-        self.assertAlmostEqual(seconds, 16 * 4 * 60 / 125.0, places=2)
-        self.assertEqual(check_music_loops.problems(*result), [], result)
+    @classmethod
+    def setUpClass(cls):
+        cls._dir = tempfile.TemporaryDirectory()
+        cls.renders = cls._dir.name
+        ids = [name for name, _ in course_music.SONGS]
+        subprocess.run([sys.executable, '-B', os.path.join(HERE, 'compose_music.py'), cls.renders, *ids],
+                       check=True, stdout=subprocess.DEVNULL)
 
+    @classmethod
+    def tearDownClass(cls):
+        cls._dir.cleanup()
+
+    def test_every_song_is_a_passing_loop(self):
+        for name, _ in course_music.SONGS:
+            with self.subTest(song=name):
+                result = check_music_loops.measure(os.path.join(self.renders, name + '.wav'))
+                self.assertEqual(check_music_loops.problems(*result), [], result)
+
+    KEPT_M4A_SHA256 = {
+        'skyline-encore': '69accfeccf87fcb99d5226ebf39cc71bf6da50ceee38c9b80b4ba30d2a3a65fd',
+        'sneaker-club': '9753049b598232fd003b966fc208907e5c104ad8a01cede87ab66d0c6872c1cf',
+        'sugar-bounce': 'b9585804a194be8417755fa3aa04b941ef23d109d43baad9e9abc7eaf71f8c6b',
+    }
+
+    def test_the_kept_song_files_are_the_ones_pap_132_shipped(self):
+        music = os.path.join(os.path.dirname(HERE), 'assets', 'sideload', 'music')
+        for name, digest in self.KEPT_M4A_SHA256.items():
+            with open(os.path.join(music, name + '.m4a'), 'rb') as f:
+                self.assertEqual(hashlib.sha256(f.read()).hexdigest(), digest, name)
+
+    @unittest.skipUnless(sys.platform == 'darwin' and shutil.which('afconvert'),
+                         'the assets were rendered with macOS libm and encoded with macOS afconvert')
+    def test_every_shipped_song_is_the_render_of_its_code(self):
+        music = os.path.join(os.path.dirname(HERE), 'assets', 'sideload', 'music')
+        for name, _ in course_music.SONGS:
+            with self.subTest(song=name), tempfile.TemporaryDirectory() as d:
+                rendered = _decoded(os.path.join(self.renders, name + '.wav'), d, 'render')
+                self.assertEqual(rendered, _decoded(os.path.join(music, name + '.m4a'), d, 'ship'))
 
 if __name__ == '__main__':
     unittest.main()
