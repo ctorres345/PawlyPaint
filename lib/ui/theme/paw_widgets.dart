@@ -8,6 +8,15 @@ import '../../models/puzzle.dart';
 import '../../state/achievements.dart' show BadgeTier;
 import 'tokens.dart';
 
+/// A hero card clears the tag that sits on its top edge.
+const _heroTagTopPadding = 20.0;
+
+/// The gap between a dock icon and its label.
+const _dockIconLabelGap = 1.0;
+
+/// The inset of the selected pill inside a segmented control's track.
+const _segmentedTrackInset = 2.0;
+
 // The sticker look of the menus (PAP-19 canvas, Home C): thick outlines, a
 // solid "lip" shadow in the outline color, pill shapes and Mochi art. Every
 // color comes from [PawTokens].
@@ -85,17 +94,14 @@ class Art extends StatelessWidget {
             },
           );
     if (gray) {
-      img = Opacity(
-        opacity: .55,
-        child: ColorFiltered(
-          colorFilter: const ColorFilter.matrix([
-            0.2126, 0.7152, 0.0722, 0, 0, //
-            0.2126, 0.7152, 0.0722, 0, 0,
-            0.2126, 0.7152, 0.0722, 0, 0,
-            0, 0, 0, 1, 0,
-          ]),
-          child: img,
-        ),
+      img = ColorFiltered(
+        colorFilter: const ColorFilter.matrix([
+          0.2126, 0.7152, 0.0722, 0, 0, //
+          0.2126, 0.7152, 0.0722, 0, 0,
+          0.2126, 0.7152, 0.0722, 0, 0,
+          0, 0, 0, .55, 0,
+        ]),
+        child: img,
       );
     }
     return img;
@@ -150,7 +156,7 @@ class StickerTitle extends StatelessWidget {
             angle: -2 * math.pi / 180,
             child: Container(
               height: 38,
-              padding: const EdgeInsets.only(left: 6, right: 16),
+              padding: const EdgeInsets.only(left: PawSpace.sm, right: PawSpace.lg),
               decoration: BoxDecoration(
                 color: color ?? t.accent,
                 borderRadius: BorderRadius.circular(PawRadius.pill),
@@ -164,7 +170,7 @@ class StickerTitle extends StatelessWidget {
                     Icon(icon, size: 24, color: foreground ?? t.onAccent)
                   else
                     Art(art, size: artSize, gray: gray),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: PawSpace.sm),
                   Flexible(
                     child: Text(
                       text,
@@ -195,7 +201,7 @@ class StickerHeader extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         children: [
           Expanded(child: title),
-          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+          if (trailing != null) ...[const SizedBox(width: PawSpace.sm), trailing!],
         ],
       );
 }
@@ -220,7 +226,7 @@ class MiniChip extends StatelessWidget {
         excludeSemantics: semanticLabel != null,
         child: Container(
           height: 24,
-          padding: EdgeInsets.only(left: icon == null ? 8 : 4, right: 8),
+          padding: EdgeInsets.only(left: icon == null ? PawSpace.sm : PawSpace.xs, right: PawSpace.sm),
           decoration: BoxDecoration(
             color: t.surface,
             borderRadius: BorderRadius.circular(PawRadius.pill),
@@ -229,7 +235,10 @@ class MiniChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[Icon(icon, size: 16, color: iconColor ?? t.star), const SizedBox(width: 3)],
+              if (icon != null) ...[
+                Icon(icon, size: 16, color: iconColor ?? t.star),
+                const SizedBox(width: PawSpace.xs)
+              ],
               Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: t.ink, height: 1)),
             ],
           ),
@@ -270,7 +279,7 @@ class PawChip extends StatelessWidget {
       excludeSemantics: semanticLabel != null,
       child: Container(
         constraints: const BoxConstraints(minHeight: 32),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.sm),
         decoration: BoxDecoration(
           color: selected ? t.accent : color ?? t.tint,
           borderRadius: BorderRadius.circular(12),
@@ -280,7 +289,7 @@ class PawChip extends StatelessWidget {
           children: [
             if (icon != null) ...[
               Icon(icon, size: 18, color: selected ? fg : iconColor ?? t.star),
-              const SizedBox(width: 4),
+              const SizedBox(width: PawSpace.xs),
             ],
             Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
           ],
@@ -323,7 +332,7 @@ class ChunkyButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, size: 20, color: foreground),
-              const SizedBox(width: 6),
+              const SizedBox(width: PawSpace.sm),
               Flexible(
                 child: Text(
                   label,
@@ -422,7 +431,7 @@ class Nameplate extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               child: Padding(
-                padding: const EdgeInsets.only(left: 3, right: 8),
+                padding: const EdgeInsets.only(left: PawSpace.xs, right: PawSpace.sm),
                 child: Row(
                   children: [
                     Container(
@@ -435,7 +444,7 @@ class Nameplate extends StatelessWidget {
                       ),
                       child: Icon(Icons.workspace_premium_rounded, size: 20, color: medal?.frame ?? t.muted),
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: PawSpace.xs),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -494,7 +503,7 @@ class TagPill extends StatelessWidget {
       maxScaleFactor: 1.3,
       child: Container(
         height: 24,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.md),
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(PawRadius.pill),
@@ -504,7 +513,7 @@ class TagPill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 14, color: foreground),
-            const SizedBox(width: 4),
+            const SizedBox(width: PawSpace.xs),
             Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: foreground, height: 1)),
           ],
         ),
@@ -522,7 +531,7 @@ class HeroCard extends StatelessWidget {
     required this.child,
     this.tag,
     this.onTap,
-    this.padding = const EdgeInsets.fromLTRB(12, 20, 12, 12),
+    this.padding = const EdgeInsets.fromLTRB(PawSpace.md, _heroTagTopPadding, PawSpace.md, PawSpace.md),
     this.semanticLabel,
   });
 
@@ -642,11 +651,17 @@ class LightPlayTheme extends StatelessWidget {
 
 /// The floating game dock at the bottom of Home (PAP-19 Home C).
 class PawDock extends StatelessWidget {
-  const PawDock({super.key, required this.onSelect, this.dots = const {}});
+  const PawDock({super.key, required this.onSelect, this.selected = DockItem.home, this.dots = const {}});
 
   static const height = 68.0;
 
+  /// How far a tab's scroll content ends above the screen bottom so the last item clears the dock.
+  static const clearance = 108.0;
+
   final ValueChanged<DockItem> onSelect;
+
+  /// The tab shown as the raised, active one.
+  final DockItem selected;
 
   /// Items with something new to see.
   final Set<DockItem> dots;
@@ -660,7 +675,7 @@ class PawDock extends StatelessWidget {
       label: 'Main',
       child: Container(
         height: height,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.sm),
         decoration: BoxDecoration(
           color: t.surface,
           borderRadius: BorderRadius.circular(26),
@@ -677,13 +692,13 @@ class PawDock extends StatelessWidget {
               for (final item in DockItem.values)
                 // Shares the width in proportion to the buttons' own widths (84 and 72).
                 Flexible(
-                  flex: item == DockItem.home ? 84 : 72,
+                  flex: item == selected ? 84 : 72,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: _DockButton(
                       item: item,
                       art: item == DockItem.home && dark ? 'brand/mark_dark.png' : item.art,
-                      on: item == DockItem.home,
+                      on: item == selected,
                       dot: dots.contains(item),
                       onTap: () => onSelect(item),
                     ),
@@ -719,7 +734,7 @@ class _DockButton extends StatelessWidget {
       children: [
         Column(
           mainAxisSize: MainAxisSize.min,
-          children: [Art(art, size: on ? 40 : 38), const SizedBox(height: 1), label],
+          children: [Art(art, size: on ? 40 : 38), const SizedBox(height: _dockIconLabelGap), label],
         ),
         if (dot)
           Positioned(
@@ -797,7 +812,7 @@ class PawSegmented<T> extends StatelessWidget {
     final t = context.paw;
     final noShadow = t.shadow.isEmpty;
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(PawSpace.xs),
       decoration: BoxDecoration(
         color: t.tint,
         borderRadius: BorderRadius.circular(PawRadius.pill),
@@ -813,7 +828,7 @@ class PawSegmented<T> extends StatelessWidget {
                 label: label,
                 excludeSemantics: true,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: _segmentedTrackInset),
                   child: DecoratedBox(
                     decoration: ShapeDecoration(
                       shape: const StadiumBorder(),
@@ -833,7 +848,7 @@ class PawSegmented<T> extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(icon, size: 18, color: value == selected ? t.accent : t.muted),
-                              const SizedBox(width: 6),
+                              const SizedBox(width: PawSpace.sm),
                               Flexible(
                                 child: Text(
                                   label,

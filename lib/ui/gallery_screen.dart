@@ -34,9 +34,12 @@ int bestStars(ProgressStore store, Puzzle p, [PlayMode? mode]) =>
 
 /// Every finished picture, to admire, course by course (PAP-19 "Gallery" board).
 class GalleryScreen extends StatefulWidget {
-  const GalleryScreen({super.key, required this.courses});
+  const GalleryScreen({super.key, required this.courses, this.embedded = false});
 
   final List<Course> courses;
+
+  /// Shown as a Home tab: no back arrow, and room for the dock at the bottom.
+  final bool embedded;
 
   @override
   State<GalleryScreen> createState() => _GalleryScreenState();
@@ -59,6 +62,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
     final text = Theme.of(context).textTheme;
     final courses = widget.courses;
     final total = courses.fold(0, (s, c) => s + c.puzzles.length);
+    final bottomPad = widget.embedded ? PawDock.clearance + MediaQuery.paddingOf(context).bottom : PawSpace.xxl;
     final finished = courses.fold(0, (s, c) => s + store.completedIn(c.puzzles));
     final mode = switch (_filter) {
       GalleryFilter.paint => PlayMode.paint,
@@ -71,10 +75,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ];
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: !widget.embedded,
         title: const Text('Gallery'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: PawSpace.md),
             child: PawChip(
               icon: Icons.photo_library_rounded,
               iconColor: t.ink,
@@ -88,10 +93,10 @@ class _GalleryScreenState extends State<GalleryScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.sm, PawSpace.lg, PawSpace.xs),
               child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                spacing: PawSpace.sm,
+                runSpacing: PawSpace.sm,
                 children: [
                   for (final f in GalleryFilter.values)
                     _FilterChip(filter: f, selected: f == _filter, onTap: () => setState(() => _filter = f)),
@@ -102,11 +107,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
           if (sections.isEmpty)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.all(32),
+                padding: EdgeInsets.fromLTRB(PawSpace.xxl, PawSpace.xxl, PawSpace.xxl, bottomPad),
                 child: Column(
                   children: [
                     const Art('mochi/painting.png', size: 96),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: PawSpace.md),
                     Text(
                       finished == 0 ? 'Finished pictures will hang here.' : 'No pictures match this filter yet.',
                       style: text.titleMedium,
@@ -120,7 +125,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
             for (final (course, shown) in sections) ...[
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.lg, PawSpace.lg, PawSpace.lg),
                   child: StickerHeader(
                     title: StickerTitle(art: courseArt(course), text: course.title, artSize: 30),
                     trailing: MiniChip(label: '${shown.length} of ${course.puzzles.length}'),
@@ -128,12 +133,12 @@ class _GalleryScreenState extends State<GalleryScreen> {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg),
                 sliver: SliverGrid(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
+                    mainAxisSpacing: PawSpace.md,
+                    crossAxisSpacing: PawSpace.md,
                     childAspectRatio: .82,
                   ),
                   delegate: SliverChildListDelegate([
@@ -147,7 +152,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
             ],
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
+                padding: EdgeInsets.fromLTRB(PawSpace.xl, PawSpace.lg, PawSpace.xl, bottomPad),
                 child: Text(
                   'The ? tile counts the pictures still to paint. Tap a finished one to see it big.',
                   style: text.bodySmall,
@@ -222,7 +227,7 @@ class _PictureTile extends StatelessWidget {
             MaterialPageRoute(builder: (_) => PictureViewer(puzzle: puzzle, course: course)),
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+            padding: const EdgeInsets.fromLTRB(PawSpace.sm, PawSpace.sm, PawSpace.sm, PawSpace.sm),
             child: Column(
               children: [
                 Expanded(
@@ -235,7 +240,7 @@ class _PictureTile extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: PawSpace.xs),
                 StarRow(stars: stars),
               ],
             ),
@@ -259,7 +264,7 @@ class _MysteryTile extends StatelessWidget {
       label: '$left more ${picturesWord(left)} to finish',
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+        padding: const EdgeInsets.fromLTRB(PawSpace.sm, PawSpace.sm, PawSpace.sm, PawSpace.sm),
         decoration: BoxDecoration(
           color: t.surface,
           borderRadius: BorderRadius.circular(PawRadius.tile),
@@ -274,7 +279,7 @@ class _MysteryTile extends StatelessWidget {
                 child: Icon(Icons.help_rounded, size: 40, color: t.muted),
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: PawSpace.xs),
             Text('+$left', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: t.muted, height: 1.33)),
           ],
         ),
@@ -336,7 +341,7 @@ class _PictureViewerState extends State<PictureViewer> {
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(PawSpace.xl),
                 child: Center(
                   child: AspectRatio(
                     aspectRatio: widget.puzzle.width / widget.puzzle.height,
@@ -352,7 +357,7 @@ class _PictureViewerState extends State<PictureViewer> {
                           color: SettingsScope.of(context).theme.sheet,
                           child: Padding(
                             // In a frame, its opening already leaves room around the gems.
-                            padding: EdgeInsets.all(frame == PhotoFrame.none ? 12 : 0),
+                            padding: EdgeInsets.all(frame == PhotoFrame.none ? PawSpace.md : 0),
                             child: Listener(
                               onPointerDown: (_) => _shimmer.poke(),
                               child: RepaintBoundary(
@@ -370,12 +375,12 @@ class _PictureViewerState extends State<PictureViewer> {
               ),
             ),
             Text(widget.course.title, style: text.titleMedium),
-            const SizedBox(height: 8),
-            Wrap(spacing: 24, children: [stars(PlayMode.paint), stars(PlayMode.sort)]),
-            const SizedBox(height: 12),
+            const SizedBox(height: PawSpace.sm),
+            Wrap(spacing: PawSpace.xl, children: [stars(PlayMode.paint), stars(PlayMode.sort)]),
+            const SizedBox(height: PawSpace.md),
             const FramePicker(),
             SavePictureButton(puzzle: widget.puzzle),
-            const SizedBox(height: 16),
+            const SizedBox(height: PawSpace.lg),
           ],
         ),
       ),

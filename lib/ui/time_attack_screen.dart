@@ -9,7 +9,7 @@ import '../state/progress_store.dart';
 import 'coach.dart';
 import 'sort_screen.dart';
 import 'theme/paw_widgets.dart' show LightPlayTheme;
-import 'theme/tokens.dart' show difficultyColors;
+import 'theme/tokens.dart' show PawSpace, difficultyColors;
 
 /// Time Attack: pick a difficulty, then sort a random picture of that size
 /// before the clock runs out.
@@ -63,22 +63,22 @@ class TimeAttackScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Time Attack')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.sm, PawSpace.lg, PawSpace.xl),
         children: [
           Text(
             'Sort a surprise picture before the clock runs out. Every good drop adds a second, '
             'big combos add two. Hints and shakes cost ${TimeAttack.helpCost} seconds.',
             style: text.bodyMedium,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: PawSpace.lg),
           _DailyChallengeCard(
             difficulty: TimeAttack.daily(ProgressStore.clock(), courses).difficulty,
             record: store.dailyTimeAttack(ProgressStore.clock()),
             onPlay: () => _playDaily(context, store),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: PawSpace.lg),
           Text('Free play', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 8),
+          const SizedBox(height: PawSpace.sm),
           for (final d in Difficulty.values) ...[
             _DifficultyCard(
               difficulty: d,
@@ -86,7 +86,7 @@ class TimeAttackScreen extends StatelessWidget {
               unlocked: store.isTimeAttackUnlocked(d),
               onPlay: () => _play(context, store, d),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: PawSpace.md),
           ],
         ],
       ),
@@ -136,17 +136,17 @@ class _DifficultyCard extends StatelessWidget {
                     behavior: SnackBarBehavior.floating,
                   )),
             child: Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(PawSpace.lg),
               child: Row(
                 children: [
                   Icon(unlocked ? Icons.timer_rounded : Icons.lock_rounded, size: 36, color: scheme.onSurface),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: PawSpace.lg),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(difficulty.label, style: text.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: PawSpace.xs),
                         Text(
                           unlocked
                               ? record.plays == 0
@@ -204,7 +204,7 @@ class _DailyChallengeCard extends StatelessWidget {
         child: InkWell(
           onTap: onPlay,
           child: Padding(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(PawSpace.lg),
             child: Row(
               children: [
                 Icon(
@@ -212,14 +212,14 @@ class _DailyChallengeCard extends StatelessWidget {
                   size: 36,
                   color: record.wins > 0 ? const Color(0xFFFFB300) : scheme.onPrimaryContainer,
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: PawSpace.lg),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text("Today's challenge · ${difficulty.label}",
                           style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: PawSpace.xs),
                       Text(status, style: text.bodyMedium),
                     ],
                   ),

@@ -103,7 +103,7 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: PawSpace.xl, vertical: PawSpace.xl),
       child: ScaleTransition(
         scale: CurvedAnimation(parent: _scale, curve: Curves.easeOutBack),
         child: FadeTransition(
@@ -115,7 +115,7 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
               color: scheme.surface,
               borderRadius: BorderRadius.circular(28),
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
+                padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xl, PawSpace.lg, PawSpace.lg),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -145,12 +145,12 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: PawSpace.md),
                     Text(
                       one ? 'New unlock' : '${rewards.length} new unlocks',
                       style: TextStyle(color: scheme.primary, fontSize: 13, fontWeight: FontWeight.w700),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: PawSpace.md),
                     Semantics(
                       header: true,
                       child: Text(
@@ -159,13 +159,13 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                         style: TextStyle(fontSize: one ? 26 : 20, fontWeight: FontWeight.w800, height: 1.2),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: PawSpace.md),
                     Text(
                       message,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 14, height: 1.45, color: scheme.onSurfaceVariant),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: PawSpace.lg),
                     Semantics(
                       label: '$mascotName says: $cheer',
                       excludeSemantics: true,
@@ -179,7 +179,7 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                             cacheWidth:
                                 math.max(1, (72 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: PawSpace.sm),
                           Flexible(
                             child: Text(
                               '$mascotName: “$cheer”',
@@ -193,13 +193,13 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                         ],
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: PawSpace.lg),
                     FilledButton(
                       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                       onPressed: () => Navigator.of(context).pop(true),
                       child: const Text('See my unlocks'),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: PawSpace.md),
                     FilledButton.tonal(
                       // The board's soft button: the same pink as the medallion.
                       style: FilledButton.styleFrom(

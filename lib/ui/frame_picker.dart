@@ -9,6 +9,7 @@ import '../state/achievements.dart';
 import '../state/progress_store.dart';
 import '../state/settings.dart';
 import 'picture_export.dart';
+import 'theme/tokens.dart' show PawSpace;
 
 /// Earned the first time a picture is saved in a frame (PAP-43).
 final frameItBadge = Achievement(
@@ -123,16 +124,16 @@ class _FramePickerState extends State<FramePicker> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text('Photo frame', style: text.titleSmall),
-        const SizedBox(height: 8),
+        const SizedBox(height: PawSpace.sm),
         SizedBox(
           // Tile, gap and a label that grows with the text size setting.
           height: math.max(96, 76 + MediaQuery.textScalerOf(context).scale((text.labelSmall?.fontSize ?? 11) * 1.5)),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg),
             itemCount: frames.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            separatorBuilder: (_, __) => const SizedBox(width: PawSpace.sm),
             itemBuilder: (context, i) {
               final f = frames[i];
               final open = f.isOpen(unlocks, secrets);
@@ -157,7 +158,7 @@ class _FramePickerState extends State<FramePicker> {
           child: _hint == null
               ? const SizedBox(width: double.infinity)
               : Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xs, PawSpace.lg, 0),
                   child: Text(_hint!, style: text.bodySmall, textAlign: TextAlign.center),
                 ),
         ),
@@ -234,7 +235,7 @@ class _FrameTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: PawSpace.xs),
                 Text(
                   frame.label,
                   style: text.labelSmall?.copyWith(color: open ? null : scheme.onSurfaceVariant),

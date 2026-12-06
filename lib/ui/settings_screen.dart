@@ -26,16 +26,16 @@ class SettingsScreen extends StatelessWidget {
       body: ListenableBuilder(
         listenable: settings,
         builder: (context, _) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xs, PawSpace.lg, PawSpace.xxl),
           children: [
             const _Section(icon: Icons.palette_rounded, text: 'Look'),
             _Card(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+              padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.md, PawSpace.lg, PawSpace.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const _Label('Theme'),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: PawSpace.sm),
                   PawSegmented<ThemeMode>(
                     items: const [
                       (ThemeMode.system, 'System', Icons.brightness_auto_rounded),
@@ -45,9 +45,9 @@ class SettingsScreen extends StatelessWidget {
                     selected: settings.themeMode,
                     onSelect: settings.setThemeMode,
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: PawSpace.lg),
                   const _Label('Canvas'),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: PawSpace.sm),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -65,9 +65,9 @@ class SettingsScreen extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: PawSpace.lg),
                   const _Label('Drills'),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: PawSpace.sm),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -169,7 +169,7 @@ void _showHowToPlay(BuildContext context) {
               open(() => SortScreen(puzzle: tutorialPuzzle(), store: store, tutorial: true));
             },
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: PawSpace.sm),
         ],
       ),
     ),
@@ -185,7 +185,7 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 18, bottom: 12),
+        padding: const EdgeInsets.only(top: PawSpace.lg, bottom: PawSpace.lg),
         child: StickerTitle(icon: icon, text: text),
       );
 }
@@ -251,7 +251,7 @@ class _Row extends StatelessWidget {
     final toggle = value != null;
     final row = Container(
       constraints: const BoxConstraints(minHeight: 60),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.sm),
       decoration: BoxDecoration(border: first ? null : Border(top: BorderSide(color: t.outline))),
       child: Row(
         children: [
@@ -261,7 +261,7 @@ class _Row extends StatelessWidget {
             decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(PawRadius.chip)),
             child: Icon(icon, size: 20, color: t.accent),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: PawSpace.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +271,7 @@ class _Row extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: PawSpace.sm),
           if (toggle)
             ExcludeSemantics(child: Switch(value: value!, onChanged: onChanged))
           else
@@ -310,7 +310,7 @@ class _Option extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.xs),
         child: Material(
           color: selected ? t.soft : Colors.transparent,
           shape: RoundedRectangleBorder(
@@ -323,12 +323,12 @@ class _Option extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 96),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+                padding: const EdgeInsets.symmetric(vertical: PawSpace.md, horizontal: PawSpace.xs),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     child,
-                    const SizedBox(height: 6),
+                    const SizedBox(height: PawSpace.sm),
                     Text(
                       label,
                       maxLines: 1,

@@ -81,7 +81,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 900));
   }
 
-  const dockClearance = 96.0;
+  const dockClearance = PawDock.clearance;
 
   const tightest = (Size(320, 640), 2.0);
   const others = [(Size(360, 740), 2.0), (Size(412, 915), 2.0), (Size(360, 740), 1.3)];
@@ -121,7 +121,7 @@ void main() {
   });
 
   // PAP-127: Home spacing from the PawSpace scale.
-  for (final (size, section) in [(const Size(360, 640), PawSpace.lg), (const Size(390, 844), PawSpace.xl)]) {
+  for (final (size, section) in [(const Size(360, 640), PawSpace.xl), (const Size(390, 844), PawSpace.xxl)]) {
     testWidgets('Home gaps on ${size.width.round()}x${size.height.round()}', (tester) async {
       await launch(tester, size: size, painted: 1);
       expect(tester.takeException(), isNull);
@@ -132,7 +132,7 @@ void main() {
       final header = tester.getRect(find.byType(StickerHeader).first);
       final now = tester.getRect(find.ancestor(of: find.text('Now painting'), matching: find.byType(HeroCard)));
       expect(header.top - hero.bottom, closeTo(section, 0.5), reason: 'hero row to the Courses header');
-      expect(now.top - header.bottom, closeTo(PawSpace.lg, 0.5), reason: 'Courses header to its card');
+      expect(now.top - header.bottom, closeTo(PawSpace.xl, 0.5), reason: 'Courses header to its card');
     });
   }
 
@@ -169,7 +169,7 @@ void main() {
       ];
       for (final (i, r) in cells.indexed) {
         final row = i ~/ 4;
-        expect(r.top - cells.first.top, closeTo(row * (cells.first.height + PawSpace.lg), 0.5), reason: 'cell $i row');
+        expect(r.top - cells.first.top, closeTo(row * (cells.first.height + PawSpace.xl), 0.5), reason: 'cell $i row');
       }
       expect(cells.first.left, closeTo(PawSpace.lg, 0.5), reason: 'a row starts at the page margin');
       expect(cells[3].right, closeTo(size.width - PawSpace.lg, 0.5), reason: 'and ends at it');
