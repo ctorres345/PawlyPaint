@@ -787,15 +787,13 @@ class PawSegmented<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
-    // PAP-133: no shadow (dark), so an accent ring marks the pill and an outline bounds the track.
-    final flat = t.shadow.isEmpty;
-    final edge = flat ? BorderSide(color: t.accent, width: 1.5) : BorderSide.none;
+    final noShadow = t.shadow.isEmpty;
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: t.tint,
         borderRadius: BorderRadius.circular(PawRadius.pill),
-        border: flat ? Border.all(color: t.outline) : null,
+        border: noShadow ? Border.all(color: t.outline) : null,
       ),
       child: Row(
         children: [
@@ -815,7 +813,9 @@ class PawSegmented<T> extends StatelessWidget {
                     ),
                     child: Material(
                       color: value == selected ? t.raised : Colors.transparent,
-                      shape: StadiumBorder(side: value == selected ? edge : BorderSide.none),
+                      shape: StadiumBorder(
+                        side: noShadow && value == selected ? BorderSide(color: t.accent, width: 1.5) : BorderSide.none,
+                      ),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
                         onTap: () => onSelect(value),

@@ -131,6 +131,12 @@ void main() {
     expect(lockedLevel(paint), findsNothing);
   });
 
+  testWidgets('mode reset: a new course screen opens on Paint after a test that tapped Sort', (tester) async {
+    await pumpCourse(tester, await load());
+    expect(textColor(tester, 'Paint'), PawTokens.latte.accent);
+    expect(textColor(tester, 'Sort'), PawTokens.latte.muted);
+  });
+
   testWidgets('one lock: a locked level shows only the header chip lock', (tester) async {
     await pumpCourse(tester, await load());
     final message = 'Finish $unlockAfter ${easy.difficulty.label} Paint pictures to open ${medium.difficulty.label}';
