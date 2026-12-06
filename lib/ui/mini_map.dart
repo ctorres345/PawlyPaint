@@ -51,6 +51,7 @@ class MiniMap extends StatefulWidget {
 
 class _MiniMapState extends State<MiniMap> {
   final _cache = _MapCache();
+  bool _zoomed = false;
 
   BoardView get view => widget.view;
 
@@ -61,11 +62,35 @@ class _MiniMapState extends State<MiniMap> {
     return r.left > 0.5 || r.top > 0.5 || r.right < view.cols - 0.5 || r.bottom < view.rows - 0.5;
   }
 
+  void _onViewChanged() {
+    final next = _zoomedIn;
+    if (next == _zoomed) return;
+    setState(() => _zoomed = next);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _zoomed = _zoomedIn;
+    widget.view.addListener(_onViewChanged);
+  }
+
+  @override
+  void didUpdateWidget(MiniMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.view != widget.view) {
+      oldWidget.view.removeListener(_onViewChanged);
+      widget.view.addListener(_onViewChanged);
+      _zoomed = _zoomedIn;
+    }
+  }
+
   void _jump(Offset local, Size size) =>
       view.centerOn(local.dx / size.width * widget.width, local.dy / size.height * widget.height);
 
   @override
   void dispose() {
+    widget.view.removeListener(_onViewChanged);
     _cache.dispose();
     super.dispose();
   }
@@ -74,13 +99,13 @@ class _MiniMapState extends State<MiniMap> {
   Widget build(BuildContext context) {
     final cell = widget.maxSide / math.max(widget.width, widget.height);
     final size = Size(widget.width * cell, widget.height * cell);
-    return ListenableBuilder(
-      listenable: view,
-      builder: (context, _) => IgnorePointer(
-        ignoring: !_zoomedIn,
-        child: AnimatedOpacity(
-          duration: const Duration(milliseconds: 200),
-          opacity: _zoomedIn ? 1 : 0,
+    return IgnorePointer(
+      ignoring: !_zoomed,
+      child: AnimatedOpacity(
+        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 200),
+        opacity: _zoomed ? 1 : 0,
+        child: ExcludeSemantics(
+          excluding: !_zoomed,
           child: Semantics(
             label: 'Map of the whole canvas',
             hint: 'Tap to move there',

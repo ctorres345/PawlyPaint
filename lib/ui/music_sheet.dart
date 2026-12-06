@@ -271,8 +271,8 @@ class _SwitchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.paw;
     return MergeSemantics(
-      child: SizedBox(
-        height: 52,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
         child: Row(
           children: [
             Icon(icon, color: t.ink),
@@ -304,15 +304,23 @@ class _VolumeSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
-    return SizedBox(
-      height: 48,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
       child: Row(
         children: [
           Icon(icon, size: 22, color: enabled ? t.ink : t.muted),
           const SizedBox(width: 14),
           SizedBox(
-            width: 56,
-            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: t.ink)),
+            width: 64,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: enabled ? t.ink : t.muted),
+              ),
+            ),
           ),
           Expanded(
             child: Slider(

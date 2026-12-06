@@ -6,9 +6,11 @@ import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/logic/boosters.dart';
 import 'package:pawlypaint/logic/photo_frames.dart';
 import 'package:pawlypaint/logic/unlocks.dart';
+import 'package:pawlypaint/state/game_controller.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/state/settings.dart';
+import 'package:pawlypaint/state/sort_controller.dart';
 import 'package:pawlypaint/ui/gem_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
@@ -501,6 +503,69 @@ void main() {
       expect(prefs.getString('progress_v1_unreadable'), '{not json');
       expect(prefs.getString('progress_v1_before_reset'), isNull);
       expect(store.unlockState(courses).isModeOpen(UnlockTables.modeTimeAttack), isFalse);
+    });
+
+    test('type-mismatched daily fields fall back cleanly and back up broken saves', () async {
+      final broken = v1Save(version: 3)
+        ..['daily'] = {'date': 123, 'id': true, 'done': [], 'streak': 'four', 'best': 'six'};
+      final raw = jsonEncode(broken);
+      final prefs = await seed({'progress_v1': raw});
+      final store = await ProgressStore.load();
+      expect(store.streak(DateTime(2026, 11, 9)), 0);
+      expect(store.bestStreak, 0);
+      expect(prefs.getString('progress_v1_backup'), raw);
+    });
+
+    test('corrupt dailyTimeAttack resets date and backs up broken saves', () async {
+      final broken = v1Save(version: 3)..['dailyTimeAttack'] = {'date': '2026-11-09', 'score': 'bad'};
+      final raw = jsonEncode(broken);
+      final prefs = await seed({'progress_v1': raw});
+      final store = await ProgressStore.load();
+      expect(store.dailyTimeAttack(DateTime(2026, 11, 9)).bestScore, 0);
+      expect(prefs.getString('progress_v1_backup'), raw);
+    });
+
+    test('a non-String progress_v1 value loads as read-only without throwing', () async {
+      SharedPreferences.setMockInitialValues({'progress_v1': 42});
+      SharedPreferences.resetStatic();
+      final prefs = await SharedPreferences.getInstance();
+      final store = await ProgressStore.load();
+      expect(store.isReadOnly, isTrue);
+      await store.noteCombo(10);
+      expect(prefs.get('progress_v1'), 42);
+    });
+
+    test('negative brushColor and non-int Sort resume fields do not throw', () {
+      final puzzle = courses.first.puzzles.first;
+      final paint = GameController(
+        puzzle,
+        resume: SavedGame(
+          signature: puzzle.signature,
+          placed: '0' * puzzle.cellCount,
+          score: 0,
+          combo: 0,
+          mistakes: 0,
+          seconds: 0,
+          brushColor: -1,
+        ),
+      );
+      expect(paint.brushActive, isFalse);
+
+      final fresh = SortController(puzzle).game;
+      final sort = SortController(
+        puzzle,
+        resume: {
+          'signature': puzzle.signature,
+          'board': fresh.encodeBoard(),
+          'tray': fresh.encodeTray(),
+          'seconds': 'ten',
+          'bestCombo': 'two',
+          'comboBonus': 'none',
+        },
+      );
+      expect(sort.seconds, 0);
+      expect(sort.bestCombo, 0);
+      expect(sort.comboBonus, 0);
     });
   });
 }

@@ -1,12 +1,15 @@
 import 'package:audioplayers_platform_interface/audioplayers_platform_interface.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/sideload_songs.dart';
 import 'package:pawlypaint/state/course_song_unlocks.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
+import 'package:pawlypaint/state/settings.dart';
 import 'package:pawlypaint/ui/music_sheet.dart';
+import 'package:pawlypaint/ui/sort_screen.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -287,6 +290,20 @@ void main() {
           await showRow(tester, text);
           expect(tester.takeException(), isNull, reason: text);
         }
+        for (final label in ['Music', 'Effects', 'Sound effects']) {
+          final finder = find.text(label);
+          final text = tester.widget<Text>(finder);
+          final renderText = tester.renderObject<RenderParagraph>(finder);
+          expect(renderText.didExceedMaxLines, isFalse, reason: '$label must not clip lines at 2.0x scale');
+          final box = renderText.constraints.biggest;
+          expect(renderText.size.height, lessThanOrEqualTo(box.height + 0.01),
+              reason: '$label must not clip vertically at 2.0x scale');
+          expect(text.data, label);
+        }
+        final sliders = find.byType(Slider);
+        expect(sliders, findsNWidgets(2));
+        expect(tester.getTopLeft(sliders.at(0)).dx, closeTo(tester.getTopLeft(sliders.at(1)).dx, 0.5),
+            reason: 'Music and Effects slider tracks stay aligned');
         await tester.pumpWidget(const SizedBox());
       });
     }
@@ -317,6 +334,44 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Hip'), findsOneWidget);
       expect(find.textContaining('songs'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('opening SortScreen from HomeScreen triggers no debug MusicScope assertion', (tester) async {
+      final store = (await tester.runAsync(() => ProgressStore.load(pictureCount: 160)))!;
+      final settings = AppSettings.memory();
+      tester.view.physicalSize = const Size(430, 932) * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(SettingsScope(
+        settings: settings,
+        child: MusicScope(
+          music: music,
+          child: ProgressScope(
+            store: store,
+            child: MaterialApp(
+              theme: pawTheme(PawTokens.latte, Brightness.light),
+              home: Builder(
+                builder: (context) => Scaffold(
+                  appBar: AppBar(actions: const [MusicButton()]),
+                  body: TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SortScreen(puzzle: courses.first.puzzles.first, store: store),
+                      ),
+                    ),
+                    child: const Text('open sort'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('open sort'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
   });

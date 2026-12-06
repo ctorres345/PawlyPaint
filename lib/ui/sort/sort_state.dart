@@ -66,6 +66,7 @@ abstract class _SortStateBase extends State<_SortPage>
   DateTime? _sweepAt;
   int _unsaved = 0;
   MusicController? _music;
+  bool _enteredMusic = false;
   late bool _showTips = !widget.store.seenSortTutorial && !widget.tutorial;
 
   /// How much of the combo bar has drained, 0..1 (1: no live combo). It
@@ -148,8 +149,12 @@ abstract class _SortStateBase extends State<_SortPage>
     final shape = SettingsScope.of(context).shape;
     if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
     if (_music == null) {
-      _music = MusicScope.read(context);
-      _music!.enterGame(widget.puzzle.id);
+      final music = _music = MusicScope.read(context);
+      Future.microtask(() {
+        if (!mounted) return;
+        _enteredMusic = true;
+        music.enterGame(widget.puzzle.id);
+      });
     }
     // Still with "remove animations", resting while another screen covers this one.
     _effects.follow(context);
@@ -268,7 +273,7 @@ abstract class _SortStateBase extends State<_SortPage>
       Future.microtask(() => store.noteCombo(combo));
     }
     final music = _music;
-    if (music != null) Future.microtask(music.leaveGame);
+    if (_enteredMusic && music != null) Future.microtask(music.leaveGame);
     _music = null;
     _glide?.dispose();
     _lapse?.cancel();
@@ -366,7 +371,9 @@ abstract class _SortStateBase extends State<_SortPage>
         _toast('The tray is full. Drop beads into empty spots, or shake the tray.');
       case SortTapResult.complete:
         _settings.heavy();
-        Future.delayed(const Duration(milliseconds: 650), () => _music?.play(Sfx.complete));
+        Future.delayed(const Duration(milliseconds: 650), () {
+          if (mounted) _music?.play(Sfx.complete);
+        });
         _finish();
       case SortTapResult.ignored:
         break;

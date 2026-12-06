@@ -1438,8 +1438,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 88,
       "issue": "Swap arrows may not say 'sort' to young players. Out of PAP-133 scope.",
-      "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-course-65d0d4fb",
@@ -1451,8 +1451,8 @@
       "file": "lib/ui/theme/tokens.dart",
       "line": 87,
       "issue": "Light-theme star #E0A21B on surface #FFFDF9 is about 2.25:1, under the 3:1 non-text minimum. Still present; PAP-63 owns it.",
-      "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z",
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z",
       "ticket": "PAP-63"
     },
     {
@@ -1493,8 +1493,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 343,
       "issue": "The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. Argon sees it too. Pre-existing; not in PAP-133's criteria.",
-      "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-course-ab103da4",
@@ -1506,8 +1506,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 211,
       "issue": "Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice.",
-      "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-course-bfeff287",
@@ -1519,8 +1519,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 214,
       "issue": "The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5:1 is wrong: muted on tint is checked at 4.5:1 or more by test/course_polish_test.dart.",
-      "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-course-dc07034a",
@@ -1546,8 +1546,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 818,
       "issue": "In dark mode the selected pill's fill (raised #4A3B35) is close to the track (tint #372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket.",
-      "last_seen": "2026-12-05T23:35:08",
-      "run": "20261206T043508Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -1819,8 +1819,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 192,
       "issue": "Star counters mix '0/120' and '42 / 1080', and locked courses show a star icon with have/need while open ones show none.",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-11c0cf1d",
@@ -1906,8 +1906,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 742,
       "issue": "The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z",
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z",
       "ticket": "PAP-111"
     },
     {
@@ -1920,8 +1920,8 @@
       "file": "lib/ui/theme/paw_widgets.dart",
       "line": 636,
       "issue": "The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, weakest in dark mode (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z",
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z",
       "ticket": "PAP-111"
     },
     {
@@ -1977,8 +1977,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 333,
       "issue": "The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-8461cd8d",
@@ -1990,8 +1990,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 832,
       "issue": "In dark mode the empty Now painting progress track is barely visible on the card (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-8d8818fd",
@@ -2003,8 +2003,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1211,
       "issue": "At the largest font the unlock strip cuts the reward name with an ellipsis (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-91d23438",
@@ -2016,8 +2016,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 295,
       "issue": "On 430x932 about 100 pt stay empty between the course grid and the unlock strip (was about 190); the strip is anchored above the dock by design.",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-93589734",
@@ -2029,8 +2029,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 306,
       "issue": "The top bar uses 8 above it where an old spec asked for 12 (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-98e2f29c",
@@ -2057,8 +2057,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 295,
       "issue": "The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z",
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z",
       "ticket": "PAP-111"
     },
     {
@@ -2071,8 +2071,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 1211,
       "issue": "The unlock strip cuts the reward name at the default font size too on small phones (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -2084,8 +2084,8 @@
       "file": "lib/ui/badges_screen.dart",
       "line": 130,
       "issue": "The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-home-cdfeea20",
@@ -2097,8 +2097,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": 580,
       "issue": "Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing).",
-      "last_seen": "2026-12-06T00:14:15",
-      "run": "20261206T051414Z",
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z",
       "ticket": "PAP-111"
     },
     {
@@ -2235,8 +2235,8 @@
       "file": "lib/ui/music_sheet.dart",
       "line": 172,
       "issue": "Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone.",
-      "last_seen": "2026-12-05T14:45:56",
-      "run": "20261205T194556Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-music-sheet-a18aa9bd",
@@ -2262,8 +2262,8 @@
       "file": "lib/ui/music_sheet.dart",
       "line": 67,
       "issue": "Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark.",
-      "last_seen": "2026-12-05T14:45:56",
-      "run": "20261205T194556Z",
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z",
       "ticket": "PAP-130"
     },
     {
@@ -2459,8 +2459,8 @@
       "file": "lib/ui/star_meter.dart",
       "line": 33,
       "issue": "Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp.",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-sort-2f359c0e",
@@ -2472,8 +2472,8 @@
       "file": "lib/ui/sort/sort_layout.dart",
       "line": 106,
       "issue": "At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8: the before build overlaps by about the same amount, and the meter adds about 13 dp.",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-sort-919b6275",
@@ -2485,8 +2485,8 @@
       "file": "lib/ui/star_meter.dart",
       "line": 140,
       "issue": "The last-chance warning differs only by primary color; the star at risk looks the same as the others.",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-sort-f202061c",
@@ -2498,8 +2498,8 @@
       "file": "lib/ui/star_meter.dart",
       "line": 95,
       "issue": "At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix).",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-06T01:52:09",
+      "run": "20261206T065006Z"
     },
     {
       "id": "VIA-sweets-course-13334bc9",

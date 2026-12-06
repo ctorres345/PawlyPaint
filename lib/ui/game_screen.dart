@@ -165,6 +165,7 @@ class _GameScreenState extends State<_GamePage>
   }
 
   MusicController? _music;
+  bool _enteredMusic = false;
 
   @override
   void didChangeDependencies() {
@@ -174,7 +175,11 @@ class _GameScreenState extends State<_GamePage>
     if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
     if (_music == null) {
       final music = _music = MusicScope.read(context);
-      Future.microtask(() => music.enterGame(widget.puzzle.id));
+      Future.microtask(() {
+        if (!mounted) return;
+        _enteredMusic = true;
+        music.enterGame(widget.puzzle.id);
+      });
     }
     // Still with "remove animations", resting while another screen covers this one.
     _effects.follow(context);
@@ -265,7 +270,7 @@ class _GameScreenState extends State<_GamePage>
       Future.microtask(() => store.saveGame(id, snapshot));
     }
     final music = _music;
-    if (music != null) Future.microtask(music.leaveGame);
+    if (_enteredMusic && music != null) Future.microtask(music.leaveGame);
     _music = null;
     _glide?.dispose();
     _clockTick?.cancel();
@@ -359,6 +364,7 @@ class _GameScreenState extends State<_GamePage>
   /// Glides back to the whole picture, lets it sparkle, then shows the results.
   Future<void> _finish() async {
     _finished = true;
+    _stopClockTick();
     _bombArmed = false;
     view.reserve = EdgeInsets.zero;
     ScaffoldMessenger.of(context).hideCurrentSnackBar();

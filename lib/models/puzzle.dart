@@ -89,6 +89,9 @@ class Level {
   final List<Puzzle> puzzles;
 }
 
+/// The background tints a course can wear on Home and its own screen.
+enum CourseTint { pink, orange, green, purple, tan }
+
 /// A themed collection of pictures, split into Easy, Medium and Hard.
 class Course {
   const Course({
@@ -99,6 +102,7 @@ class Course {
     required this.levels,
     this.special = false,
     this.cover,
+    this.tint = CourseTint.tan,
   });
 
   final String id;
@@ -114,6 +118,9 @@ class Course {
   /// (sideload courses keep theirs under `assets/sideload/`); null takes
   /// the shared lookup in `courseArt`.
   final String? cover;
+
+  /// Background tint worn on Home and the course header.
+  final CourseTint tint;
 
   List<Puzzle> get puzzles => [for (final l in levels) ...l.puzzles];
 }

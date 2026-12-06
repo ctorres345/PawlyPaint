@@ -27,10 +27,12 @@ Course buildCourse(
   Map<Difficulty, Map<String, String>> pictures, {
   bool special = false,
   String? cover,
+  CourseTint tint = CourseTint.tan,
 }) =>
     Course(
       special: special,
       cover: cover,
+      tint: tint,
       id: id,
       title: title,
       subtitle: subtitle,

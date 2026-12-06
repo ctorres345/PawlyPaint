@@ -149,13 +149,14 @@ class _ComboMeter extends StatelessWidget {
           final combo = game.comboNow();
           final left = 1 - drained();
           final show = combo >= 2 && left > 0;
+          final reduceMotion = MediaQuery.disableAnimationsOf(context);
           return AnimatedOpacity(
             opacity: show ? 1 : 0,
-            duration: const Duration(milliseconds: 200),
+            duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 200),
             child: TweenAnimationBuilder<double>(
               key: ValueKey(combo),
               tween: Tween(begin: 1.35, end: 1),
-              duration: const Duration(milliseconds: 380),
+              duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 380),
               curve: Curves.elasticOut,
               builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
               child: Semantics(

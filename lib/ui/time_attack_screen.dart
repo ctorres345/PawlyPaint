@@ -9,6 +9,7 @@ import '../state/progress_store.dart';
 import 'coach.dart';
 import 'sort_screen.dart';
 import 'theme/paw_widgets.dart' show LightPlayTheme;
+import 'theme/tokens.dart' show difficultyColors;
 
 /// Time Attack: pick a difficulty, then sort a random picture of that size
 /// before the clock runs out.
@@ -101,18 +102,11 @@ class _DifficultyCard extends StatelessWidget {
   final bool unlocked;
   final VoidCallback onPlay;
 
-  static const _colors = {
-    Difficulty.easy: Color(0xFF81C784),
-    Difficulty.medium: Color(0xFF64B5F6),
-    Difficulty.hard: Color(0xFFBA68C8),
-    Difficulty.extreme: Color(0xFFFF8A65),
-  };
-
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final accent = _colors[difficulty]!;
+    final accent = difficultyColors[difficulty]!;
     final previous = difficulty.index > 0 ? Difficulty.values[difficulty.index - 1] : null;
     final left = record.bestLeft;
     return Semantics(

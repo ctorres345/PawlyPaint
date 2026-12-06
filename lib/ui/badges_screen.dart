@@ -531,30 +531,32 @@ class _RainbowRowState extends State<_RainbowRow> with SingleTickerProviderState
         ),
         child: Row(
           children: [
-            AnimatedBuilder(
-              animation: _spin,
-              builder: (context, child) => Container(
-                width: 60,
-                height: 60,
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(PawRadius.tile),
-                  gradient: SweepGradient(
-                    colors: rainbowColors,
-                    transform: GradientRotation(_spin.value * 2 * math.pi),
+            RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _spin,
+                builder: (context, child) => Container(
+                  width: 60,
+                  height: 60,
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(PawRadius.tile),
+                    gradient: SweepGradient(
+                      colors: rainbowColors,
+                      transform: GradientRotation(_spin.value * 2 * math.pi),
+                    ),
                   ),
+                  child: child,
                 ),
-                child: child,
-              ),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: t.surface,
-                  borderRadius: BorderRadius.circular(PawRadius.tile - 3),
-                ),
-                child: Icon(
-                  widget.earned ? Icons.auto_awesome_rounded : Icons.question_mark_rounded,
-                  size: 30,
-                  color: widget.earned ? t.ink : t.muted,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: t.surface,
+                    borderRadius: BorderRadius.circular(PawRadius.tile - 3),
+                  ),
+                  child: Icon(
+                    widget.earned ? Icons.auto_awesome_rounded : Icons.question_mark_rounded,
+                    size: 30,
+                    color: widget.earned ? t.ink : t.muted,
+                  ),
                 ),
               ),
             ),

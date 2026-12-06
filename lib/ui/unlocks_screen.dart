@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../data/rewards.dart';
@@ -102,7 +104,12 @@ class ArtTile extends StatelessWidget {
           color: color ?? Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(size / 3),
         ),
-        child: Image.asset('assets/art/$art', fit: BoxFit.contain, excludeFromSemantics: true),
+        child: Image.asset(
+          'assets/art/$art',
+          cacheWidth: math.max(1, (size * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
+          fit: BoxFit.contain,
+          excludeFromSemantics: true,
+        ),
       );
 }
 
@@ -192,7 +199,13 @@ class _AllEarnedCard extends StatelessWidget {
         decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(28)),
         child: Row(
           children: [
-            Image.asset('assets/art/mochi/celebrate.png', width: 64, height: 64, excludeFromSemantics: true),
+            Image.asset(
+              'assets/art/mochi/celebrate.png',
+              width: 64,
+              height: 64,
+              cacheWidth: math.max(1, (64 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
+              excludeFromSemantics: true,
+            ),
             const SizedBox(width: 14),
             Expanded(
               child: Text(

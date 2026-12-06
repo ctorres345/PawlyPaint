@@ -63,16 +63,32 @@ class AppSettings extends ChangeNotifier {
     }
     T pick<T extends Enum>(List<T> values, String? name, T fallback) =>
         values.where((v) => v.name == name).firstOrNull ?? fallback;
+    bool? readBool(String k) {
+      try {
+        return prefs?.getBool(k);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    String? readString(String k) {
+      try {
+        return prefs?.getString(k);
+      } catch (_) {
+        return null;
+      }
+    }
+
     return AppSettings._(
       prefs,
-      relaxed: prefs?.getBool(_relaxedKey) ?? false,
-      haptics: prefs?.getBool(_hapticsKey) ?? true,
-      theme: pick(CanvasTheme.values, prefs?.getString(_themeKey), CanvasTheme.linen),
-      shape: pick(GemShape.values, prefs?.getString(_shapeKey), GemShape.square),
-      frame: pick(PhotoFrame.values, prefs?.getString(_frameKey), PhotoFrame.none),
-      themeMode: pick(ThemeMode.values, prefs?.getString(_themeModeKey), ThemeMode.system),
-      playerName: cleanName(prefs?.getString(_nameKey)),
-      playerTitle: prefs?.getString(_titleKey),
+      relaxed: readBool(_relaxedKey) ?? false,
+      haptics: readBool(_hapticsKey) ?? true,
+      theme: pick(CanvasTheme.values, readString(_themeKey), CanvasTheme.linen),
+      shape: pick(GemShape.values, readString(_shapeKey), GemShape.square),
+      frame: pick(PhotoFrame.values, readString(_frameKey), PhotoFrame.none),
+      themeMode: pick(ThemeMode.values, readString(_themeModeKey), ThemeMode.system),
+      playerName: cleanName(readString(_nameKey)),
+      playerTitle: readString(_titleKey),
     );
   }
 

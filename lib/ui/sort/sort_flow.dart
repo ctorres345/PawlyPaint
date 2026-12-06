@@ -4,14 +4,15 @@ part of '../sort_screen.dart';
 mixin _SortFlow on _SortStateBase {
   /// A wide shine sweeps once across the finished picture.
   void _startSweep() {
-    if (MediaQuery.of(context).disableAnimations) return;
+    if (MediaQuery.disableAnimationsOf(context)) return;
     _effects.poke();
-    setState(() => _sweepAt = DateTime.now());
+    setState(() => _sweepAt = EffectClock.wallNow());
   }
 
   @override
   Future<void> _finish() async {
     _finished = true;
+    _stopClockTick();
     if (widget.tutorial) {
       setState(() => _coach = _SortStateBase._coachSteps.length);
       await Future<void>.delayed(const Duration(milliseconds: 900));
@@ -41,7 +42,7 @@ mixin _SortFlow on _SortStateBase {
       final overall = widget.store
           .recordTimeAttack(difficulty, won: true, score: game.score, combo: game.bestCombo, secondsLeft: secondsLeft);
       best = widget.dailyChallenge
-          ? widget.store.recordDailyTimeAttack(DateTime.now(),
+          ? widget.store.recordDailyTimeAttack(ProgressStore.clock(),
               won: true, score: game.score, combo: game.bestCombo, secondsLeft: secondsLeft)
           : overall;
     } else {
@@ -59,9 +60,10 @@ mixin _SortFlow on _SortStateBase {
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
     setState(() => _celebrate = true);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final (toScale, toOffset) = view.fitTransform();
     final fromScale = view.scale, fromOffset = view.offset;
-    final glide = _glide = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+    final glide = _glide = AnimationController(vsync: this, duration: Duration(milliseconds: reduceMotion ? 1 : 900));
     final curve = CurvedAnimation(parent: glide, curve: Curves.easeInOutCubic);
     glide.addListener(() => view.setTransform(
           lerpDouble(fromScale, toScale, curve.value)!,
@@ -102,14 +104,15 @@ mixin _SortFlow on _SortStateBase {
   @override
   Future<void> _timeUp() async {
     _finished = true;
+    _stopClockTick();
     _settings.heavy();
     _music?.play(Sfx.wrong);
     setState(() {});
     await widget.store
         .recordTimeAttack(widget.timeAttack!, won: false, score: game.score, combo: game.bestCombo, secondsLeft: 0);
     if (widget.dailyChallenge) {
-      await widget.store
-          .recordDailyTimeAttack(DateTime.now(), won: false, score: game.score, combo: game.bestCombo, secondsLeft: 0);
+      await widget.store.recordDailyTimeAttack(ProgressStore.clock(),
+          won: false, score: game.score, combo: game.bestCombo, secondsLeft: 0);
     }
     if (!mounted) return;
     final badges = takeNewAchievements(allCourses, widget.store);

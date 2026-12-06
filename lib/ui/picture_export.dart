@@ -35,20 +35,27 @@ class FrameArt {
   static Future<ui.Image> _decode(String key) async {
     final data = await rootBundle.load(key);
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
-    final image = (await codec.getNextFrame()).image;
-    codec.dispose();
-    return image;
+    try {
+      return (await codec.getNextFrame()).image;
+    } finally {
+      codec.dispose();
+    }
   }
 
   /// Decodes the 3.0x art for [frame] and measures it. Its shares match the full-size
   /// art's within a pixel or two there, at a quarter of the pixels to scan.
   static Future<FrameArt> load(PhotoFrame frame) async {
     final image = await _decode('assets/art/frames/3.0x/${frame.asset}.png');
-    final rgba = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
-    if (rgba == null) throw StateError('No pixels in ${frame.asset}');
-    // A full scan of the art; off the UI thread, so opening the picker doesn't stutter.
-    final (:bounds, :window) = await compute(_measure, (rgba, image.width, image.height));
-    return FrameArt(image, bounds, window);
+    try {
+      final rgba = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+      if (rgba == null) throw StateError('No pixels in ${frame.asset}');
+      // A full scan of the art; off the UI thread, so opening the picker doesn't stutter.
+      final (:bounds, :window) = await compute(_measure, (rgba, image.width, image.height));
+      return FrameArt(image, bounds, window);
+    } catch (_) {
+      image.dispose();
+      rethrow;
+    }
   }
 
   static ({Rect bounds, Rect window}) _measure((ByteData, int, int) a) => measure(a.$1, a.$2, a.$3);
@@ -200,8 +207,12 @@ Future<String?> savePictureToPhotos(Puzzle puzzle, GemShape shape, {PhotoFrame f
       return 'PawlyPaint needs permission to add photos. You can allow it in Settings.';
     }
     final image = await renderPicture(puzzle, shape: shape, frame: frame);
-    final png = await image.toByteData(format: ui.ImageByteFormat.png);
-    image.dispose();
+    final ByteData? png;
+    try {
+      png = await image.toByteData(format: ui.ImageByteFormat.png);
+    } finally {
+      image.dispose();
+    }
     if (png == null) throw StateError('No image data');
     final name = 'PawlyPaint ${puzzle.title}'.replaceAll(RegExp(r'[^\w ]'), '');
     await Gal.putImageBytes(png.buffer.asUint8List(), name: name);

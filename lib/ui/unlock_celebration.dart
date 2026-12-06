@@ -131,7 +131,13 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                               ),
                             ),
                             Center(
-                              child: Image.asset('assets/art/$art', width: 72, height: 72),
+                              child: Image.asset(
+                                'assets/art/$art',
+                                width: 72,
+                                height: 72,
+                                cacheWidth:
+                                    math.max(1, (72 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
+                              ),
                             ),
                             Positioned(top: 2, right: 6, child: _Sparkle(_twinkle, star, 22, 0)),
                             Positioned(bottom: 10, left: 2, child: _Sparkle(_twinkle, star, 16, 0.25)),
@@ -166,7 +172,13 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset('assets/art/mochi/celebrate.png', width: 72, height: 72),
+                          Image.asset(
+                            'assets/art/mochi/celebrate.png',
+                            width: 72,
+                            height: 72,
+                            cacheWidth:
+                                math.max(1, (72 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
+                          ),
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(

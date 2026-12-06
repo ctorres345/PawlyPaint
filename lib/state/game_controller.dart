@@ -47,7 +47,7 @@ class GameController extends ChangeNotifier implements PlayStats {
         ]);
       }
       final b = saved.brushColor;
-      if (b != null && b < remaining.length && remaining[b] > 0) brushColor = b;
+      if (b != null && b >= 0 && b < remaining.length && remaining[b] > 0) brushColor = b;
     }
     selected = firstIncompleteColor() ?? 0;
   }

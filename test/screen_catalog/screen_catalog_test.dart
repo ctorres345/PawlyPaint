@@ -202,7 +202,6 @@ void main() {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      _ignoreDebugMusicScopeAssertion();
 
       final tokens = brightness == Brightness.dark ? PawTokens.espresso : PawTokens.latte;
       await tester.pumpWidget(RepaintBoundary(
@@ -351,15 +350,6 @@ void _pinEffectClocksTo(WidgetTester tester, DateTime day) {
 Size _pngSize(File png) {
   final header = ByteData.sublistView(png.readAsBytesSync(), 16, 24);
   return Size(header.getUint32(0).toDouble(), header.getUint32(4).toDouble());
-}
-
-void _ignoreDebugMusicScopeAssertion() {
-  final onError = FlutterError.onError;
-  FlutterError.onError = (details) {
-    if (details.context.toString().contains('MusicController')) return;
-    onError?.call(details);
-  };
-  addTearDown(() => FlutterError.onError = onError);
 }
 
 void _rewriteReadmeWhenUpdatingGoldens(Iterable<String> screens, Map<String, String> dialogs) {
