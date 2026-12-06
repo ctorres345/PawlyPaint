@@ -14,10 +14,11 @@ If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/pandavelop
 <a href="https://ko-fi.com/pandaveloper"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="36"></a>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Home screen with courses" width="200">
-  <img src="docs/screenshots/paint.png" alt="Paint mode with a combo streak" width="200">
-  <img src="docs/screenshots/sort.png" alt="Sort mode with beads in the tray" width="200">
-  <img src="docs/screenshots/time-attack.png" alt="Time Attack levels" width="200">
+  <img src="docs/screens/home-light-large.png" alt="Home: today's picture, Time Attack, courses and the next unlock" width="160">
+  <img src="docs/screens/paint-light-large.png" alt="Paint mode: a numbered pixel-art canvas and the color tray" width="160">
+  <img src="docs/screens/sort-light-large.png" alt="Sort mode: a scrambled picture and the bead tray" width="160">
+  <img src="docs/screens/time-attack-light-large.png" alt="Time Attack: a scrambled picture against the clock" width="160">
+  <img src="docs/screens/unlocks-light-large.png" alt="Unlocks: rewards earned with three-star pictures" width="160">
 </p>
 
 ## What's in it
@@ -28,18 +29,21 @@ If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/pandavelop
   - **Time Attack**: a random scrambled picture against the clock. Every drop earns seconds, hints and shakes cost them, and what's left on the clock turns into score. Hard and Extreme unlock by winning the level before. The **daily challenge** gives everyone the same board for the day, with its own record.
   - **Star meter**: in Paint and Sort, a line under the progress bar shows the stars still possible and how many mistakes (Sort: wrong taps, then shakes) are left before the next one goes. The lost star wobbles and the phone buzzes. Hidden in relaxed mode, tutorials and Time Attack.
 - **Courses**: Cozy Classics, Animal Friends, Garden, Sweet Treats, Cat Café and Cozy Christmas, plus three special collections in the sideload build only (Blocky World, Virtual Stage and K-Pop Stage). Each has 5 Easy (16 px), 5 Medium (24 px), 5 Hard (32 px) and 5 Extreme (40 px) mystery pictures: 180 in all, 120 in the store build. Every picture is a bundled pixel-art PNG. Paint and Sort progress are tracked separately, picross style: a picture stays a silhouette until you finish it.
-- **Daily picture** with a streak, a **gallery** of finished pictures (save any of them to Photos), and **15 badges** to earn.
+- **Home**: today's picture with its streak, a Time Attack card with your best time, the courses with their stars, and a bar showing the next unlock. Tabs along the bottom lead to the Gallery, Unlocks and Badges.
+- **Daily picture** with a streak, and a **gallery** of finished pictures (save any of them to Photos, in a photo frame you've unlocked).
+- **Unlocks**: three-star pictures earn 16 rewards along the way, from the Polaroid, lace and paw print photo frames (usable now) to canvases, palettes, drill shapes and a secret song (shown as coming soon). Garden, Sweet Treats and Cat Café open as your star total grows.
+- **Badges**: 53 to earn (43 in the store build), most in bronze, silver and gold series, plus Pawly Master for earning every other one. Some badges give painter titles (like Sparkle Kitten or Speedy Paws) to show on the Home nameplate.
 - **Guided tutorials** for both modes the first time you play them (replay from "How to play").
 - **Music and sounds**: the Pixel café soundtrack (soft chiptune with warm keys): a menu song and three painting themes (Chill, Fever, Hip), random or chosen, plus sound effects that rise in pitch with your streak. All composed for the app (`tool/compose_music.py`, `tool/compose_sfx.py`), with volume sliders and on/off switches.
 - **Settings**: relaxed mode (no timer, score or counted mistakes), vibration, canvas background (linen, wooden desk, night sky), square or round drills, and whether misplaced beads are marked in Sort.
-- Stars, best scores, boosters, badges and half-finished pictures are saved on the phone.
+- Stars, best scores, boosters, badges, unlocks and half-finished pictures are saved on the phone.
 
 ## Tech stack
 
 - **Flutter 3.47.9 / Dart 3.13** (`sdk: >=3.4.0`), one codebase for iPhone and Android. No state-management or UI packages: screens are plain widgets, game state lives in `ChangeNotifier` controllers, and every canvas is a `CustomPainter`.
 - **Rendering**: the board, tray, mini-map, gallery and replay are painted directly on a `Canvas`. Static layers (sheet, numbers, placed drills) are recorded once as `ui.Picture`s and replayed each frame, so even the 40×40 Extreme canvas stays smooth while shimmer, sparkles and combo effects animate on top. Drill paints are pre-built per palette color so a frame allocates nothing.
 - **Packages**: `shared_preferences` (all progress in one JSON document), `audioplayers` (music loops and sound effects), `gal` (save finished pictures to Photos), `flutter_launcher_icons` (app icon). Lints from `flutter_lints`.
-- **Content pipeline**: pictures are vector shapes rasterized at build time into palettes and cells (`lib/data`), so the app ships no image assets. Music, sound effects and the icon are generated by Python scripts in `tool/`.
+- **Content pipeline**: every picture is a small indexed pixel-art PNG under `assets/pictures/<course>/`, drawn locally by `tool/pixel_gen.py` and turned into a palette and cells by `tool/art_to_puzzle.py`. Music, sound effects, the launch image and the social preview are generated by Python scripts in `tool/` (standard library plus Pillow).
 - **Testing**: `flutter_test` covers the rules (scoring, Sort moves and solvability, Time Attack clock, boosters, badges, saved progress), with no device needed.
 - **Distribution**: Android APK on GitHub Releases, built and signed in CI from each version tag (`.github/workflows/release-apk.yml`); iPhone through a local Xcode build and `devicectl` (see below).
 
@@ -129,6 +133,7 @@ python3 tool/check_music_loops.py <out-dir>
 for s in meadow-hop cozy-cabin berry-trail glow-bounce starlight-swing skyline-encore sneaker-club sugar-bounce summer-snap; do afconvert -f m4af -d aac -b 128000 <out-dir>/$s.wav assets/sideload/music/$s.m4a; done
 python3 tool/compose_sfx.py assets/sfx
 python3 tool/make_launch_image.py && dart run flutter_launcher_icons
+python3 tool/make_social_preview.py docs/social-preview.png   # upload by hand in the repo Settings
 ```
 
 ### Layout
@@ -137,8 +142,8 @@ python3 tool/make_launch_image.py && dart run flutter_launcher_icons
 - `lib/logic`: pure rules (scoring and streaks, Sort mode, Time Attack, boosters, patches for find-next, drag lines).
 - `lib/state`: game and sort controllers, saved progress, music and sounds, settings, achievements.
 - `lib/ui`: screens, the canvas painters, tray, booster bar, mini-map, replay, picture export, gallery, settings and tutorials.
-- `test`: rules, scoring, sort solvability, progress and badges.
-- `tool`: generators for music, sound effects and the icon.
+- `test`: rules, scoring, sort solvability, progress, badges, unlocks, and the screen catalog that renders `docs/screens/`.
+- `tool`: generators for the pictures (`pixel_gen.py`, `art_to_puzzle.py`, `contact_sheet.py`), music (`compose_music.py`, `check_music_loops.py`), sound effects (`compose_sfx.py`), the launch image (`make_launch_image.py`) and the GitHub social preview (`make_social_preview.py`), with their tests.
 
 ## Changelog
 
