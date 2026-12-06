@@ -170,7 +170,7 @@ Future<void> showCompletionSheet(
                         children: [
                           for (final (b, tier) in [for (final b in badges) (b, context.paw.tiers[b.tier]!)])
                             Chip(
-                              avatar: Icon(badgeIcon(b.id), size: 18, color: tier.frame),
+                              avatar: Icon(achievementIcon(b), size: 18, color: tier.frame),
                               label: Text(newBadgeLabel(b)),
                               labelStyle: TextStyle(color: tier.text, fontWeight: FontWeight.w700),
                               backgroundColor: tier.fill,
