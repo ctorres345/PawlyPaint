@@ -400,8 +400,13 @@ class _TopBar extends StatelessWidget {
                 ],
               ),
             ),
-            const Spacer(),
-            Nameplate(name: name, title: title.title, tier: title.tier, onTap: onNameplate),
+            const SizedBox(width: PawSpace.sm),
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Nameplate(name: name, title: title.title, tier: title.tier, onTap: onNameplate),
+              ),
+            ),
             const SizedBox(width: PawSpace.sm),
             const MusicButton(sticker: true),
             const SizedBox(width: PawSpace.sm),
@@ -460,8 +465,12 @@ const _wrapRoundingSlack = 0.01;
 
 const _markWidth = 34.0;
 const _wordmarkWidth = 82.0;
-const _wordmarkMinBarWidth =
-    _markWidth + PawSpace.xs + _wordmarkWidth + PawSpace.sm + Nameplate.width + 2 * (PawSpace.sm + SquareButton.size);
+const _wordmarkMinBarWidth = _markWidth +
+    PawSpace.xs +
+    _wordmarkWidth +
+    PawSpace.sm +
+    Nameplate.minWidth +
+    2 * (PawSpace.sm + SquareButton.size);
 
 /// Shrinks and fades out a child that leaves, so the cards below glide up
 /// instead of jumping. Closes at once with reduce motion. Each child

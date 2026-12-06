@@ -56,10 +56,12 @@ void main() {
         for (final text in ['Christabella', 'Midnight Muse']) {
           final p = tester.renderObject<RenderParagraph>(find.text(text));
           expect(p.didExceedMaxLines, isFalse, reason: '$text is cut off');
-          // Laid out whole, and not shrunk: the line fits its box at full size.
-          final box = tester.getSize(find.ancestor(of: find.text(text), matching: find.byType(FittedBox)).first);
-          expect(p.size.width, lessThanOrEqualTo(box.width + 0.01), reason: '$text is shrunk to fit');
         }
+        // Name is laid out whole and not shrunk at full pill width.
+        final nameP = tester.renderObject<RenderParagraph>(find.text('Christabella'));
+        final box =
+            tester.getSize(find.ancestor(of: find.text('Christabella'), matching: find.byType(FittedBox)).first);
+        expect(nameP.size.width, lessThanOrEqualTo(box.width + 0.01), reason: 'Christabella is shrunk to fit');
       });
     }
 
@@ -75,10 +77,10 @@ void main() {
         ));
         expect(tester.takeException(), isNull);
         final pill = tester.getRect(find.byType(Nameplate));
+        expect(tester.renderObject<RenderParagraph>(find.text(name)).didExceedMaxLines, isFalse,
+            reason: '$name is cut off');
         for (final text in [name, 'Midnight Muse']) {
-          final p = tester.renderObject<RenderParagraph>(find.text(text));
-          expect(p.didExceedMaxLines, isFalse, reason: '$text is cut off');
-          // The whole line, as drawn (after any shrinking), sits inside the pill.
+          // Each line, as drawn (scaled for name, ellipsized for title), sits inside the pill.
           final drawn = tester.getRect(find.text(text));
           expect(drawn.right, lessThanOrEqualTo(pill.right - 8 + 0.5), reason: '$text runs past the pill');
           expect(drawn.bottom, lessThanOrEqualTo(pill.bottom + 0.5), reason: '$text falls out of the pill');
