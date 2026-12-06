@@ -393,12 +393,14 @@ class SquareButton extends StatelessWidget {
   }
 }
 
-/// Her name and title in a 146 pt pill with a gold medal (PAP-20). A name or
-/// title too wide for it (wide letters, large text) shrinks instead of wrapping or clipping.
+/// Her name and title in a pill up to 146 pt wide with a medal (PAP-20, PAP-126).
+/// Shrinks down to [minWidth] on narrow bars; the name scales down to stay whole
+/// while the title ellipsizes.
 class Nameplate extends StatelessWidget {
   const Nameplate({super.key, required this.name, required this.title, required this.tier, this.onTap});
 
   static const width = 146.0;
+  static const minWidth = 96.0;
 
   final String name;
   final String title;
@@ -417,11 +419,11 @@ class Nameplate extends StatelessWidget {
       button: onTap != null,
       label: 'Your nameplate: $name, $title${onTap == null ? '' : '. Opens Badges'}',
       excludeSemantics: true,
-      // A fixed 146 x 44 pill: its text stops growing at 1.3x so two lines still fit.
+      // A 44 pt tall pill: its text stops growing at 1.3x so two lines still fit.
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.3,
         child: Container(
-          width: width,
+          constraints: const BoxConstraints(maxWidth: width),
           height: 44,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(PawRadius.pill), boxShadow: lip(t, 2)),
           child: Material(
@@ -459,18 +461,13 @@ class Nameplate extends StatelessWidget {
                               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, height: 1.1, color: t.ink),
                             ),
                           ),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              title,
-                              maxLines: 1,
-                              style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.2,
-                                  color: medal?.text ?? t.muted),
-                            ),
+                          Text(
+                            title,
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: 11, fontWeight: FontWeight.w700, height: 1.2, color: medal?.text ?? t.muted),
                           ),
                         ],
                       ),

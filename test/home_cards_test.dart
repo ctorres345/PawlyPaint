@@ -8,6 +8,7 @@ import 'package:pawlypaint/logic/unlocks.dart';
 import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
+import 'package:pawlypaint/state/settings.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
 import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
@@ -37,6 +38,7 @@ void main() {
     int painted = 0,
     List<Course>? shown,
     bool inProgress = false,
+    String? playerName,
   }) async {
     final store = await ProgressStore.load(pictureCount: courses.fold<int>(0, (n, c) => n + c.puzzles.length));
     await tester.runAsync(() async {
@@ -68,15 +70,15 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final tokens = brightness == Brightness.dark ? PawTokens.espresso : PawTokens.latte;
-    await tester.pumpWidget(
-      MusicScope(
-        music: music,
-        child: ProgressScope(
-          store: store,
-          child: MaterialApp(theme: pawTheme(tokens, brightness), home: HomeScreen(courses: shown ?? courses)),
-        ),
-      ),
+    Widget app = ProgressScope(
+      store: store,
+      child: MaterialApp(theme: pawTheme(tokens, brightness), home: HomeScreen(courses: shown ?? courses)),
     );
+    if (playerName != null) {
+      final settings = AppSettings.memory()..playerName = playerName;
+      app = SettingsScope(settings: settings, child: app);
+    }
+    await tester.pumpWidget(MusicScope(music: music, child: app));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 900));
   }
@@ -238,18 +240,59 @@ void main() {
     expect(settings.left - music.right, closeTo(PawSpace.sm, 0.5));
   });
 
-  for (final (width, shows) in [(390.0, false), (397.0, false), (398.0, true)]) {
-    testWidgets('the wordmark ${shows ? 'shows' : 'hides'} at $width pt without overflow', (tester) async {
-      await launch(tester, size: Size(width, 844));
-      expect(tester.takeException(), isNull);
-      final wordmark = find.byWidgetPredicate((w) {
+  Finder wordmarkFinder({String? mode}) => find.byWidgetPredicate((w) {
         if (w is! Image) return false;
         final provider = w.image is ResizeImage ? (w.image as ResizeImage).imageProvider : w.image;
-        return provider is AssetImage && provider.assetName.contains('wordmark');
+        if (provider is! AssetImage) return false;
+        return mode == null
+            ? provider.assetName.contains('brand/wordmark_')
+            : provider.assetName.endsWith('brand/wordmark_$mode.png');
       });
-      expect(wordmark, shows ? findsOneWidget : findsNothing);
-    });
+
+  // PAP-126: wordmark shows on 360, 390 and 430 pt phones (light & dark),
+  // with a 20-char player name, longest title, and 1.3x text scale.
+  for (final width in [360.0, 390.0, 430.0]) {
+    for (final brightness in [Brightness.light, Brightness.dark]) {
+      final mode = brightness == Brightness.dark ? 'dark' : 'light';
+      testWidgets('the wordmark shows at ${width.round()} pt ($mode) without overflow', (tester) async {
+        await launch(tester, size: Size(width, 844), brightness: brightness);
+        expect(tester.takeException(), isNull);
+        final wordmark = wordmarkFinder(mode: mode);
+        expect(wordmark, findsOneWidget);
+        expect(tester.getSize(wordmark).height, greaterThanOrEqualTo(15.0));
+      });
+    }
+
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('20-char name and longest title fit at ${width.round()} pt, text ${scale}x', (tester) async {
+        const longName = 'AlexandriaMontgomery';
+        expect(longName.length, 20);
+        await launch(tester, size: Size(width, 844), scale: scale, painted: 1, playerName: longName);
+        expect(tester.takeException(), isNull);
+        final wordmark = wordmarkFinder(mode: 'light');
+        expect(wordmark, findsOneWidget);
+        expect(tester.getSize(wordmark).height, greaterThanOrEqualTo(15.0));
+        final pill = tester.getRect(find.byType(Nameplate));
+        final nameText = find.descendant(of: find.byType(Nameplate), matching: find.text(longName));
+        final titleText = find.descendant(of: find.byType(Nameplate), matching: find.text('Sparkle Kitten'));
+        expect(nameText, findsOneWidget);
+        expect(titleText, findsOneWidget);
+        expect(tester.renderObject<RenderParagraph>(nameText).didExceedMaxLines, isFalse,
+            reason: 'name line stays whole');
+        for (final target in [nameText, titleText]) {
+          final drawn = tester.getRect(target);
+          expect(drawn.right, lessThanOrEqualTo(pill.right - PawSpace.sm + 0.5));
+          expect(drawn.bottom, lessThanOrEqualTo(pill.bottom + 0.5));
+        }
+      });
+    }
   }
+
+  testWidgets('the wordmark hides below the minimum bar width (320 pt) without overflow', (tester) async {
+    await launch(tester, size: const Size(320, 640));
+    expect(tester.takeException(), isNull);
+    expect(wordmarkFinder(), findsNothing);
+  });
 
   testWidgets('at normal text the hero row stays 176 pt tall', (tester) async {
     await launch(tester);
