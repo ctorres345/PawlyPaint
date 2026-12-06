@@ -656,7 +656,7 @@ class PawDock extends StatelessWidget {
   static const height = 68.0;
 
   /// How far a tab's scroll content ends above the screen bottom so the last item clears the dock.
-  static const clearance = 96.0;
+  static const clearance = 108.0;
 
   final ValueChanged<DockItem> onSelect;
 

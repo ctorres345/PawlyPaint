@@ -149,7 +149,7 @@ void main() {
         final cell =
             tester.getRect(find.ancestor(of: find.text(courses[1].title), matching: find.byType(InkWell)).first);
         const lip = 4.0;
-        expect(cell.top - (now.bottom + lip), greaterThanOrEqualTo(PawSpace.md - 0.5));
+        expect(cell.top - (now.bottom + lip), greaterThanOrEqualTo(PawSpace.lg - 0.5));
       });
 
       testWidgets('course badges are true circles on ${size.width.round()}x${size.height.round()}', (tester) async {
@@ -213,6 +213,9 @@ void main() {
 
     testWidgets('the unlock strip opens the Unlocks tab with the dock', (tester) async {
       await launch(tester);
+      final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
       await tester.pumpAndSettle();
       expect(find.byType(UnlocksScreen), findsOneWidget);

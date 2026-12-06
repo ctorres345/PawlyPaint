@@ -2689,7 +2689,7 @@
     },
     {
       "id": "VIA-unlocks-f6c2b39d",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-06T14:59:55",
       "screen": "unlocks",
       "rule": "unlocks-appbar-2x-overflow",
@@ -2697,8 +2697,8 @@
       "file": "lib/ui/unlocks_screen.dart",
       "line": 46,
       "issue": "At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-140 scope).",
-      "last_seen": "2026-12-06T14:59:55",
-      "run": "20261206T195841Z"
+      "last_seen": "2026-12-06T15:14:16",
+      "run": "20261206T201416Z"
     },
     {
       "id": "VIA-vocaloid-course-a39285ba",
@@ -2907,6 +2907,6 @@
 | VIA-unlocks-ba02ff9c | unlocks | low | fixed | lib/ui/unlocks\_screen.dart\:54 | The same gold star marks total stars on Home and three-star pictures on Unlocks. |
 | VIA-unlocks-bc103898 | unlocks | med | fixed | lib/ui/unlocks\_screen.dart\:332 | The PAP-19 board ends each earned row with a tonal 'Use' / 'Try it' button. The build has none\: only frames have content yet, and frames are picked when saving from Gallery or the finish sheet, so there is nothing to use from here. |
 | VIA-unlocks-de3de95e | unlocks | low | fixed | lib/ui/unlocks\_screen.dart\:326 | Short forms vary\: '7 three-star', 'at 5 three-star', '3 more three-star pictures'. |
-| VIA-unlocks-f6c2b39d | unlocks | low | new | lib/ui/unlocks\_screen.dart\:46 | At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-140 scope). |
+| VIA-unlocks-f6c2b39d | unlocks | low | open | lib/ui/unlocks\_screen.dart\:46 | At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-140 scope). |
 | VIA-vocaloid-course-a39285ba | vocaloid-course | med | rejected | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 <!-- via:ledger:end -->

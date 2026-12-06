@@ -157,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     final settings = SettingsScope.maybeOf(context);
     final dailyOpen = unlocks.isModeOpen(UnlockTables.modeDaily);
     final timeAttackOpen = unlocks.isModeOpen(UnlockTables.modeTimeAttack);
-    final sectionGapHeight = MediaQuery.sizeOf(context).height >= _tallPhone ? PawSpace.xl : PawSpace.lg;
+    final sectionGapHeight = MediaQuery.sizeOf(context).height >= _tallPhone ? PawSpace.xxl : PawSpace.xl;
     final sectionGap = SizedBox(height: sectionGapHeight);
     return PopScope(
       canPop: _tab == DockItem.home,
@@ -189,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                           PawDock.clearance + MediaQuery.paddingOf(context).bottom,
                         ),
                         footer: Padding(
-                          padding: EdgeInsets.only(top: sectionGapHeight),
+                          padding: const EdgeInsets.only(top: PawSpace.xl),
                           child: _UnlockStrip(unlocks: unlocks, onTap: () => _go(DockItem.unlocks)),
                         ),
                         children: [
@@ -221,10 +221,10 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                               semanticLabel: '$totalStars of $maxStars stars',
                             ),
                           ),
-                          const SizedBox(height: PawSpace.lg),
+                          const SizedBox(height: PawSpace.xl),
                           if (now != null) ...[
                             _NowPaintingCard(course: now, store: store),
-                            const SizedBox(height: PawSpace.lg)
+                            const SizedBox(height: PawSpace.xl)
                           ],
                           _CourseShelf(
                             courses: [
@@ -242,7 +242,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                               title: const StickerTitle(art: 'icons/brush.png', text: 'Keep painting', artSize: 30),
                               trailing: MiniChip(label: '${inProgress.length} in progress'),
                             ),
-                            const SizedBox(height: PawSpace.lg),
+                            const SizedBox(height: PawSpace.xl),
                             _KeepPaintingRow(
                               items: inProgress.take(3).toList(),
                               store: store,
@@ -454,7 +454,7 @@ class _ReadOnlyBanner extends StatelessWidget {
 const _gapAboveTaggedCard = SizedBox(height: PawSpace.xl);
 
 const _tallPhone = 800.0;
-const _heroTagRoom = PawSpace.lg;
+const _heroTagRoom = PawSpace.xl;
 
 const _wrapRoundingSlack = 0.01;
 
@@ -752,7 +752,7 @@ class _HeroRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(flex: 12, child: sized(daily, dailyOpen)),
-        const SizedBox(width: PawSpace.md),
+        const SizedBox(width: PawSpace.lg),
         Expanded(flex: 10, child: sized(timeAttack, timeAttackOpen)),
       ],
     );
@@ -925,11 +925,11 @@ class _CourseShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final cell = math.max(0.0, (constraints.maxWidth - (columns - 1) * PawSpace.sm) / columns - _wrapRoundingSlack);
+        final cell = math.max(0.0, (constraints.maxWidth - (columns - 1) * PawSpace.md) / columns - _wrapRoundingSlack);
         return Wrap(
           alignment: WrapAlignment.center,
-          spacing: PawSpace.sm,
-          runSpacing: PawSpace.lg,
+          spacing: PawSpace.md,
+          runSpacing: PawSpace.xl,
           children: [
             for (final c in courses)
               _ShelfCourse(
