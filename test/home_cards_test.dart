@@ -242,9 +242,11 @@ void main() {
     testWidgets('the wordmark ${shows ? 'shows' : 'hides'} at $width pt without overflow', (tester) async {
       await launch(tester, size: Size(width, 844));
       expect(tester.takeException(), isNull);
-      final wordmark = find.byWidgetPredicate(
-        (w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.contains('wordmark'),
-      );
+      final wordmark = find.byWidgetPredicate((w) {
+        if (w is! Image) return false;
+        final provider = w.image is ResizeImage ? (w.image as ResizeImage).imageProvider : w.image;
+        return provider is AssetImage && provider.assetName.contains('wordmark');
+      });
       expect(wordmark, shows ? findsOneWidget : findsNothing);
     });
   }

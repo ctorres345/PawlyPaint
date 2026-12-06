@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../data/courses.dart' show unlockAfter;
@@ -196,22 +198,39 @@ class _LevelHeader extends StatelessWidget {
     final t = context.paw;
     final total = level.puzzles.length;
     final d = level.difficulty;
-    return StickerHeader(
-      title: StickerTitle(
-        art: difficultyArt(d),
-        text: d.label,
-        artSize: 34,
-        fontSize: 19,
-        color: open ? difficultyColors[d] : t.tint,
-        foreground: open ? fixedInk : t.muted,
-        gray: !open,
-      ),
-      trailing: open
-          ? MiniChip(
-              label: stars > 0 ? '$completed / $total · $stars of ${total * 3} stars' : '$completed / $total',
-              semanticLabel: '$completed of $total finished, $stars of ${total * 3} stars',
-            )
-          : PawChip(icon: Icons.lock_rounded, iconColor: t.ink, label: 'Locked'),
+    return LayoutBuilder(
+      builder: (context, box) {
+        final title = StickerTitle(
+          art: difficultyArt(d),
+          text: d.label,
+          artSize: 34,
+          fontSize: 19,
+          color: open ? difficultyColors[d] : t.tint,
+          foreground: open ? fixedInk : t.muted,
+          gray: !open,
+        );
+        final trailing = open
+            ? MiniChip(
+                label: stars > 0 ? '$completed / $total · $stars of ${total * 3} stars' : '$completed / $total',
+                semanticLabel: '$completed of $total finished, $stars of ${total * 3} stars',
+              )
+            : PawChip(icon: Icons.lock_rounded, iconColor: t.ink, label: 'Locked');
+        return Row(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: math.max(0, box.maxWidth - 96)),
+              child: title,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: trailing),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

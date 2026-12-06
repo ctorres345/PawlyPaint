@@ -75,7 +75,9 @@ class _ReplayState extends State<_Replay> with SingleTickerProviderStateMixin {
                 label: 'Replay of ${p.title} being painted',
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: CustomPaint(painter: _ReplayPainter(p, paints, widget.order, _c, _cache)),
+                  child: RepaintBoundary(
+                    child: CustomPaint(painter: _ReplayPainter(p, paints, widget.order, _c, _cache)),
+                  ),
                 ),
               ),
             ),
@@ -104,10 +106,13 @@ class _ReplayState extends State<_Replay> with SingleTickerProviderStateMixin {
 /// draws the newest few by hand.
 class _ChunkCache {
   static const size = 256;
+  ui.Picture? base;
   final pictures = <ui.Picture>[];
   double? cell;
 
   void dispose() {
+    base?.dispose();
+    base = null;
     for (final p in pictures) {
       p.dispose();
     }
@@ -135,9 +140,15 @@ class _ReplayPainter extends CustomPainter {
         ..cell = cell;
     }
     // The empty canvas: each spot faintly shows its color.
-    for (var i = 0; i < puzzle.cellCount; i++) {
-      canvas.drawRect(_rect(i, cell).inflate(0.2), paints[puzzle.cells[i]].pale);
+    if (cache.base == null) {
+      final rec = ui.PictureRecorder();
+      final c = Canvas(rec);
+      for (var i = 0; i < puzzle.cellCount; i++) {
+        c.drawRect(_rect(i, cell).inflate(0.2), paints[puzzle.cells[i]].pale);
+      }
+      cache.base = rec.endRecording();
     }
+    canvas.drawPicture(cache.base!);
     final shown = (Curves.easeInOut.transform(progress.value) * order.length).round();
     final full = shown ~/ _ChunkCache.size;
     while (cache.pictures.length < full) {

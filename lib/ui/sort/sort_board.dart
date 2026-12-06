@@ -217,7 +217,7 @@ class _SortBoardPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     _record();
     final p = game.puzzle;
-    final now = DateTime.now();
+    final now = EffectClock.wallNow();
     final t = shimmer.value;
     canvas.save();
     canvas.translate(view.offset.dx, view.offset.dy);

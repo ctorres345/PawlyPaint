@@ -242,6 +242,7 @@ void drawFinishSweep(Canvas canvas, Rect board, double progress) {
     const [0, 0.5, 1],
   );
   canvas.drawRect(board, _sweepPaint);
+  _sweepPaint.shader = null;
 }
 
 /// Small preview of a picture. Unfinished pictures stay a mystery, picross

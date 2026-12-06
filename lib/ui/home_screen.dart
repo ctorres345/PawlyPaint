@@ -69,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       if (!mounted) return;
       final store = ProgressScope.of(context);
       final ids = catchUpIds(store.unlockState(courses));
-      if (ids.isNotEmpty) await showCatchUp(context, store, ids);
+      if (ids.isNotEmpty && !store.isReadOnly) await showCatchUp(context, store, ids);
       // Badges she already qualified for when they reached the app (an update adds a course or a badge):
       // one note now, not a pile on the next completion sheet.
       // A read-only save can't remember the note was shown, so it would repeat on every launch.
@@ -349,6 +349,7 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final mode = dark ? 'dark' : 'light';
+    final dpr = math.max(2.0, MediaQuery.devicePixelRatioOf(context));
     return Padding(
       padding: const EdgeInsets.fromLTRB(PawSpace.md, PawSpace.sm, PawSpace.sm, PawSpace.md),
       child: LayoutBuilder(
@@ -361,12 +362,23 @@ class _TopBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset('assets/art/brand/mark_$mode.png', width: _markWidth, height: 32, fit: BoxFit.contain),
+                  Image.asset(
+                    'assets/art/brand/mark_$mode.png',
+                    width: _markWidth,
+                    height: 32,
+                    cacheWidth: math.max(1, (_markWidth * dpr).round()),
+                    fit: BoxFit.contain,
+                  ),
                   if (box.maxWidth >= _wordmarkMinBarWidth) ...[
                     const SizedBox(width: PawSpace.xs),
                     Padding(
                       padding: const EdgeInsets.only(top: PawSpace.xs),
-                      child: Image.asset('assets/art/brand/wordmark_$mode.png', width: _wordmarkWidth, height: 15),
+                      child: Image.asset(
+                        'assets/art/brand/wordmark_$mode.png',
+                        width: _wordmarkWidth,
+                        height: 15,
+                        cacheWidth: math.max(1, (_wordmarkWidth * dpr).round()),
+                      ),
                     ),
                   ],
                 ],

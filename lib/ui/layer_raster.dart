@@ -43,14 +43,21 @@ class LayerRaster {
     final stale = image == null || _key != key || _bounds != bounds || want > _scale * 1.25 || want < _scale / 2;
     if (stale) {
       image?.dispose();
+      _image = null;
+      final w = (bounds.width * want).ceil();
+      final h = (bounds.height * want).ceil();
+      if (w <= 0 || h <= 0) return;
       final rec = ui.PictureRecorder();
       final c = Canvas(rec)
         ..scale(want)
         ..translate(-bounds.left, -bounds.top);
       paintLayer(c);
       final picture = rec.endRecording();
-      _image = picture.toImageSync((bounds.width * want).ceil(), (bounds.height * want).ceil());
-      picture.dispose();
+      try {
+        _image = picture.toImageSync(w, h);
+      } finally {
+        picture.dispose();
+      }
       _key = key;
       _bounds = bounds;
       _scale = want;

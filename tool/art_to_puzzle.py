@@ -789,7 +789,8 @@ def analyse(src, grid=None):
     """Reads the picture at its own grid, with capture shades folded together.
     `grid` is the puzzle grid the source should be drawn at: a sparse source
     drawn at it is read at it, not at a multiple of its block (find_grid)."""
-    img = Image.open(src).convert('RGB')
+    with Image.open(src) as opened:
+        img = opened.convert('RGB')
     cols, rows = edge_profiles(img)
     found = find_grid(cols, rows, hint=img.size[0] / grid if grid else None)
     # No clean grid (blurred capture or free-hand pixels): sample twice as fine
@@ -986,11 +987,11 @@ def analyse_entry(entry):
     n, scale = entry['grid'], entry.get('scale')
     if scale is None:
         return analyse(entry['source'], n)
-    img = Image.open(entry['source'])
-    if img.size != (n * scale,) * 2:
-        w, h = img.size
-        raise FitError(f'source is {w}x{h} px, not {n * scale}x{n * scale} (grid {n} at {scale} px a cell)')
-    return lattice_analysis(img, n)
+    with Image.open(entry['source']) as img:
+        if img.size != (n * scale,) * 2:
+            w, h = img.size
+            raise FitError(f'source is {w}x{h} px, not {n * scale}x{n * scale} (grid {n} at {scale} px a cell)')
+        return lattice_analysis(img, n)
 
 
 def size_problem(entry, actual):

@@ -55,10 +55,12 @@ Future<void> showCompletionSheet(
                     const SizedBox(height: 6),
                     Text(
                       title == 'Masterpiece complete!' ? completionPun(puzzle.id) : title,
+                      textAlign: TextAlign.center,
                       style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 4),
-                    Text(puzzle.title, style: text.titleMedium?.copyWith(color: scheme.primary)),
+                    Text(puzzle.title,
+                        textAlign: TextAlign.center, style: text.titleMedium?.copyWith(color: scheme.primary)),
                     const SizedBox(height: 16),
                     Builder(builder: (context) {
                       final frame = usableFrame(context);
@@ -78,22 +80,27 @@ Future<void> showCompletionSheet(
                     const SizedBox(height: 16),
                     if (relaxed) Text('Painted at your own pace.', style: text.titleMedium),
                     if (!relaxed && secondsLeft == null)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          for (var i = 0; i < 3; i++)
-                            TweenAnimationBuilder<double>(
-                              tween: Tween(begin: 0, end: 1),
-                              duration: Duration(milliseconds: 400 + i * 250),
-                              curve: Curves.elasticOut,
-                              builder: (context, v, child) => Transform.scale(scale: v, child: child),
-                              child: Icon(
-                                i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
-                                size: 48,
-                                color: i < stars ? const Color(0xFFFFC107) : scheme.outlineVariant,
-                              ),
-                            ),
-                        ],
+                      Builder(
+                        builder: (context) {
+                          final reduceMotion = MediaQuery.disableAnimationsOf(context);
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              for (var i = 0; i < 3; i++)
+                                TweenAnimationBuilder<double>(
+                                  tween: Tween(begin: 0, end: 1),
+                                  duration: reduceMotion ? Duration.zero : Duration(milliseconds: 400 + i * 250),
+                                  curve: Curves.elasticOut,
+                                  builder: (context, v, child) => Transform.scale(scale: v, child: child),
+                                  child: Icon(
+                                    i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                                    size: 48,
+                                    color: i < stars ? const Color(0xFFFFC107) : scheme.outlineVariant,
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
                       ),
                     if (isBest && !relaxed) ...[
                       const SizedBox(height: 8),

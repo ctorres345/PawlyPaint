@@ -49,12 +49,12 @@ class SortController extends ChangeNotifier implements PlayStats {
         game = saved ?? _fresh(puzzle),
         _session = PlaySession(
           clock: clock,
-          baseSeconds: saved != null ? resume!['seconds'] as int? ?? 0 : 0,
+          baseSeconds: saved != null && resume!['seconds'] is int ? resume['seconds'] as int : 0,
           excusedMistakes: saved != null && resume!['relaxed'] == true,
         ) {
     if (saved != null) {
-      bestCombo = resume!['bestCombo'] as int? ?? 0;
-      comboBonus = resume['comboBonus'] as int? ?? 0;
+      bestCombo = resume!['bestCombo'] is int ? resume['bestCombo'] as int : 0;
+      comboBonus = resume['comboBonus'] is int ? resume['comboBonus'] as int : 0;
     }
   }
 

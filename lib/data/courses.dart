@@ -57,6 +57,7 @@ List<Course> sharedCourses() => [
             'fireside': 'Fireside Nap',
           },
         },
+        tint: CourseTint.pink,
       ),
       buildCourse(
         'animals',
@@ -93,6 +94,7 @@ List<Course> sharedCourses() => [
             'elephant': 'Little Trunk',
           },
         },
+        tint: CourseTint.orange,
       ),
       buildCourse(
         'garden',
@@ -129,6 +131,7 @@ List<Course> sharedCourses() => [
             'tree-house': 'Tree House',
           },
         },
+        tint: CourseTint.green,
       ),
       buildCourse(
         'sweets',
@@ -165,6 +168,7 @@ List<Course> sharedCourses() => [
             'tea-trolley': 'Tea Trolley',
           },
         },
+        tint: CourseTint.purple,
       ),
       buildCourse(
         'catcafe',
@@ -201,6 +205,7 @@ List<Course> sharedCourses() => [
             'sweet-shift': 'Sweet Shift',
           },
         },
+        tint: CourseTint.tan,
       ),
       buildCourse(
         'christmas',
@@ -237,6 +242,7 @@ List<Course> sharedCourses() => [
             'armchair-nap': 'Holiday Nap',
           },
         },
+        tint: CourseTint.pink,
       ),
     ];
 

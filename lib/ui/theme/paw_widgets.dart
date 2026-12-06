@@ -38,13 +38,7 @@ const fallbackArt = 'mochi/avatar.png';
 String artAssetPath(String art) => art.startsWith('assets/') ? art : 'assets/art/$art';
 
 /// The background tint a course wears.
-CourseTint courseTintOf(Course c) => switch (c.id) {
-      'classics' || 'kpop' || 'christmas' => CourseTint.pink,
-      'animals' => CourseTint.orange,
-      'garden' || 'minecraft' => CourseTint.green,
-      'sweets' || 'vocaloid' => CourseTint.purple,
-      _ => CourseTint.tan,
-    };
+CourseTint courseTintOf(Course c) => c.tint;
 
 /// Mochi's face for a difficulty, under `assets/art/`.
 String difficultyArt(Difficulty d) => 'difficulty/${d.name}.png';
@@ -63,10 +57,12 @@ class Art extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cacheW = math.max(1, (size * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round());
     Image image(String art, {ImageErrorWidgetBuilder? onError}) => Image.asset(
           artAssetPath(art),
           width: size,
           height: size,
+          cacheWidth: cacheW,
           fit: BoxFit.contain,
           semanticLabel: label,
           excludeFromSemantics: label == null,
@@ -76,7 +72,18 @@ class Art extends StatelessWidget {
     // Mochi there. The sideload build and shared art stay strict.
     Widget img = path.startsWith(sideloadAssetsDir) && !isSideloadBuild
         ? image(path, onError: (_, __, ___) => image(fallbackArt))
-        : image(path);
+        : image(
+            path,
+            onError: (_, error, stack) {
+              FlutterError.reportError(FlutterErrorDetails(
+                exception: error,
+                stack: stack,
+                library: 'pawlypaint',
+                context: ErrorDescription('loading ${artAssetPath(path)}'),
+              ));
+              return SizedBox.square(dimension: size);
+            },
+          );
     if (gray) {
       img = Opacity(
         opacity: .55,
@@ -138,6 +145,7 @@ class StickerTitle extends StatelessWidget {
         header: true,
         child: Align(
           alignment: Alignment.centerLeft,
+          widthFactor: 1,
           child: Transform.rotate(
             angle: -2 * math.pi / 180,
             child: Container(

@@ -114,4 +114,32 @@ void main() {
     expect(sideIds.difference(storeIds), {'fan', ...extra});
     expect(storeIds.difference(sideIds).where((id) => !id.startsWith('course.')), isEmpty);
   });
+
+  test('fan-art course names appear only in sideload_courses.dart and sideload_songs.dart', () {
+    final pattern = RegExp(r'minecraft|vocaloid|kpop|Blocky World|Virtual Stage|K-Pop Stage', caseSensitive: false);
+    const allowed = {'lib/data/sideload_courses.dart', 'lib/data/sideload_songs.dart'};
+    final leaks = <String>[];
+    for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith('.dart')) continue;
+      final normalized = entity.path.replaceAll('\\', '/');
+      if (allowed.contains(normalized)) continue;
+      if (pattern.hasMatch(entity.readAsStringSync())) leaks.add(normalized);
+    }
+    expect(leaks, isEmpty, reason: 'store binary must not contain fan-art strings');
+  });
+
+  test('every course carries its expected CourseTint', () {
+    final expected = {
+      'classics': CourseTint.pink,
+      'animals': CourseTint.orange,
+      'garden': CourseTint.green,
+      'sweets': CourseTint.purple,
+      'catcafe': CourseTint.tan,
+      'christmas': CourseTint.pink,
+      'minecraft': CourseTint.green,
+      'vocaloid': CourseTint.purple,
+      'kpop': CourseTint.pink,
+    };
+    expect({for (final c in sideload) c.id: c.tint}, expected);
+  });
 }

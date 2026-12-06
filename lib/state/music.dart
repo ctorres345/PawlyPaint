@@ -197,7 +197,31 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
       // Music still plays; choices just aren't remembered.
       debugPrint('Music settings unavailable: $e');
     }
-    final name = prefs?.getString(_choiceKey);
+    String? readString(String k) {
+      try {
+        return prefs?.getString(k);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    bool? readBool(String k) {
+      try {
+        return prefs?.getBool(k);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    double? readDouble(String k) {
+      try {
+        return prefs?.getDouble(k);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    final name = readString(_choiceKey);
     try {
       // Every player starts with this: effects mix in without asking for focus.
       // Only the music player gets its own focus-taking context (see _start).
@@ -207,12 +231,12 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     }
     return MusicController._(
       prefs,
-      muted: prefs?.getBool(_mutedKey) ?? false,
+      muted: readBool(_mutedKey) ?? false,
       // A choice this build doesn't have (a special song in the store build) falls back to Random.
       choice: <Song>[...MusicTheme.values, ...courseSongs].where((t) => t.id == name).firstOrNull,
-      sfxOn: prefs?.getBool(_sfxKey) ?? true,
-      musicVolume: prefs?.getDouble(_musicVolumeKey) ?? 0.55,
-      sfxVolume: prefs?.getDouble(_sfxVolumeKey) ?? 0.5,
+      sfxOn: readBool(_sfxKey) ?? true,
+      musicVolume: readDouble(_musicVolumeKey) ?? 0.55,
+      sfxVolume: readDouble(_sfxVolumeKey) ?? 0.5,
       courseSongs: courseSongs,
     );
   }
@@ -283,7 +307,9 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
     try {
       await _player.setVolume(_volume);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('Music volume failed: $e');
+    }
     await _prefs?.setDouble(_musicVolumeKey, v);
   }
 
@@ -406,6 +432,7 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _setUpSession() async {
     try {
       final audioSession = await session.AudioSession.instance;
+      if (_disposed) return;
       // Listen first: a failed setup must not leave calls unhandled.
       _interruptionSub = audioSession.interruptionEventStream.listen(_onInterruption);
       await audioSession.configure(musicSession);
@@ -517,8 +544,11 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
     _interruptionSub?.cancel();
     _player.dispose();

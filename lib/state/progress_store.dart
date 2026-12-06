@@ -160,7 +160,7 @@ int nextStreak({required int streak, required String? lastDone, required DateTim
 /// Counts [p] toward the daily streak, but only if it is still today's
 /// picture (the app may have stayed open past midnight).
 Future<void> recordDailyIfToday(ProgressStore store, Puzzle p) async {
-  final today = DateTime.now();
+  final today = ProgressStore.clock();
   if (store.dailyPuzzleId(today, [for (final c in allCourses) ...c.puzzles]) == p.id) await store.recordDaily(today);
 }
 
@@ -373,8 +373,16 @@ class ProgressStore extends ChangeNotifier {
   /// The picture a record key belongs to: Sort records carry a `sort:` prefix.
   static String _pictureOf(String key) => key.startsWith('sort:') ? key.substring(5) : key;
 
+  UnlockState? _cachedUnlocks;
+
   /// What is unlocked for the build this store was made for.
-  UnlockState get currentUnlocks => _evaluate(_pictureCount);
+  UnlockState get currentUnlocks => _cachedUnlocks ??= _evaluate(_pictureCount);
+
+  @override
+  void notifyListeners() {
+    _cachedUnlocks = null;
+    super.notifyListeners();
+  }
 
   UnlockState _evaluate(int pictureCount) {
     final threeStar = <String>{};
@@ -432,7 +440,13 @@ class ProgressStore extends ChangeNotifier {
     var freshPaint = false;
     final extra = <String, dynamic>{};
     var reset = false;
-    final raw = prefs.getString(_key);
+    String? raw;
+    try {
+      raw = prefs.getString(_key);
+    } catch (e) {
+      debugPrint('Reading progress failed: $e');
+      readOnly = true;
+    }
     if (raw != null) {
       Map<String, dynamic> j;
       var readable = true;
@@ -478,11 +492,43 @@ class ProgressStore extends ChangeNotifier {
         }
       }
       // Entries are parsed one by one, so one bad entry never loses the rest.
-      final skipped = _parseEach(j['records'], (k, v) => records[k] = PuzzleRecord.fromJson(v)) +
+      var skipped = _parseEach(j['records'], (k, v) => records[k] = PuzzleRecord.fromJson(v)) +
           _parseEach(j['saved'], (k, v) => saved[k] = SavedGame.fromJson(v)) +
           _parseEach(j['sortSaved'], (k, v) => sortSaved[k] = v) +
           _parseEach(j['timeAttack'], (k, v) => timeAttack[k] = TimeAttackRecord.fromJson(v));
-      if (skipped > 0 && !resetDue && prefs.getString(_backupKey) == null) {
+      if (j['daily'] case final Map<String, dynamic> d) {
+        daily = d;
+        for (final k in const ['date', 'id', 'done']) {
+          if (d[k] != null && d[k] is! String) skipped++;
+        }
+        for (final k in const ['streak', 'best']) {
+          if (d[k] != null && d[k] is! int) skipped++;
+        }
+      } else if (j['daily'] != null) {
+        skipped++;
+      }
+      if (j['dailyTimeAttack'] case final Map<String, dynamic> d) {
+        try {
+          if (d['date'] != null && d['date'] is! String) throw const FormatException('bad date');
+          final taDate = d['date'] as String?;
+          final ta = TimeAttackRecord.fromJson(d);
+          dailyTADate = taDate;
+          dailyTA = ta;
+        } catch (_) {
+          skipped++;
+        }
+      } else if (j['dailyTimeAttack'] != null) {
+        skipped++;
+      }
+      bool hasBackup() {
+        try {
+          return prefs.getString(_backupKey) != null;
+        } catch (_) {
+          return true;
+        }
+      }
+
+      if (skipped > 0 && !resetDue && !hasBackup()) {
         // The next save would drop the broken entries for good, so keep a copy first.
         try {
           await prefs.setString(_backupKey, raw);
@@ -510,15 +556,8 @@ class ProgressStore extends ChangeNotifier {
       freshPaint = j['freshPaintCard'] == true;
       seenTutorial = j['seenTutorial'] == true;
       seenSortTutorial = j['seenSortTutorial2'] == true;
-      daily = j['daily'] is Map<String, dynamic> ? j['daily'] as Map<String, dynamic> : null;
       if (j['badges'] is List) badges.addAll((j['badges'] as List).whereType<String>());
       bestCombo = j['bestCombo'] is int ? j['bestCombo'] as int : 0;
-      if (j['dailyTimeAttack'] case final Map<String, dynamic> d) {
-        try {
-          dailyTADate = d['date'] as String?;
-          dailyTA = TimeAttackRecord.fromJson(d);
-        } catch (_) {}
-      }
       if (j['boosters'] case final Map<String, dynamic> b) {
         boosters = {for (final k in Booster.values) k: b[k.name] is int ? b[k.name] as int : 0};
       }
@@ -528,11 +567,11 @@ class ProgressStore extends ChangeNotifier {
     final store = ProgressStore._(prefs, records, saved, sortSaved, pictureCount)
       .._seenTutorial = seenTutorial
       .._seenSortTutorial = seenSortTutorial
-      .._dailyDate = daily?['date'] as String?
-      .._dailyId = daily?['id'] as String?
-      .._dailyDone = daily?['done'] as String?
-      .._streak = (daily?['streak'] as int?) ?? 0
-      .._bestStreak = (daily?['best'] as int?) ?? 0
+      .._dailyDate = daily?['date'] is String ? daily!['date'] as String : null
+      .._dailyId = daily?['id'] is String ? daily!['id'] as String : null
+      .._dailyDone = daily?['done'] is String ? daily!['done'] as String : null
+      .._streak = daily?['streak'] is int ? daily!['streak'] as int : 0
+      .._bestStreak = daily?['best'] is int ? daily!['best'] as int : 0
       .._seenBadges.addAll(badges)
       .._timeAttack.addAll(timeAttack)
       .._bestCombo = bestCombo

@@ -93,6 +93,7 @@ void main() {
       });
 
       testWidgets('a new player can open Sort, and the course reopens on it (PAP-131)', (tester) async {
+        addTearDown(CourseScreen.resetMode);
         final store = await _load(courses, null);
         final first = courses.first;
         Finder tabsOn(PlayMode m) => find.byWidgetPredicate((w) => w is PawSegmented<PlayMode> && w.selected == m);

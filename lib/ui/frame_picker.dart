@@ -192,9 +192,10 @@ class _FrameTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final asset = frame.asset;
+    final cacheW = math.max(1, (52 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round());
     final Widget art = asset == null
         ? Icon(Icons.crop_free_rounded, size: 32, color: scheme.onSurfaceVariant)
-        : Image.asset('assets/art/frames/$asset.png', width: 52, height: 52, fit: BoxFit.contain);
+        : Image.asset('assets/art/frames/$asset.png', width: 52, height: 52, cacheWidth: cacheW, fit: BoxFit.contain);
     // Top-aligned, so the ink stays the size of the tile, not the row.
     return Align(
       alignment: Alignment.topCenter,
@@ -212,7 +213,7 @@ class _FrameTile extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
+                  duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 150),
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(

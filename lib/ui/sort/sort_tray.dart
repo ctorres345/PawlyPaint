@@ -53,18 +53,20 @@ class _TrayPanel extends StatelessWidget {
                       builder: (context, box) => GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTapUp: (d) => onTap(d.localPosition, box.biggest),
-                        child: CustomPaint(
-                          key: trayKey,
-                          size: box.biggest,
-                          painter: SortTrayPainter(
-                            tray: g.tray,
-                            capacity: g.capacity,
-                            paints: paints,
-                            full: full,
-                            selectedColor: sel != null && sel.fromTray ? sel.color : null,
-                            hintColor: game.hintStep?.trayColor,
-                            invite: waiting || (game.hintStep != null && game.hintStep!.toCell == null),
-                            frame: frame,
+                        child: RepaintBoundary(
+                          child: CustomPaint(
+                            key: trayKey,
+                            size: box.biggest,
+                            painter: SortTrayPainter(
+                              tray: List<int>.of(g.tray),
+                              capacity: g.capacity,
+                              paints: paints,
+                              full: full,
+                              selectedColor: sel != null && sel.fromTray ? sel.color : null,
+                              hintColor: game.hintStep?.trayColor,
+                              invite: waiting || (game.hintStep != null && game.hintStep!.toCell == null),
+                              frame: frame,
+                            ),
                           ),
                         ),
                       ),
@@ -189,21 +191,36 @@ class SortTrayPainter extends CustomPainter {
     ..color = const Color(0x55000000)
     ..style = PaintingStyle.stroke;
 
-  /// An empty tray slot: a dashed outline, so the free space is easy to count.
-  static void _drawSlot(Canvas canvas, Rect r) {
+  static Size? _cachedSlotSize;
+  static Path? _cachedSlotPath;
+
+  static Path _slotPath(Size size) {
+    if (_cachedSlotSize == size && _cachedSlotPath != null) return _cachedSlotPath!;
+    final r = Offset.zero & size;
     final box = RRect.fromRectAndRadius(r.deflate(r.width * 0.1), Radius.circular(r.width * 0.25));
-    _slotLine.strokeWidth = math.max(1, r.width * 0.05);
     final dash = r.width * 0.12;
+    final dashed = Path();
     for (final metric in (Path()..addRRect(box)).computeMetrics()) {
       for (var d = 0.0; d < metric.length; d += dash * 2) {
-        canvas.drawPath(metric.extractPath(d, d + dash), _slotLine);
+        dashed.addPath(metric.extractPath(d, math.min(d + dash, metric.length)), Offset.zero);
       }
     }
+    _cachedSlotSize = size;
+    return _cachedSlotPath = dashed;
+  }
+
+  /// An empty tray slot: a dashed outline, so the free space is easy to count.
+  static void _drawSlot(Canvas canvas, Rect r) {
+    _slotLine.strokeWidth = math.max(1, r.width * 0.05);
+    canvas.save();
+    canvas.translate(r.left, r.top);
+    canvas.drawPath(_slotPath(r.size), _slotLine);
+    canvas.restore();
   }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final pulse = 0.5 + 0.5 * math.sin(DateTime.now().millisecondsSinceEpoch / 140);
+    final pulse = 0.5 + 0.5 * math.sin(EffectClock.wallNow().millisecondsSinceEpoch / 140);
     final box = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(10));
     if (full) canvas.drawRRect(box, _fullTint);
     if (invite && !full) {
@@ -232,7 +249,14 @@ class SortTrayPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(SortTrayPainter old) => true;
+  bool shouldRepaint(SortTrayPainter old) =>
+      old.capacity != capacity ||
+      old.full != full ||
+      old.selectedColor != selectedColor ||
+      old.hintColor != hintColor ||
+      old.invite != invite ||
+      old.paints != paints ||
+      !listEquals(old.tray, tray);
 }
 
 /// Draws beads in flight on top of everything.
@@ -266,7 +290,7 @@ class _FlightPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (game.flights.isEmpty) return;
-    final now = DateTime.now();
+    final now = EffectClock.wallNow();
     for (final f in game.flights) {
       final t = f.progress(now);
       if (t == null || t >= 1) continue;
@@ -281,5 +305,5 @@ class _FlightPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FlightPainter old) => true;
+  bool shouldRepaint(_FlightPainter old) => old.game != game || old.paints != paints || old.view != view;
 }

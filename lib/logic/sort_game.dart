@@ -286,14 +286,14 @@ class SortGame {
     final available = sel.fromTray ? tray.where((c) => c == sel.color).length : sel.cells.length;
     final spots = _nearest(cell, (n) => isHole(n) && target[n] == sel.color, available);
     final hops = <BeadHop>[];
-    final sources = List<int>.of(sel.cells);
+    var src = 0;
     for (final spot in spots) {
       if (sel.fromTray) {
         final slot = tray.indexOf(sel.color);
         tray.removeAt(slot);
         hops.add((fromCell: null, fromSlot: slot, toCell: spot, toSlot: null, color: sel.color));
       } else {
-        final from = sources.removeAt(0);
+        final from = sel.cells[src++];
         current[from] = -1;
         hops.add((fromCell: from, fromSlot: null, toCell: spot, toSlot: null, color: sel.color));
       }
@@ -303,7 +303,7 @@ class SortGame {
     if (sel.fromTray) {
       selection = tray.contains(sel.color) ? sel : null;
     } else {
-      selection = sources.isEmpty ? null : SortSelection.board(sel.color, sources);
+      selection = src >= sel.cells.length ? null : SortSelection.board(sel.color, sel.cells.sublist(src));
     }
     return SortMove(SortAction.placed, hops);
   }

@@ -139,7 +139,7 @@ class SettingsScreen extends StatelessWidget {
 
 /// Lets her play the Paint or Sort tutorial again.
 void _showHowToPlay(BuildContext context) {
-  final store = ProgressScope.of(context);
+  final store = ProgressScope.read(context);
   void open(Widget Function() screen) {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen()));
   }

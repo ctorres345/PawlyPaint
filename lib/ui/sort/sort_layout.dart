@@ -192,14 +192,16 @@ mixin _SortLayout on _SortStateBase {
             // Beads flying between the board and the tray.
             Positioned.fill(
               child: IgnorePointer(
-                child: CustomPaint(
-                  painter: _FlightPainter(
-                    game: game,
-                    frame: frame,
-                    paints: paints,
-                    view: view,
-                    cellCenter: _cellCenter,
-                    slotRect: _slotRect,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _FlightPainter(
+                      game: game,
+                      frame: frame,
+                      paints: paints,
+                      view: view,
+                      cellCenter: _cellCenter,
+                      slotRect: _slotRect,
+                    ),
                   ),
                 ),
               ),

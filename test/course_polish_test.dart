@@ -1,7 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/state/progress_store.dart';
@@ -154,5 +157,40 @@ void main() {
     expect(find.text('0 / $total'), findsOneWidget);
     expect(find.text('0/$total'), findsNothing);
     expect(find.textContaining(RegExp(r'\d/\d')), findsNothing);
+  });
+
+  testWidgets('narrow phone at 1.3x text scale keeps level titles untruncated when stars > 0', (tester) async {
+    final font = FontLoader('Quicksand')
+      ..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Quicksand.ttf').readAsBytesSync())));
+    await font.load();
+    tester.view.physicalSize = const Size(360, 800) * 2;
+    tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final store = await load(paint: course.puzzles.length);
+    await tester.pumpWidget(ProgressScope(
+      store: store,
+      child: MaterialApp(
+        theme: pawTheme(PawTokens.latte, Brightness.light),
+        home: CourseScreen(course: course),
+      ),
+    ));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    void checkUntruncated(String label) {
+      final finder = find.text(label);
+      expect(finder, findsOneWidget, reason: '$label should be visible');
+      final text = tester.widget<Text>(finder);
+      final renderText = tester.renderObject<RenderParagraph>(finder);
+      expect(text.maxLines, 1);
+      expect(renderText.didExceedMaxLines, isFalse, reason: '$label must not truncate on 360px at 1.3x scale');
+    }
+
+    checkUntruncated('Easy');
+    await tester.scrollUntilVisible(find.text('Extreme'), 300);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    checkUntruncated('Extreme');
   });
 }

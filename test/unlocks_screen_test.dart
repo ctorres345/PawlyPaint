@@ -278,6 +278,34 @@ void main() {
       expect(catchUpIds(store.currentUnlocks), isEmpty);
     });
 
+    testWidgets('a read-only save does not open the catch-up dialog', (tester) async {
+      final courses = buildCourses();
+      final ids = [for (final c in courses) ...c.puzzles.map((p) => p.id)];
+      SharedPreferences.setMockInitialValues({
+        'progress_v1': jsonEncode({
+          'version': 999,
+          'seenTutorial': true,
+          'seenSortTutorial2': true,
+          'records': {
+            for (final id in ids.take(20)) id: {'score': 900, 'stars': 3, 'seconds': 80},
+          },
+        }),
+      });
+      final store = await ProgressStore.load(pictureCount: ids.length);
+      expect(store.isReadOnly, isTrue);
+      expect(catchUpIds(store.currentUnlocks), isNotEmpty);
+      tester.view.physicalSize = const Size(900, 7000);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MusicScope(
+        music: music,
+        child: ProgressScope(store: store, child: MaterialApp(home: HomeScreen(courses: courses))),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
     testWidgets('the Home strip names the next reward and opens Unlocks', (tester) async {
       final courses = buildCourses();
       final store = await ProgressStore.load(pictureCount: 160);

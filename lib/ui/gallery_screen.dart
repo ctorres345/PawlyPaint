@@ -355,8 +355,10 @@ class _PictureViewerState extends State<PictureViewer> {
                             padding: EdgeInsets.all(frame == PhotoFrame.none ? 12 : 0),
                             child: Listener(
                               onPointerDown: (_) => _shimmer.poke(),
-                              child: CustomPaint(
-                                painter: _FinishedPainter(widget.puzzle, paints, _shimmer, _cache),
+                              child: RepaintBoundary(
+                                child: CustomPaint(
+                                  painter: _FinishedPainter(widget.puzzle, paints, _shimmer, _cache),
+                                ),
                               ),
                             ),
                           ),

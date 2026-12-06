@@ -38,8 +38,10 @@ Map<String, List<String>> _assetEntries(String pubspec) {
   return entries;
 }
 
-List<String> _assetNames(WidgetTester tester) =>
-    tester.widgetList<Image>(find.byType(Image)).map((i) => (i.image as AssetImage).assetName).toList();
+List<String> _assetNames(WidgetTester tester) => tester.widgetList<Image>(find.byType(Image)).map((i) {
+      final p = i.image;
+      return ((p is ResizeImage ? p.imageProvider : p) as AssetImage).assetName;
+    }).toList();
 
 void main() {
   group('sideload assets (PAP-83)', () {

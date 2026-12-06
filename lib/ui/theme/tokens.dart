@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../models/puzzle.dart' show Difficulty;
+import '../../models/puzzle.dart' show CourseTint, Difficulty;
 import '../../state/achievements.dart' show BadgeTier;
+
+export '../../models/puzzle.dart' show CourseTint;
 
 /// The redesign tokens (PAP-19 "Tokens" board, approved 2026-11-16).
 ///
@@ -141,9 +143,6 @@ class PawTokens extends ThemeExtension<PawTokens> {
   @override
   PawTokens lerp(PawTokens? other, double t) => t < 0.5 || other == null ? this : other;
 }
-
-/// The background tints a course can wear on Home and its own screen.
-enum CourseTint { pink, orange, green, purple, tan }
 
 /// Colors of one badge tier.
 @immutable

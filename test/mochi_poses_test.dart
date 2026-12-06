@@ -30,7 +30,9 @@ void main() {
     final images = find.descendant(of: find.byType(sheet ? BottomSheet : AlertDialog), matching: find.byType(Image));
     final names = [
       for (final image in tester.widgetList<Image>(images))
-        if (image.image case final AssetImage a when a.assetName.contains('/mochi/')) a.assetName,
+        if ((image.image is ResizeImage ? (image.image as ResizeImage).imageProvider : image.image)
+            case final AssetImage a when a.assetName.contains('/mochi/'))
+          a.assetName,
     ];
     expect(names, hasLength(1), reason: 'one Mochi pose on screen: $names');
     expect(File(names.single).existsSync(), isTrue, reason: '${names.single} is on disk');
