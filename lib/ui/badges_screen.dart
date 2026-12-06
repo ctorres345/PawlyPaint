@@ -425,7 +425,7 @@ class _BadgeRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _TierFrame(icon: badgeIcon(row.steps.first.id), tier: top?.tier),
+            _TierFrame(icon: achievementIcon(row.steps.first), tier: top?.tier),
             const SizedBox(width: PawSpace.md),
             Expanded(
               child: Column(

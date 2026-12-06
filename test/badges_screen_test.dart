@@ -8,6 +8,8 @@ import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/state/settings.dart';
 import 'package:pawlypaint/ui/badges.dart';
 import 'package:pawlypaint/ui/badges_screen.dart';
+import 'package:pawlypaint/ui/completion_sheet.dart';
+import 'package:pawlypaint/ui/frame_picker.dart' show frameItBadge;
 import 'package:pawlypaint/ui/home_screen.dart';
 import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
@@ -424,6 +426,135 @@ void main() {
       nav.pop();
       await tester.pumpAndSettle();
       expect(find.text('Gift'), findsOneWidget);
+    });
+  });
+
+  group('badge icons', () {
+    test('every active series step matches its Badges row icon', () {
+      final all = achievementsFor(store: false, courses: _courses);
+      final seriesRows = badgeRows(all, const {}).where((r) => r.isSeries).toList();
+      expect(seriesRows, isNotEmpty);
+
+      final seenSeries = <String>{};
+      for (final row in seriesRows) {
+        final rowIcon = achievementIcon(row.steps.first);
+        expect(rowIcon, isNot(Icons.military_tech_rounded),
+            reason: 'series ${row.steps.first.series} has its own icon');
+        if (row.steps.first.series case final s?) seenSeries.add(s);
+        for (final step in row.steps) {
+          expect(achievementIcon(step), rowIcon, reason: '${step.id} matches its Badges row');
+        }
+      }
+      expect(
+        seenSeries,
+        containsAll(['Perfectionist', 'Sort combo', 'Gallery', 'Days played', 'Time Attack', 'Extreme']),
+      );
+      expect(seenSeries.any((s) => courseMasterOf(s) != null), isTrue);
+
+      Achievement byId(String id) => all.firstWhere((a) => a.id == id);
+      expect(achievementIcon(byId('stars.gold')), Icons.workspace_premium_rounded);
+      expect(achievementIcon(byId('combo.silver')), Icons.bolt_rounded);
+      expect(achievementIcon(byId('half')), Icons.photo_library_rounded);
+      expect(achievementIcon(byId('all')), Icons.photo_library_rounded);
+      expect(achievementIcon(byId('days.gold')), Icons.calendar_month_rounded);
+      expect(achievementIcon(byId('clock.gold')), Icons.timer_rounded);
+      expect(achievementIcon(byId('extreme.silver')), Icons.local_fire_department_rounded);
+      final courseGold = all.firstWhere((a) => a.id.startsWith('course.') && a.id.endsWith('.gold'));
+      expect(achievementIcon(courseGold), Icons.collections_bookmark_rounded);
+    });
+
+    test('singles, retired, and unknown badges keep their icons or fall back safely', () async {
+      final all = achievementsFor(store: false, courses: _courses);
+      Achievement byId(String id) => all.firstWhere((a) => a.id == id);
+
+      final expectedSingles = <Achievement, IconData>{
+        byId('first'): Icons.auto_awesome_rounded,
+        byId('hard'): Icons.grid_on_rounded,
+        byId('both'): Icons.swap_horiz_rounded,
+        byId('sort5'): Icons.back_hand_rounded,
+        byId('cleansort'): Icons.inventory_2_rounded,
+        byId('course'): Icons.collections_bookmark_rounded,
+        byId('fan'): Icons.favorite_rounded,
+        byId('platinum'): Icons.diamond_rounded,
+        frameItBadge: Icons.filter_frames_rounded,
+      };
+      for (final MapEntry(key: badge, value: icon) in expectedSingles.entries) {
+        expect(achievementIcon(badge), icon, reason: '${badge.id} keeps its own icon');
+      }
+
+      final store = ProgressStore.memory();
+      await store.markBadgesSeen(['streak7']);
+      final streak7 = achievementsShown(_courses, store).firstWhere((a) => a.id == 'streak7');
+      expect(streak7.retired, isTrue);
+      expect(achievementIcon(streak7), Icons.whatshot_rounded);
+
+      final unknown = Achievement(
+        'mystery.gold',
+        'Mystery',
+        'Unknown badge',
+        (_) => false,
+        tier: BadgeTier.gold,
+        series: 'Unknown series',
+      );
+      expect(achievementIcon(unknown), Icons.military_tech_rounded);
+    });
+
+    testWidgets('every active series step shows its series icon and tier colors on showCompletionSheet',
+        (tester) async {
+      final puzzle = _courses.first.puzzles.first;
+      final badges = [_badge('stars.gold'), _badge('combo.silver'), _badge('all'), _badge('first')];
+      for (final (tokens, brightness) in [(PawTokens.latte, Brightness.light), (PawTokens.espresso, Brightness.dark)]) {
+        final store = ProgressStore.memory();
+        final settings = AppSettings.memory();
+        tester.view.physicalSize = const Size(1290, 2796);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(SettingsScope(
+          settings: settings,
+          child: ProgressScope(
+            store: store,
+            child: MaterialApp(
+              theme: pawTheme(tokens, brightness),
+              home: const Scaffold(body: Text('Host')),
+            ),
+          ),
+        ));
+        await tester.pump();
+
+        showCompletionSheet(
+          tester.element(find.text('Host')),
+          puzzle: puzzle,
+          score: 1200,
+          stars: 3,
+          seconds: 95,
+          mistakes: 0,
+          isBest: false,
+          badges: badges,
+        );
+        await tester.pumpAndSettle();
+
+        final expected = [
+          ('New gold badge: Perfectionist', Icons.workspace_premium_rounded, BadgeTier.gold),
+          ('New silver badge: Sort combo', Icons.bolt_rounded, BadgeTier.silver),
+          ('New gold badge: Full gallery', Icons.photo_library_rounded, BadgeTier.gold),
+          ('New bronze badge: First sparkle', Icons.auto_awesome_rounded, BadgeTier.bronze),
+        ];
+        for (final (label, expectedIcon, tierEnum) in expected) {
+          final chip = tester.widget<Chip>(find.ancestor(of: find.text(label), matching: find.byType(Chip)));
+          final tier = tokens.tiers[tierEnum]!;
+          final avatar = chip.avatar as Icon;
+          expect(avatar.icon, expectedIcon, reason: '$label ($brightness) icon');
+          expect(avatar.size, 18);
+          expect(avatar.color, tier.frame);
+          expect(chip.backgroundColor, tier.fill);
+          expect(chip.side, BorderSide(color: tier.frame, width: 2));
+          expect(chip.labelStyle?.color, tier.text);
+        }
+
+        Navigator.of(tester.element(find.text('Back to the course'))).pop();
+        await tester.pumpAndSettle();
+      }
     });
   });
 }

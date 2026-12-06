@@ -2,6 +2,29 @@ import 'package:flutter/material.dart';
 
 import '../state/achievements.dart';
 
+IconData? _seriesIcon(String series) => switch (series) {
+      'Perfectionist' => Icons.workspace_premium_rounded,
+      'Sort combo' => Icons.bolt_rounded,
+      'Gallery' => Icons.photo_library_rounded,
+      'Days played' => Icons.calendar_month_rounded,
+      'Time Attack' => Icons.timer_rounded,
+      'Extreme' => Icons.local_fire_department_rounded,
+      _ when courseMasterOf(series) != null => Icons.collections_bookmark_rounded,
+      _ => null,
+    };
+
+/// The icon for [a]: every step of an active series shares the series icon shown on Badges,
+/// while singles and retired badges keep their own icon.
+IconData achievementIcon(Achievement a) {
+  final series = a.series;
+  if (series != null && !a.retired) {
+    final icon = _seriesIcon(series);
+    if (icon != null) return icon;
+  }
+  return badgeIcon(a.id);
+}
+
+/// Icon by badge id; prefer [achievementIcon] so series steps share their series icon.
 IconData badgeIcon(String id) => switch (id) {
       'first' => Icons.auto_awesome_rounded,
       'hard' => Icons.grid_on_rounded,
@@ -16,8 +39,6 @@ IconData badgeIcon(String id) => switch (id) {
       'streak7' => Icons.whatshot_rounded,
       'course' => Icons.collections_bookmark_rounded,
       'fan' => Icons.favorite_rounded,
-      'half' => Icons.hourglass_bottom_rounded,
-      'all' => Icons.emoji_events_rounded,
       'gallery.bronze' => Icons.photo_library_rounded,
       'platinum' => Icons.diamond_rounded,
       'frame.it' => Icons.filter_frames_rounded,

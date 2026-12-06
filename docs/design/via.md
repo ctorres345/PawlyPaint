@@ -1567,10 +1567,10 @@
       "rule": "stats-off-center",
       "severity": "low",
       "file": "lib/ui/completion_sheet.dart",
-      "line": 108,
+      "line": 116,
       "issue": "Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing).",
-      "last_seen": "2026-12-04T22:54:40",
-      "run": "20261205T035440Z"
+      "last_seen": "2026-12-06T17:43:40",
+      "run": "20261206T224126Z"
     },
     {
       "id": "VIA-finish-sheet-ac5f9a53",
@@ -1596,8 +1596,8 @@
       "file": "lib/ui/frame_picker.dart",
       "line": null,
       "issue": "Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing).",
-      "last_seen": "2026-12-04T22:54:40",
-      "run": "20261205T035440Z"
+      "last_seen": "2026-12-06T17:43:40",
+      "run": "20261206T224126Z"
     },
     {
       "id": "VIA-finish-sheet-d62a6b7a",
@@ -1622,10 +1622,10 @@
       "rule": "best-score-chip-looks-tappable",
       "severity": "low",
       "file": "lib/ui/completion_sheet.dart",
-      "line": 100,
+      "line": 107,
       "issue": "The 'New best score' chip has a filled, shadowed button-like look (pre-existing).",
-      "last_seen": "2026-12-04T22:54:40",
-      "run": "20261205T035440Z"
+      "last_seen": "2026-12-06T17:43:40",
+      "run": "20261206T224126Z"
     },
     {
       "id": "VIA-gallery-8dbee3aa",
@@ -2827,11 +2827,11 @@
 | VIA-course-bfeff287 | course | low | fixed | lib/ui/course\_screen.dart\:214 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5\:1 is wrong\: muted on tint is checked at 4.5\:1 or more by test/course\_polish\_test.dart. |
 | VIA-course-dc07034a | course | low | fixed | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
 | VIA-course-f4145d0d | course | low | fixed | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
-| VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
+| VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:116 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |
 | VIA-finish-sheet-d62a6b7a | finish-sheet | med | rejected | assets/art/mochi/trophy.png | The trophy and stopwatch poses differ in line weight and shading. Both are Cesar's supplied Mochi art, used as-is. |
-| VIA-finish-sheet-da55eace | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip has a filled, shadowed button-like look (pre-existing). |
+| VIA-finish-sheet-da55eace | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:107 | The 'New best score' chip has a filled, shadowed button-like look (pre-existing). |
 | VIA-gallery-8dbee3aa | gallery | low | rejected | lib/ui/gallery\_screen.dart\:125 | Gallery section pills are pink for every course, like the active filter chip, not the course colour (pre-existing). |
 | VIA-gallery-e3d229d0 | gallery | low | fixed | lib/ui/gallery\_screen.dart\:74 | Gallery centres its title on a flat app bar; course screens left-align it in a tinted rounded header (pre-existing). |
 | VIA-gallery-fdbb613c | gallery | low | fixed | lib/ui/gallery\_screen.dart\:150 | Footer said gray tiles are unfinished pictures, but they are grouped in one ? tile. |
