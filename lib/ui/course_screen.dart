@@ -127,7 +127,7 @@ class _CourseScreenState extends State<CourseScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: _LockedLevel(
               message:
-                  'Finish $unlockAfter ${previous.difficulty.label} ${shown.label} pictures to open ${level.difficulty.label}',
+                  'Finish $unlockAfter ${previous.difficulty.label} ${mode.label} pictures to open ${level.difficulty.label}',
               have: have,
               need: unlockAfter,
             ),
