@@ -312,7 +312,7 @@ Don't set `core.hooksPath`: it would switch off graphify's hooks. Bypass once wi
 
 ### Local Python for the review gate
 
-The `[check]` command in `.nousfx/project.toml` runs `tool/test_art_to_puzzle.py` and `tool/test_pixel_gen.py`, which need Python 3.11+ with Pillow. It uses `python3` when it can `import tomllib, PIL`, and otherwise falls back to the Via venv (`~/.local/share/nousfx/via/venv/bin/python3`). If `run-check` fails locally because `PIL`, Python 3.11+, or that interpreter is missing, put a Python 3.11+ with Pillow on `PATH` or restore the Via venv.
+The `[check]` command in `.nousfx/project.toml` runs `tool/test_art_to_puzzle.py`, `tool/test_pixel_gen.py` and `tool/test_compose_music.py`, which need Python 3.11+ with Pillow. On macOS the composer tests also render the 9 special-course songs and compare them with the shipped `.m4a` files through `afconvert` (about 35 s); elsewhere that test is skipped. It uses `python3` when it can `import tomllib, PIL`, and otherwise falls back to the Via venv (`~/.local/share/nousfx/via/venv/bin/python3`). If `run-check` fails locally because `PIL`, Python 3.11+, or that interpreter is missing, put a Python 3.11+ with Pillow on `PATH` or restore the Via venv.
 
 ## Require the CI review gate on `main` (once, Cesar only)
 

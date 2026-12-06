@@ -5,6 +5,10 @@ Each song borrows only a genre's style: tempo, chord progression, instruments, g
 comes from a seeded motif generator (make_motif and realize), not from any real song, so a melody that ever comes
 too close to a real one is fixed by a new seed. Fixed seeds: a re-run gives identical files.
 
+Blocky World: happy, chill game tunes in major keys at 80-95 BPM (marimba, music box, soft guitar, a hummable
+stepwise melody). Virtual Stage: a fast synth-pop vocal-synth song with a key change, a bouncy electro-pop song
+and a swing song. K-pop course: girl-group styles (club, house and funk-pop).
+
 Presets: felt piano, airy pad, supersaw, voice-like formant leads (choppy, breathy, sweet), sparkle pluck,
 marimba, music box, soft and muted guitar, synth brass, pulse stab, club kick, clap and shaker.
 
@@ -45,8 +49,11 @@ def felt_tables(freq):
     return body, hammer
 
 
-def saw_table(freq, cutoff_hz=5200.0):
-    """A bandlimited sawtooth with its top rolled off, so a stack of them stays smooth on a phone speaker."""
+def saw_table(freq, cutoff_hz=5200.0, per_pitch=False):
+    """A bandlimited sawtooth with its top rolled off, so a stack of them stays smooth on a phone speaker.
+    Without `per_pitch` the table is cached per harmonic count, built at the first pitch that asks for it: the
+    PAP-132 supersaw shipped that way, so it keeps it. New voices pass per_pitch=True for a table exact at every
+    pitch, whatever was rendered before."""
     k_max = _max_safe_harmonic(freq, cutoff_hz, hard_cap=40)
 
     def make():
@@ -56,7 +63,7 @@ def saw_table(freq, cutoff_hz=5200.0):
             hs.append((k, roll / k, 0.0))
         return build_wavetable(hs)
 
-    return _table(('saw', k_max, int(cutoff_hz)), make)
+    return _table(('saw', k_max, int(cutoff_hz)) + ((round(freq, 2),) if per_pitch else ()), make)
 
 
 # Vowel formants (Hz, relative gain, width): a lead shaped by these sounds like a sung vowel, with no words.
@@ -215,8 +222,8 @@ def voice_soft_guitar(freq, dur_sec, mute=False):
 def voice_brass(freq, dur_sec):
     """Synth brass stab: a darker saw with a soft swell and a little late vibrato."""
     return render_wavetable_note(
-        freq, dur_sec, body_table=saw_table(freq, 2600.0), attack_sec=0.025, decay_tau=0.35, sustain=0.55,
-        release_sec=0.08, detune_cents=6.0, vib_rate=5.5, vib_depth_cents=6.0, vib_delay_sec=0.12,
+        freq, dur_sec, body_table=saw_table(freq, 2600.0, per_pitch=True), attack_sec=0.025, decay_tau=0.35,
+        sustain=0.55, release_sec=0.08, detune_cents=6.0, vib_rate=5.5, vib_depth_cents=6.0, vib_delay_sec=0.12,
     )
 
 
@@ -364,9 +371,81 @@ def bar_beats(bar, beats_per_bar=4):
     return bar * float(beats_per_bar)
 
 
-# ---------------------------------------------------------------------------------------------------------------
-# Virtual Stage (skyline-encore): in the style of fast synth-pop vocal-synth songs. Supersaw chords, a choppy
-# voice-like lead, four-on-the-floor drums and a surprise key change.
+_HUM_RHYTHMS = [
+    [(0.0, 1.0), (1.0, 1.0), (2.0, 1.5), (3.5, 0.5)],
+    [(0.0, 0.5), (0.5, 0.5), (1.0, 1.0), (2.0, 0.5), (2.5, 0.5), (3.0, 1.0)],
+    [(0.0, 1.5), (1.5, 0.5), (2.0, 1.0), (3.0, 1.0)],
+    [(0.0, 0.5), (0.5, 0.5), (1.0, 0.5), (1.5, 0.5), (2.0, 2.0)],
+    [(0.5, 0.5), (1.0, 1.0), (2.0, 1.0), (3.0, 0.5), (3.5, 0.5)],
+]
+_HUM_MOVES = (-1, -1, 0, 1, 1, 2, -2, 1, -1)
+_HUM_FORM = 'ABACABAD' + 'EFEGABAD'
+
+_MEADOW_LEADS = {
+    'marimba': (voice_marimba, 0.24, 0.8),
+    'music_box': (voice_music_box, 0.20, 1.0),
+    'guitar': (voice_soft_guitar, 0.24, 0.6),
+}
+
+
+def _meadow(out_dir, name, seed, bpm, key, bars, form, lead, comp, lo, hi):
+    """A happy, chill game tune: `lead` is marimba, music_box or guitar; `comp` is guitar, piano or marimba."""
+    track = Track(bpm=bpm, bars=len(bars), seed=seed)
+    rng = random.Random(seed)
+    kick = cm.make_kick()
+    rim = cm.make_rimshot(track.rng)
+    shaker = make_shaker(track.rng)
+    eighths = [0, 1, 2, 1, 3, 1, 2, 1]
+    for b, chord in enumerate(bars):
+        s = b * 4.0
+        root = bass_midi(chord, low=36)
+        track.add_note(cm.voice_warm_bass, root, s, 1.5, gain=0.20, style='acoustic')
+        track.add_note(cm.voice_warm_bass, root + 7, s + 2.0, 1.2, gain=0.15, style='acoustic')
+        track.add_hit(kick, s, gain=0.16)
+        for q in (1, 3):
+            track.add_hit(rim, s + q, gain=0.055, pan=0.15)
+        for e in range(8):
+            track.add_hit(shaker, s + e * 0.5, gain=0.030 if e % 2 else 0.042, pan=-0.25)
+        if comp == 'guitar':
+            for off, dur, g in ((0.0, 1.4, 0.075), (1.5, 0.9, 0.05), (2.5, 1.4, 0.06), (3.5, 0.5, 0.045)):
+                track.add_chord(voice_soft_guitar, voicing(chord, low=55)[:4], s + off, dur, gain=g,
+                                strum_sec=0.022, pan_spread=0.5, pan=-0.15)
+        else:
+            voice, g = (voice_felt_piano, 0.075) if comp == 'piano' else (voice_marimba, 0.07)
+            tones = voicing(chord, low=60)
+            for e, idx in enumerate(eighths):
+                track.add_note(voice, tones[idx % len(tones)], s + e * 0.5, 1.0,
+                               gain=g if e % 2 == 0 else g * 0.75, pan=-0.2 + 0.05 * (e % 3))
+        track.add_chord(voice_air_pad, voicing(chord, low=52)[:3], s, 3.8, gain=0.028, strum_sec=0.0,
+                        pan_spread=0.7, attack=0.5)
+    voice, gain, tail = _MEADOW_LEADS[lead]
+    for beat, dur, m in melody(rng, bars, form, _HUM_RHYTHMS, key, 'major', lo, hi, moves=_HUM_MOVES):
+        track.add_note(voice, m, beat, dur + tail, gain=gain, pan=0.08)
+    track.add_delay(delay_beats=0.75, feedback=0.24, wet=0.09, damp=0.55)
+    track.add_reverb(feedback=0.78, damp=0.45, wet=0.26)
+    return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=8800.0)
+
+
+def meadow_hop(out_dir):
+    """Meadow Hop. G major, 84 BPM, 16 bars (45.7 s). Marimba melody over soft guitar strums.
+    G | C | G | D | Em | C | D | G | C | D | Bm | Em | C | Am | D | G"""
+    bars = ['G', 'C', 'G', 'D', 'Em', 'C', 'D', 'G', 'C', 'D', 'Bm', 'Em', 'C', 'Am', 'D', 'G']
+    return _meadow(out_dir, 'meadow-hop', 8102, 84.0, 7, bars, _HUM_FORM, 'marimba', 'guitar', 67, 86)
+
+
+def cozy_cabin(out_dir):
+    """Cozy Cabin. Bb major, 86 BPM, 16 bars (44.7 s). Music box melody over felt piano broken chords.
+    Bb | F | Gm | Eb | Bb | Eb | F | Bb | Eb | F | Dm | Gm | Eb | Cm | F | Bb"""
+    bars = ['Bb', 'F', 'Gm', 'Eb', 'Bb', 'Eb', 'F', 'Bb', 'Eb', 'F', 'Dm', 'Gm', 'Eb', 'Cm', 'F', 'Bb']
+    return _meadow(out_dir, 'cozy-cabin', 8203, 86.0, 10, bars, _HUM_FORM, 'music_box', 'piano', 74, 91)
+
+
+def berry_trail(out_dir):
+    """Berry Trail. A major, 86 BPM, 16 bars (44.7 s). Plucked guitar melody over marimba broken chords.
+    A | D | E | A | F#m | D | E | A | D | E | C#m | F#m | Bm | D | E | A"""
+    bars = ['A', 'D', 'E', 'A', 'F#m', 'D', 'E', 'A', 'D', 'E', 'C#m', 'F#m', 'Bm', 'D', 'E', 'A']
+    return _meadow(out_dir, 'berry-trail', 8303, 86.0, 9, bars, _HUM_FORM, 'guitar', 'marimba', 64, 81)
+
 
 _CHOPPY_RHYTHMS = [
     [(0.0, 0.5), (0.5, 0.25), (0.75, 0.25), (1.0, 0.5), (1.5, 0.5), (2.0, 0.5), (2.5, 0.5), (3.0, 1.0)],
@@ -434,8 +513,113 @@ def skyline_encore(out_dir):
                   'ee', 64, 81)
 
 
-# ---------------------------------------------------------------------------------------------------------------
-# K-pop course: girl-group styles (summer-snap is in the second pass below).
+_POP_RHYTHMS = [
+    [(0.0, 0.5), (0.5, 0.5), (1.0, 1.0), (2.5, 0.5), (3.0, 1.0)],
+    [(0.5, 0.5), (1.0, 0.5), (1.5, 1.0), (3.0, 0.5), (3.5, 0.5)],
+    [(0.0, 1.5), (1.5, 0.5), (2.0, 0.5), (2.5, 1.5)],
+    [(0.0, 0.25), (0.25, 0.25), (0.5, 0.5), (1.0, 0.5), (2.0, 1.0), (3.0, 1.0)],
+]
+
+
+def _electro(out_dir, name, seed, bpm, key, mode, bars, form, vowel, lo, hi):
+    track = Track(bpm=bpm, bars=len(bars), seed=seed)
+    rng = random.Random(seed)
+    kick = make_club_kick()
+    clap = make_clap(track.rng, lp_hz=6000.0)
+    hat = cm.make_hihat(track.rng, dur_sec=0.03, lp_hz=8200.0)
+    open_hat = cm.make_hihat(track.rng, dur_sec=0.10, lp_hz=8200.0)
+    for b, chord in enumerate(bars):
+        s = b * 4.0
+        intro = b < 2
+        tones = voicing(chord, low=60)
+        for off in (0.0, 0.5, 1.25, 2.0, 2.75, 3.5):
+            track.add_chord(voice_pulse_stab, tones, s + off, 0.3, gain=0.040, strum_sec=0.0, pan_spread=0.6)
+        for q in range(4):
+            track.add_chord(voice_air_pad, voicing(chord, low=52)[:3], s + q + 0.15, 0.75, gain=0.016,
+                            strum_sec=0.0, pan_spread=0.8, attack=0.18)
+            track.add_hit(kick, s + q, gain=0.28)
+            track.add_hit(open_hat, s + q + 0.5, gain=0.050, pan=0.2)
+            track.add_hit(hat, s + q + 0.25, gain=0.022, pan=-0.2)
+            track.add_hit(hat, s + q + 0.75, gain=0.022, pan=-0.2)
+        if not intro:
+            track.add_hit(clap, s + 1.0, gain=0.14)
+            track.add_hit(clap, s + 3.0, gain=0.14)
+        root = bass_midi(chord, low=33)
+        for q in range(4):
+            track.add_note(cm.voice_warm_bass, root + (12 if q % 2 else 0), s + q + 0.5, 0.4, gain=0.21,
+                           style='pop')
+        if b >= len(bars) // 2:
+            arp = [tones[i % len(tones)] + 12 for i in (0, 1, 2, 1, 0, 2, 1, 2)]
+            for k, m in enumerate(arp):
+                track.add_note(cm.voice_pulse_arp, m, s + k * 0.5, 0.22, gain=0.030, pan=-0.3 if k % 2 else 0.3)
+    for beat, dur, m in melody(rng, bars, form, _POP_RHYTHMS, key, mode, lo, hi):
+        track.add_note(voice_vocal_lead, m, beat, dur, gain=0.150, pan=0.0, vowel=vowel, gate=0.82,
+                       vib_cents=10.0)
+    track.add_delay(delay_beats=0.75, feedback=0.24, wet=0.09, damp=0.45)
+    track.add_reverb(feedback=0.72, damp=0.40, wet=0.20)
+    return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=9600.0)
+
+
+def glow_bounce(out_dir):
+    """Glow Bounce. E major, 128 BPM, 16 bars (30.0 s). Amaj7 | B | G#m7 | C#m (x4).
+    Off-beat pulse stabs, a pad that swells after each kick, octave bass, a soft 'oo' lead, chiptune arp."""
+    return _electro(out_dir, 'glow-bounce', 6401, 128.0, 4, 'major', ['Amaj7', 'B', 'G#m7', 'C#m'] * 4,
+                    '--ABACABDEDFABAC', 'oo', 66, 83)
+
+
+_PLAY_RHYTHMS = [
+    [(0.0, 0.5), (0.5, 0.5), (1.5, 0.5), (2.0, 1.0), (3.5, 0.5)],
+    [(0.5, 0.5), (1.0, 0.5), (1.5, 0.5), (2.0, 0.5), (2.5, 1.5)],
+    [(0.0, 1.0), (1.5, 0.5), (2.5, 0.5), (3.0, 1.0)],
+    [(0.0, 0.5), (0.5, 0.5), (1.0, 0.5), (1.5, 0.5), (2.0, 0.5), (3.0, 0.5), (3.5, 0.5)],
+]
+
+
+def _swing(out_dir, name, seed, bpm, key, bars, form, lo, hi):
+    track = Track(bpm=bpm, bars=len(bars), seed=seed)
+    rng = random.Random(seed)
+
+    def at(beat):
+        return cm.swing_beat(beat, 0.62)
+
+    kick = cm.make_kick()
+    snare = cm.make_brushed_snare(track.rng)
+    ride = cm.make_hihat(track.rng, dur_sec=0.09, lp_hz=8000.0)
+    rim = cm.make_rimshot(track.rng)
+    for b, chord in enumerate(bars):
+        s = b * 4.0
+        tones = voicing(chord, low=55)
+        track.add_chord(cm.voice_rhodes, tones, s, 0.9, gain=0.065, strum_sec=0.008, pan_spread=0.4)
+        track.add_chord(cm.voice_rhodes, tones, at(s + 1.5), 0.45, gain=0.055, strum_sec=0.008, pan_spread=0.4)
+        if b % 2:
+            track.add_chord(cm.voice_rhodes, tones, at(s + 3.5), 0.4, gain=0.045, strum_sec=0.008, pan_spread=0.4)
+        root = bass_midi(chord, low=36)
+        nxt = bass_midi(bars[(b + 1) % len(bars)], low=36)
+        _, ints = parse_chord(chord)
+        walk = [root, root + ints[1], root + ints[2], nxt + (1 if nxt < root + ints[2] else -1)]
+        for q, m in enumerate(walk):
+            track.add_note(cm.voice_warm_bass, m, s + q, 0.9, gain=0.22 if q == 0 else 0.18, style='upright')
+        for off in (0.0, 1.0, 1.5, 2.0, 3.0, 3.5):
+            track.add_hit(ride, at(s + off), gain=0.045 if off == int(off) else 0.030, pan=0.25)
+        track.add_hit(kick, s, gain=0.17)
+        track.add_hit(kick, s + 2.0, gain=0.12)
+        track.add_hit(snare, s + 1.0, gain=0.10, pan=-0.1)
+        track.add_hit(snare, s + 3.0, gain=0.11, pan=-0.1)
+        if b % 4 == 3:
+            track.add_hit(rim, at(s + 3.5), gain=0.035, pan=0.1)
+    for beat, dur, m in melody(rng, bars, form, _PLAY_RHYTHMS, key, 'major', lo, hi):
+        track.add_note(voice_marimba, m, at(beat), dur, gain=0.220, pan=0.05)
+    track.add_delay(delay_beats=1.0, feedback=0.18, wet=0.07, damp=0.5)
+    track.add_reverb(feedback=0.74, damp=0.44, wet=0.22)
+    return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=9200.0)
+
+
+def starlight_swing(out_dir):
+    """Starlight Swing. D major, 106 BPM swung, 16 bars (36.2 s).
+    Em9 | A13 | Dmaj9 | Bm7 (x3), Gmaj9 | A13 | Dmaj9 | A13. Rhodes on the Charleston, walking bass, mallet lead."""
+    bars = ['Em9', 'A13', 'Dmaj9', 'Bm7'] * 3 + ['Gmaj9', 'A13', 'Dmaj9', 'A13']
+    return _swing(out_dir, 'starlight-swing', 6503, 106.0, 2, bars, 'ABACABAD' + 'EFEGABAD', 69, 86)
+
 
 _BREATHY_RHYTHMS = [
     [(0.5, 0.5), (1.0, 0.5), (1.75, 0.75), (2.5, 1.0), (3.5, 0.5)],
@@ -530,221 +714,6 @@ def sugar_bounce(out_dir):
     return track.save(os.path.join(out_dir, 'sugar-bounce.wav'), lpf_hz=9800.0)
 
 
-# ---------------------------------------------------------------------------------------------------------------
-# Blocky World, second pass (PAP-135): happy and chill. Major keys, 80-95 BPM, bright soft instruments, a
-# hummable stepwise melody with few rests, a light shaker and rim groove.
-
-_HUM_RHYTHMS = [
-    [(0.0, 1.0), (1.0, 1.0), (2.0, 1.5), (3.5, 0.5)],
-    [(0.0, 0.5), (0.5, 0.5), (1.0, 1.0), (2.0, 0.5), (2.5, 0.5), (3.0, 1.0)],
-    [(0.0, 1.5), (1.5, 0.5), (2.0, 1.0), (3.0, 1.0)],
-    [(0.0, 0.5), (0.5, 0.5), (1.0, 0.5), (1.5, 0.5), (2.0, 2.0)],
-    [(0.5, 0.5), (1.0, 1.0), (2.0, 1.0), (3.0, 0.5), (3.5, 0.5)],
-]
-_HUM_MOVES = (-1, -1, 0, 1, 1, 2, -2, 1, -1)
-_HUM_FORM = 'ABACABAD' + 'EFEGABAD'
-
-_MEADOW_LEADS = {
-    'marimba': (voice_marimba, 0.24, 0.8),
-    'music_box': (voice_music_box, 0.20, 1.0),
-    'guitar': (voice_soft_guitar, 0.24, 0.6),
-}
-
-
-def _meadow(out_dir, name, seed, bpm, key, bars, form, lead, comp, lo, hi, beats=4, swing=None):
-    """A happy, chill game tune: `lead` is marimba, music_box or guitar; `comp` is guitar, piano or marimba."""
-    track = Track(bpm=bpm, bars=len(bars), beats_per_bar=beats, seed=seed)
-    rng = random.Random(seed)
-
-    def at(beat):
-        return cm.swing_beat(beat, swing) if swing else beat
-
-    kick = cm.make_kick()
-    rim = cm.make_rimshot(track.rng)
-    shaker = make_shaker(track.rng)
-    eighths = [0, 1, 2, 1, 3, 1, 2, 1][:beats * 2]
-    for b, chord in enumerate(bars):
-        s = b * float(beats)
-        root = bass_midi(chord, low=36)
-        track.add_note(cm.voice_warm_bass, root, s, 1.5, gain=0.20, style='acoustic')
-        if beats == 4:
-            track.add_note(cm.voice_warm_bass, root + 7, s + 2.0, 1.2, gain=0.15, style='acoustic')
-        track.add_hit(kick, s, gain=0.16)
-        for q in range(1, beats):
-            if beats == 3 or q % 2:
-                track.add_hit(rim, s + q, gain=0.055, pan=0.15)
-        for e in range(beats * 2):
-            track.add_hit(shaker, at(s + e * 0.5), gain=0.030 if e % 2 else 0.042, pan=-0.25)
-        if comp == 'guitar':
-            strums = [(0.0, 1.4, 0.075), (1.5, 0.9, 0.05), (2.5, 1.4, 0.06), (3.5, 0.5, 0.045)]
-            if beats == 3:
-                strums = [(1.0, 0.9, 0.06), (2.0, 0.9, 0.055)]
-            for off, dur, g in strums:
-                track.add_chord(voice_soft_guitar, voicing(chord, low=55)[:4], at(s + off), dur, gain=g,
-                                strum_sec=0.022, pan_spread=0.5, pan=-0.15)
-        else:
-            voice, g = (voice_felt_piano, 0.075) if comp == 'piano' else (voice_marimba, 0.07)
-            tones = voicing(chord, low=60)
-            for e, idx in enumerate(eighths):
-                track.add_note(voice, tones[idx % len(tones)], at(s + e * 0.5), 1.0,
-                               gain=g if e % 2 == 0 else g * 0.75, pan=-0.2 + 0.05 * (e % 3))
-        track.add_chord(voice_air_pad, voicing(chord, low=52)[:3], s, beats - 0.2, gain=0.028, strum_sec=0.0,
-                        pan_spread=0.7, attack=0.5)
-    voice, gain, tail = _MEADOW_LEADS[lead]
-    for beat, dur, m in melody(rng, bars, form, _HUM_RHYTHMS, key, 'major', lo, hi, beats_per_bar=beats,
-                               moves=_HUM_MOVES):
-        track.add_note(voice, m, at(beat), dur + tail, gain=gain, pan=0.08)
-    track.add_delay(delay_beats=0.75, feedback=0.24, wet=0.09, damp=0.55)
-    track.add_reverb(feedback=0.78, damp=0.45, wet=0.26)
-    return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=8800.0)
-
-
-def meadow_hop(out_dir):
-    """Meadow Hop. G major, 84 BPM, 16 bars (45.7 s). Marimba melody over soft guitar strums.
-    G | C | G | D | Em | C | D | G | C | D | Bm | Em | C | Am | D | G"""
-    bars = ['G', 'C', 'G', 'D', 'Em', 'C', 'D', 'G', 'C', 'D', 'Bm', 'Em', 'C', 'Am', 'D', 'G']
-    return _meadow(out_dir, 'meadow-hop', 8102, 84.0, 7, bars, _HUM_FORM, 'marimba', 'guitar', 67, 86)
-
-
-def cozy_cabin(out_dir):
-    """Cozy Cabin. Bb major, 86 BPM, 16 bars (44.7 s). Music box melody over felt piano broken chords.
-    Bb | F | Gm | Eb | Bb | Eb | F | Bb | Eb | F | Dm | Gm | Eb | Cm | F | Bb"""
-    bars = ['Bb', 'F', 'Gm', 'Eb', 'Bb', 'Eb', 'F', 'Bb', 'Eb', 'F', 'Dm', 'Gm', 'Eb', 'Cm', 'F', 'Bb']
-    return _meadow(out_dir, 'cozy-cabin', 8203, 86.0, 10, bars, _HUM_FORM, 'music_box', 'piano', 74, 91)
-
-
-def berry_trail(out_dir):
-    """Berry Trail. A major, 86 BPM, 16 bars (44.7 s). Plucked guitar melody over marimba broken chords.
-    A | D | E | A | F#m | D | E | A | D | E | C#m | F#m | Bm | D | E | A"""
-    bars = ['A', 'D', 'E', 'A', 'F#m', 'D', 'E', 'A', 'D', 'E', 'C#m', 'F#m', 'Bm', 'D', 'E', 'A']
-    return _meadow(out_dir, 'berry-trail', 8303, 86.0, 9, bars, _HUM_FORM, 'guitar', 'marimba', 64, 81)
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# Virtual Stage, second pass (PAP-135): two songs apart from skyline-encore's fast supersaw. A bouncy mid-tempo
-# electro-pop song, and a swing song with jazzy chords and a playful lead.
-
-_POP_RHYTHMS = [
-    [(0.0, 0.5), (0.5, 0.5), (1.0, 1.0), (2.5, 0.5), (3.0, 1.0)],
-    [(0.5, 0.5), (1.0, 0.5), (1.5, 1.0), (3.0, 0.5), (3.5, 0.5)],
-    [(0.0, 1.5), (1.5, 0.5), (2.0, 0.5), (2.5, 1.5)],
-    [(0.0, 0.25), (0.25, 0.25), (0.5, 0.5), (1.0, 0.5), (2.0, 1.0), (3.0, 1.0)],
-]
-
-
-def _electro(out_dir, name, seed, bpm, key, mode, bars, form, vowel, lo, hi):
-    """Bouncy electro-pop: pulse-wave stabs, an off-beat octave bass, a pad that swells after every kick, a
-    voice-like lead and a chiptune arp in the second half."""
-    track = Track(bpm=bpm, bars=len(bars), seed=seed)
-    rng = random.Random(seed)
-    kick = make_club_kick()
-    clap = make_clap(track.rng, lp_hz=6000.0)
-    hat = cm.make_hihat(track.rng, dur_sec=0.03, lp_hz=8200.0)
-    open_hat = cm.make_hihat(track.rng, dur_sec=0.10, lp_hz=8200.0)
-    for b, chord in enumerate(bars):
-        s = b * 4.0
-        intro = b < 2
-        tones = voicing(chord, low=60)
-        for off in (0.0, 0.5, 1.25, 2.0, 2.75, 3.5):
-            track.add_chord(voice_pulse_stab, tones, s + off, 0.3, gain=0.040, strum_sec=0.0, pan_spread=0.6)
-        for q in range(4):
-            track.add_chord(voice_air_pad, voicing(chord, low=52)[:3], s + q + 0.15, 0.75, gain=0.016,
-                            strum_sec=0.0, pan_spread=0.8, attack=0.18)
-            track.add_hit(kick, s + q, gain=0.28)
-            track.add_hit(open_hat, s + q + 0.5, gain=0.050, pan=0.2)
-            track.add_hit(hat, s + q + 0.25, gain=0.022, pan=-0.2)
-            track.add_hit(hat, s + q + 0.75, gain=0.022, pan=-0.2)
-        if not intro:
-            track.add_hit(clap, s + 1.0, gain=0.14)
-            track.add_hit(clap, s + 3.0, gain=0.14)
-        root = bass_midi(chord, low=33)
-        for q in range(4):
-            track.add_note(cm.voice_warm_bass, root + (12 if q % 2 else 0), s + q + 0.5, 0.4, gain=0.21,
-                           style='pop')
-        if b >= len(bars) // 2:
-            arp = [tones[i % len(tones)] + 12 for i in (0, 1, 2, 1, 0, 2, 1, 2)]
-            for k, m in enumerate(arp):
-                track.add_note(cm.voice_pulse_arp, m, s + k * 0.5, 0.22, gain=0.030, pan=-0.3 if k % 2 else 0.3)
-    for beat, dur, m in melody(rng, bars, form, _POP_RHYTHMS, key, mode, lo, hi):
-        track.add_note(voice_vocal_lead, m, beat, dur, gain=0.150, pan=0.0, vowel=vowel, gate=0.82,
-                       vib_cents=10.0)
-    track.add_delay(delay_beats=0.75, feedback=0.24, wet=0.09, damp=0.45)
-    track.add_reverb(feedback=0.72, damp=0.40, wet=0.20)
-    return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=9600.0)
-
-
-def glow_bounce(out_dir):
-    """Glow Bounce. E major, 128 BPM, 16 bars (30.0 s). Amaj7 | B | G#m7 | C#m (x4).
-    Off-beat pulse stabs, a pad that swells after each kick, octave bass, a soft 'oo' lead, chiptune arp."""
-    return _electro(out_dir, 'glow-bounce', 6401, 128.0, 4, 'major', ['Amaj7', 'B', 'G#m7', 'C#m'] * 4,
-                    '--ABACABDEDFABAC', 'oo', 66, 83)
-
-
-_PLAY_RHYTHMS = [
-    [(0.0, 0.5), (0.5, 0.5), (1.5, 0.5), (2.0, 1.0), (3.5, 0.5)],
-    [(0.5, 0.5), (1.0, 0.5), (1.5, 0.5), (2.0, 0.5), (2.5, 1.5)],
-    [(0.0, 1.0), (1.5, 0.5), (2.5, 0.5), (3.0, 1.0)],
-    [(0.0, 0.5), (0.5, 0.5), (1.0, 0.5), (1.5, 0.5), (2.0, 0.5), (3.0, 0.5), (3.5, 0.5)],
-]
-
-_SWING_LEADS = {
-    'voice': (voice_vocal_lead, 0.150, {'vowel': 'ee', 'gate': 0.55, 'vib_cents': 8.0}),
-    'pulse': (cm.voice_pulse_lead, 0.130, {}),
-    'vibes': (voice_marimba, 0.220, {}),
-}
-
-
-def _swing(out_dir, name, seed, bpm, key, bars, form, lead, lo, hi, amount=0.62):
-    """Swing pop: Rhodes chords on the Charleston rhythm, a walking bass, ride and brushes, a playful lead."""
-    track = Track(bpm=bpm, bars=len(bars), seed=seed)
-    rng = random.Random(seed)
-
-    def at(beat):
-        return cm.swing_beat(beat, amount)
-
-    kick = cm.make_kick()
-    snare = cm.make_brushed_snare(track.rng)
-    ride = cm.make_hihat(track.rng, dur_sec=0.09, lp_hz=8000.0)
-    rim = cm.make_rimshot(track.rng)
-    for b, chord in enumerate(bars):
-        s = b * 4.0
-        tones = voicing(chord, low=55)
-        track.add_chord(cm.voice_rhodes, tones, s, 0.9, gain=0.065, strum_sec=0.008, pan_spread=0.4)
-        track.add_chord(cm.voice_rhodes, tones, at(s + 1.5), 0.45, gain=0.055, strum_sec=0.008, pan_spread=0.4)
-        if b % 2:
-            track.add_chord(cm.voice_rhodes, tones, at(s + 3.5), 0.4, gain=0.045, strum_sec=0.008, pan_spread=0.4)
-        root = bass_midi(chord, low=36)
-        nxt = bass_midi(bars[(b + 1) % len(bars)], low=36)
-        _, ints = parse_chord(chord)
-        walk = [root, root + ints[1], root + ints[2], nxt + (1 if nxt < root + ints[2] else -1)]
-        for q, m in enumerate(walk):
-            track.add_note(cm.voice_warm_bass, m, s + q, 0.9, gain=0.22 if q == 0 else 0.18, style='upright')
-        for off in (0.0, 1.0, 1.5, 2.0, 3.0, 3.5):
-            track.add_hit(ride, at(s + off), gain=0.045 if off == int(off) else 0.030, pan=0.25)
-        track.add_hit(kick, s, gain=0.17)
-        track.add_hit(kick, s + 2.0, gain=0.12)
-        track.add_hit(snare, s + 1.0, gain=0.10, pan=-0.1)
-        track.add_hit(snare, s + 3.0, gain=0.11, pan=-0.1)
-        if b % 4 == 3:
-            track.add_hit(rim, at(s + 3.5), gain=0.035, pan=0.1)
-    voice, gain, opts = _SWING_LEADS[lead]
-    for beat, dur, m in melody(rng, bars, form, _PLAY_RHYTHMS, key, 'major', lo, hi):
-        track.add_note(voice, m, at(beat), dur * (0.6 if lead == 'pulse' else 1.0), gain=gain, pan=0.05, **opts)
-    track.add_delay(delay_beats=1.0, feedback=0.18, wet=0.07, damp=0.5)
-    track.add_reverb(feedback=0.74, damp=0.44, wet=0.22)
-    return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=9200.0)
-
-
-def starlight_swing(out_dir):
-    """Starlight Swing. D major, 106 BPM swung, 16 bars (36.2 s).
-    Em9 | A13 | Dmaj9 | Bm7 (x3), Gmaj9 | A13 | Dmaj9 | A13. Rhodes on the Charleston, walking bass, mallet lead."""
-    bars = ['Em9', 'A13', 'Dmaj9', 'Bm7'] * 3 + ['Gmaj9', 'A13', 'Dmaj9', 'A13']
-    return _swing(out_dir, 'starlight-swing', 6503, 106.0, 2, bars, 'ABACABAD' + 'EFEGABAD', 'vibes', 69, 86)
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# K-pop course, second pass (PAP-135): a bright summery funk-pop girl-group groove.
-
 _FUNK_RHYTHMS = [
     [(0.0, 0.5), (0.75, 0.25), (1.0, 0.5), (1.5, 1.0), (3.0, 0.5), (3.5, 0.5)],
     [(0.5, 0.5), (1.0, 0.25), (1.25, 0.75), (2.0, 0.5), (2.75, 1.25)],
@@ -757,8 +726,6 @@ _FUNK_BASS = [(0.0, 0, 0.45), (0.75, 0, 0.2), (1.0, 12, 0.2), (1.75, 0, 0.2), (2
 
 
 def _funk(out_dir, name, seed, bpm, key, bars, form, vowel, lo, hi):
-    """Funk-pop: a syncopated slap-style bass, muted guitar chops, handclaps, brass stabs every other bar,
-    16th hats with a shaker, and a bright voice-like lead doubled an octave up."""
     track = Track(bpm=bpm, bars=len(bars), seed=seed)
     rng = random.Random(seed)
     kick = make_club_kick()
@@ -802,12 +769,12 @@ def _funk(out_dir, name, seed, bpm, key, bars, form, vowel, lo, hi):
     return track.save(os.path.join(out_dir, name + '.wav'), lpf_hz=9800.0)
 
 
-
 def summer_snap(out_dir):
     """Summer Snap. D major, 115 BPM, 16 bars (33.4 s). Gmaj7 | F#m7 | Em7 | A (x4).
     Slap-style bass, muted guitar chops, handclaps, brass stabs and a bright 'ah' lead."""
     return _funk(out_dir, 'summer-snap', 7401, 115.0, 2, ['Gmaj7', 'F#m7', 'Em7', 'A'] * 4,
                  '--ABACABDEDFABAC', 'ah', 69, 84)
+
 
 # The ids are the asset names (assets/sideload/music/<id>.m4a) and the saved music choice: never rename them.
 SONGS = [
