@@ -1401,6 +1401,45 @@
       "fixed_in": "20261118T195952Z"
     },
     {
+      "id": "VIA-course-2e3f0ddc",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "locked-level-double-lock",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 236,
+      "issue": "A locked difficulty shows a Locked chip with a lock and a second lock icon in the dashed card right below it. Pre-existing.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
+      "id": "VIA-course-49ab48ad",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "segmented-selected-contrast-dark",
+      "severity": "low",
+      "file": "lib/ui/theme/paw_widgets.dart",
+      "line": 779,
+      "issue": "In dark mode the selected Paint/Sort pill is a slightly lighter brown on the track, so the pill shape barely reads; the pink label and icon still mark the selection. Pre-existing shared component.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
+      "id": "VIA-course-57f9c3be",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "sort-tab-icon",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 85,
+      "issue": "Swap arrows may not say 'sort' to young players.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
+    },
+    {
       "id": "VIA-course-65d0d4fb",
       "status": "open",
       "first_seen": "2026-11-18T22:50:09",
@@ -1427,6 +1466,19 @@
       "last_seen": "2026-11-18T19:04:51",
       "run": "20261118T234807Z",
       "fixed_in": "20261119T002037Z"
+    },
+    {
+      "id": "VIA-course-941196d2",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "mystery-cards-lock-state",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 157,
+      "issue": "On a fresh install cards 2-5 are locked (isPuzzleUnlocked opens them one by one) but look like the open first card apart from its border; only the semantics label says locked. Pre-existing, not from this change.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
     },
     {
       "id": "VIA-course-a4ceab64",
@@ -1466,6 +1518,19 @@
       "issue": "The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. Pre-existing; PAP-133 kept it as the one lock cue.",
       "last_seen": "2026-12-05T12:41:06",
       "run": "20261205T174106Z"
+    },
+    {
+      "id": "VIA-course-dc07034a",
+      "status": "new",
+      "first_seen": "2026-12-05T11:28:07",
+      "screen": "course",
+      "rule": "fraction-spacing",
+      "severity": "low",
+      "file": "lib/ui/course_screen.dart",
+      "line": 207,
+      "issue": "Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong: it is a standard 48dp BackButton.",
+      "last_seen": "2026-12-05T11:28:07",
+      "run": "20261205T162433Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -2141,6 +2206,33 @@
       "fixed_in": "20261205T071425Z"
     },
     {
+      "id": "VIA-music-sheet-5d84789f",
+      "status": "open",
+      "first_seen": "2026-12-05T13:23:21",
+      "screen": "music-sheet",
+      "rule": "sheet-header-scrolls-away",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 172,
+      "issue": "Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone.",
+      "last_seen": "2026-12-05T14:45:56",
+      "run": "20261205T194556Z"
+    },
+    {
+      "id": "VIA-music-sheet-a18aa9bd",
+      "status": "fixed",
+      "first_seen": "2026-12-05T12:48:25",
+      "screen": "music-sheet",
+      "rule": "sheet-length",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 169,
+      "issue": "With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone.",
+      "last_seen": "2026-12-05T13:07:22",
+      "run": "20261205T180714Z",
+      "fixed_in": "20261205T182321Z"
+    },
+    {
       "id": "VIA-music-sheet-bf7f6c05",
       "status": "open",
       "first_seen": "2026-12-05T01:43:30",
@@ -2148,10 +2240,10 @@
       "rule": "theme-row-subtitle-contrast",
       "severity": "low",
       "file": "lib/ui/music_sheet.dart",
-      "line": 78,
+      "line": 67,
       "issue": "Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark.",
-      "last_seen": "2026-12-05T02:14:25",
-      "run": "20261205T071425Z",
+      "last_seen": "2026-12-05T14:45:56",
+      "run": "20261205T194556Z",
       "ticket": "PAP-130"
     },
     {
@@ -2646,11 +2738,16 @@
 | VIA-completion-sheet-ca163f7b | completion-sheet | low | new | lib/logic/photo\_frames.dart\:28 | The hidden frame is labelled "Secret", which reads like a placeholder next to Wood or Lace. |
 | VIA-completion-sheet-d2363e50 | completion-sheet | low | open | lib/ui/frame\_picker.dart\:150 | The unlock hint appearing pushes Save to Photos and the main button down (animated by AnimatedSize). |
 | VIA-completion-sheet-e71bc830 | completion-sheet | med | fixed | lib/ui/completion\_sheet.dart\:56 | Picking a frame changes only the tile outline; the picture preview above (and the gallery viewer, lib/ui/gallery\_screen.dart\:172) still shows no frame, so she sees the frame only in Photos. |
+| VIA-course-2e3f0ddc | course | low | new | lib/ui/course\_screen.dart\:236 | A locked difficulty shows a Locked chip with a lock and a second lock icon in the dashed card right below it. Pre-existing. |
+| VIA-course-49ab48ad | course | low | new | lib/ui/theme/paw\_widgets.dart\:779 | In dark mode the selected Paint/Sort pill is a slightly lighter brown on the track, so the pill shape barely reads; the pink label and icon still mark the selection. Pre-existing shared component. |
+| VIA-course-57f9c3be | course | low | new | lib/ui/course\_screen.dart\:85 | Swap arrows may not say 'sort' to young players. |
 | VIA-course-65d0d4fb | course | med | open | lib/ui/theme/tokens.dart\:87 | Light-theme star \#E0A21B on surface \#FFFDF9 is about 2.25\:1, under the 3\:1 non-text minimum. Still present; PAP-63 owns it. |
 | VIA-course-70c78701 | course | med | fixed | lib/ui/course\_screen.dart\:321 | Unearned stars used the outline color and almost vanished on dark tiles. |
+| VIA-course-941196d2 | course | low | new | lib/ui/course\_screen.dart\:157 | On a fresh install cards 2-5 are locked (isPuzzleUnlocked opens them one by one) but look like the open first card apart from its border; only the semantics label says locked. Pre-existing, not from this change. |
 | VIA-course-a4ceab64 | course | low | open | lib/ui/course\_screen.dart\:353 | The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. PAP-133 made locked cards flat, which widens the gap. Pre-existing. |
 | VIA-course-ab103da4 | course | low | open | lib/ui/course\_screen.dart\:211 | Argon suggests a terser level chip pattern and says dark text on the Hard purple sticker reads weaker than Easy and Medium. Fractions are now one 'a / b' format (PAP-133); the sticker colors are difficultyColors, pre-existing. |
 | VIA-course-bfeff287 | course | low | open | lib/ui/course\_screen.dart\:224 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. Pre-existing; PAP-133 kept it as the one lock cue. |
+| VIA-course-dc07034a | course | low | new | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:108 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |
@@ -2699,7 +2796,9 @@
 | VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | rejected | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
 | VIA-music-sheet-017acbdb | music-sheet | med | fixed | lib/state/music.dart\:15 | Fever and Hip blurbs use production jargon ('arps', 'swung', 'chip licks') that casual players may not understand; 'chip licks' reads oddly in a cat game. |
 | VIA-music-sheet-27527944 | music-sheet | med | fixed | lib/state/music.dart\:16 | Hip's blurb is a comma fragment while Chill and Fever use '&lt;thing&gt; and a &lt;beat&gt;', so the three rows do not scan as a set. |
-| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:78 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
+| VIA-music-sheet-5d84789f | music-sheet | low | open | lib/ui/music\_sheet.dart\:172 | Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone. |
+| VIA-music-sheet-a18aa9bd | music-sheet | low | fixed | lib/ui/music\_sheet.dart\:169 | With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone. |
+| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:67 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |

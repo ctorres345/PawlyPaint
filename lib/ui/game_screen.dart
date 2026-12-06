@@ -174,7 +174,7 @@ class _GameScreenState extends State<_GamePage>
     if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
     if (_music == null) {
       final music = _music = MusicScope.read(context);
-      Future.microtask(music.enterGame);
+      Future.microtask(() => music.enterGame(widget.puzzle.id));
     }
     // Still with "remove animations", resting while another screen covers this one.
     _effects.follow(context);

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../data/courses.dart' show unlockAfter;
 import '../data/tutorial.dart';
-import '../logic/unlocks.dart';
 import '../models/puzzle.dart';
 import '../state/progress_store.dart';
 import 'game_screen.dart';
@@ -47,12 +46,8 @@ class _CourseScreenState extends State<CourseScreen> {
   Widget build(BuildContext context) {
     final store = ProgressScope.of(context);
     final t = context.paw;
-    final sortOpen = store.currentUnlocks.isModeOpen(UnlockTables.modeSort);
-    // Sort may still be locked when it was remembered from before; show Paint then.
-    final shown = !sortOpen && mode == PlayMode.sort ? PlayMode.paint : mode;
     final stars = store.starsIn(course.puzzles);
     final maxStars = ProgressStore.maxStarsIn(course.puzzles);
-    final sorting = shown == PlayMode.sort;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -90,32 +85,27 @@ class _CourseScreenState extends State<CourseScreen> {
                     child: PawSegmented<PlayMode>(
                       items: [
                         (PlayMode.paint, 'Paint', Icons.brush_rounded),
-                        (PlayMode.sort, 'Sort', sortOpen ? Icons.swap_horiz_rounded : Icons.lock_rounded),
+                        (PlayMode.sort, 'Sort', Icons.swap_horiz_rounded),
                       ],
-                      selected: shown,
-                      onSelect: (m) {
-                        if (m == PlayMode.sort && !sortOpen) {
-                          showLockedHint(context, unlockCondition(UnlockTables.modeSort));
-                          return;
-                        }
-                        setState(() => mode = _lastMode = m);
-                      },
+                      selected: mode,
+                      onSelect: (m) => setState(() => mode = _lastMode = m),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          for (var l = 0; l < course.levels.length; l++) ..._level(context, store, l, shown, sorting),
+          for (var l = 0; l < course.levels.length; l++) ..._level(context, store, l),
           const SliverToBoxAdapter(child: SizedBox(height: 32)),
         ],
       ),
     );
   }
 
-  List<Widget> _level(BuildContext context, ProgressStore store, int l, PlayMode shown, bool sorting) {
+  List<Widget> _level(BuildContext context, ProgressStore store, int l) {
+    final sorting = mode == PlayMode.sort;
     final level = course.levels[l];
-    final open = store.isLevelUnlocked(course, l, shown);
+    final open = store.isLevelUnlocked(course, l, mode);
     final previous = l == 0 ? null : course.levels[l - 1];
     final header = SliverToBoxAdapter(
       child: Padding(
@@ -123,14 +113,13 @@ class _CourseScreenState extends State<CourseScreen> {
         child: _LevelHeader(
           level: level,
           open: open,
-          completed: store.completedIn(level.puzzles, shown),
-          stars:
-              [for (final p in level.puzzles) store.record(shown.key(p.id))?.bestStars ?? 0].fold(0, (a, b) => a + b),
+          completed: store.completedIn(level.puzzles, mode),
+          stars: [for (final p in level.puzzles) store.record(mode.key(p.id))?.bestStars ?? 0].fold(0, (a, b) => a + b),
         ),
       ),
     );
     if (!open) {
-      final have = store.completedIn(previous!.puzzles, shown).clamp(0, unlockAfter);
+      final have = store.completedIn(previous!.puzzles, mode).clamp(0, unlockAfter);
       return [
         header,
         SliverToBoxAdapter(
@@ -149,7 +138,7 @@ class _CourseScreenState extends State<CourseScreen> {
     // The first open picture not finished yet is the one to play next.
     final next = [
       for (var i = 0; i < level.puzzles.length; i++)
-        if (!store.isCompleted(shown.key(level.puzzles[i].id)) && store.isPuzzleUnlocked(level, i, shown)) i,
+        if (!store.isCompleted(mode.key(level.puzzles[i].id)) && store.isPuzzleUnlocked(level, i, mode)) i,
     ].firstOrNull;
     return [
       header,
@@ -169,15 +158,15 @@ class _CourseScreenState extends State<CourseScreen> {
               index: i,
               puzzle: puzzle,
               // A picture already played (say, as the daily picture) stays open.
-              unlocked: store.isPuzzleUnlocked(level, i, shown) || store.isCompleted(shown.key(puzzle.id)),
+              unlocked: store.isPuzzleUnlocked(level, i, mode) || store.isCompleted(mode.key(puzzle.id)),
               next: i == next,
               lockedHint: 'Finish the picture before this one to unlock it.',
-              record: store.record(shown.key(puzzle.id)),
+              record: store.record(mode.key(puzzle.id)),
               saved: sorting ? null : store.savedFor(puzzle),
               sortProgress: sorting ? _sortProgress(store.sortSaved(puzzle.id), puzzle) : null,
               onOpen: () => openWithTutorial(
                 context,
-                mode: shown,
+                mode: mode,
                 store: store,
                 tutorial: () => sorting
                     ? SortScreen(puzzle: tutorialPuzzle(), store: store, tutorial: true)

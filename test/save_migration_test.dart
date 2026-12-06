@@ -100,7 +100,7 @@ Map<String, dynamic> v2Save() => v1Save(version: 2, extra: {
       'celebrated': ['course.garden'],
       'streakBonusPaid': 2,
       'keptOpen': UnlockTables.legacyIds.toList(),
-      'introduced': [UnlockTables.modeSort],
+      'introduced': [UnlockTables.modeTimeAttack],
       'daysPlayed': ['2026-11-08', '2026-11-09'],
       'future': {'a': 1},
     });
@@ -178,7 +178,7 @@ void main() {
         SharedPreferences.setMockInitialValues({'music_choice': id});
         final m = await MusicController.load();
         addTearDown(m.dispose);
-        expect(m.choice?.name, id);
+        expect(m.choice?.id, id);
       }
     });
 
@@ -328,10 +328,27 @@ void main() {
   });
 
   group('fresh and new data', () {
+    test('a save that still lists the old Sort gate loads, and Sort is never announced (PAP-131)', () async {
+      await seed({
+        'progress_v1': jsonEncode({
+          'version': 3,
+          'keptOpen': ['mode.sort'],
+          'celebrated': ['mode.sort'],
+          'introduced': ['mode.sort'],
+        }),
+      });
+      final store = await ProgressStore.load();
+      expect(store.isReadOnly, isFalse);
+      final s = store.unlockState(courses);
+      expect(s.unlocked, isNot(contains('mode.sort')));
+      expect(s.catchUp, isEmpty);
+      expect(s.summary, isEmpty);
+    });
+
     test('once the UI follows the gates, a fresh install saves as version 3 with gates closed', () async {
       final prefs = await seed({});
       final store = await ProgressStore.load(gatesEnforced: true);
-      expect(store.unlockState(courses).isModeOpen(UnlockTables.modeSort), isFalse);
+      expect(store.unlockState(courses).isModeOpen(UnlockTables.modeTimeAttack), isFalse);
       await store.markTutorialSeen();
       final saved = readSave(prefs);
       expect(saved['version'], 3);
@@ -346,7 +363,7 @@ void main() {
       expect(UnlockTables.gatesEnforced, isTrue);
       final store = await ProgressStore.load();
       final s = store.unlockState(courses);
-      expect(s.isModeOpen(UnlockTables.modeSort), isFalse);
+      expect(s.isModeOpen(UnlockTables.modeTimeAttack), isFalse);
       expect(s.isCourseOpen('catcafe'), isFalse);
       expect(s.summary, isEmpty);
       expect(store.introduced, isEmpty);
@@ -366,7 +383,7 @@ void main() {
       }
       // One summary for everything open and never celebrated; no tips, no free uses.
       expect(s.summary, containsAll(UnlockTables.legacyIds));
-      expect(store.introduced, containsAll([UnlockTables.modeSort, UnlockTables.boosterId(Booster.bomb)]));
+      expect(store.introduced, containsAll([UnlockTables.modeTimeAttack, UnlockTables.boosterId(Booster.bomb)]));
       expect(store.boosters(Booster.bomb), Booster.starter[Booster.bomb]);
       await store.markCelebrated(s.summary);
       expect(store.unlockState(courses).summary, isEmpty);
@@ -391,11 +408,11 @@ void main() {
       await seed({});
       final store = await ProgressStore.load();
       await store.addSecret('mochi');
-      await store.markCelebrated({'course.garden', 'mode.sort'});
+      await store.markCelebrated({'course.garden', UnlockTables.modeTimeAttack});
       await store.setStreakBonusPaid(2);
       final again = await ProgressStore.load();
       expect(again.secrets, {'mochi'});
-      expect(again.celebrated, {'course.garden', 'mode.sort'});
+      expect(again.celebrated, {'course.garden', UnlockTables.modeTimeAttack});
       expect(again.streakBonusPaid, 2);
     });
   });
@@ -483,7 +500,7 @@ void main() {
       expect(store.freshPaintPending, isFalse);
       expect(prefs.getString('progress_v1_unreadable'), '{not json');
       expect(prefs.getString('progress_v1_before_reset'), isNull);
-      expect(store.unlockState(courses).isModeOpen(UnlockTables.modeSort), isFalse);
+      expect(store.unlockState(courses).isModeOpen(UnlockTables.modeTimeAttack), isFalse);
     });
   });
 }

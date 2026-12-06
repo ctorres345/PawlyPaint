@@ -64,6 +64,9 @@ flutter:
     # Sideload-only course covers (PAP-119).
     - path: assets/sideload/covers/
       flavors: [sideload]
+    # The special courses' songs (PAP-132), composed by tool/course_music.py.
+    - path: assets/sideload/music/
+      flavors: [sideload]
   fonts:
     # Variable font (weights 300-700), SIL Open Font License: assets/fonts/OFL.txt
     - family: Quicksand

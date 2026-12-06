@@ -149,7 +149,7 @@ abstract class _SortStateBase extends State<_SortPage>
     if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
     if (_music == null) {
       _music = MusicScope.read(context);
-      _music!.enterGame();
+      _music!.enterGame(widget.puzzle.id);
     }
     // Still with "remove animations", resting while another screen covers this one.
     _effects.follow(context);

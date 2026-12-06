@@ -982,10 +982,10 @@ void main() {
   group('music', () {
     test('shuffle never repeats the theme that just played', () {
       final rng = math.Random(1);
-      var last = MusicTheme.chill;
-      final seen = <MusicTheme>{};
+      Song last = MusicTheme.chill;
+      final seen = <Song>{};
       for (var i = 0; i < 50; i++) {
-        final next = nextShuffleTheme(last, rng);
+        final next = nextShuffle(MusicTheme.values, last, rng);
         expect(next, isNot(last));
         seen.add(next);
         last = next;
