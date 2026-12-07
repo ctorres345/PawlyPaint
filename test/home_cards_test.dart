@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/logic/unlocks.dart';
@@ -9,6 +11,7 @@ import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/state/settings.dart';
+import 'package:pawlypaint/ui/gem_style.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
 import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
@@ -18,6 +21,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// PAP-88: the hero cards on Home at large text, and closing the Fresh paint card.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    // The real font, so hero cards and layout metrics match what players see.
+    final bytes = File('assets/fonts/Quicksand.ttf').readAsBytesSync();
+    await (FontLoader('Quicksand')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+  });
+
   final courses = buildCourses();
   final dailyHint = unlockCondition(UnlockTables.modeDaily);
   final raceHint = unlockCondition(UnlockTables.modeTimeAttack);
@@ -36,14 +46,19 @@ void main() {
     Brightness brightness = Brightness.light,
     bool reduceMotion = false,
     int painted = 0,
+    int sorted = 0,
     List<Course>? shown,
     bool inProgress = false,
     String? playerName,
+    DockItem tab = DockItem.home,
   }) async {
     final store = await ProgressStore.load(pictureCount: courses.fold<int>(0, (n, c) => n + c.puzzles.length));
     await tester.runAsync(() async {
       for (final p in courses.first.puzzles.take(painted)) {
         await store.recordCompletion(PlayMode.paint.key(p.id), score: 100, stars: 3, seconds: 60);
+      }
+      for (final p in courses.first.puzzles.take(sorted)) {
+        await store.recordCompletion(PlayMode.sort.key(p.id), score: 100, stars: 3, seconds: 60);
       }
       if (inProgress) {
         final openPuzzle = courses.first.puzzles.first;
@@ -72,7 +87,8 @@ void main() {
     final tokens = brightness == Brightness.dark ? PawTokens.espresso : PawTokens.latte;
     Widget app = ProgressScope(
       store: store,
-      child: MaterialApp(theme: pawTheme(tokens, brightness), home: HomeScreen(courses: shown ?? courses)),
+      child: MaterialApp(
+          theme: pawTheme(tokens, brightness), home: HomeScreen(courses: shown ?? courses, initialTab: tab)),
     );
     if (playerName != null) {
       final settings = AppSettings.memory()..playerName = playerName;
@@ -352,6 +368,95 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(card, findsNothing);
+  });
+
+  group('PAP-111 Home polish', () {
+    for (final (brightness, tokens) in [
+      (Brightness.light, PawTokens.latte),
+      (Brightness.dark, PawTokens.espresso),
+    ]) {
+      for (final tab in [DockItem.home, DockItem.gallery]) {
+        testWidgets('active ${tab.label} dock tab wraps its icon in a 44x44 surface circle ($brightness)',
+            (tester) async {
+          await launch(tester, brightness: brightness, tab: tab);
+          expect(tester.takeException(), isNull);
+          final backing = find.descendant(
+            of: find.byType(PawDock),
+            matching: find.byWidgetPredicate((w) {
+              if (w is! Container) return false;
+              final d = w.decoration;
+              return d is BoxDecoration &&
+                  d.shape == BoxShape.circle &&
+                  d.color == tokens.surface &&
+                  w.constraints == BoxConstraints.tight(const Size(44, 44));
+            }),
+          );
+          expect(backing, findsOneWidget, reason: 'only the active dock tab gets the 44x44 circular surface backing');
+        });
+      }
+
+      testWidgets("Today's picture mystery thumb uses themed checkerboard colors ($brightness)", (tester) async {
+        await launch(tester, brightness: brightness, painted: 1);
+        expect(tester.takeException(), isNull);
+        final painter = tester
+            .widgetList<CustomPaint>(find.byType(CustomPaint))
+            .map((w) => w.painter)
+            .whereType<PuzzleThumbPainter>()
+            .first;
+        if (brightness == Brightness.dark) {
+          expect(painter.hidden, PawTokens.espresso.tint);
+          expect(painter.hiddenAlt, PawTokens.espresso.desk);
+        } else {
+          expect(painter.hidden, PawTokens.latte.desk);
+          expect(painter.hiddenAlt, PawTokens.latte.deskLine);
+        }
+      });
+
+      testWidgets('locked Time Attack shows 0/3 Sort progress with contrasting track ($brightness)', (tester) async {
+        await launch(tester, brightness: brightness);
+        expect(tester.takeException(), isNull);
+        final lockedCard = _cardAround(raceHint);
+        expect(find.descendant(of: lockedCard, matching: find.text('0/3 Sort')), findsOneWidget);
+        final bar = tester.widget<PawBar>(find.descendant(of: lockedCard, matching: find.byType(PawBar)));
+        expect(bar.value, 0.0);
+        expect(bar.track, brightness == Brightness.dark ? PawTokens.espresso.bg : PawTokens.latte.surface);
+        expect(find.bySemanticsLabel(RegExp(r'Time Attack, locked\..*0 of 3 Sort finished')), findsOneWidget);
+      });
+    }
+
+    for (final (sorted, expectedLabel, expectedValue) in [
+      (1, '1/3 Sort', 1 / 3),
+      (2, '2/3 Sort', 2 / 3),
+    ]) {
+      testWidgets('locked Time Attack updates to $expectedLabel after $sorted Sort completion(s)', (tester) async {
+        await launch(tester, sorted: sorted);
+        expect(tester.takeException(), isNull);
+        final lockedCard = _cardAround(raceHint);
+        expect(find.descendant(of: lockedCard, matching: find.text(expectedLabel)), findsOneWidget);
+        final bar = tester.widget<PawBar>(find.descendant(of: lockedCard, matching: find.byType(PawBar)));
+        expect(bar.value, closeTo(expectedValue, 1e-6));
+        expect(find.bySemanticsLabel(RegExp('Time Attack, locked\\..*$sorted of 3 Sort finished')), findsOneWidget);
+      });
+    }
+
+    for (final (size, scrollToEnd) in [(const Size(430, 932), false), (const Size(360, 640), true)]) {
+      testWidgets(
+          'unlock strip keeps >= PawSpace.md visual clearance above raised dock button on ${size.width.round()}x${size.height.round()}',
+          (tester) async {
+        await launch(tester, size: size);
+        if (scrollToEnd) {
+          final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+          position.jumpTo(position.maxScrollExtent);
+          await tester.pumpAndSettle();
+        }
+        final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
+        final raised = tester.getRect(
+          find.byWidgetPredicate((w) => w is Container && w.constraints == BoxConstraints.tight(const Size(84, 78))),
+        );
+        const stripLip = 3.0;
+        expect(raised.top - (strip.bottom + stripLip), greaterThanOrEqualTo(PawSpace.md - 0.5));
+      });
+    }
   });
 }
 

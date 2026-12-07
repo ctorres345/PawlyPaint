@@ -207,6 +207,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                             timeAttack: _TimeAttackCard(
                               store: store,
                               open: timeAttackOpen,
+                              sortDone: unlocks.finishedSort,
                               onRace: () => _openTimeAttack(store),
                             ),
                             dailyOpen: dailyOpen,
@@ -660,7 +661,7 @@ class _TiltedThumb extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    CustomPaint(painter: PuzzleThumbPainter(puzzle, complete: done, placed: placed)),
+                    CustomPaint(painter: PuzzleThumbPainter.themed(context, puzzle, complete: done, placed: placed)),
                     if (!done) Center(child: Icon(Icons.card_giftcard_rounded, color: t.accent, size: size * .45)),
                   ],
                 ),
@@ -675,16 +676,17 @@ class _TiltedThumb extends StatelessWidget {
 }
 
 class _TimeAttackCard extends StatelessWidget {
-  const _TimeAttackCard({required this.store, required this.open, required this.onRace});
+  const _TimeAttackCard({required this.store, required this.open, required this.sortDone, required this.onRace});
 
   final ProgressStore store;
   final bool open;
+  final int sortDone;
   final VoidCallback onRace;
 
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
-    if (!open) return const _LockedHero.timeAttack();
+    if (!open) return _LockedHero.timeAttack(sortDone: sortDone);
     final best = Difficulty.values.map((d) => store.timeAttack(d)).where((r) => r.wins > 0).fold(0, (m, r) {
       return r.bestLeft > m ? r.bestLeft : m;
     });
@@ -795,23 +797,51 @@ class _LockedHero extends StatelessWidget {
   const _LockedHero.daily()
       : icon = Icons.calendar_today_rounded,
         title = "Today's picture",
-        unlockMode = UnlockTables.modeDaily;
-  const _LockedHero.timeAttack()
+        unlockMode = UnlockTables.modeDaily,
+        progress = null;
+  const _LockedHero.timeAttack({required int sortDone})
       : icon = Icons.bolt_rounded,
         title = 'Time Attack',
-        unlockMode = UnlockTables.modeTimeAttack;
+        unlockMode = UnlockTables.modeTimeAttack,
+        progress = (sortDone, UnlockTables.timeAttackAfterSort, 'Sort');
 
   final IconData icon;
   final String title;
   final String unlockMode;
+  final (int done, int goal, String unit)? progress;
 
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final condition = unlockCondition(unlockMode);
+    final headerAndHint = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Icon(Icons.lock_rounded, size: 20, color: t.muted),
+            const SizedBox(width: PawSpace.sm),
+            Flexible(
+              child: Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: t.ink)),
+            ),
+          ],
+        ),
+        const SizedBox(height: PawSpace.sm),
+        Text(condition, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+    final label = switch (progress) {
+      (final done, final goal, final unit) =>
+        '$title, locked. $condition. ${done.clamp(0, goal)} of $goal $unit finished',
+      null => '$title, locked. $condition',
+    };
     return Semantics(
       button: true,
-      label: '$title, locked. $condition',
+      label: label,
       excludeSemantics: true,
       child: LockedSurface(
         child: InkWell(
@@ -819,25 +849,32 @@ class _LockedHero extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(PawSpace.md),
             // The hero row grows to fit this, so nothing here is cut.
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
+            child: switch (progress) {
+              (final done, final goal, final unit) => Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.lock_rounded, size: 20, color: t.muted),
-                    const SizedBox(width: PawSpace.sm),
-                    Flexible(
-                      child: Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: t.ink)),
+                    headerAndHint,
+                    const SizedBox(height: PawSpace.md),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${done.clamp(0, goal)}/$goal $unit',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: t.ink),
+                        ),
+                        const SizedBox(height: PawSpace.xs),
+                        PawBar(
+                          value: goal == 0 ? 0 : done.clamp(0, goal) / goal,
+                          track: dark ? t.bg : t.surface,
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const SizedBox(height: PawSpace.sm),
-                Text(condition, style: Theme.of(context).textTheme.bodySmall),
-              ],
-            ),
+              null => headerAndHint,
+            },
           ),
         ),
       ),
@@ -1202,7 +1239,9 @@ class _KeepPaintingCard extends StatelessWidget {
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(8),
-                              child: CustomPaint(painter: PuzzleThumbPainter(item.puzzle, placed: item.game.placed)),
+                              child: CustomPaint(
+                                painter: PuzzleThumbPainter.themed(context, item.puzzle, placed: item.game.placed),
+                              ),
                             ),
                           );
                         },

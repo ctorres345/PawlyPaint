@@ -151,6 +151,7 @@ class UnlockState {
     this.celebrated,
     this.gateStars,
     this.threeStars,
+    this.finishedSort,
     this.pictureCount,
   );
 
@@ -165,6 +166,9 @@ class UnlockState {
 
   /// Pictures with 3 stars in Paint or Sort, each counted once.
   final int threeStars;
+
+  /// Pictures finished in Sort mode (towards Time Attack).
+  final int finishedSort;
 
   /// Pictures the build ships; reward thresholds scale with it.
   final int pictureCount;
@@ -240,7 +244,16 @@ abstract final class Unlocks {
         nextCourse = NextUnlock(UnlockTables.courseId(e.key), left);
       }
     }
-    return UnlockState._(unlocked, nextReward, nextCourse, i.celebrated, i.gateStars, threeStars, i.pictureCount);
+    return UnlockState._(
+      unlocked,
+      nextReward,
+      nextCourse,
+      i.celebrated,
+      i.gateStars,
+      threeStars,
+      i.finishedSort,
+      i.pictureCount,
+    );
   }
 }
 
