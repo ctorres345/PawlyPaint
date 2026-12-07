@@ -34,8 +34,26 @@ class _CourseScreenState extends State<CourseScreen> {
   /// Remembered while the app is open, so going back keeps the same mode.
   static PlayMode _lastMode = PlayMode.paint;
   PlayMode mode = _lastMode;
+  bool _scrolled = false;
 
   Course get course => widget.course;
+
+  void _updateScrolled(ScrollMetrics metrics) {
+    final scrolled = metrics.pixels > 0;
+    if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
+  }
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth != 0) return false;
+    _updateScrolled(n.metrics);
+    return false;
+  }
+
+  bool _onScrollMetrics(ScrollMetricsNotification n) {
+    if (n.depth != 0) return false;
+    _updateScrolled(n.metrics);
+    return false;
+  }
 
   static double? _sortProgress(Map<String, dynamic>? save, Puzzle p) {
     final board = save?['board'];
@@ -51,58 +69,85 @@ class _CourseScreenState extends State<CourseScreen> {
   Widget build(BuildContext context) {
     final store = ProgressScope.of(context);
     final t = context.paw;
+    final tint = t.courseTint(courseTintOf(course));
     final stars = store.starsIn(course.puzzles);
     final maxStars = ProgressStore.maxStarsIn(course.puzzles);
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Container(
-              decoration: BoxDecoration(
-                color: t.courseTint(courseTintOf(course)),
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(PawRadius.hero)),
-              ),
+      body: Column(
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: tint,
+              border: Border(bottom: BorderSide(color: _scrolled ? t.outline : Colors.transparent)),
+            ),
+            child: Padding(
               padding: EdgeInsets.fromLTRB(
-                  PawSpace.xs, MediaQuery.paddingOf(context).top + PawSpace.xs, PawSpace.xs, PawSpace.lg),
-              child: Column(
+                  PawSpace.xs, MediaQuery.paddingOf(context).top + PawSpace.xs, PawSpace.xs, PawSpace.xs),
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      const BackButton(),
-                      Expanded(
-                        child: Semantics(
-                          header: true,
-                          child: Text(course.title, style: Theme.of(context).textTheme.titleLarge),
+                  const BackButton(),
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(course.title, maxLines: 1, style: Theme.of(context).textTheme.titleLarge),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(right: PawSpace.md),
-                        child: PawChip(
-                          color: context.paw.surface,
-                          icon: Icons.star_rounded,
-                          label: '$stars / $maxStars',
-                          semanticLabel: '$stars of $maxStars stars',
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
+                  const SizedBox(width: PawSpace.sm),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(PawSpace.md, PawSpace.sm, PawSpace.md, 0),
-                    child: PawSegmented<PlayMode>(
-                      items: [
-                        (PlayMode.paint, 'Paint', Icons.brush_rounded),
-                        (PlayMode.sort, 'Sort', Icons.swap_horiz_rounded),
-                      ],
-                      selected: mode,
-                      onSelect: (m) => setState(() => mode = _lastMode = m),
+                    padding: const EdgeInsets.only(right: PawSpace.md),
+                    child: PawChip(
+                      color: t.surface,
+                      icon: Icons.star_rounded,
+                      label: '$stars / $maxStars',
+                      semanticLabel: '$stars of $maxStars stars',
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          for (var l = 0; l < course.levels.length; l++) ..._level(context, store, l),
-          const SliverToBoxAdapter(child: SizedBox(height: PawSpace.xxl)),
+          Expanded(
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              child: NotificationListener<ScrollMetricsNotification>(
+                onNotification: _onScrollMetrics,
+                child: NotificationListener<ScrollNotification>(
+                  onNotification: _onScroll,
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: tint,
+                            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(PawRadius.hero)),
+                          ),
+                          padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xs, PawSpace.lg, PawSpace.lg),
+                          child: PawSegmented<PlayMode>(
+                            items: [
+                              (PlayMode.paint, 'Paint', Icons.brush_rounded),
+                              (PlayMode.sort, 'Sort', Icons.swap_horiz_rounded),
+                            ],
+                            selected: mode,
+                            onSelect: (m) => setState(() => mode = _lastMode = m),
+                          ),
+                        ),
+                      ),
+                      for (var l = 0; l < course.levels.length; l++) ..._level(context, store, l),
+                      const SliverToBoxAdapter(child: SizedBox(height: PawSpace.xxl)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
