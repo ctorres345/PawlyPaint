@@ -1228,7 +1228,7 @@
     },
     {
       "id": "VIA-catcafe-course-806238af",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-03T10:38:59",
       "screen": "catcafe-course",
       "rule": "header-scrolls-away",
@@ -1238,7 +1238,8 @@
       "issue": "Scrolled to Hard and Extreme, the header with Back, title and star count scrolls off, and tiles pass under the status bar with only a light blur.",
       "last_seen": "2026-12-03T10:38:59",
       "run": "20261203T153415Z",
-      "ticket": "PAP-115"
+      "ticket": "PAP-115",
+      "fixed_in": "20261207T020124Z"
     },
     {
       "id": "VIA-catcafe-course-eb869ea2",
@@ -2167,7 +2168,7 @@
     },
     {
       "id": "VIA-minecraft-course-2325af24",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "minecraft-course",
       "rule": "scroll-under-status-bar",
@@ -2177,11 +2178,12 @@
       "issue": "Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing).",
       "last_seen": "2026-12-03T10:12:43",
       "run": "20261203T150911Z",
-      "ticket": "PAP-112"
+      "ticket": "PAP-112",
+      "fixed_in": "20261207T020124Z"
     },
     {
       "id": "VIA-minecraft-course-beee936b",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "minecraft-course",
       "rule": "picked-art-stray-pixels",
@@ -2189,12 +2191,12 @@
       "file": "design/assets.toml",
       "line": null,
       "issue": "A few picked pictures carry stray cells: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae).",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-06T21:02:01",
+      "run": "20261207T020124Z"
     },
     {
       "id": "VIA-minecraft-course-f9b80214",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-03T10:12:43",
       "screen": "minecraft-course",
       "rule": "thumb-corner-clip",
@@ -2202,8 +2204,8 @@
       "file": "lib/ui/course_screen.dart",
       "line": 346,
       "issue": "The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture.",
-      "last_seen": "2026-12-03T10:12:43",
-      "run": "20261203T150911Z"
+      "last_seen": "2026-12-06T21:02:01",
+      "run": "20261207T020124Z"
     },
     {
       "id": "VIA-mochi-dialog-6cc4dd27",
@@ -2803,7 +2805,7 @@
 | VIA-catcafe-course-5688ea84 | catcafe-course | med | rejected | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint segment (raised \#4a3b35) is close to its track, weaker than the light mode selection. |
 | VIA-catcafe-course-60306904 | catcafe-course | med | fixed | lib/data/art/catcafe.dart\:63 | The Tea Party tile (Extreme) is still the older lineless shape art\: pale pastels with no dark outline, so the cream cat and tablecloth fade into the pink background next to 19 outlined pixel art tiles. |
 | VIA-catcafe-course-6c1784b5 | catcafe-course | med | rejected | lib/ui/theme/tokens.dart\:111 | Picture tile border\: the spec says --outline = \#e7d7c7 light, \#4a3b35 dark; the theme now has \#e7d7c7 light, \#5e4c44 dark. |
-| VIA-catcafe-course-806238af | catcafe-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header with Back, title and star count scrolls off, and tiles pass under the status bar with only a light blur. |
+| VIA-catcafe-course-806238af | catcafe-course | med | fixed | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header with Back, title and star count scrolls off, and tiles pass under the status bar with only a light blur. |
 | VIA-catcafe-course-eb869ea2 | catcafe-course | low | rejected | design/assets.toml\:1 | Some picked pictures run to the tile edge, so the rounded mask trims outline cells (Paw Latte mug, Milk Time bowl, Yarn Ball kitten, Calico). |
 | VIA-catch-up-summary-c7b9b25c | catch-up-summary | low | new | lib/ui/unlock\_ui.dart\:116 | The welcome-back summary (PAP-41 AlertDialog) and the new celebration card look different\: tint, title weight, button width. |
 | VIA-christmas-course-3cb0028e | christmas-course | med | open | lib/ui/course\_screen.dart | In dark mode the active Paint segment is close in value to its track (pre-existing, every course). |
@@ -2869,9 +2871,9 @@
 | VIA-home-df3cb321 | home | med | fixed | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
 | VIA-launch-screen-06e297c9 | launch-screen | low | open | ios/Runner/Base.lproj/LaunchScreen.storyboard\:22 | The iOS launch screen and the Android 11-and-older launch background use \#FDEAF0 instead of the spec's \#FCE4EC\: the opaque app\_icon.png tile (\#FDEAF0) showed a visible square edge on \#FCE4EC. Android 12+ splash and the adaptive icon keep \#FCE4EC. |
 | VIA-launch-screen-7c88fe00 | launch-screen | low | open | ios/Runner/Info.plist\:1 | In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing\: the background was blush before PAP-125 too). |
-| VIA-minecraft-course-2325af24 | minecraft-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
-| VIA-minecraft-course-beee936b | minecraft-course | low | new | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
-| VIA-minecraft-course-f9b80214 | minecraft-course | low | new | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |
+| VIA-minecraft-course-2325af24 | minecraft-course | med | fixed | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
+| VIA-minecraft-course-beee936b | minecraft-course | low | open | design/assets.toml | A few picked pictures carry stray cells\: cow (teal bar, white bracket), ghast (red streak), bee (yellow corners, clipped antennae). |
+| VIA-minecraft-course-f9b80214 | minecraft-course | low | open | lib/ui/course\_screen.dart\:346 | The rounded thumbnail clips art that reaches the corners (diamond top edge, sword tip and pommel); the puzzle itself shows the whole picture. |
 | VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | rejected | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
 | VIA-music-sheet-017acbdb | music-sheet | med | fixed | lib/state/music.dart\:15 | Fever and Hip blurbs use production jargon ('arps', 'swung', 'chip licks') that casual players may not understand; 'chip licks' reads oddly in a cat game. |
 | VIA-music-sheet-27527944 | music-sheet | med | fixed | lib/state/music.dart\:16 | Hip's blurb is a comma fragment while Chill and Fever use '&lt;thing&gt; and a &lt;beat&gt;', so the three rows do not scan as a set. |

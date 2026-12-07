@@ -193,4 +193,143 @@ void main() {
     expect(tester.takeException(), isNull);
     checkUntruncated('Extreme');
   });
+
+  // PAP-112: pinned compact course header, safe-area backdrop, 2x text scale, mode switch stability.
+  for (final (name, dark, t) in [('light', false, PawTokens.latte), ('dark', true, PawTokens.espresso)]) {
+    testWidgets('pinned header stays visible with opaque safe-area backdrop when scrolled ($name)', (tester) async {
+      const topInset = 44.0;
+      tester.view.physicalSize = const Size(360, 640) * 2;
+      tester.view.devicePixelRatio = 2;
+      tester.view.padding = const FakeViewPadding(top: topInset * 2);
+      addTearDown(tester.view.reset);
+
+      final store = await load(paint: course.puzzles.length);
+      await tester.pumpWidget(ProgressScope(
+        store: store,
+        child: MaterialApp(
+          theme: dark ? pawTheme(t, Brightness.dark) : pawTheme(t, Brightness.light),
+          home: CourseScreen(course: course),
+        ),
+      ));
+      await tester.pump();
+
+      final barFinder = find.ancestor(of: find.byType(BackButton), matching: find.byType(DecoratedBox)).first;
+      final starChipFinder = find.ancestor(of: find.byIcon(Icons.star_rounded), matching: find.byType(PawChip));
+      final scrollViewFinder = find.byType(CustomScrollView);
+
+      BoxDecoration barDecoration() => tester.widget<DecoratedBox>(barFinder).decoration as BoxDecoration;
+
+      final barAtRest = tester.getRect(barFinder);
+      final backAtRest = tester.getRect(find.byType(BackButton));
+      final titleAtRest = tester.getRect(find.text(course.title));
+      final chipAtRest = tester.getRect(starChipFinder);
+
+      expect(barAtRest.top, 0);
+      expect(barAtRest.bottom, greaterThan(topInset));
+      expect(backAtRest.top, greaterThanOrEqualTo(topInset));
+      expect(titleAtRest.top, greaterThanOrEqualTo(topInset));
+      expect(chipAtRest.top, greaterThanOrEqualTo(topInset));
+      expect(barDecoration().color, t.courseTint(courseTintOf(course)));
+      expect(barDecoration().borderRadius, isNull);
+      expect((barDecoration().border! as Border).bottom.color, Colors.transparent);
+      expect(tester.getRect(scrollViewFinder).top, barAtRest.bottom);
+      expect(find.byType(PawSegmented<PlayMode>), findsOneWidget);
+
+      final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+      position.jumpTo(450);
+      await tester.pump();
+
+      final barScrolled = tester.getRect(barFinder);
+      expect(barScrolled, barAtRest);
+      expect(tester.getRect(find.byType(BackButton)), backAtRest);
+      expect(tester.getRect(find.text(course.title)), titleAtRest);
+      expect(tester.getRect(starChipFinder), chipAtRest);
+      expect(barDecoration().color, t.courseTint(courseTintOf(course)));
+      expect(barDecoration().borderRadius, isNull);
+      expect((barDecoration().border! as Border).bottom.color, t.outline);
+      expect(tester.getRect(scrollViewFinder).top, barScrolled.bottom);
+      expect(find.byType(PawSegmented<PlayMode>), findsNothing);
+
+      position.jumpTo(0);
+      await tester.pump();
+      expect((barDecoration().border! as Border).bottom.color, Colors.transparent);
+      expect(tester.getRect(barFinder), barAtRest);
+      expect(find.byType(PawSegmented<PlayMode>), findsOneWidget);
+    });
+
+    testWidgets('pinned header has no overflow or clipping at 360 pt / 2x text scale ($name)', (tester) async {
+      final font = FontLoader('Quicksand')
+        ..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Quicksand.ttf').readAsBytesSync())));
+      await font.load();
+      const topInset = 44.0;
+      tester.view.physicalSize = const Size(360, 640) * 2;
+      tester.view.devicePixelRatio = 2;
+      tester.view.padding = const FakeViewPadding(top: topInset * 2);
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      final longestCourse = courses.reduce((a, b) => a.title.length >= b.title.length ? a : b);
+      final store = await load(paint: course.puzzles.length);
+      await tester.pumpWidget(ProgressScope(
+        store: store,
+        child: MaterialApp(
+          theme: dark ? pawTheme(t, Brightness.dark) : pawTheme(t, Brightness.light),
+          home: CourseScreen(course: longestCourse),
+        ),
+      ));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+
+      final barFinder = find.ancestor(of: find.byType(BackButton), matching: find.byType(DecoratedBox)).first;
+      final starChipFinder = find.ancestor(of: find.byIcon(Icons.star_rounded), matching: find.byType(PawChip));
+      final titleFinder = find.text(longestCourse.title);
+      final barRect = tester.getRect(barFinder);
+      expect(tester.renderObject<RenderParagraph>(titleFinder).didExceedMaxLines, isFalse);
+      for (final f in [find.byType(BackButton), titleFinder, starChipFinder]) {
+        final r = tester.getRect(f);
+        expect(r.left, greaterThanOrEqualTo(0));
+        expect(r.right, lessThanOrEqualTo(360));
+        expect(r.top, greaterThanOrEqualTo(topInset));
+        expect(r.bottom, lessThanOrEqualTo(barRect.bottom));
+      }
+
+      await tester.scrollUntilVisible(find.text('Extreme'), 200);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(barFinder), barRect);
+    });
+  }
+
+  testWidgets('switching Paint and Sort keeps pinned header height stable', (tester) async {
+    tester.view.physicalSize = const Size(360, 640) * 2;
+    tester.view.devicePixelRatio = 2;
+    tester.view.padding = const FakeViewPadding(top: 88);
+    addTearDown(tester.view.reset);
+
+    final store = await load(paint: course.puzzles.length);
+    await tester.pumpWidget(ProgressScope(
+      store: store,
+      child: MaterialApp(
+        theme: pawTheme(PawTokens.latte, Brightness.light),
+        home: CourseScreen(course: course),
+      ),
+    ));
+    await tester.pump();
+
+    final barFinder = find.ancestor(of: find.byType(BackButton), matching: find.byType(DecoratedBox)).first;
+    final barBefore = tester.getRect(barFinder);
+
+    await tester.tap(find.text('Sort'));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(tester.getRect(barFinder), barBefore);
+
+    final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+    position.jumpTo(300);
+    await tester.pump();
+    expect(tester.getRect(barFinder), barBefore);
+    final deco = tester.widget<DecoratedBox>(barFinder).decoration as BoxDecoration;
+    expect((deco.border! as Border).bottom.color, PawTokens.latte.outline);
+  });
 }
