@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../models/puzzle.dart';
+import 'theme/tokens.dart';
 
 /// Pre-built paints for one drill color, so painting a frame allocates nothing.
 class GemPaints {
@@ -248,16 +249,42 @@ void drawFinishSweep(Canvas canvas, Rect board, double progress) {
 /// Small preview of a picture. Unfinished pictures stay a mystery, picross
 /// style: only the drills already placed show their color.
 class PuzzleThumbPainter extends CustomPainter {
-  PuzzleThumbPainter(this.puzzle, {this.placed, this.complete = false});
+  PuzzleThumbPainter(
+    this.puzzle, {
+    this.placed,
+    this.complete = false,
+    this.hidden = _defaultHidden,
+    this.hiddenAlt = _defaultHiddenAlt,
+  });
+
+  /// Theme-matched checkerboard colors for unfinished cells: warm linen in light mode, warm espresso in dark mode.
+  factory PuzzleThumbPainter.themed(
+    BuildContext context,
+    Puzzle puzzle, {
+    String? placed,
+    bool complete = false,
+  }) {
+    final t = context.paw;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return PuzzleThumbPainter(
+      puzzle,
+      placed: placed,
+      complete: complete,
+      hidden: dark ? t.tint : t.desk,
+      hiddenAlt: dark ? t.desk : t.deskLine,
+    );
+  }
 
   final Puzzle puzzle;
 
   /// '1'/'0' per cell from a saved game, or null when not started.
   final String? placed;
   final bool complete;
+  final Color hidden;
+  final Color hiddenAlt;
 
-  static const _hidden = Color(0xFFEDE6EA);
-  static const _hiddenAlt = Color(0xFFE4DCE1);
+  static const _defaultHidden = Color(0xFFEDE6EA);
+  static const _defaultHiddenAlt = Color(0xFFE4DCE1);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -271,7 +298,7 @@ class PuzzleThumbPainter extends CustomPainter {
       for (var x = 0; x < puzzle.width; x++) {
         final i = y * puzzle.width + x;
         final show = complete || (mask != null && mask[i] == 0x31);
-        paint.color = show ? puzzle.palette[cells[i]] : ((x + y).isEven ? _hidden : _hiddenAlt);
+        paint.color = show ? puzzle.palette[cells[i]] : ((x + y).isEven ? hidden : hiddenAlt);
         canvas.drawRect(Rect.fromLTWH(x * cw, y * ch, cw + 0.5, ch + 0.5), paint);
       }
     }
@@ -279,5 +306,9 @@ class PuzzleThumbPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(PuzzleThumbPainter old) =>
-      old.puzzle != puzzle || old.placed != placed || old.complete != complete;
+      old.puzzle != puzzle ||
+      old.placed != placed ||
+      old.complete != complete ||
+      old.hidden != hidden ||
+      old.hiddenAlt != hiddenAlt;
 }

@@ -405,7 +405,8 @@ class _PuzzleTile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                       child: done || started
                           ? CustomPaint(
-                              painter: PuzzleThumbPainter(puzzle, placed: saved?.placed, complete: done),
+                              painter:
+                                  PuzzleThumbPainter.themed(context, puzzle, placed: saved?.placed, complete: done),
                               child: const SizedBox.expand(),
                             )
                           : ColoredBox(

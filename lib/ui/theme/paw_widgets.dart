@@ -14,6 +14,10 @@ const _heroTagTopPadding = 20.0;
 /// The gap between a dock icon and its label.
 const _dockIconLabelGap = 1.0;
 
+const _dockIconBackingSize = 44.0;
+const _dockActiveIconSize = 34.0;
+const _dockIdleIconSize = 38.0;
+
 /// The inset of the selected pill inside a segmented control's track.
 const _segmentedTrackInset = 2.0;
 
@@ -653,7 +657,7 @@ class PawDock extends StatelessWidget {
   static const height = 68.0;
 
   /// How far a tab's scroll content ends above the screen bottom so the last item clears the dock.
-  static const clearance = 108.0;
+  static const clearance = 116.0;
 
   final ValueChanged<DockItem> onSelect;
 
@@ -726,12 +730,21 @@ class _DockButton extends StatelessWidget {
       maxLines: 1,
       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: on ? t.onAccent : t.muted, height: 1.1),
     );
+    final icon = on
+        ? Container(
+            width: _dockIconBackingSize,
+            height: _dockIconBackingSize,
+            decoration: BoxDecoration(color: t.surface, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: Art(art, size: _dockActiveIconSize),
+          )
+        : Art(art, size: _dockIdleIconSize);
     final content = Stack(
       clipBehavior: Clip.none,
       children: [
         Column(
           mainAxisSize: MainAxisSize.min,
-          children: [Art(art, size: on ? 40 : 38), const SizedBox(height: _dockIconLabelGap), label],
+          children: [icon, const SizedBox(height: _dockIconLabelGap), label],
         ),
         if (dot)
           Positioned(
