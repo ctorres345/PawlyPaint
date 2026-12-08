@@ -222,8 +222,9 @@ class _CourseScreenState extends State<CourseScreen> {
                 tutorial: () => sorting
                     ? SortScreen(puzzle: tutorialPuzzle(), store: store, tutorial: true)
                     : GameScreen(puzzle: tutorialPuzzle(), store: store, tutorial: true),
-                open: () =>
-                    sorting ? SortScreen(puzzle: puzzle, store: store) : GameScreen(puzzle: puzzle, store: store),
+                open: () => sorting
+                    ? SortScreen(puzzle: puzzle, store: store, courseId: course.id)
+                    : GameScreen(puzzle: puzzle, store: store, courseId: course.id),
               ),
             );
           },

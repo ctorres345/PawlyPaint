@@ -52,6 +52,7 @@ class SortScreen extends StatelessWidget {
     this.timeAttack,
     this.seed = 0,
     this.dailyChallenge = false,
+    this.courseId,
   });
 
   final Puzzle puzzle;
@@ -72,6 +73,9 @@ class SortScreen extends StatelessWidget {
   final bool dailyChallenge;
   final int seed;
 
+  /// Open course this picture was launched from, for Home's Now painting card.
+  final String? courseId;
+
   // The page sits under the light theme, so the dialogs and sheets it opens
   // from its own context are light too.
   @override
@@ -89,6 +93,7 @@ class _SortPage extends StatefulWidget {
   Difficulty? get timeAttack => screen.timeAttack;
   bool get dailyChallenge => screen.dailyChallenge;
   int get seed => screen.seed;
+  String? get courseId => screen.courseId;
 
   @override
   State<_SortPage> createState() => _SortScreenState();
