@@ -33,7 +33,14 @@ import 'unlock_celebration.dart';
 import 'theme/paw_widgets.dart' show LightPlayTheme;
 
 class GameScreen extends StatelessWidget {
-  const GameScreen({super.key, required this.puzzle, required this.store, this.daily = false, this.tutorial = false});
+  const GameScreen({
+    super.key,
+    required this.puzzle,
+    required this.store,
+    this.daily = false,
+    this.tutorial = false,
+    this.courseId,
+  });
 
   final Puzzle puzzle;
   final ProgressStore store;
@@ -43,6 +50,9 @@ class GameScreen extends StatelessWidget {
 
   /// The guided first picture: nothing is saved or scored.
   final bool tutorial;
+
+  /// Open course this picture was launched from, for Home's Now painting card.
+  final String? courseId;
 
   // The page sits under the light theme, so the dialogs and sheets it opens
   // from its own context are light too.
@@ -58,6 +68,7 @@ class _GamePage extends StatefulWidget {
   ProgressStore get store => screen.store;
   bool get daily => screen.daily;
   bool get tutorial => screen.tutorial;
+  String? get courseId => screen.courseId;
 
   @override
   State<_GamePage> createState() => _GameScreenState();
@@ -266,8 +277,8 @@ class _GameScreenState extends State<_GamePage>
     // The tree is locked during dispose, so the store notifies its listeners afterwards.
     if (!_finished && game.placedCount > 0 && !widget.tutorial && game.saveVersion != _savedVersion) {
       final snapshot = game.snapshot();
-      final store = widget.store, id = widget.puzzle.id;
-      Future.microtask(() => store.saveGame(id, snapshot));
+      final store = widget.store, id = widget.puzzle.id, courseId = widget.courseId;
+      Future.microtask(() => store.saveGame(id, snapshot, courseId: courseId));
     }
     final music = _music;
     if (_enteredMusic && music != null) Future.microtask(music.leaveGame);
@@ -288,7 +299,7 @@ class _GameScreenState extends State<_GamePage>
     if (_finished || game.placedCount == 0 || widget.tutorial || game.saveVersion == _savedVersion) return;
     _savedVersion = game.saveVersion;
     _unsavedPlacements = 0;
-    widget.store.saveGame(widget.puzzle.id, game.snapshot());
+    widget.store.saveGame(widget.puzzle.id, game.snapshot(), courseId: widget.courseId);
   }
 
   /// A tick per drill, thinned out during fast drags. It firms up as the
@@ -400,6 +411,7 @@ class _GameScreenState extends State<_GamePage>
       score: relaxed ? 0 : game.score,
       stars: stars,
       seconds: game.seconds,
+      courseId: widget.courseId,
     );
     // Taken now so a gift is never shown on a later finish if this screen closes early.
     final gifts = widget.store.takeDaysPlayedBonus();
@@ -582,8 +594,13 @@ class _GameScreenState extends State<_GamePage>
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-          builder: (_) =>
-              GameScreen(puzzle: widget.puzzle, store: widget.store, daily: widget.daily, tutorial: widget.tutorial)),
+          builder: (_) => GameScreen(
+                puzzle: widget.puzzle,
+                store: widget.store,
+                daily: widget.daily,
+                tutorial: widget.tutorial,
+                courseId: widget.courseId,
+              )),
     );
   }
 

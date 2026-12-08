@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -28,6 +29,28 @@ SavedGame _half(Puzzle p) => SavedGame(
       mistakes: 0,
       seconds: 30,
     );
+
+Map<String, dynamic> _halfSort(Puzzle p, {int placed = 3, int shakes = 0}) {
+  final half = p.cellCount ~/ 2;
+  final board = String.fromCharCodes([
+    for (var i = 0; i < p.cellCount; i++) i < half ? 0x41 + p.cells[i] : 0x2E,
+  ]);
+  final tray = String.fromCharCodes([
+    for (var i = half; i < p.cellCount; i++) 0x41 + p.cells[i],
+  ]);
+  return {
+    'signature': p.signature,
+    'board': board,
+    'tray': tray,
+    'shakes': shakes,
+    'mistakes': 0,
+    'placed': placed,
+    'seconds': 25,
+    'relaxed': false,
+    'bestCombo': 2,
+    'comboBonus': 10,
+  };
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -157,6 +180,163 @@ void main() {
       await store.saveGame(p.id, _half(p));
       store = await ProgressStore.load(pictureCount: 160);
       expect(store.savedFor(p)?.savedAt, DateTime(2026, 11, 18, 9, 30));
+    });
+
+    test('Now painting follows lastCourse after Paint or Sort completion and persists across reload', () async {
+      final courses = buildCourses();
+      var store = await ProgressStore.load(pictureCount: 160);
+      final other = courses[1];
+      await store.recordCompletion(
+        other.puzzles.first.id,
+        score: 100,
+        stars: 3,
+        seconds: 40,
+        courseId: other.id,
+      );
+      expect(store.lastCourse, other.id);
+      store = await ProgressStore.load(pictureCount: 160);
+      final unlocks = store.unlockState(courses);
+      expect(store.lastCourse, other.id);
+      expect(nowPainting(keepPainting(store, courses, unlocks), store, courses, unlocks), other);
+
+      final third =
+          courses.firstWhere((c) => c.id != courses.first.id && c.id != other.id && unlocks.isCourseOpen(c.id));
+      await store.recordCompletion(
+        PlayMode.sort.key(third.puzzles.first.id),
+        score: 100,
+        stars: 3,
+        seconds: 35,
+        courseId: third.id,
+      );
+      final unlocksAfterSort = store.unlockState(courses);
+      expect(nowPainting(keepPainting(store, courses, unlocksAfterSort), store, courses, unlocksAfterSort), third);
+    });
+
+    test('Now painting prefers lastCourse over an older unfinished picture in another course', () async {
+      final courses = buildCourses();
+      final store = await ProgressStore.load(pictureCount: 160);
+      final first = courses.first;
+      final second = courses[1];
+      ProgressStore.clock = () => DateTime(2026, 12, 1, 10, 0);
+      await store.saveGame(first.puzzles.first.id, _half(first.puzzles.first), courseId: first.id);
+      ProgressStore.clock = () => DateTime(2026, 12, 1, 10, 5);
+      await store.recordCompletion(
+        second.puzzles.first.id,
+        score: 120,
+        stars: 3,
+        seconds: 30,
+        courseId: second.id,
+      );
+      final unlocks = store.unlockState(courses);
+      final inProgress = keepPainting(store, courses, unlocks);
+      expect(inProgress.map((i) => i.course.id), [first.id]);
+      expect(nowPainting(inProgress, store, courses, unlocks), second);
+    });
+
+    test('Now painting ignores locked or unknown lastCourse and daily/Time Attack never overwrite it', () async {
+      final courses = buildCourses();
+      final store = await ProgressStore.load(pictureCount: 160);
+      final openOther = courses[1];
+      final locked = courses.firstWhere((c) => !store.unlockState(courses).isCourseOpen(c.id));
+      await store.recordCompletion(
+        openOther.puzzles.first.id,
+        score: 100,
+        stars: 3,
+        seconds: 40,
+        courseId: openOther.id,
+      );
+      await store.saveGame(locked.puzzles.first.id, _half(locked.puzzles.first));
+      await store.recordTimeAttack(Difficulty.easy, won: true, score: 200, combo: 4, secondsLeft: 30);
+      final unlocks = store.unlockState(courses);
+      expect(store.lastCourse, openOther.id);
+      expect(
+        nowPainting(keepPainting(store, courses, unlocks, dailyId: locked.puzzles.first.id), store, courses, unlocks),
+        openOther,
+      );
+
+      for (final badId in [locked.id, 'no-such-course']) {
+        SharedPreferences.setMockInitialValues({
+          'progress_v1': jsonEncode({'version': 3, 'lastCourse': badId}),
+        });
+        final reloaded = await ProgressStore.load(pictureCount: 160);
+        final u = reloaded.unlockState(courses);
+        expect(nowPainting(keepPainting(reloaded, courses, u), reloaded, courses, u), courses.first);
+      }
+    });
+
+    test('legacy save without lastCourse or sortSaved timestamp loads and orders cleanly', () async {
+      final courses = buildCourses();
+      final (a, b) = (courses.first.puzzles[0], courses[1].puzzles[0]);
+      final untimedSort = _halfSort(a);
+      SharedPreferences.setMockInitialValues({
+        'progress_v1': jsonEncode({
+          'version': 3,
+          'sortSaved': {PlayMode.sort.key(a.id): untimedSort},
+        }),
+      });
+      final store = await ProgressStore.load(pictureCount: 160);
+      expect(store.lastCourse, isNull);
+      ProgressStore.clock = () => DateTime(2026, 12, 5, 12);
+      await store.saveGame(b.id, _half(b));
+      final unlocks = store.unlockState(courses);
+      final list = keepPainting(store, courses, unlocks);
+      expect([for (final i in list) (i.puzzle.id, i.mode)], [(b.id, PlayMode.paint), (a.id, PlayMode.sort)]);
+      expect(nowPainting(list, store, courses, unlocks), courses[1]);
+    });
+
+    test('Keep painting shows unfinished Paint save after Sort completion and during replay', () async {
+      final courses = buildCourses();
+      final store = await ProgressStore.load(pictureCount: 160);
+      final (a, b) = (courses.first.puzzles[0], courses.first.puzzles[1]);
+      await store.recordCompletion(PlayMode.sort.key(a.id), score: 100, stars: 3, seconds: 45);
+      ProgressStore.clock = () => DateTime(2026, 12, 6, 10);
+      await store.saveGame(a.id, _half(a));
+      await store.recordCompletion(b.id, score: 100, stars: 3, seconds: 45);
+      ProgressStore.clock = () => DateTime(2026, 12, 6, 11);
+      await store.saveGame(b.id, _half(b));
+
+      final unlocks = store.unlockState(courses);
+      final list = keepPainting(store, courses, unlocks);
+      expect([for (final i in list) (i.puzzle.id, i.mode)], [(b.id, PlayMode.paint), (a.id, PlayMode.paint)]);
+    });
+
+    test('Keep painting interleaves Paint and Sort newest-first and rejects corrupt or untouched Sort saves', () async {
+      final courses = buildCourses();
+      final store = await ProgressStore.load(pictureCount: 160);
+      final (a, b, c) = (courses.first.puzzles[0], courses.first.puzzles[1], courses.first.puzzles[2]);
+      ProgressStore.clock = () => DateTime(2026, 12, 7, 10, 0);
+      await store.saveGame(a.id, _half(a));
+      ProgressStore.clock = () => DateTime(2026, 12, 7, 10, 5);
+      await store.saveSort(b.id, _halfSort(b), courseId: courses.first.id);
+      await store.saveSort(c.id, _halfSort(c, placed: 0, shakes: 0));
+      await store.saveSort(courses[1].puzzles[0].id, {'signature': -1, 'board': 'bad', 'placed': 5, 'shakes': 0});
+
+      final unlocks = store.unlockState(courses);
+      final list = keepPainting(store, courses, unlocks);
+      expect([for (final i in list) (i.puzzle.id, i.mode)], [(b.id, PlayMode.sort), (a.id, PlayMode.paint)]);
+      expect(list.first.progress, closeTo((b.cellCount ~/ 2) / b.cellCount, 1e-6));
+      expect(list.first.placed.length, b.cellCount);
+    });
+
+    test('completing a Sort picture removes it from Keep painting while keeping Now painting on its course', () async {
+      final courses = buildCourses();
+      final store = await ProgressStore.load(pictureCount: 160);
+      final other = courses[1];
+      final p = other.puzzles.first;
+      await store.saveSort(p.id, _halfSort(p), courseId: other.id);
+      var unlocks = store.unlockState(courses);
+      expect(keepPainting(store, courses, unlocks).map((i) => i.puzzle.id), [p.id]);
+
+      await store.recordCompletion(
+        PlayMode.sort.key(p.id),
+        score: 150,
+        stars: 3,
+        seconds: 30,
+        courseId: other.id,
+      );
+      unlocks = store.unlockState(courses);
+      expect(keepPainting(store, courses, unlocks), isEmpty);
+      expect(nowPainting(keepPainting(store, courses, unlocks), store, courses, unlocks), other);
     });
   });
 

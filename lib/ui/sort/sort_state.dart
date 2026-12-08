@@ -265,8 +265,8 @@ abstract class _SortStateBase extends State<_SortPage>
         game.game.placed + game.game.shakes > 0 &&
         game.saveVersion != _savedVersion) {
       final state = game.toJson();
-      final store = widget.store, id = widget.puzzle.id;
-      Future.microtask(() => store.saveSort(id, state));
+      final store = widget.store, id = widget.puzzle.id, courseId = widget.courseId;
+      Future.microtask(() => store.saveSort(id, state, courseId: courseId));
     }
     if (!widget.tutorial && !_timed && game.bestCombo > widget.store.bestCombo) {
       final store = widget.store, combo = game.bestCombo;
@@ -294,7 +294,7 @@ abstract class _SortStateBase extends State<_SortPage>
     if (_finished || widget.tutorial || _timed || game.saveVersion == _savedVersion) return;
     _savedVersion = game.saveVersion;
     _unsaved = 0;
-    widget.store.saveSort(widget.puzzle.id, game.toJson());
+    widget.store.saveSort(widget.puzzle.id, game.toJson(), courseId: widget.courseId);
   }
 
   /// Runs the per-frame ticker while beads fly or a hint pulses.

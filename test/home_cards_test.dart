@@ -11,8 +11,10 @@ import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/state/settings.dart';
+import 'package:pawlypaint/ui/game_screen.dart';
 import 'package:pawlypaint/ui/gem_style.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
+import 'package:pawlypaint/ui/sort_screen.dart';
 import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
 import 'package:pawlypaint/ui/unlock_ui.dart';
@@ -457,6 +459,141 @@ void main() {
         expect(raised.top - (strip.bottom + stripLip), greaterThanOrEqualTo(PawSpace.md - 0.5));
       });
     }
+  });
+
+  group('PAP-141 Now painting and Keep painting (Paint & Sort)', () {
+    Map<String, dynamic> sortHalf(Puzzle p) {
+      final half = p.cellCount ~/ 2;
+      return {
+        'signature': p.signature,
+        'board': String.fromCharCodes([for (var i = 0; i < p.cellCount; i++) i < half ? 0x41 + p.cells[i] : 0x2E]),
+        'tray': String.fromCharCodes([for (var i = half; i < p.cellCount; i++) 0x41 + p.cells[i]]),
+        'shakes': 0,
+        'mistakes': 0,
+        'placed': 4,
+        'seconds': 20,
+        'relaxed': false,
+        'bestCombo': 2,
+        'comboBonus': 10,
+      };
+    }
+
+    Future<ProgressStore> launchWithMixed(
+      WidgetTester tester, {
+      Size size = const Size(360, 640),
+      double scale = 1.0,
+      Brightness brightness = Brightness.light,
+      bool includeMixed = true,
+      String? finishedCourseId,
+    }) async {
+      final store = await ProgressStore.load(pictureCount: courses.fold<int>(0, (n, c) => n + c.puzzles.length));
+      await tester.runAsync(() async {
+        if (finishedCourseId != null) {
+          final target = courses.firstWhere((c) => c.id == finishedCourseId);
+          await store.recordCompletion(
+            target.puzzles.first.id,
+            score: 120,
+            stars: 3,
+            seconds: 40,
+            courseId: target.id,
+          );
+        }
+        if (includeMixed) {
+          final paintPuzzle = courses.first.puzzles.first;
+          final sortPuzzle = courses[1].puzzles.first;
+          final half = paintPuzzle.cellCount ~/ 2;
+          ProgressStore.clock = () => DateTime(2026, 12, 7, 10, 0);
+          await store.saveGame(
+            paintPuzzle.id,
+            SavedGame(
+              signature: paintPuzzle.signature,
+              placed: '1' * half + '0' * (paintPuzzle.cellCount - half),
+              score: 100,
+              combo: 0,
+              mistakes: 0,
+              seconds: 30,
+            ),
+            courseId: courses.first.id,
+          );
+          ProgressStore.clock = () => DateTime(2026, 12, 7, 10, 5);
+          await store.saveSort(sortPuzzle.id, sortHalf(sortPuzzle), courseId: courses[1].id);
+        }
+        await store.markCelebrated(catchUpIds(store.unlockState(courses)));
+      });
+      addTearDown(() => ProgressStore.clock = DateTime.now);
+      tester.view.physicalSize = size * 3;
+      tester.view.devicePixelRatio = 3;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final tokens = brightness == Brightness.dark ? PawTokens.espresso : PawTokens.latte;
+      await tester.pumpWidget(
+        MusicScope(
+          music: music,
+          child: SettingsScope(
+            settings: AppSettings.memory(),
+            child: ProgressScope(
+              store: store,
+              child: MaterialApp(theme: pawTheme(tokens, brightness), home: HomeScreen(courses: courses)),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 900));
+      return store;
+    }
+
+    for (final (size, scale, brightness) in [
+      (const Size(360, 640), 1.0, Brightness.light),
+      (const Size(360, 640), 1.0, Brightness.dark),
+      (const Size(360, 640), 2.0, Brightness.light),
+      (const Size(360, 640), 2.0, Brightness.dark),
+      (const Size(430, 932), 1.0, Brightness.light),
+      (const Size(430, 932), 1.0, Brightness.dark),
+    ]) {
+      testWidgets(
+          'Keep painting renders Paint + Sort cards with Sort pill without overflow at '
+          '${size.width.round()}x${size.height.round()}, ${scale}x ($brightness)', (tester) async {
+        await launchWithMixed(tester, size: size, scale: scale, brightness: brightness);
+        expect(tester.takeException(), isNull);
+        await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -3000));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('Keep painting'), findsOneWidget);
+        expect(find.text('2 in progress'), findsOneWidget);
+        expect(find.bySemanticsLabel(RegExp(r'Sort, \d+ percent sorted$')), findsOneWidget);
+        expect(find.bySemanticsLabel(RegExp(r'percent painted$')), findsOneWidget);
+        expect(find.text('Sort'), findsOneWidget);
+      });
+    }
+
+    testWidgets('tapping a Sort Keep painting card opens SortScreen', (tester) async {
+      await launchWithMixed(tester, size: const Size(430, 932));
+      await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel(RegExp(r'Sort, \d+ percent sorted$')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SortScreen), findsOneWidget);
+    });
+
+    testWidgets('tapping a Paint Keep painting card opens GameScreen', (tester) async {
+      await launchWithMixed(tester, size: const Size(430, 932));
+      await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel(RegExp(r'percent painted$')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(GameScreen), findsOneWidget);
+    });
+
+    testWidgets('Now painting shows the recently played open course after finishing a picture there', (tester) async {
+      await launchWithMixed(tester, size: const Size(430, 932), includeMixed: false, finishedCourseId: courses[1].id);
+      expect(find.bySemanticsLabel(RegExp('^Now painting: ${courses[1].title},')), findsOneWidget);
+    });
   });
 }
 

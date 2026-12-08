@@ -52,6 +52,7 @@ mixin _SortFlow on _SortStateBase {
         score: relaxed ? 0 : game.score,
         stars: stars,
         seconds: game.seconds,
+        courseId: widget.courseId,
       );
     }
     // Taken now so a gift is never shown on a later finish if this screen closes early.
@@ -176,6 +177,7 @@ mixin _SortFlow on _SortStateBase {
                 timeAttack: widget.timeAttack,
                 seed: _nextSeed,
                 dailyChallenge: widget.dailyChallenge,
+                courseId: widget.courseId,
               )),
     );
   }

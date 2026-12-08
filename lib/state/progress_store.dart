@@ -216,6 +216,7 @@ class ProgressStore extends ChangeNotifier {
     'introduced',
     'daysPlayed',
     'freshPaintCard',
+    'lastCourse',
   };
 
   /// Parses each entry on its own and returns how many were skipped.
@@ -253,6 +254,8 @@ class ProgressStore extends ChangeNotifier {
   final Set<String> _celebrated = {};
   final Set<String> _keptOpen = {};
   final Set<String> _introduced = {};
+  String? _lastCourse;
+  String? get lastCourse => _lastCourse;
   final Set<String> _daysPlayed = {};
   int _streakBonusPaid = 0;
 
@@ -438,6 +441,7 @@ class ProgressStore extends ChangeNotifier {
     Set<String>? daysPlayed;
     var streakBonusPaid = 0;
     var freshPaint = false;
+    String? lastCourse;
     final extra = <String, dynamic>{};
     var reset = false;
     String? raw;
@@ -554,6 +558,7 @@ class ProgressStore extends ChangeNotifier {
         if (!_knownKeys.contains(k)) extra[k] = v;
       });
       freshPaint = j['freshPaintCard'] == true;
+      lastCourse = j['lastCourse'] is String ? j['lastCourse'] as String : null;
       seenTutorial = j['seenTutorial'] == true;
       seenSortTutorial = j['seenSortTutorial2'] == true;
       if (j['badges'] is List) badges.addAll((j['badges'] as List).whereType<String>());
@@ -584,6 +589,7 @@ class ProgressStore extends ChangeNotifier {
       .._keptOpen.addAll(keptOpen)
       .._streakBonusPaid = streakBonusPaid
       .._freshPaint = freshPaint
+      .._lastCourse = lastCourse
       .._extra.addAll(extra);
     // Rewards a save already qualifies for stay earned if the build grows before the next picture.
     store._keepEarnedRewards();
@@ -802,20 +808,28 @@ class ProgressStore extends ChangeNotifier {
 
   Map<String, dynamic>? sortSaved(String puzzleId) => _sortSaved[PlayMode.sort.key(puzzleId)];
 
-  Future<void> saveSort(String puzzleId, Map<String, dynamic> state) {
-    _sortSaved[PlayMode.sort.key(puzzleId)] = state;
+  Future<void> saveSort(String puzzleId, Map<String, dynamic> state, {String? courseId}) {
+    _sortSaved[PlayMode.sort.key(puzzleId)] = {...state, 'at': clock().millisecondsSinceEpoch};
+    if (courseId != null) _lastCourse = courseId;
     notifyListeners();
     return _persist();
   }
 
-  Future<void> saveGame(String id, SavedGame game) {
+  Future<void> saveGame(String id, SavedGame game, {String? courseId}) {
     _saved[id] = game.savedOn(clock());
+    if (courseId != null) _lastCourse = courseId;
     notifyListeners();
     return _persist();
   }
 
   /// Stores a finished picture and returns true when it beats the old best score.
-  Future<bool> recordCompletion(String id, {required int score, required int stars, required int seconds}) async {
+  Future<bool> recordCompletion(
+    String id, {
+    required int score,
+    required int stars,
+    required int seconds,
+    String? courseId,
+  }) async {
     final old = _records[id];
     final isBest = old == null || score > old.bestScore;
     _records[id] = PuzzleRecord(
@@ -825,6 +839,7 @@ class ProgressStore extends ChangeNotifier {
     );
     _saved.remove(id);
     _sortSaved.remove(id);
+    if (courseId != null) _lastCourse = courseId;
     _daysPlayed.add(dayKey(clock()));
     _payDaysPlayedBonus();
     // Rewards scale with the build, so keep each one once earned: a bigger build must not take it back.
@@ -898,6 +913,7 @@ class ProgressStore extends ChangeNotifier {
           'introduced': _introduced.toList(),
           'daysPlayed': _daysPlayed.toList()..sort(),
           if (_freshPaint) 'freshPaintCard': true,
+          if (_lastCourse != null) 'lastCourse': _lastCourse,
         }),
       );
       // Android reports a failed write (a full disk, say) as false, not as an error.

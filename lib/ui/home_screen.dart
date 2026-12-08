@@ -247,6 +247,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                             _KeepPaintingRow(
                               items: inProgress.take(3).toList(),
                               store: store,
+                              unlocks: unlocks,
                               dailyId: dailyId,
                             ),
                           ],
@@ -274,34 +275,97 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   }
 }
 
-/// A picture she started and left: where it lives and how far she got.
+/// A picture she started and left: where it lives, which mode, and how far she got.
 class InProgress {
-  const InProgress(this.course, this.level, this.puzzle, this.game);
+  const InProgress({
+    required this.course,
+    required this.level,
+    required this.puzzle,
+    required this.mode,
+    required this.placed,
+    required this.progress,
+    this.savedAt,
+  });
 
   final Course course;
   final Level level;
   final Puzzle puzzle;
-  final SavedGame game;
+  final PlayMode mode;
 
-  double get progress => puzzle.cellCount == 0 ? 0 : game.placedCount / puzzle.cellCount;
+  /// '1'/'0' per cell for [PuzzleThumbPainter]: placed drills (Paint) or correctly sorted beads (Sort).
+  final String placed;
+  final double progress;
+  final DateTime? savedAt;
 }
 
-/// Every started Paint picture she can open, newest save first; saves without
-/// a time keep course order after them (PAP-20 Keep painting). A picture in a
-/// locked course or level (say, an old daily) is left out, except [dailyId],
+({String placed, double progress, DateTime? savedAt})? _sortInProgress(Map<String, dynamic>? save, Puzzle p) {
+  if (save == null || save['signature'] != p.signature) return null;
+  final board = save['board'];
+  if (board is! String || board.length != p.cellCount) return null;
+  final moves =
+      (save['placed'] is int ? save['placed'] as int : 0) + (save['shakes'] is int ? save['shakes'] as int : 0);
+  if (moves <= 0) return null;
+  final codes = List<int>.filled(p.cellCount, 0x30);
+  var right = 0;
+  for (var i = 0; i < p.cellCount; i++) {
+    if (board.codeUnitAt(i) - 0x41 == p.cells[i]) {
+      codes[i] = 0x31;
+      right++;
+    }
+  }
+  final at = save['at'] is int ? DateTime.fromMillisecondsSinceEpoch(save['at'] as int) : null;
+  return (
+    placed: String.fromCharCodes(codes),
+    progress: p.cellCount == 0 ? 0.0 : right / p.cellCount,
+    savedAt: at,
+  );
+}
+
+/// Every started Paint or Sort picture she can open, newest save first; saves
+/// without a time keep course order after them (PAP-20, PAP-141). A picture in
+/// a locked course or level (say, an old daily) is left out, except [dailyId],
 /// today's picture, which opens as the daily.
 List<InProgress> keepPainting(ProgressStore store, List<Course> courses, UnlockState unlocks, {String? dailyId}) {
-  final list = <InProgress>[
-    for (final c in courses)
-      for (final (li, l) in c.levels.indexed)
-        for (final p in l.puzzles)
-          if (store.savedFor(p) case final g? when g.placedCount > 0 && !store.isDone(p.id))
-            if (p.id == dailyId || (unlocks.isCourseOpen(c.id) && store.isLevelUnlocked(c, li, PlayMode.paint)))
-              InProgress(c, l, p, g),
-  ];
+  bool canOpen(Course c, int li, Puzzle p, PlayMode mode) =>
+      p.id == dailyId ||
+      (unlocks.isCourseOpen(c.id) && (store.isLevelUnlocked(c, li, mode) || store.isCompleted(mode.key(p.id))));
+
+  final list = <InProgress>[];
+  for (final c in courses) {
+    for (final (li, l) in c.levels.indexed) {
+      for (final p in l.puzzles) {
+        if (store.savedFor(p) case final g? when g.placedCount > 0) {
+          if (canOpen(c, li, p, PlayMode.paint)) {
+            list.add(InProgress(
+              course: c,
+              level: l,
+              puzzle: p,
+              mode: PlayMode.paint,
+              placed: g.placed,
+              progress: p.cellCount == 0 ? 0.0 : g.placedCount / p.cellCount,
+              savedAt: g.savedAt,
+            ));
+          }
+        }
+        if (_sortInProgress(store.sortSaved(p.id), p) case final s?) {
+          if (canOpen(c, li, p, PlayMode.sort)) {
+            list.add(InProgress(
+              course: c,
+              level: l,
+              puzzle: p,
+              mode: PlayMode.sort,
+              placed: s.placed,
+              progress: s.progress,
+              savedAt: s.savedAt,
+            ));
+          }
+        }
+      }
+    }
+  }
   final order = {for (var i = 0; i < list.length; i++) list[i]: i};
   list.sort((a, b) {
-    final ta = a.game.savedAt, tb = b.game.savedAt;
+    final ta = a.savedAt, tb = b.savedAt;
     if (ta != null && tb != null && ta != tb) return tb.compareTo(ta);
     if (ta != null && tb == null) return -1;
     if (ta == null && tb != null) return 1;
@@ -310,9 +374,16 @@ List<InProgress> keepPainting(ProgressStore store, List<Course> courses, UnlockS
   return list;
 }
 
-/// The course for the "Now painting" card: the latest picture she left, else
-/// the first open course with pictures left, else the first course.
+/// The course for the "Now painting" card: the last open course she played,
+/// else the latest picture she left, else the first open course with pictures
+/// left, else the first open course.
 Course? nowPainting(List<InProgress> inProgress, ProgressStore store, List<Course> courses, UnlockState unlocks) {
+  final lastId = store.lastCourse;
+  if (lastId != null && unlocks.isCourseOpen(lastId)) {
+    for (final c in courses) {
+      if (c.id == lastId) return c;
+    }
+  }
   // Today's picture can come from a locked course; the card must not open one.
   final latest = inProgress.where((i) => unlocks.isCourseOpen(i.course.id)).firstOrNull;
   if (latest != null) return latest.course;
@@ -1159,10 +1230,16 @@ class _FitTitle extends StatelessWidget {
 
 /// Up to three pictures she left half done.
 class _KeepPaintingRow extends StatelessWidget {
-  const _KeepPaintingRow({required this.items, required this.store, required this.dailyId});
+  const _KeepPaintingRow({
+    required this.items,
+    required this.store,
+    required this.unlocks,
+    required this.dailyId,
+  });
 
   final List<InProgress> items;
   final ProgressStore store;
+  final UnlockState unlocks;
 
   /// Today's picture: resuming it here still counts for the streak.
   final String dailyId;
@@ -1179,7 +1256,12 @@ class _KeepPaintingRow extends StatelessWidget {
               if (i > 0) const SizedBox(width: PawSpace.sm),
               SizedBox(
                 width: w,
-                child: _KeepPaintingCard(item: items[i], store: store, daily: items[i].puzzle.id == dailyId),
+                child: _KeepPaintingCard(
+                  item: items[i],
+                  store: store,
+                  daily: items[i].puzzle.id == dailyId,
+                  courseOpen: unlocks.isCourseOpen(items[i].course.id),
+                ),
               ),
             ],
           ],
@@ -1190,20 +1272,31 @@ class _KeepPaintingRow extends StatelessWidget {
 }
 
 class _KeepPaintingCard extends StatelessWidget {
-  const _KeepPaintingCard({required this.item, required this.store, required this.daily});
+  const _KeepPaintingCard({
+    required this.item,
+    required this.store,
+    required this.daily,
+    required this.courseOpen,
+  });
+
+  static const _sortBadgeTop = 6.0;
 
   final InProgress item;
   final ProgressStore store;
   final bool daily;
+  final bool courseOpen;
 
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
     final pct = (item.progress * 100).round();
     final level = item.level.difficulty.label;
+    final sorting = item.mode == PlayMode.sort;
+    final modeLabel = sorting ? 'Sort, $pct percent sorted' : '$pct percent painted';
+    final courseId = courseOpen ? item.course.id : null;
     return Semantics(
       button: true,
-      label: '${item.puzzle.title}, ${item.course.title}, $level, $pct percent painted',
+      label: '${item.puzzle.title}, ${item.course.title}, $level, $modeLabel',
       excludeSemantics: true,
       child: Stack(
         clipBehavior: Clip.none,
@@ -1219,7 +1312,11 @@ class _KeepPaintingCard extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => GameScreen(puzzle: item.puzzle, store: store, daily: daily)),
+                  MaterialPageRoute(
+                    builder: (_) => sorting
+                        ? SortScreen(puzzle: item.puzzle, store: store, daily: daily, courseId: courseId)
+                        : GameScreen(puzzle: item.puzzle, store: store, daily: daily, courseId: courseId),
+                  ),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(PawSpace.sm),
@@ -1240,7 +1337,7 @@ class _KeepPaintingCard extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(8),
                               child: CustomPaint(
-                                painter: PuzzleThumbPainter.themed(context, item.puzzle, placed: item.game.placed),
+                                painter: PuzzleThumbPainter.themed(context, item.puzzle, placed: item.placed),
                               ),
                             ),
                           );
@@ -1262,6 +1359,28 @@ class _KeepPaintingCard extends StatelessWidget {
             ),
           ),
           Positioned(left: -8, top: -10, child: Art(difficultyArt(item.level.difficulty), size: 30)),
+          if (sorting)
+            Positioned(
+              right: PawSpace.xs,
+              top: -_sortBadgeTop,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: t.accent,
+                  borderRadius: BorderRadius.circular(PawRadius.pill),
+                  border: Border.all(color: t.surface, width: 2),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: PawSpace.sm, vertical: PawSpace.xs),
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.3,
+                    child: Text(
+                      'Sort',
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: t.onAccent, height: 1.0),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
