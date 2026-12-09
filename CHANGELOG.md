@@ -2,6 +2,12 @@
 
 Every PawlyPaint version, newest first. Android APKs are on the [Releases page](https://github.com/ctorres345/PawlyPaint/releases); installing a newer APK over an older one keeps all progress.
 
+## 0.12.1 (2026-12-08)
+
+- Active progress on Home: **Now painting** remembers the course you played most recently (across Paint, Sort, and finished pictures), and **Keep painting** shows unfinished Sort pictures (marked with a `Sort` badge) alongside unfinished Paint pictures, including post-Sort Paint saves and unfinished replays.
+- Home and dock polish: persistent 4-tab bottom dock (`Home`, `Gallery`, `Unlocks`, `Badges`) with a circular medallion behind the active tab icon, extra clearance between the unlock strip and dock, true circular course badges, wider breathing room, dark-mode espresso checkerboard on mystery thumbnails, `0/3 Sort` progress on the locked Time Attack card, and the `pawlypaint` wordmark staying visible on narrow phones.
+- Course scrolling and finish badges: the compact course header (back button, title, and star counter) stays pinned at the top while scrolling, silver and gold badge chips on the finish screen show their series icon, and iPhone scrolls at full 120 Hz ProMotion.
+
 ## 0.12.0 (2026-12-06)
 
 - Fresh paint: every course now uses bundled pixel-art pictures (180 in all, including the new Cozy Christmas course) with hand-picked covers. Existing saves reset cleanly once on first launch (keeping a raw backup and tutorial flags) so every picture starts fresh.
