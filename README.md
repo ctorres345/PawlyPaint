@@ -149,6 +149,10 @@ python3 tool/make_social_preview.py docs/social-preview.png   # needs Pillow; up
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in every version.
 
+## Privacy
+
+PawlyPaint collects no data and has no internet access. See the [privacy policy](docs/privacy-policy.md).
+
 ## License
 
 The code is released under the [MIT License](LICENSE).
