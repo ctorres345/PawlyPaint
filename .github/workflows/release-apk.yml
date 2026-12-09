@@ -104,33 +104,39 @@ jobs:
         run: flutter analyze && flutter test
 
       # The sideload flavor signs with the debug config, which reads
-      # ~/.android/debug.keystore. Without the file, Gradle would silently make
+      # $ANDROID_USER_HOME/debug.keystore (AGP checks ANDROID_USER_HOME before
+      # XDG_CONFIG_HOME, which ubuntu-latest pre-sets and would otherwise hide
+      # ~/.android/debug.keystore). Without the file, Gradle would silently make
       # a new key, so an empty file stops here (and a wrong key at the certificate check).
       - name: Put the signing keystore in place
         env:
           KEYSTORE_B64: ${{ secrets.SIDELOAD_DEBUG_KEYSTORE_B64 }}
+          ANDROID_USER_HOME: ${{ runner.temp }}/android-user-home
         run: |
           set -eu
-          # Gradle looks for the debug keystore here only when none of these is set.
-          if [ -n "${ANDROID_USER_HOME:-}${ANDROID_PREFS_ROOT:-}${ANDROID_SDK_HOME:-}" ]; then
-            echo "::error::ANDROID_USER_HOME, ANDROID_PREFS_ROOT or ANDROID_SDK_HOME is set; Gradle would not read ~/.android/debug.keystore."
+          if [ -n "${ANDROID_PREFS_ROOT:-}${ANDROID_SDK_HOME:-}" ]; then
+            echo "::error::ANDROID_PREFS_ROOT or ANDROID_SDK_HOME is set; refusing ambiguous keystore path."
             exit 1
           fi
           umask 077
-          mkdir -p "$HOME/.android"
-          if [ -e "$HOME/.android/debug.keystore" ]; then
+          mkdir -p "$ANDROID_USER_HOME"
+          if [ -e "$ANDROID_USER_HOME/debug.keystore" ]; then
             echo "::error::The runner already has a debug keystore; refusing to sign with it."
             exit 1
           fi
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$HOME/.android/debug.keystore"
-          test -s "$HOME/.android/debug.keystore" || { echo "::error::The keystore secret decoded to nothing."; exit 1; }
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ANDROID_USER_HOME/debug.keystore"
+          test -s "$ANDROID_USER_HOME/debug.keystore" || { echo "::error::The keystore secret decoded to nothing."; exit 1; }
 
       - name: Build the sideload APK
+        env:
+          ANDROID_USER_HOME: ${{ runner.temp }}/android-user-home
         run: flutter build apk --release --flavor sideload
 
       - name: Remove the keystore
         if: always()
-        run: rm -f "$HOME/.android/debug.keystore"
+        env:
+          ANDROID_USER_HOME: ${{ runner.temp }}/android-user-home
+        run: rm -rf "$ANDROID_USER_HOME"
 
       - name: Check the APK's signing certificate
         env:
