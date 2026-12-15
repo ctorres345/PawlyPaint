@@ -720,6 +720,62 @@ const _shippedChristmasTitles = {
   },
 };
 
+/// The Sea World PNGs as built for PAP-9 (`tool/art_to_puzzle.py --build`).
+const _seaworldSignaturesPap9 = {
+  'seaworld-little-crab': 4190024437,
+  'seaworld-little-fish': 259574274,
+  'seaworld-little-whale': 509985080,
+  'seaworld-shell': 1043066912,
+  'seaworld-starfish': 1887520398,
+  'seaworld-dolphin': 2644288143,
+  'seaworld-octopus-big': 3162699476,
+  'seaworld-sea-turtle': 3373020697,
+  'seaworld-seahorse': 1168420959,
+  'seaworld-submarine': 2531556140,
+  'seaworld-coral-reef': 4096840498,
+  'seaworld-lighthouse': 196772989,
+  'seaworld-sea-otter': 826613903,
+  'seaworld-shark': 2490766606,
+  'seaworld-treasure-chest': 2158321524,
+  'seaworld-beach-day': 1275430230,
+  'seaworld-fish-bowl': 1648620159,
+  'seaworld-penguin-ice': 3847123580,
+  'seaworld-sunken-ship': 1788397539,
+  'seaworld-whale-song': 1717997025,
+};
+
+/// Sea World (PAP-9): a new course, so it has no shape-art saves to guard against.
+const _shippedSeaworldTitles = {
+  Difficulty.easy: {
+    'seaworld-little-crab': 'Pinchy',
+    'seaworld-little-fish': 'Clownfish',
+    'seaworld-little-whale': 'Baby Whale',
+    'seaworld-shell': 'Seashell',
+    'seaworld-starfish': 'Starfish',
+  },
+  Difficulty.medium: {
+    'seaworld-dolphin': 'Dolphin Leap',
+    'seaworld-octopus-big': 'Wiggly Octopus',
+    'seaworld-sea-turtle': 'Sea Turtle',
+    'seaworld-seahorse': 'Seahorse',
+    'seaworld-submarine': 'Little Sub',
+  },
+  Difficulty.hard: {
+    'seaworld-coral-reef': 'Coral Reef',
+    'seaworld-lighthouse': 'Lighthouse',
+    'seaworld-sea-otter': 'Sea Otter',
+    'seaworld-shark': 'Friendly Shark',
+    'seaworld-treasure-chest': 'Treasure Chest',
+  },
+  Difficulty.extreme: {
+    'seaworld-beach-day': 'Beach Day',
+    'seaworld-fish-bowl': 'Fish Bowl',
+    'seaworld-penguin-ice': 'Ice Floe',
+    'seaworld-sunken-ship': 'Sunken Ship',
+    'seaworld-whale-song': 'Whale Song',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -730,6 +786,7 @@ const _pngCourses = {
   'kpop': (_kpopSignaturesOn15207d0, _shippedKpopTitles),
   'vocaloid': (_vocaloidSignaturesOnAca5887, _shippedVocaloidTitles),
   'christmas': (null, _shippedChristmasTitles),
+  'seaworld': (null, _shippedSeaworldTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -940,6 +997,11 @@ void main() {
     test('the Cozy Christmas PNGs are the converter build pinned for PAP-118', () {
       final christmas = buildCourses(store: true).firstWhere((c) => c.id == 'christmas');
       expect({for (final p in christmas.puzzles) p.id: p.signature}, _christmasSignaturesPap118);
+    });
+
+    test('the Sea World PNGs are the converter build pinned for PAP-9', () {
+      final seaworld = buildCourses(store: true).firstWhere((c) => c.id == 'seaworld');
+      expect({for (final p in seaworld.puzzles) p.id: p.signature}, _seaworldSignaturesPap9);
     });
 
     test('saved games and records survive a JSON round trip', () {

@@ -31,6 +31,7 @@ void main() {
   });
 
   final courses = buildCourses();
+  final storeCourses = buildCourses(store: true);
   final dailyHint = unlockCondition(UnlockTables.modeDaily);
   final raceHint = unlockCondition(UnlockTables.modeTimeAttack);
 
@@ -215,16 +216,22 @@ void main() {
   }
 
   // PAP-137: the unlock strip scrolls with the page and never covers a course.
-  for (final (size, short) in [(const Size(360, 640), false), (const Size(430, 932), true)]) {
-    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}', (tester) async {
-      await launch(tester, size: size);
+  for (final (size, store) in [
+    (const Size(360, 640), false),
+    (const Size(430, 932), false),
+    (const Size(430, 932), true)
+  ]) {
+    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}${store ? ' (store build)' : ''}',
+        (tester) async {
+      final shown = store ? storeCourses : courses;
+      await launch(tester, size: size, shown: shown);
       final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
-      for (final c in courses.skip(1)) {
+      for (final c in shown.skip(1)) {
         final cell = tester.getRect(find.ancestor(of: find.text(c.title), matching: find.byType(InkWell)).first);
         expect(strip.overlaps(cell), isFalse, reason: 'the strip never covers ${c.title}');
         expect(strip.top, greaterThan(cell.bottom), reason: 'the strip follows ${c.title}');
       }
-      if (short) {
+      if (store) {
         expect(strip.bottom, closeTo(size.height - dockClearance, 0.5),
             reason: 'a short page puts the strip just above the dock');
       } else {
@@ -441,12 +448,16 @@ void main() {
       });
     }
 
-    for (final (size, scrollToEnd) in [(const Size(430, 932), false), (const Size(360, 640), true)]) {
+    for (final (size, store) in [
+      (const Size(430, 932), true),
+      (const Size(430, 932), false),
+      (const Size(360, 640), false)
+    ]) {
       testWidgets(
-          'unlock strip keeps >= PawSpace.md visual clearance above raised dock button on ${size.width.round()}x${size.height.round()}',
+          'unlock strip keeps >= PawSpace.md visual clearance above raised dock button on ${size.width.round()}x${size.height.round()}${store ? ' (store build)' : ''}',
           (tester) async {
-        await launch(tester, size: size);
-        if (scrollToEnd) {
+        await launch(tester, size: size, shown: store ? storeCourses : courses);
+        if (!store) {
           final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
           position.jumpTo(position.maxScrollExtent);
           await tester.pumpAndSettle();

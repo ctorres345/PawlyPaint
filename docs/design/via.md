@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-04T02:09:45",
-      "run": "20261204T070855Z"
+      "last_seen": "2026-12-15T11:30:53",
+      "run": "20261215T162819Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -1559,6 +1559,19 @@
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
       "fixed_in": "20261206T195841Z"
+    },
+    {
+      "id": "VIA-course-seaworld-618b17ce",
+      "status": "open",
+      "first_seen": "2026-12-15T11:19:57",
+      "screen": "course-seaworld",
+      "rule": "header-warm-on-cool",
+      "severity": "med",
+      "file": "lib/ui/course_screen.dart",
+      "line": 133,
+      "issue": "The Paint/Sort track and star pill keep warm beige/brown surfaces on the first cool (blue) course header tint.",
+      "last_seen": "2026-12-15T11:30:53",
+      "run": "20261215T162819Z"
     },
     {
       "id": "VIA-finish-sheet-1f1f0fbf",
@@ -2829,6 +2842,7 @@
 | VIA-course-bfeff287 | course | low | fixed | lib/ui/course\_screen.dart\:214 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5\:1 is wrong\: muted on tint is checked at 4.5\:1 or more by test/course\_polish\_test.dart. |
 | VIA-course-dc07034a | course | low | fixed | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
 | VIA-course-f4145d0d | course | low | fixed | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
+| VIA-course-seaworld-618b17ce | course-seaworld | med | open | lib/ui/course\_screen.dart\:133 | The Paint/Sort track and star pill keep warm beige/brown surfaces on the first cool (blue) course header tint. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:116 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
 | VIA-finish-sheet-ca6ba1f1 | finish-sheet | low | open | lib/ui/frame\_picker.dart | Locked frame thumbnails are faint in light mode and 'Save to Photos' is a bare text button (pre-existing). |

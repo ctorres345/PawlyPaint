@@ -2913,6 +2913,326 @@ prompt = "one big round glass snow globe on a chunky red-and-gold base filling m
 seed = 6008
 scale = 8
 
+[[asset]]
+name = "puzzle_seaworld_little_crab"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_little_crab.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-9 Sea World Easy (16x16 pixel art): Pinchy (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "little-crab"
+grid = 16
+fit = "subject"
+prompt = "a very simple chunky round red crab, wide oval body, two big round claws raised, two big dark eyes, fills the frame, complete dark outline, cute under the sea theme, solid sky blue background"
+seed = 22008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_little_fish"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_little_fish.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-9 Sea World Easy (16x16 pixel art): Clownfish (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "little-fish"
+grid = 16
+fit = "subject"
+prompt = "a very simple chunky orange clownfish, round body, one big dark eye, one wide white stripe, short triangle tail, side view, fills the frame, complete dark outline, cute under the sea theme, solid royal blue background"
+seed = 37008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_little_whale"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_little_whale.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-9 Sea World Easy (16x16 pixel art): Baby Whale (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "little-whale"
+grid = 16
+fit = "subject"
+prompt = "a very simple chunky round blue whale, huge round head, pale belly, one dark eye, short tail fin up, side view, fills the frame, complete dark outline, cute under the sea theme, solid pale yellow background"
+seed = 25008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_shell"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_shell.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-9 Sea World Easy (16x16 pixel art): Seashell (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "shell"
+grid = 16
+fit = "subject"
+prompt = "one big pink scallop shell with thick ridges, cute under the sea theme, solid teal background"
+seed = 6008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_starfish"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_starfish.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-9 Sea World Easy (16x16 pixel art): Starfish (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "starfish"
+grid = 16
+fit = "subject"
+prompt = "one chubby orange starfish with a few lighter dots, cute under the sea theme, solid sky blue background"
+seed = 3016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_dolphin"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_dolphin.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-9 Sea World Medium (24x24 pixel art): Dolphin Leap (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "dolphin"
+grid = 24
+fit = "subject"
+prompt = "a blue-grey dolphin leaping in a curve with a pale belly, side view, cute under the sea theme, solid peach background"
+seed = 55008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_octopus_big"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_octopus_big.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-9 Sea World Medium (24x24 pixel art): Wiggly Octopus (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "octopus-big"
+grid = 24
+fit = "subject"
+prompt = "a very simple purple octopus, big round head, only four short thick arms spread below, complete thick dark outline all the way around, two big eyes, cute under the sea theme, solid warm yellow background"
+seed = 43008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_sea_turtle"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_sea_turtle.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-9 Sea World Medium (24x24 pixel art): Sea Turtle (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "sea-turtle"
+grid = 24
+fit = "subject"
+prompt = "a green sea turtle with a patterned brown shell and wide flippers, seen from above, cute under the sea theme, solid turquoise background"
+seed = 46008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_seahorse"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_seahorse.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-9 Sea World Medium (24x24 pixel art): Seahorse (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "seahorse"
+grid = 24
+fit = "subject"
+prompt = "a yellow seahorse with a curled tail and an orange fin, side view, cute under the sea theme, solid royal blue background"
+seed = 42008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_submarine"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_submarine.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-9 Sea World Medium (24x24 pixel art): Little Sub (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "submarine"
+grid = 24
+fit = "subject"
+prompt = "a round yellow submarine with a porthole, a periscope and a red propeller, cute under the sea theme, solid deep blue background"
+seed = 28008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_coral_reef"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_coral_reef.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-9 Sea World Hard (32x32 pixel art): Coral Reef (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "coral-reef"
+grid = 32
+fit = "scene"
+prompt = "one orange clownfish peeking out of a big pink branching coral, cute under the sea theme, background: plain bands of blue water"
+seed = 6016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_lighthouse"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_lighthouse.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-9 Sea World Hard (32x32 pixel art): Lighthouse (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "lighthouse"
+grid = 32
+fit = "scene"
+prompt = "a tall red and white striped lighthouse on a brown rock, cute under the sea theme, background: a blue sky and blue waves"
+seed = 29016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_sea_otter"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_sea_otter.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-9 Sea World Hard (32x32 pixel art): Sea Otter (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "sea-otter"
+grid = 32
+fit = "scene"
+prompt = "a brown sea otter floating on its back holding a shell, cute under the sea theme, background: plain bands of blue water"
+seed = 21008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_shark"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_shark.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-9 Sea World Hard (32x32 pixel art): Friendly Shark (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "shark"
+grid = 32
+fit = "scene"
+prompt = "a big grey shark with a pale belly swimming sideways, cute under the sea theme, background: bands of blue water with two light rays"
+seed = 20016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_treasure_chest"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_treasure_chest.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-9 Sea World Hard (32x32 pixel art): Treasure Chest (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "treasure-chest"
+grid = 32
+fit = "scene"
+prompt = "an open wooden treasure chest full of gold coins on the sea floor, cute under the sea theme, background: plain deep blue water"
+seed = 4008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_beach_day"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_beach_day.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-9 Sea World Extreme (40x40 pixel art): Beach Day (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "beach-day"
+grid = 40
+fit = "scene"
+prompt = "a big red and yellow beach umbrella with a blue bucket and a sandcastle, cute under the sea theme, background: yellow sand, blue sea and a blue sky"
+seed = 27016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_fish_bowl"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_fish_bowl.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-9 Sea World Extreme (40x40 pixel art): Fish Bowl (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "fish-bowl"
+grid = 40
+fit = "scene"
+prompt = "a round glass fish bowl with one orange goldfish, green plants and pebbles, cute under the sea theme, background: a plain pink wall and a wooden table"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_seaworld_penguin_ice"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_penguin_ice.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-9 Sea World Extreme (40x40 pixel art): Ice Floe (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "penguin-ice"
+grid = 40
+fit = "scene"
+prompt = "a penguin standing on one floating block of ice, cute under the sea theme, background: bands of blue sea and a pale pink sky"
+seed = 4016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_sunken_ship"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_sunken_ship.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-9 Sea World Extreme (40x40 pixel art): Sunken Ship (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "sunken-ship"
+grid = 40
+fit = "scene"
+prompt = "a broken wooden ship hull with one mast resting on the sand, cute under the sea theme, background: dark teal water"
+seed = 22016
+scale = 16
+
+[[asset]]
+name = "puzzle_seaworld_whale_song"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_seaworld_whale_song.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-9 Sea World Extreme (40x40 pixel art): Whale Song (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "seaworld"
+slug = "whale-song"
+grid = 40
+fit = "scene"
+prompt = "one huge blue humpback whale with a pale grooved belly swimming, cute under the sea theme, background: bands of deep blue water with a few bubbles"
+seed = 17008
+scale = 8
+
 # PAP-119 course covers. Illustrated stickers in the style of assets/art/courses/*.png, not pixel art.
 # Approve keys out the green into web staging; the bundled cover is that cutout cropped to the art and
 # scaled to at most 512 px: Christmas at assets/art/courses/christmas.png (both builds), the fan covers

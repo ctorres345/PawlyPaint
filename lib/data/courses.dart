@@ -244,6 +244,43 @@ List<Course> sharedCourses() => [
         },
         tint: CourseTint.pink,
       ),
+      buildCourse(
+        'seaworld',
+        'Sea World',
+        'Fish, whales and treasures under the waves',
+        const Color(0xFF2E8BC0),
+        {
+          Difficulty.easy: {
+            'little-crab': 'Pinchy',
+            'little-fish': 'Clownfish',
+            'little-whale': 'Baby Whale',
+            'shell': 'Seashell',
+            'starfish': 'Starfish',
+          },
+          Difficulty.medium: {
+            'dolphin': 'Dolphin Leap',
+            'octopus-big': 'Wiggly Octopus',
+            'sea-turtle': 'Sea Turtle',
+            'seahorse': 'Seahorse',
+            'submarine': 'Little Sub',
+          },
+          Difficulty.hard: {
+            'coral-reef': 'Coral Reef',
+            'lighthouse': 'Lighthouse',
+            'sea-otter': 'Sea Otter',
+            'shark': 'Friendly Shark',
+            'treasure-chest': 'Treasure Chest',
+          },
+          Difficulty.extreme: {
+            'beach-day': 'Beach Day',
+            'fish-bowl': 'Fish Bowl',
+            'penguin-ice': 'Ice Floe',
+            'sunken-ship': 'Sunken Ship',
+            'whale-song': 'Whale Song',
+          },
+        },
+        tint: CourseTint.blue,
+      ),
     ];
 
 /// Every course for tests: the store list, or the sideload list with all.

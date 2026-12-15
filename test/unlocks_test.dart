@@ -221,6 +221,12 @@ void main() {
       expect(s.isModeOpen(UnlockTables.modeTimeAttack), isTrue);
     });
 
+    test('Sea World opens at 90 stars, also for a version-1 save (PAP-9)', () {
+      expect(eval(stars: 89).isCourseOpen('seaworld'), isFalse);
+      expect(eval(stars: 89, legacy: UnlockTables.legacyIds).isCourseOpen('seaworld'), isFalse);
+      expect(eval(stars: 90).isCourseOpen('seaworld'), isTrue);
+    });
+
     test('courses that do not exist yet are not in keptOpen', () {
       final s = eval(legacy: UnlockTables.legacyIds);
       for (final id in UnlockTables.futureCourseIds) {

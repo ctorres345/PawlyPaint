@@ -43,10 +43,10 @@ abstract final class UnlockTables {
   /// Total stars (best of Paint and Sort per picture) a course needs. Courses
   /// not listed here are open from the start, including the sideload-only
   /// ones and For You. These are not scaled.
-  static const courseStars = {'garden': 15, 'sweets': 35, 'catcafe': 60, 'sea_world': 90, 'jungle': 125, 'retro': 165};
+  static const courseStars = {'garden': 15, 'sweets': 35, 'catcafe': 60, 'seaworld': 90, 'jungle': 125, 'retro': 165};
 
   /// Gated courses that don't exist yet. A test checks every other gated id is a real course.
-  static const futureCourseIds = {'sea_world', 'jungle', 'retro'};
+  static const futureCourseIds = {'jungle', 'retro'};
 
   /// The UI follows the gates (PAP-41). Builds before it showed everything, so
   /// every save they wrote keeps the legacy gates in `keptOpen` and stays fully open.
@@ -67,11 +67,13 @@ abstract final class UnlockTables {
   static String courseId(String id) => 'course.$id';
   static String boosterId(Booster b) => 'booster.${b.name}';
 
-  /// Every course, mode and booster gate a version-1 save had open. Courses
-  /// that don't exist yet are left out, so they still unlock with stars.
+  /// The gated courses a version-1 build already shipped. Courses added since
+  /// (Sea World, PAP-9) unlock with stars, also for a version-1 save.
+  static const _v1CourseIds = {'garden', 'sweets', 'catcafe'};
+
+  /// Every course, mode and booster gate a version-1 save had open.
   static Set<String> get legacyIds => {
-        for (final id in courseStars.keys)
-          if (!futureCourseIds.contains(id)) courseId(id),
+        for (final id in _v1CourseIds) courseId(id),
         modeTimeAttack,
         modeDaily,
         for (final b in Booster.values) boosterId(b),
