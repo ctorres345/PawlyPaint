@@ -90,7 +90,7 @@ class Level {
 }
 
 /// The background tints a course can wear on Home and its own screen.
-enum CourseTint { pink, orange, green, purple, tan }
+enum CourseTint { pink, orange, green, purple, tan, blue }
 
 /// A themed collection of pictures, split into Easy, Medium and Hard.
 class Course {

@@ -53,6 +53,7 @@ flutter:
     - assets/pictures/sweets/
     - assets/pictures/catcafe/
     - assets/pictures/christmas/
+    - assets/pictures/seaworld/
     # Sideload-only pictures (PAP-83): the store build carries none of them.
     # The iPhone build gets them through FLAVOR=sideload in ios/Flutter/*.xcconfig.
     - path: assets/sideload/pictures/minecraft/

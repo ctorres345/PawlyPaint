@@ -215,11 +215,18 @@ void main() {
   }
 
   // PAP-137: the unlock strip scrolls with the page and never covers a course.
-  for (final (size, short) in [(const Size(360, 640), false), (const Size(430, 932), true)]) {
-    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}', (tester) async {
-      await launch(tester, size: size);
+  // The short page shows nine courses (two shelf rows), so it stays short as courses are added.
+  for (final (size, short) in [
+    (const Size(360, 640), false),
+    (const Size(430, 932), false),
+    (const Size(430, 932), true)
+  ]) {
+    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}${short ? ' (short page)' : ''}',
+        (tester) async {
+      final shown = short ? courses.take(9).toList() : courses;
+      await launch(tester, size: size, shown: shown);
       final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
-      for (final c in courses.skip(1)) {
+      for (final c in shown.skip(1)) {
         final cell = tester.getRect(find.ancestor(of: find.text(c.title), matching: find.byType(InkWell)).first);
         expect(strip.overlaps(cell), isFalse, reason: 'the strip never covers ${c.title}');
         expect(strip.top, greaterThan(cell.bottom), reason: 'the strip follows ${c.title}');
@@ -441,7 +448,7 @@ void main() {
       });
     }
 
-    for (final (size, scrollToEnd) in [(const Size(430, 932), false), (const Size(360, 640), true)]) {
+    for (final (size, scrollToEnd) in [(const Size(430, 932), true), (const Size(360, 640), true)]) {
       testWidgets(
           'unlock strip keeps >= PawSpace.md visual clearance above raised dock button on ${size.width.round()}x${size.height.round()}',
           (tester) async {

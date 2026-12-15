@@ -95,7 +95,14 @@ class PawTokens extends ThemeExtension<PawTokens> {
       BoxShadow(color: Color(0x0F3B2A24), offset: Offset(0, 1), blurRadius: 2),
       BoxShadow(color: Color(0x123B2A24), offset: Offset(0, 4), blurRadius: 12),
     ],
-    courseTints: [Color(0xFFF9DCE6), Color(0xFFFCE5C8), Color(0xFFE1F0DC), Color(0xFFF0DFF3), Color(0xFFF3E6D8)],
+    courseTints: [
+      Color(0xFFF9DCE6),
+      Color(0xFFFCE5C8),
+      Color(0xFFE1F0DC),
+      Color(0xFFF0DFF3),
+      Color(0xFFF3E6D8),
+      Color(0xFFDCEDF6)
+    ],
     tiers: {
       BadgeTier.bronze: TierColors(Color(0xFFB5733A), Color(0xFFF6E3D1), Color(0xFF8A5226)),
       BadgeTier.silver: TierColors(Color(0xFF7C8691), Color(0xFFE7EAEE), Color(0xFF5A636D)),
@@ -125,7 +132,14 @@ class PawTokens extends ThemeExtension<PawTokens> {
     streak: Color(0xFFFF9A62),
     scrim: Color(0x99000000),
     shadow: [],
-    courseTints: [Color(0xFF3A2730), Color(0xFF3A2C1E), Color(0xFF24302A), Color(0xFF33263A), Color(0xFF33291F)],
+    courseTints: [
+      Color(0xFF3A2730),
+      Color(0xFF3A2C1E),
+      Color(0xFF24302A),
+      Color(0xFF33263A),
+      Color(0xFF33291F),
+      Color(0xFF1F2D36)
+    ],
     tiers: {
       BadgeTier.bronze: TierColors(Color(0xFFE0A574), Color(0xFF3A2A1E), Color(0xFFE0A574)),
       BadgeTier.silver: TierColors(Color(0xFFC3CBD4), Color(0xFF2D3136), Color(0xFFC3CBD4)),

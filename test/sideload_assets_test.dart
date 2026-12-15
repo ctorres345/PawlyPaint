@@ -43,6 +43,10 @@ List<String> _assetNames(WidgetTester tester) => tester.widgetList<Image>(find.b
       return ((p is ResizeImage ? p.imageProvider : p) as AssetImage).assetName;
     }).toList();
 
+/// New courses that ship before their cover art and show Mochi meanwhile.
+/// Sea World (PAP-9) gets its cover in its own ticket, which empties this set.
+const _coverPending = {'seaworld'};
+
 void main() {
   group('sideload assets (PAP-83)', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
@@ -117,6 +121,10 @@ void main() {
       expect(buildCourses().map((c) => c.id), containsAll(sideloadOnlyCourseIds));
       for (final c in buildCourses()) {
         final art = courseArt(c);
+        if (_coverPending.contains(c.id)) {
+          expect(art, fallbackArt, reason: '${c.id} has a cover now: drop it from _coverPending');
+          continue;
+        }
         expect(art, isNot(fallbackArt), reason: '${c.id} falls back to the Mochi cover');
         final path = artAssetPath(art);
         expect(File(path).existsSync(), isTrue, reason: '${c.id}: $path is missing');
