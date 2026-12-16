@@ -3980,3 +3980,323 @@ fit = "scene"
 prompt = "one big ringed orange planet with a small red spaceship, retro 1980s and 1990s gadget and game room theme, background: a dark purple sky with a few stars"
 seed = 24008
 scale = 8
+
+[[asset]]
+name = "puzzle_gardening_boots"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_boots.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-103 Gardening Easy (16x16 pixel art): Rain Boots (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "boots"
+grid = 16
+fit = "subject"
+prompt = "a pair of chunky yellow rubber boots, cosy vegetable gardening theme, like an item in a farming video game, solid teal background"
+seed = 8008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_flower_pot"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_flower_pot.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-103 Gardening Easy (16x16 pixel art): Seedling Pot (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "flower-pot"
+grid = 16
+fit = "subject"
+prompt = "a terracotta pot with one small green seedling, cosy vegetable gardening theme, like an item in a farming video game, solid sky blue background"
+seed = 24016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_radish"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_radish.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-103 Gardening Easy (16x16 pixel art): Radish (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "radish"
+grid = 16
+fit = "subject"
+prompt = "one round pink radish with a white tip and green leaves, cosy vegetable gardening theme, like an item in a farming video game, solid pale yellow background"
+seed = 9008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_seed_packet"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_seed_packet.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-103 Gardening Easy (16x16 pixel art): Seed Packet (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "seed-packet"
+grid = 16
+fit = "subject"
+prompt = "a yellow paper seed packet with one big orange flower picture, cosy vegetable gardening theme, like an item in a farming video game, solid teal background"
+seed = 23016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_tomato"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_tomato.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-103 Gardening Easy (16x16 pixel art): Tomato (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "tomato"
+grid = 16
+fit = "subject"
+prompt = "one round red tomato with a green star-shaped cap, cosy vegetable gardening theme, like an item in a farming video game, solid sky blue background"
+seed = 10008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_beehive"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_beehive.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-103 Gardening Medium (24x24 pixel art): Beehive (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "beehive"
+grid = 24
+fit = "subject"
+prompt = "a round golden straw beehive with a dark door and one bee, cosy vegetable gardening theme, like an item in a farming video game, solid sky blue background"
+seed = 19016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_corn"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_corn.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-103 Gardening Medium (24x24 pixel art): Sweet Corn (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "corn"
+grid = 24
+fit = "subject"
+prompt = "one ear of yellow corn with big kernels and open green husk leaves, cosy vegetable gardening theme, like an item in a farming video game, solid royal blue background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_eggplant"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_eggplant.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-103 Gardening Medium (24x24 pixel art): Eggplant (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "eggplant"
+grid = 24
+fit = "subject"
+prompt = "one shiny purple eggplant with a green cap, cosy vegetable gardening theme, like an item in a farming video game, solid warm yellow background"
+seed = 26008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_ladybug"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_ladybug.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-103 Gardening Medium (24x24 pixel art): Ladybug (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "ladybug"
+grid = 24
+fit = "subject"
+prompt = "a round red ladybug with black spots on a green leaf, cosy vegetable gardening theme, like an item in a farming video game, solid sky blue background"
+seed = 23008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_scarecrow"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_scarecrow.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-103 Gardening Medium (24x24 pixel art): Scarecrow (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "scarecrow"
+grid = 24
+fit = "subject"
+prompt = "a scarecrow on a wooden post: a straw hat, a round plain sack head, a blue shirt with one orange patch and straw hands, arms straight out, cosy vegetable gardening theme, like an item in a farming video game, solid mint green background"
+seed = 17008
+scale = 8
+
+[[asset]]
+name = "puzzle_gardening_cabbage"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_cabbage.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-103 Gardening Hard (32x32 pixel art): Cabbage (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "cabbage"
+grid = 32
+fit = "scene"
+prompt = "one big round green cabbage with light green leaf veins, sitting in brown soil, fills the frame, complete dark outline, cosy vegetable gardening theme, like an item in a farming video game, background: a plain blue sky"
+seed = 36016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_hedgehog"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_hedgehog.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-103 Gardening Hard (32x32 pixel art): Hedgehog (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "hedgehog"
+grid = 32
+fit = "scene"
+prompt = "a brown hedgehog beside one red apple, cosy vegetable gardening theme, like an item in a farming video game, background: green grass and a plain orange background"
+seed = 28016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_herb_pots"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_herb_pots.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-103 Gardening Hard (32x32 pixel art): Herb Pots (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "herb-pots"
+grid = 32
+fit = "scene"
+prompt = "three terracotta pots of different green herbs on a wooden shelf, cosy vegetable gardening theme, like an item in a farming video game, background: a plain cream yellow wall"
+seed = 10016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_pumpkin"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_pumpkin.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-103 Gardening Hard (32x32 pixel art): Prize Pumpkin (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "pumpkin"
+grid = 32
+fit = "scene"
+prompt = "one huge orange pumpkin with a curly green vine and two leaves, cosy vegetable gardening theme, like an item in a farming video game, background: brown soil and a warm pale sky"
+seed = 22016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_shed"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_shed.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-103 Gardening Hard (32x32 pixel art): Garden Shed (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "shed"
+grid = 32
+fit = "scene"
+prompt = "a small green wooden shed with a red roof and a white door, cosy vegetable gardening theme, like an item in a farming video game, background: green grass and a blue sky"
+seed = 18016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_farmers_market"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_farmers_market.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-103 Gardening Extreme (40x40 pixel art): Market Stall (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "farmers-market"
+grid = 40
+fit = "scene"
+prompt = "a market stall with a red and white awning and crates of vegetables, cosy vegetable gardening theme, like an item in a farming video game, background: a plain blue sky"
+seed = 4016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_garden_cat"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_garden_cat.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-103 Gardening Extreme (40x40 pixel art): Garden Cat (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "garden-cat"
+grid = 40
+fit = "scene"
+prompt = "an orange cat sleeping inside a wheelbarrow full of straw, cosy vegetable gardening theme, like an item in a farming video game, background: green grass and a wooden fence"
+seed = 12016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_harvest_day"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_harvest_day.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-103 Gardening Extreme (40x40 pixel art): Harvest Day (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "harvest-day"
+grid = 40
+fit = "scene"
+prompt = "a wooden crate full of carrots, tomatoes, corn and cabbage, cosy vegetable gardening theme, like an item in a farming video game, background: green grass and a warm sky"
+seed = 2016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_lantern_garden"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_lantern_garden.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-103 Gardening Extreme (40x40 pixel art): Lantern Garden (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "lantern-garden"
+grid = 40
+fit = "scene"
+prompt = "a glowing yellow lantern hanging over white flowers, cosy vegetable gardening theme, like an item in a farming video game, background: a deep blue night"
+seed = 3016
+scale = 16
+
+[[asset]]
+name = "puzzle_gardening_rabbit_raid"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_gardening_rabbit_raid.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-103 Gardening Extreme (40x40 pixel art): Rabbit Raid (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "gardening"
+slug = "rabbit-raid"
+grid = 40
+fit = "scene"
+prompt = "a brown rabbit nibbling a carrot between rows of green plants, cosy vegetable gardening theme, like an item in a farming video game, background: a wooden fence and a blue sky"
+seed = 11008
+scale = 8

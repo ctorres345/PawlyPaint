@@ -46,7 +46,7 @@ Future<void> _pumpBadges(
   ThemeData? theme,
 }) async {
   // Tall enough that the whole list is built.
-  tester.view.physicalSize = const Size(1200, 12000);
+  tester.view.physicalSize = const Size(1200, 15000);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(SettingsScope(
