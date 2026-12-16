@@ -944,6 +944,62 @@ const _shippedGardeningTitles = {
   },
 };
 
+/// The Tarot PNGs as built for PAP-104 (`tool/art_to_puzzle.py --build`).
+const _tarotSignaturesPap104 = {
+  'tarot-ace-cups': 3735807611,
+  'tarot-ace-pentacles': 2563915893,
+  'tarot-ace-swords': 2570415446,
+  'tarot-judgement-horn': 716057115,
+  'tarot-moon-card': 97201833,
+  'tarot-death': 676499986,
+  'tarot-devil': 817954572,
+  'tarot-fool': 1270233395,
+  'tarot-hermit': 1647321871,
+  'tarot-magician': 3688662442,
+  'tarot-emperor': 4181042811,
+  'tarot-high-priestess': 2184126876,
+  'tarot-judgement': 2262402997,
+  'tarot-justice': 1543268643,
+  'tarot-lovers': 737911110,
+  'tarot-moon': 353614766,
+  'tarot-star': 2919858039,
+  'tarot-sun': 3490543699,
+  'tarot-tower': 4129332063,
+  'tarot-world': 776743570,
+};
+
+/// Tarot (PAP-104): a new course, so it has no shape-art saves to guard against.
+const _shippedTarotTitles = {
+  Difficulty.easy: {
+    'tarot-ace-cups': 'Ace of Cups',
+    'tarot-ace-pentacles': 'Ace of Pentacles',
+    'tarot-ace-swords': 'Ace of Swords',
+    'tarot-judgement-horn': 'Judgement Horn',
+    'tarot-moon-card': 'Moon Card',
+  },
+  Difficulty.medium: {
+    'tarot-death': 'Death',
+    'tarot-devil': 'The Devil',
+    'tarot-fool': 'The Fool',
+    'tarot-hermit': 'The Hermit',
+    'tarot-magician': 'The Magician',
+  },
+  Difficulty.hard: {
+    'tarot-emperor': 'The Emperor',
+    'tarot-high-priestess': 'The High Priestess',
+    'tarot-judgement': 'Judgement',
+    'tarot-justice': 'Justice',
+    'tarot-lovers': 'The Lovers',
+  },
+  Difficulty.extreme: {
+    'tarot-moon': 'The Moon',
+    'tarot-star': 'The Star',
+    'tarot-sun': 'The Sun',
+    'tarot-tower': 'The Tower',
+    'tarot-world': 'The World',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -958,6 +1014,7 @@ const _pngCourses = {
   'jungle': (null, _shippedJungleTitles),
   'retro': (null, _shippedRetroTitles),
   'gardening': (null, _shippedGardeningTitles),
+  'tarot': (null, _shippedTarotTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -1188,6 +1245,11 @@ void main() {
     test('the Gardening PNGs are the converter build pinned for PAP-103', () {
       final gardening = buildCourses(store: true).firstWhere((c) => c.id == 'gardening');
       expect({for (final p in gardening.puzzles) p.id: p.signature}, _gardeningSignaturesPap103);
+    });
+
+    test('the Tarot PNGs are the converter build pinned for PAP-104', () {
+      final tarot = buildCourses(store: true).firstWhere((c) => c.id == 'tarot');
+      expect({for (final p in tarot.puzzles) p.id: p.signature}, _tarotSignaturesPap104);
     });
 
     test('saved games and records survive a JSON round trip', () {

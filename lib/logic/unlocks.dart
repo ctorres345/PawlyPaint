@@ -43,7 +43,15 @@ abstract final class UnlockTables {
   /// Total stars (best of Paint and Sort per picture) a course needs. Courses
   /// not listed here are open from the start, including the sideload-only
   /// ones and For You. These are not scaled.
-  static const courseStars = {'garden': 15, 'sweets': 35, 'catcafe': 60, 'seaworld': 90, 'jungle': 125, 'retro': 165};
+  static const courseStars = {
+    'garden': 15,
+    'sweets': 35,
+    'catcafe': 60,
+    'seaworld': 90,
+    'jungle': 125,
+    'retro': 165,
+    'tarot': 210
+  };
 
   /// Gated courses that don't exist yet. A test checks every other gated id is a real course.
   static const futureCourseIds = <String>{};
@@ -68,7 +76,8 @@ abstract final class UnlockTables {
   static String boosterId(Booster b) => 'booster.${b.name}';
 
   /// The gated courses a version-1 build already shipped. Courses added since
-  /// (Sea World, PAP-9; Jungle, PAP-10; Retro Games, PAP-11) unlock with stars, also for a version-1 save.
+  /// (Sea World, PAP-9; Jungle, PAP-10; Retro Games, PAP-11;
+  /// Tarot, PAP-104) unlock with stars, also for a version-1 save.
   static const _v1CourseIds = {'garden', 'sweets', 'catcafe'};
 
   /// Every course, mode and booster gate a version-1 save had open.

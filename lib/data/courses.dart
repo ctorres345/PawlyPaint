@@ -392,6 +392,43 @@ List<Course> sharedCourses() => [
         },
         tint: CourseTint.orange,
       ),
+      buildCourse(
+        'tarot',
+        'Tarot',
+        'The major arcana drawn as cats, with candles and crystal balls',
+        const Color(0xFF7986CB),
+        {
+          Difficulty.easy: {
+            'ace-cups': 'Ace of Cups',
+            'ace-pentacles': 'Ace of Pentacles',
+            'ace-swords': 'Ace of Swords',
+            'judgement-horn': 'Judgement Horn',
+            'moon-card': 'Moon Card',
+          },
+          Difficulty.medium: {
+            'death': 'Death',
+            'devil': 'The Devil',
+            'fool': 'The Fool',
+            'hermit': 'The Hermit',
+            'magician': 'The Magician',
+          },
+          Difficulty.hard: {
+            'emperor': 'The Emperor',
+            'high-priestess': 'The High Priestess',
+            'judgement': 'Judgement',
+            'justice': 'Justice',
+            'lovers': 'The Lovers',
+          },
+          Difficulty.extreme: {
+            'moon': 'The Moon',
+            'star': 'The Star',
+            'sun': 'The Sun',
+            'tower': 'The Tower',
+            'world': 'The World',
+          },
+        },
+        tint: CourseTint.blue,
+      ),
     ];
 
 /// Every course for tests: the store list, or the sideload list with all.

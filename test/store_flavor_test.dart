@@ -41,6 +41,7 @@ void main() {
       'jungle',
       'retro',
       'gardening',
+      'tarot',
       'minecraft',
       'vocaloid',
       'kpop',
@@ -58,7 +59,8 @@ void main() {
       'seaworld',
       'jungle',
       'retro',
-      'gardening'
+      'gardening',
+      'tarot'
     ]);
     expect(store.where((c) => c.special), isEmpty);
     expect(sideloadOnlyCourseIds, {'minecraft', 'vocaloid', 'kpop'});
@@ -155,6 +157,7 @@ void main() {
       'jungle': CourseTint.green,
       'retro': CourseTint.purple,
       'gardening': CourseTint.orange,
+      'tarot': CourseTint.blue,
       'minecraft': CourseTint.green,
       'vocaloid': CourseTint.purple,
       'kpop': CourseTint.pink,

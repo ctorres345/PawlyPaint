@@ -4300,3 +4300,323 @@ fit = "scene"
 prompt = "a brown rabbit nibbling a carrot between rows of green plants, cosy vegetable gardening theme, like an item in a farming video game, background: a wooden fence and a blue sky"
 seed = 11008
 scale = 8
+
+[[asset]]
+name = "puzzle_tarot_ace_pentacles"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_ace_pentacles.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-104 Tarot Easy (16x16 pixel art): Ace of Pentacles (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "ace-pentacles"
+grid = 16
+fit = "subject"
+prompt = "one big round gold coin with one large five-pointed star in the middle, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid mint green background"
+seed = 16008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_ace_cups"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_ace_cups.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-104 Tarot Easy (16x16 pixel art): Ace of Cups (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "ace-cups"
+grid = 16
+fit = "subject"
+prompt = "one big chunky gold goblet with a wide bowl, thick stem and blue water on top, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid deep red background"
+seed = 24008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_ace_swords"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_ace_swords.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-104 Tarot Easy (16x16 pixel art): Ace of Swords (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "ace-swords"
+grid = 16
+fit = "subject"
+prompt = "one short chunky silver sword pointing up, very wide thick blade, big gold guard and red handle, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid royal purple background"
+seed = 11008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_judgement_horn"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_judgement_horn.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-104 Tarot Easy (16x16 pixel art): Judgement Horn (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "judgement-horn"
+grid = 16
+fit = "subject"
+prompt = "one chunky gold trumpet horn with a wide bell and a red flag, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid sky blue background"
+seed = 17008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_moon_card"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_moon_card.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-104 Tarot Easy (16x16 pixel art): Moon Card (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "moon-card"
+grid = 16
+fit = "subject"
+prompt = "one thick pale gold crescent moon with two small stars, mystical tarot card theme, gold accents, celestial, solid deep purple background"
+seed = 18008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_death"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_death.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-104 Tarot Medium (24x24 pixel art): Death (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "death"
+grid = 24
+fit = "subject"
+prompt = "a chubby white cat in a black hooded cloak holding a big silver scythe, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid orange background"
+seed = 40008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_devil"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_devil.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-104 Tarot Medium (24x24 pixel art): The Devil (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "devil"
+grid = 24
+fit = "subject"
+prompt = "a chubby red cat with two curved dark horns and small bat wings, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid deep purple background"
+seed = 17008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_fool"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_fool.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-104 Tarot Medium (24x24 pixel art): The Fool (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "fool"
+grid = 24
+fit = "subject"
+prompt = "a chubby cream cat walking in a green tunic with a red bundle tied on a stick over its shoulder, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid sunny yellow background"
+seed = 38008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_hermit"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_hermit.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-104 Tarot Medium (24x24 pixel art): The Hermit (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "hermit"
+grid = 24
+fit = "subject"
+prompt = "a chubby white cat in a grey hooded cloak holding one big glowing yellow lantern, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid deep blue background"
+seed = 49008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_magician"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_magician.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-104 Tarot Medium (24x24 pixel art): The Magician (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "magician"
+grid = 24
+fit = "subject"
+prompt = "a chubby orange tabby cat in a red cape over a white robe, one paw holding a gold wand up, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, solid sunny yellow background"
+seed = 15008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_emperor"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_emperor.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-104 Tarot Hard (32x32 pixel art): The Emperor (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "emperor"
+grid = 32
+fit = "scene"
+prompt = "a chubby orange cat with a gold crown and a simple red robe sitting on a big grey stone throne, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain sky blue background"
+seed = 45008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_judgement"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_judgement.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-104 Tarot Hard (32x32 pixel art): Judgement (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "judgement"
+grid = 32
+fit = "scene"
+prompt = "a chubby orange cat angel with big white wings blowing a gold trumpet on a round white cloud, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain sky blue background"
+seed = 35008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_justice"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_justice.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-104 Tarot Hard (32x32 pixel art): Justice (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "justice"
+grid = 32
+fit = "scene"
+prompt = "a chubby orange cat with a gold crown and a red robe holding a silver sword in one paw and gold scales in the other, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain purple curtain"
+seed = 28008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_lovers"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_lovers.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-104 Tarot Hard (32x32 pixel art): The Lovers (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "lovers"
+grid = 32
+fit = "scene"
+prompt = "one orange cat and one grey cat sitting cheek to cheek under a big round yellow sun, big eyes, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain sky blue background and green grass"
+seed = 47008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_high_priestess"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_high_priestess.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-104 Tarot Hard (32x32 pixel art): The High Priestess (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "high-priestess"
+grid = 32
+fit = "scene"
+prompt = "a chubby grey cat with a silver crescent moon crown and a simple blue robe holding a scroll, between one black pillar and one white pillar, front view, big head, two big dark eyes, fills the frame, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain purple background"
+seed = 17008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_tower"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_tower.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-104 Tarot Extreme (40x40 pixel art): The Tower (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "tower"
+grid = 40
+fit = "scene"
+prompt = "one wide grey stone castle tower filling the frame, the top breaking open with orange flames, one big yellow lightning bolt striking it, a gold crown flying off, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain dark purple night sky"
+seed = 42016
+scale = 16
+
+[[asset]]
+name = "puzzle_tarot_moon"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_moon.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-104 Tarot Extreme (40x40 pixel art): The Moon (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "moon"
+grid = 40
+fit = "scene"
+prompt = "one big brown dog and one big grey wolf in the front howling up with open mouths, one gold crescent moon with rays above, two stone towers behind, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain deep blue night sky"
+seed = 48008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_star"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_star.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-104 Tarot Extreme (40x40 pixel art): The Star (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "star"
+grid = 40
+fit = "scene"
+prompt = "a white cat kneeling by a blue pond pouring water from a gold jug, one huge gold eight-pointed star above, major arcana tarot card theme, gold accents, celestial, background: a dark blue night sky and green grass"
+seed = 38008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_sun"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_sun.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-104 Tarot Extreme (40x40 pixel art): The Sun (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "sun"
+grid = 40
+fit = "scene"
+prompt = "a happy cream cat riding a white horse, one huge round yellow sun behind, three tall sunflowers on a low wall, major arcana tarot card theme, gold accents, celestial, background: a plain sky blue background"
+seed = 14008
+scale = 8
+
+[[asset]]
+name = "puzzle_tarot_world"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_tarot_world.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-104 Tarot Extreme (40x40 pixel art): The World (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "tarot"
+slug = "world"
+grid = 40
+fit = "scene"
+prompt = "a chubby cream cat with a purple scarf dancing inside one huge oval gold laurel leaf wreath with blue ribbons, four gold stars in the corners, complete dark outline, major arcana tarot card theme, gold accents, celestial, background: a plain deep blue background"
+seed = 20008
+scale = 8
