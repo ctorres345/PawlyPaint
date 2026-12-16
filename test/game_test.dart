@@ -874,7 +874,7 @@ const _shippedRetroTitles = {
   },
   Difficulty.hard: {
     'retro-boombox': 'Boombox',
-    'retro-retro-tv': 'Color Bars TV',
+    'retro-retro-tv': 'Old TV Set',
     'retro-robot': 'Toy Robot',
     'retro-rocket': 'Rocket Launch',
     'retro-roller-skate': 'Roller Skate',
@@ -883,7 +883,7 @@ const _shippedRetroTitles = {
     'retro-arcade-hall': 'Arcade Hall',
     'retro-desktop-pc': 'Home Computer',
     'retro-dungeon': 'Treasure Room',
-    'retro-game-room': 'Game Night',
+    'retro-game-room': 'Game Room',
     'retro-space-level': 'Space Level',
   },
 };

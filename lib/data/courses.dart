@@ -340,7 +340,7 @@ List<Course> sharedCourses() => [
           },
           Difficulty.hard: {
             'boombox': 'Boombox',
-            'retro-tv': 'Color Bars TV',
+            'retro-tv': 'Old TV Set',
             'robot': 'Toy Robot',
             'rocket': 'Rocket Launch',
             'roller-skate': 'Roller Skate',
@@ -349,7 +349,7 @@ List<Course> sharedCourses() => [
             'arcade-hall': 'Arcade Hall',
             'desktop-pc': 'Home Computer',
             'dungeon': 'Treasure Room',
-            'game-room': 'Game Night',
+            'game-room': 'Game Room',
             'space-level': 'Space Level',
           },
         },
