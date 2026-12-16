@@ -157,7 +157,7 @@ void main() {
       'jungle': CourseTint.green,
       'retro': CourseTint.purple,
       'gardening': CourseTint.orange,
-      'tarot': CourseTint.blue,
+      'tarot': CourseTint.purple,
       'minecraft': CourseTint.green,
       'vocaloid': CourseTint.purple,
       'kpop': CourseTint.pink,

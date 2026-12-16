@@ -395,7 +395,7 @@ List<Course> sharedCourses() => [
       buildCourse(
         'tarot',
         'Tarot',
-        'The major arcana drawn as cats, with candles and crystal balls',
+        'Tarot aces and the arcana, drawn as cats',
         const Color(0xFF7986CB),
         {
           Difficulty.easy: {
@@ -427,7 +427,7 @@ List<Course> sharedCourses() => [
             'world': 'The World',
           },
         },
-        tint: CourseTint.blue,
+        tint: CourseTint.purple,
       ),
     ];
 

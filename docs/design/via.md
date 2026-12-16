@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-16T12:17:19",
-      "run": "20261216T171638Z"
+      "last_seen": "2026-12-16T12:50:16",
+      "run": "20261216T175015Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -2008,8 +2008,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "Slash spacing differs across counters; locked courses sit between open ones.",
-      "last_seen": "2026-12-16T12:17:19",
-      "run": "20261216T171638Z"
+      "last_seen": "2026-12-16T12:50:16",
+      "run": "20261216T175015Z"
     },
     {
       "id": "VIA-home-3b3f8bba",
@@ -2319,7 +2319,7 @@
     },
     {
       "id": "VIA-home-aa790e0b",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-16T12:17:08",
       "screen": "home",
       "rule": "gardening-ungated-after-locked",
@@ -2327,8 +2327,8 @@
       "file": "lib/logic/unlocks.dart",
       "line": 46,
       "issue": "Gardening opens from the start but sits after four star-locked courses (Cat Café to Retro Games), so the order reads like a progression it does not follow.",
-      "last_seen": "2026-12-16T12:17:19",
-      "run": "20261216T171638Z"
+      "last_seen": "2026-12-16T12:50:16",
+      "run": "20261216T175015Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -2391,7 +2391,7 @@
     },
     {
       "id": "VIA-home-e0276052",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-16T12:17:08",
       "screen": "home",
       "rule": "gardening-name-near-garden",
@@ -2399,8 +2399,8 @@
       "file": "lib/data/courses.dart",
       "line": 359,
       "issue": "Home now shows both \"Garden\" and \"Gardening\"; the names are close, so players may not tell the two courses apart.",
-      "last_seen": "2026-12-16T12:17:19",
-      "run": "20261216T171638Z"
+      "last_seen": "2026-12-16T12:50:16",
+      "run": "20261216T175015Z"
     },
     {
       "id": "VIA-home-ef750cd1",
@@ -3172,12 +3172,12 @@
 | VIA-home-9a1723e8 | home | low | fixed | lib/ui/home\_screen.dart\:295 | The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before). |
 | VIA-home-9d8535f4 | home | high | rejected | lib/ui/home\_screen.dart | Course shelf content shows under the floating bottom dock in the still frames; the Home tab overlaps the third row's left label. |
 | VIA-home-a472b982 | home | low | fixed | lib/ui/home\_screen.dart\:1211 | The unlock strip cuts the reward name at the default font size too on small phones (pre-existing). |
-| VIA-home-aa790e0b | home | med | new | lib/logic/unlocks.dart\:46 | Gardening opens from the start but sits after four star-locked courses (Cat Café to Retro Games), so the order reads like a progression it does not follow. |
+| VIA-home-aa790e0b | home | med | open | lib/logic/unlocks.dart\:46 | Gardening opens from the start but sits after four star-locked courses (Cat Café to Retro Games), so the order reads like a progression it does not follow. |
 | VIA-home-b40beffb | home | low | fixed | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
 | VIA-home-badd4dfa | home | med | rejected | lib/ui/home\_screen.dart\:1138 | In dark mode the greyed, locked Sea World cover is darker and muddier than the greyed Cat Cafe cover. |
 | VIA-home-cdfeea20 | home | low | fixed | lib/ui/home\_screen.dart\:580 | Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing). |
 | VIA-home-df3cb321 | home | med | fixed | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
-| VIA-home-e0276052 | home | med | new | lib/data/courses.dart\:359 | Home now shows both "Garden" and "Gardening"; the names are close, so players may not tell the two courses apart. |
+| VIA-home-e0276052 | home | med | open | lib/data/courses.dart\:359 | Home now shows both "Garden" and "Gardening"; the names are close, so players may not tell the two courses apart. |
 | VIA-home-ef750cd1 | home | med | rejected | lib/ui/home\_screen.dart | The rank pill truncates its title on small screens. |
 | VIA-launch-screen-06e297c9 | launch-screen | low | open | ios/Runner/Base.lproj/LaunchScreen.storyboard\:22 | The iOS launch screen and the Android 11-and-older launch background use \#FDEAF0 instead of the spec's \#FCE4EC\: the opaque app\_icon.png tile (\#FDEAF0) showed a visible square edge on \#FCE4EC. Android 12+ splash and the adaptive icon keep \#FCE4EC. |
 | VIA-launch-screen-7c88fe00 | launch-screen | low | open | ios/Runner/Info.plist\:1 | In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing\: the background was blush before PAP-125 too). |
