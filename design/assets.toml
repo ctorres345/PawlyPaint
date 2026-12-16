@@ -3340,3 +3340,323 @@ platforms = ["web"]
 size = "1024x1024"
 set = "course_covers"
 usage = "Home course card for Tarot (shown at 52 and 84 px), accent indigo #7986CB: a tarot card showing a cat silhouette under a crescent moon, a crystal ball on a little gold stand and a lit candle, on a flat key-green background"
+
+[[asset]]
+name = "puzzle_jungle_avocado"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_avocado.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-10 Jungle Easy (16x16 pixel art): Avocado (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "avocado"
+grid = 16
+fit = "subject"
+prompt = "one green avocado half with a big round brown seed and a dark green rim, lush tropical jungle theme, solid peach background"
+seed = 44008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_banana"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_banana.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-10 Jungle Easy (16x16 pixel art): Banana (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "banana"
+grid = 16
+fit = "subject"
+prompt = "a bunch of three chunky yellow bananas with brown tips, lush tropical jungle theme, solid sky blue background"
+seed = 5008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_frog_face"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_frog_face.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-10 Jungle Easy (16x16 pixel art): Froggy (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "frog-face"
+grid = 16
+fit = "subject"
+prompt = "the front-facing face of a green frog, wide round head, two big round eyes on top, wide smile, fills the frame, complete dark outline, lush tropical jungle theme, solid pink background"
+seed = 24008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_little_snake"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_little_snake.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-10 Jungle Easy (16x16 pixel art): Little Snake (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "little-snake"
+grid = 16
+fit = "subject"
+prompt = "a very simple chunky green snake coiled in two thick rings, round head on top with two big dark eyes, fills the frame, complete dark outline, lush tropical jungle theme, solid orange background"
+seed = 40008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_toucan_face"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_toucan_face.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-10 Jungle Easy (16x16 pixel art): Toucan Pal (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "toucan-face"
+grid = 16
+fit = "subject"
+prompt = "a black toucan head with a huge orange beak and a white throat, side view, lush tropical jungle theme, solid mint green background"
+seed = 4008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_elephant"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_elephant.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-10 Jungle Medium (24x24 pixel art): Big Ears (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "elephant"
+grid = 24
+fit = "subject"
+prompt = "a chubby grey baby elephant with big ears, front view, lush tropical jungle theme, solid pink background"
+seed = 52008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_frog"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_frog.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-10 Jungle Medium (24x24 pixel art): Tree Frog (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "frog"
+grid = 24
+fit = "subject"
+prompt = "a very simple chunky green frog sitting, big round red eyes on top of the head, cream belly, orange feet, front view, complete dark outline, lush tropical jungle theme, solid royal blue background"
+seed = 2008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_hibiscus"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_hibiscus.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-10 Jungle Medium (24x24 pixel art): Hibiscus (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "hibiscus"
+grid = 24
+fit = "subject"
+prompt = "one big red hibiscus flower with five petals and a long yellow centre, lush tropical jungle theme, solid teal background"
+seed = 3008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_monkey"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_monkey.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-10 Jungle Medium (24x24 pixel art): Cheeky Monkey (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "monkey"
+grid = 24
+fit = "subject"
+prompt = "a sitting brown monkey with a cream face and big round ears, front view, lush tropical jungle theme, solid mint green background"
+seed = 49008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_tiger_face"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_tiger_face.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-10 Jungle Medium (24x24 pixel art): Tiger Cub (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "tiger-face"
+grid = 24
+fit = "subject"
+prompt = "the front-facing face of an orange tiger with bold black stripes and a white muzzle, lush tropical jungle theme, solid teal background"
+seed = 55008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_gorilla"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_gorilla.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-10 Jungle Hard (32x32 pixel art): Gentle Gorilla (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "gorilla"
+grid = 32
+fit = "scene"
+prompt = "a big dark grey gorilla sitting and holding a banana, lush tropical jungle theme, background: plain light green with two leaves"
+seed = 20016
+scale = 16
+
+[[asset]]
+name = "puzzle_jungle_lemur"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_lemur.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-10 Jungle Hard (32x32 pixel art): Ring-tail Lemur (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "lemur"
+grid = 32
+fit = "scene"
+prompt = "a grey ring-tailed lemur with its striped tail raised, lush tropical jungle theme, background: green ground and a warm yellow sky"
+seed = 12016
+scale = 16
+
+[[asset]]
+name = "puzzle_jungle_macaw"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_macaw.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-10 Jungle Hard (32x32 pixel art): Macaw (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "macaw"
+grid = 32
+fit = "scene"
+prompt = "a blue and yellow macaw with spread wings, lush tropical jungle theme, background: plain coral orange with two green leaves"
+seed = 5016
+scale = 16
+
+[[asset]]
+name = "puzzle_jungle_red_panda"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_red_panda.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-10 Jungle Hard (32x32 pixel art): Red Panda (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "red-panda"
+grid = 32
+fit = "scene"
+prompt = "a red panda with a white-marked face and a ringed tail on one branch, lush tropical jungle theme, background: plain mint green"
+seed = 3008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_toucan"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_toucan.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-10 Jungle Hard (32x32 pixel art): Toucan Perch (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "toucan"
+grid = 32
+fit = "scene"
+prompt = "a black and white toucan with a huge orange beak on one branch, lush tropical jungle theme, background: plain green with three large darker leaves"
+seed = 13008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_elephant_bath"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_elephant_bath.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-10 Jungle Extreme (40x40 pixel art): Elephant Bath (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "elephant-bath"
+grid = 40
+fit = "scene"
+prompt = "a grey elephant spraying water from its raised trunk in a pool, lush tropical jungle theme, background: plain green trees and a pale sky"
+seed = 30008
+scale = 8
+
+[[asset]]
+name = "puzzle_jungle_night_owl"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_night_owl.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-10 Jungle Extreme (40x40 pixel art): Moonlit Owl (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "night-owl"
+grid = 40
+fit = "scene"
+prompt = "one owl with big yellow eyes on a branch before a huge full moon, lush tropical jungle theme, background: a dark blue night"
+seed = 14016
+scale = 16
+
+[[asset]]
+name = "puzzle_jungle_temple"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_temple.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-10 Jungle Extreme (40x40 pixel art): Lost Temple (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "temple"
+grid = 40
+fit = "scene"
+prompt = "one stone step temple with a dark doorway and green vines, lush tropical jungle theme, background: a plain golden sky"
+seed = 25016
+scale = 16
+
+[[asset]]
+name = "puzzle_jungle_tiger_river"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_tiger_river.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-10 Jungle Extreme (40x40 pixel art): Tiger Stream (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "tiger-river"
+grid = 40
+fit = "scene"
+prompt = "an orange tiger with bold black stripes walking through shallow blue water, lush tropical jungle theme, background: plain dark green leaves"
+seed = 1016
+scale = 16
+
+[[asset]]
+name = "puzzle_jungle_waterfall"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_jungle_waterfall.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-10 Jungle Extreme (40x40 pixel art): Waterfall (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "jungle"
+slug = "waterfall"
+grid = 40
+fit = "scene"
+prompt = "one wide pale blue waterfall between two brown cliffs with green plants, lush tropical jungle theme, background: a blue pool and a plain sky"
+seed = 4016
+scale = 16

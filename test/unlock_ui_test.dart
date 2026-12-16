@@ -218,7 +218,7 @@ void main() {
         final store = await _load(courses, _save(courses, paint: 60, stars: 3)); // 180 stars
         final s = store.unlockState(courses);
         expect(s.isUnlocked('course.retro'), isTrue);
-        expect(s.summary.any((id) => id == 'course.retro' || id == 'course.jungle'), isFalse);
+        expect(s.summary, isNot(contains('course.retro')));
       });
 
       testWidgets('a save from a newer build shows the notice', (tester) async {

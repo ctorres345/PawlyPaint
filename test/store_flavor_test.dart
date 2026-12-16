@@ -38,6 +38,7 @@ void main() {
       'catcafe',
       'christmas',
       'seaworld',
+      'jungle',
       'minecraft',
       'vocaloid',
       'kpop',
@@ -45,7 +46,8 @@ void main() {
   });
 
   test('the store build lists no fan-art course and no special course', () {
-    expect(store.map((c) => c.id), ['classics', 'animals', 'garden', 'sweets', 'catcafe', 'christmas', 'seaworld']);
+    expect(store.map((c) => c.id),
+        ['classics', 'animals', 'garden', 'sweets', 'catcafe', 'christmas', 'seaworld', 'jungle']);
     expect(store.where((c) => c.special), isEmpty);
     expect(sideloadOnlyCourseIds, {'minecraft', 'vocaloid', 'kpop'});
   });
@@ -138,6 +140,7 @@ void main() {
       'catcafe': CourseTint.tan,
       'christmas': CourseTint.pink,
       'seaworld': CourseTint.blue,
+      'jungle': CourseTint.green,
       'minecraft': CourseTint.green,
       'vocaloid': CourseTint.purple,
       'kpop': CourseTint.pink,

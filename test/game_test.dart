@@ -776,6 +776,62 @@ const _shippedSeaworldTitles = {
   },
 };
 
+/// The Jungle PNGs as built for PAP-10 (`tool/art_to_puzzle.py --build`).
+const _jungleSignaturesPap10 = {
+  'jungle-avocado': 2382952401,
+  'jungle-banana': 233928610,
+  'jungle-frog-face': 2405590402,
+  'jungle-little-snake': 3689142218,
+  'jungle-toucan-face': 1068619281,
+  'jungle-elephant': 951984796,
+  'jungle-frog': 517137280,
+  'jungle-hibiscus': 796058042,
+  'jungle-monkey': 1217314303,
+  'jungle-tiger-face': 3160543268,
+  'jungle-gorilla': 2523554171,
+  'jungle-lemur': 1115392950,
+  'jungle-macaw': 3346071665,
+  'jungle-red-panda': 842033606,
+  'jungle-toucan': 500605947,
+  'jungle-elephant-bath': 2504806231,
+  'jungle-night-owl': 3603772115,
+  'jungle-temple': 1053853264,
+  'jungle-tiger-river': 2938767553,
+  'jungle-waterfall': 3444794571,
+};
+
+/// Jungle (PAP-10): a new course, so it has no shape-art saves to guard against.
+const _shippedJungleTitles = {
+  Difficulty.easy: {
+    'jungle-avocado': 'Avocado',
+    'jungle-banana': 'Banana',
+    'jungle-frog-face': 'Froggy',
+    'jungle-little-snake': 'Little Snake',
+    'jungle-toucan-face': 'Toucan Pal',
+  },
+  Difficulty.medium: {
+    'jungle-elephant': 'Big Ears',
+    'jungle-frog': 'Tree Frog',
+    'jungle-hibiscus': 'Hibiscus',
+    'jungle-monkey': 'Cheeky Monkey',
+    'jungle-tiger-face': 'Tiger Cub',
+  },
+  Difficulty.hard: {
+    'jungle-gorilla': 'Gentle Gorilla',
+    'jungle-lemur': 'Ring-tail Lemur',
+    'jungle-macaw': 'Macaw',
+    'jungle-red-panda': 'Red Panda',
+    'jungle-toucan': 'Toucan Perch',
+  },
+  Difficulty.extreme: {
+    'jungle-elephant-bath': 'Elephant Bath',
+    'jungle-night-owl': 'Moonlit Owl',
+    'jungle-temple': 'Lost Temple',
+    'jungle-tiger-river': 'Tiger Stream',
+    'jungle-waterfall': 'Waterfall',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -787,6 +843,7 @@ const _pngCourses = {
   'vocaloid': (_vocaloidSignaturesOnAca5887, _shippedVocaloidTitles),
   'christmas': (null, _shippedChristmasTitles),
   'seaworld': (null, _shippedSeaworldTitles),
+  'jungle': (null, _shippedJungleTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -1002,6 +1059,11 @@ void main() {
     test('the Sea World PNGs are the converter build pinned for PAP-9', () {
       final seaworld = buildCourses(store: true).firstWhere((c) => c.id == 'seaworld');
       expect({for (final p in seaworld.puzzles) p.id: p.signature}, _seaworldSignaturesPap9);
+    });
+
+    test('the Jungle PNGs are the converter build pinned for PAP-10', () {
+      final jungle = buildCourses(store: true).firstWhere((c) => c.id == 'jungle');
+      expect({for (final p in jungle.puzzles) p.id: p.signature}, _jungleSignaturesPap10);
     });
 
     test('saved games and records survive a JSON round trip', () {

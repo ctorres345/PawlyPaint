@@ -46,7 +46,7 @@ abstract final class UnlockTables {
   static const courseStars = {'garden': 15, 'sweets': 35, 'catcafe': 60, 'seaworld': 90, 'jungle': 125, 'retro': 165};
 
   /// Gated courses that don't exist yet. A test checks every other gated id is a real course.
-  static const futureCourseIds = {'jungle', 'retro'};
+  static const futureCourseIds = {'retro'};
 
   /// The UI follows the gates (PAP-41). Builds before it showed everything, so
   /// every save they wrote keeps the legacy gates in `keptOpen` and stays fully open.
@@ -68,7 +68,7 @@ abstract final class UnlockTables {
   static String boosterId(Booster b) => 'booster.${b.name}';
 
   /// The gated courses a version-1 build already shipped. Courses added since
-  /// (Sea World, PAP-9) unlock with stars, also for a version-1 save.
+  /// (Sea World, PAP-9; Jungle, PAP-10) unlock with stars, also for a version-1 save.
   static const _v1CourseIds = {'garden', 'sweets', 'catcafe'};
 
   /// Every course, mode and booster gate a version-1 save had open.

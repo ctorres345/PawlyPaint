@@ -281,6 +281,43 @@ List<Course> sharedCourses() => [
         },
         tint: CourseTint.blue,
       ),
+      buildCourse(
+        'jungle',
+        'Jungle',
+        'Toucans, tigers and waterfalls in the rainforest',
+        const Color(0xFF3A9D5D),
+        {
+          Difficulty.easy: {
+            'avocado': 'Avocado',
+            'banana': 'Banana',
+            'frog-face': 'Froggy',
+            'little-snake': 'Little Snake',
+            'toucan-face': 'Toucan Pal',
+          },
+          Difficulty.medium: {
+            'elephant': 'Big Ears',
+            'frog': 'Tree Frog',
+            'hibiscus': 'Hibiscus',
+            'monkey': 'Cheeky Monkey',
+            'tiger-face': 'Tiger Cub',
+          },
+          Difficulty.hard: {
+            'gorilla': 'Gentle Gorilla',
+            'lemur': 'Ring-tail Lemur',
+            'macaw': 'Macaw',
+            'red-panda': 'Red Panda',
+            'toucan': 'Toucan Perch',
+          },
+          Difficulty.extreme: {
+            'elephant-bath': 'Elephant Bath',
+            'night-owl': 'Moonlit Owl',
+            'temple': 'Lost Temple',
+            'tiger-river': 'Tiger Stream',
+            'waterfall': 'Waterfall',
+          },
+        },
+        tint: CourseTint.green,
+      ),
     ];
 
 /// Every course for tests: the store list, or the sideload list with all.
