@@ -227,6 +227,12 @@ void main() {
       expect(eval(stars: 90).isCourseOpen('seaworld'), isTrue);
     });
 
+    test('Jungle opens at 125 stars, also for a version-1 save (PAP-10)', () {
+      expect(eval(stars: 124).isCourseOpen('jungle'), isFalse);
+      expect(eval(stars: 124, legacy: UnlockTables.legacyIds).isCourseOpen('jungle'), isFalse);
+      expect(eval(stars: 125).isCourseOpen('jungle'), isTrue);
+    });
+
     test('courses that do not exist yet are not in keptOpen', () {
       final s = eval(legacy: UnlockTables.legacyIds);
       for (final id in UnlockTables.futureCourseIds) {
@@ -235,8 +241,9 @@ void main() {
     });
 
     test('"next course" never points at a course that is not in the game', () {
-      expect(eval(stars: 100, legacy: UnlockTables.legacyIds).nextCourse, isNull);
-      expect(eval(stars: 100).nextCourse, isNull, reason: 'every real course is open at 100 stars');
+      expect(eval(stars: 130, legacy: UnlockTables.legacyIds).nextCourse, isNull);
+      expect(eval(stars: 130).nextCourse, isNull, reason: 'every real course is open at 130 stars');
+      expect(eval(stars: 100).nextCourse?.id, 'course.jungle');
       expect(eval(stars: 20).nextCourse?.id, 'course.sweets');
     });
 
