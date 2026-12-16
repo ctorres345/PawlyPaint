@@ -3282,3 +3282,61 @@ platforms = ["web"]
 size = "1024x1024"
 set = "course_covers"
 usage = "PAP-119 Home course card for K-Pop Stage (shown at 52 and 84 px): a pastel heart-topped lightstick, a photocard with a heart on it and a small stage microphone, on a flat key-green background"
+
+# Course covers for Sea World (PAP-9), Jungle (PAP-10), Retro Games (PAP-11), Gardening (PAP-103) and Tarot (PAP-104),
+# same set and style as PAP-119. Jungle and Gardening are mostly green, so they key out magenta instead.
+
+[[asset]]
+name = "course_seaworld_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_seaworld_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "Home course card for Sea World (shown at 52 and 84 px): a small round blue whale with a water spout, a pink coral branch, a starfish and a scallop shell, on a flat key-green background"
+
+[[asset]]
+name = "course_jungle_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_jungle_cover.png"
+transparent = "#FF00FF"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "Home course card for Jungle (shown at 52 and 84 px): a toucan perched on a big monstera leaf, a pink hibiscus flower and a small banana bunch, on a flat key-magenta background"
+
+[[asset]]
+name = "course_retro_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_retro_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "Home course card for Retro Games (shown at 52 and 84 px): a chunky generic handheld game console with no logo, a game cartridge and a gold star coin, purple and pastel, on a flat key-green background"
+
+[[asset]]
+name = "course_gardening_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_gardening_cover.png"
+transparent = "#FF00FF"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "Home course card for Gardening (shown at 52 and 84 px), accent terracotta #E57360: a woven harvest basket of carrots, a tomato and a lettuce, a garden trowel and a seed packet, on a flat key-magenta background"
+
+[[asset]]
+name = "course_tarot_cover"
+kind = "image"
+maker = "gemini"
+source = "design/assets/course_tarot_cover.png"
+transparent = "#00FF00"
+platforms = ["web"]
+size = "1024x1024"
+set = "course_covers"
+usage = "Home course card for Tarot (shown at 52 and 84 px), accent indigo #7986CB: a tarot card showing a cat silhouette under a crescent moon, a crystal ball on a little gold stand and a lit candle, on a flat key-green background"

@@ -44,8 +44,8 @@ List<String> _assetNames(WidgetTester tester) => tester.widgetList<Image>(find.b
     }).toList();
 
 /// New courses that ship before their cover art and show Mochi meanwhile.
-/// Sea World (PAP-9) gets its cover in its own ticket, which empties this set.
-const _coverPending = {'seaworld'};
+/// Empty since PAP-143 gave Sea World its cover.
+const _coverPending = <String>{};
 
 void main() {
   group('sideload assets (PAP-83)', () {

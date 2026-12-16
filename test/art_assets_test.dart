@@ -200,6 +200,10 @@ void main() {
       '${sideloadCoversDir}minecraft.png': 0.025,
       '${sideloadCoversDir}vocaloid.png': 0.12,
       '${sideloadCoversDir}kpop.png': 0.0,
+      // PAP-143: no own greens on these three.
+      'assets/art/courses/seaworld.png': 0.0,
+      'assets/art/courses/retro.png': 0.0,
+      'assets/art/courses/tarot.png': 0.0,
     };
     for (final MapEntry(key: path, value: minGreen) in minOwnGreen.entries) {
       final image = await _decode(File(path).readAsBytesSync());
@@ -208,6 +212,25 @@ void main() {
       final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!;
       final keyGreen = _countPixels(rgba, (r, g, b, a) => a > 40 && g - (r > b ? r : b) > 40);
       expect(keyGreen, lessThan(image.width * image.height ~/ 2000), reason: '$path keeps $keyGreen key-green pixels');
+      final ownGreen = _countPixels(rgba, (r, g, b, a) => a > 200 && g > r + 10 && g > b + 10);
+      expect(ownGreen / (image.width * image.height), greaterThanOrEqualTo(minGreen),
+          reason: '$path lost its own greens');
+    }
+  });
+
+  // PAP-143 covers that are mostly green were cut out of a flat #FF00FF key instead; a bad cut leaves a magenta rim.
+  test('magenta-keyed course covers: at most 512 px, clear corners, no key-magenta left, greens kept (PAP-143)',
+      () async {
+    // Half the share of own opaque green measured on each picked cover.
+    const minOwnGreen = {'assets/art/courses/jungle.png': 0.075, 'assets/art/courses/gardening.png': 0.06};
+    for (final MapEntry(key: path, value: minGreen) in minOwnGreen.entries) {
+      final image = await _decode(File(path).readAsBytesSync());
+      expect(image.width <= 512 && image.height <= 512, isTrue, reason: path);
+      expect((await _edges(image)).corners, everyElement(0), reason: '$path corners should be transparent');
+      final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!;
+      final keyMagenta = _countPixels(rgba, (r, g, b, a) => a > 40 && (r < b ? r : b) - g > 90);
+      expect(keyMagenta, lessThan(image.width * image.height ~/ 2000),
+          reason: '$path keeps $keyMagenta key-magenta pixels');
       final ownGreen = _countPixels(rgba, (r, g, b, a) => a > 200 && g > r + 10 && g > b + 10);
       expect(ownGreen / (image.width * image.height), greaterThanOrEqualTo(minGreen),
           reason: '$path lost its own greens');

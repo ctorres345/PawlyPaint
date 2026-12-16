@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-15T11:30:53",
-      "run": "20261215T162819Z"
+      "last_seen": "2026-12-15T12:16:48",
+      "run": "20261215T171414Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -1533,6 +1533,21 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-course-covers-85e58908",
+      "status": "rejected",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "course-covers",
+      "rule": "course-name-overlap",
+      "severity": "med",
+      "file": "assets/art/courses/gardening.png",
+      "line": null,
+      "issue": "Gardening may be confused with the existing Garden course.",
+      "last_seen": "2026-12-15T12:16:48",
+      "run": "20261215T171414Z",
+      "reason": "Course names belong to PAP-103, and the cover keeps Garden's tulips and watering can out.",
+      "rejected_at": "2026-12-15T21:11:27"
+    },
+    {
       "id": "VIA-course-dc07034a",
       "status": "fixed",
       "first_seen": "2026-12-05T11:28:07",
@@ -1864,6 +1879,20 @@
       "fixed_in": "20261206T004226Z"
     },
     {
+      "id": "VIA-home-1ae165fd",
+      "status": "fixed",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "home",
+      "rule": "cover-fills-bubble",
+      "severity": "med",
+      "file": "assets/art/courses/seaworld.png",
+      "line": null,
+      "issue": "Sea World is wide and fills the bubble edge to edge, so the lock badge sits on the scallop shell.",
+      "last_seen": "2026-12-15T12:16:48",
+      "run": "20261215T171414Z",
+      "fixed_in": "20261216T021226Z"
+    },
+    {
       "id": "VIA-home-1cffbe82",
       "status": "fixed",
       "first_seen": "2026-11-22T12:09:36",
@@ -2024,6 +2053,21 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-home-8b896d83",
+      "status": "rejected",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "home",
+      "rule": "locked-counter-copy",
+      "severity": "med",
+      "file": "lib/ui/home_screen.dart",
+      "line": 1138,
+      "issue": "Locked course counters (36/90) look like progress, not an unlock goal, and slash spacing differs from 42 / 1200.",
+      "last_seen": "2026-12-15T21:12:26",
+      "run": "20261216T021226Z",
+      "reason": "Pre-existing home copy, outside this cover ticket.",
+      "rejected_at": "2026-12-15T21:11:27"
+    },
+    {
       "id": "VIA-home-8d8818fd",
       "status": "fixed",
       "first_seen": "2026-11-23T03:02:44",
@@ -2066,6 +2110,21 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-home-9707b192",
+      "status": "rejected",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "home",
+      "rule": "dark-progress-track",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": 977,
+      "issue": "The Now painting progress track nearly blends into the dark card.",
+      "last_seen": "2026-12-15T21:12:26",
+      "run": "20261216T021226Z",
+      "reason": "Pre-existing, outside this ticket.",
+      "rejected_at": "2026-12-15T21:11:27"
+    },
+    {
       "id": "VIA-home-98e2f29c",
       "status": "rejected",
       "first_seen": "2026-12-02T16:42:34",
@@ -2096,6 +2155,21 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-home-9d8535f4",
+      "status": "rejected",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "home",
+      "rule": "dock-overlaps-shelf",
+      "severity": "med",
+      "file": "lib/ui/home_screen.dart",
+      "line": 1138,
+      "issue": "Course shelf content shows under the floating bottom dock in the still frames.",
+      "last_seen": "2026-12-15T21:12:26",
+      "run": "20261216T021226Z",
+      "reason": "Pre-existing home layout; this branch changes no layout code (same in the before goldens).",
+      "rejected_at": "2026-12-15T21:11:27"
+    },
+    {
       "id": "VIA-home-a472b982",
       "status": "fixed",
       "first_seen": "2026-12-03T10:12:43",
@@ -2122,6 +2196,21 @@
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
       "fixed_in": "20261206T195841Z"
+    },
+    {
+      "id": "VIA-home-badd4dfa",
+      "status": "rejected",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "home",
+      "rule": "locked-cover-dark-contrast",
+      "severity": "med",
+      "file": "lib/ui/home_screen.dart",
+      "line": 1138,
+      "issue": "In dark mode the greyed, locked Sea World cover is darker and muddier than the greyed Cat Cafe cover.",
+      "last_seen": "2026-12-15T21:12:26",
+      "run": "20261216T021226Z",
+      "reason": "Locked courses are meant to look faded; Sea World unlocks in full colour at 90 stars and uses the shared lock treatment.",
+      "rejected_at": "2026-12-15T21:11:27"
     },
     {
       "id": "VIA-home-cdfeea20",
@@ -2152,6 +2241,21 @@
       "run": "20261205T003646Z",
       "ticket": "PAP-120",
       "fixed_in": "20261206T004226Z"
+    },
+    {
+      "id": "VIA-home-ef750cd1",
+      "status": "rejected",
+      "first_seen": "2026-12-15T12:16:48",
+      "screen": "home",
+      "rule": "rank-pill-truncation",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": null,
+      "issue": "The rank pill truncates its title on small screens.",
+      "last_seen": "2026-12-15T21:12:26",
+      "run": "20261216T021226Z",
+      "reason": "Pre-existing, outside this ticket.",
+      "rejected_at": "2026-12-15T21:11:27"
     },
     {
       "id": "VIA-launch-screen-06e297c9",
@@ -2840,6 +2944,7 @@
 | VIA-course-a4ceab64 | course | low | fixed | lib/ui/course\_screen.dart\:343 | The Play next card's inner box and '?' are neutral like the locked cards; it relies on the accent ring and accent label. Argon sees it too. Pre-existing; not in PAP-133's criteria. |
 | VIA-course-ab103da4 | course | low | fixed | lib/ui/course\_screen.dart\:211 | Argon suggests a terser level chip ('5 / 5 · star 15 / 15'). Fractions are now one 'a / b' format (PAP-133); the remaining prose part is a wording choice. |
 | VIA-course-bfeff287 | course | low | fixed | lib/ui/course\_screen.dart\:214 | The header 'Locked' chip uses ink on surface, louder than the grayed difficulty sticker. PAP-133 kept it as the one lock cue (criterion 5). Argon's claim that the locked labels miss 4.5\:1 is wrong\: muted on tint is checked at 4.5\:1 or more by test/course\_polish\_test.dart. |
+| VIA-course-covers-85e58908 | course-covers | med | rejected | assets/art/courses/gardening.png | Gardening may be confused with the existing Garden course. |
 | VIA-course-dc07034a | course | low | fixed | lib/ui/course\_screen.dart\:207 | Counters mix '0/5' (level chip) with '0 / 120' and '0 / 3'. Pre-existing. The back-button part of this item is wrong\: it is a standard 48dp BackButton. |
 | VIA-course-f4145d0d | course | low | fixed | lib/ui/theme/paw\_widgets.dart\:818 | In dark mode the selected pill's fill (raised \#4A3B35) is close to the track (tint \#372B26); the 1.5 px accent ring and accent label carry the selection. These are the ticket's verified values (criterion 1, chosen after two Argon passes); a brighter fill would be a new ticket. |
 | VIA-course-seaworld-618b17ce | course-seaworld | med | open | lib/ui/course\_screen.dart\:133 | The Paint/Sort track and star pill keep warm beige/brown surfaces on the first cool (blue) course header tint. |
@@ -2863,6 +2968,7 @@
 | VIA-home-0028738d | home | med | fixed | lib/ui/theme/paw\_widgets.dart | Blocky World still shows the shared Mochi face as its cover, like Virtual Stage and K-Pop Stage, so the three fan courses look alike on Home. |
 | VIA-home-0f256219 | home | low | fixed | lib/ui/home\_screen.dart\:192 | Star counters mix '0/120' and '42 / 1080', and locked courses show a star icon with have/need while open ones show none. |
 | VIA-home-11c0cf1d | home | med | fixed | lib/ui/home\_screen.dart\:910 | The "Cozy Christmas" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it. |
+| VIA-home-1ae165fd | home | med | fixed | assets/art/courses/seaworld.png | Sea World is wide and fills the bubble edge to edge, so the lock badge sits on the scallop shell. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-3b3f8bba | home | med | fixed | lib/ui/home\_screen.dart\:228 | On a 360x640 phone the floating unlock strip ("3 more 3-star pictures") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing). |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
@@ -2874,15 +2980,20 @@
 | VIA-home-7d19a298 | home | low | fixed | lib/ui/home\_screen.dart\:702 | Gallery/How to play pills, the Unlocks strip and the Time Attack bar each use a different treatment; the strip has no progress bar. |
 | VIA-home-8079118f | home | low | fixed | lib/ui/home\_screen.dart\:333 | The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing). |
 | VIA-home-8461cd8d | home | low | fixed | lib/ui/home\_screen.dart\:832 | In dark mode the empty Now painting progress track is barely visible on the card (pre-existing). |
+| VIA-home-8b896d83 | home | med | rejected | lib/ui/home\_screen.dart\:1138 | Locked course counters (36/90) look like progress, not an unlock goal, and slash spacing differs from 42 / 1200. |
 | VIA-home-8d8818fd | home | low | fixed | lib/ui/home\_screen.dart\:1211 | At the largest font the unlock strip cuts the reward name with an ellipsis (pre-existing). |
 | VIA-home-91d23438 | home | low | fixed | lib/ui/home\_screen.dart\:295 | On 430x932 about 100 pt stay empty between the course grid and the unlock strip (was about 190); the strip is anchored above the dock by design. |
 | VIA-home-93589734 | home | low | fixed | lib/ui/home\_screen.dart\:306 | The top bar uses 8 above it where an old spec asked for 12 (pre-existing). |
+| VIA-home-9707b192 | home | low | rejected | lib/ui/home\_screen.dart\:977 | The Now painting progress track nearly blends into the dark card. |
 | VIA-home-98e2f29c | home | low | rejected | lib/ui/home\_screen.dart | Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot. |
 | VIA-home-9a1723e8 | home | low | fixed | lib/ui/home\_screen.dart\:295 | The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before). |
+| VIA-home-9d8535f4 | home | med | rejected | lib/ui/home\_screen.dart\:1138 | Course shelf content shows under the floating bottom dock in the still frames. |
 | VIA-home-a472b982 | home | low | fixed | lib/ui/home\_screen.dart\:1211 | The unlock strip cuts the reward name at the default font size too on small phones (pre-existing). |
 | VIA-home-b40beffb | home | low | fixed | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
+| VIA-home-badd4dfa | home | med | rejected | lib/ui/home\_screen.dart\:1138 | In dark mode the greyed, locked Sea World cover is darker and muddier than the greyed Cat Cafe cover. |
 | VIA-home-cdfeea20 | home | low | fixed | lib/ui/home\_screen.dart\:580 | Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing). |
 | VIA-home-df3cb321 | home | med | fixed | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
+| VIA-home-ef750cd1 | home | low | rejected | lib/ui/home\_screen.dart | The rank pill truncates its title on small screens. |
 | VIA-launch-screen-06e297c9 | launch-screen | low | open | ios/Runner/Base.lproj/LaunchScreen.storyboard\:22 | The iOS launch screen and the Android 11-and-older launch background use \#FDEAF0 instead of the spec's \#FCE4EC\: the opaque app\_icon.png tile (\#FDEAF0) showed a visible square edge on \#FCE4EC. Android 12+ splash and the adaptive icon keep \#FCE4EC. |
 | VIA-launch-screen-7c88fe00 | launch-screen | low | open | ios/Runner/Info.plist\:1 | In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing\: the background was blush before PAP-125 too). |
 | VIA-minecraft-course-2325af24 | minecraft-course | med | fixed | lib/ui/course\_screen.dart\:53 | Scrolled down, picture tiles run under the status bar with no backdrop, and the back button and Paint/Sort switch scroll away (all courses, pre-existing). |
