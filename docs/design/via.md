@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-16T11:55:56",
-      "run": "20261216T165031Z"
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -2008,8 +2008,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "Slash spacing differs across counters; locked courses sit between open ones.",
-      "last_seen": "2026-12-16T11:55:56",
-      "run": "20261216T165031Z"
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z"
     },
     {
       "id": "VIA-home-3b3f8bba",
@@ -2036,8 +2036,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "Locked courses show 36 stars while the header shows 42.",
-      "last_seen": "2026-12-16T11:55:56",
-      "run": "20261216T165031Z",
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z",
       "reason": "Cesar 2026-12-16 (PAP-10 thread): pre-existing Home counter, outside the Jungle ticket",
       "rejected_at": "2026-12-16T11:24:13"
     },
@@ -2298,8 +2298,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "Course shelf content shows under the floating bottom dock in the still frames; the Home tab overlaps the third row's left label.",
-      "last_seen": "2026-12-16T11:55:56",
-      "run": "20261216T165031Z",
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z",
       "reason": "Pre-existing home layout; this branch changes no layout code (same in the before goldens).",
       "rejected_at": "2026-12-15T21:11:27"
     },
@@ -2316,6 +2316,19 @@
       "last_seen": "2026-12-06T01:52:09",
       "run": "20261206T065006Z",
       "fixed_in": "20261206T195841Z"
+    },
+    {
+      "id": "VIA-home-aa790e0b",
+      "status": "new",
+      "first_seen": "2026-12-16T12:17:08",
+      "screen": "home",
+      "rule": "gardening-ungated-after-locked",
+      "severity": "med",
+      "file": "lib/logic/unlocks.dart",
+      "line": 46,
+      "issue": "Gardening opens from the start but sits after four star-locked courses (Cat Café to Retro Games), so the order reads like a progression it does not follow.",
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -2375,6 +2388,19 @@
       "run": "20261205T003646Z",
       "ticket": "PAP-120",
       "fixed_in": "20261206T004226Z"
+    },
+    {
+      "id": "VIA-home-e0276052",
+      "status": "new",
+      "first_seen": "2026-12-16T12:17:08",
+      "screen": "home",
+      "rule": "gardening-name-near-garden",
+      "severity": "med",
+      "file": "lib/data/courses.dart",
+      "line": 359,
+      "issue": "Home now shows both \"Garden\" and \"Gardening\"; the names are close, so players may not tell the two courses apart.",
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z"
     },
     {
       "id": "VIA-home-ef750cd1",
@@ -2580,6 +2606,19 @@
       "issue": "The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk.",
       "last_seen": "2026-11-16T13:48:37",
       "run": "20261116T180954Z"
+    },
+    {
+      "id": "VIA-paint-gardening-ad970b5a",
+      "status": "new",
+      "first_seen": "2026-12-16T12:17:08",
+      "screen": "paint-gardening",
+      "rule": "mystery-title-truncation",
+      "severity": "low",
+      "file": "lib/ui/game_screen.dart",
+      "line": null,
+      "issue": "The board header truncates \"Mystery picture\" on a 360 wide phone.",
+      "last_seen": "2026-12-16T12:17:19",
+      "run": "20261216T171638Z"
     },
     {
       "id": "VIA-picture-viewer-68ee0f44",
@@ -3133,10 +3172,12 @@
 | VIA-home-9a1723e8 | home | low | fixed | lib/ui/home\_screen.dart\:295 | The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before). |
 | VIA-home-9d8535f4 | home | high | rejected | lib/ui/home\_screen.dart | Course shelf content shows under the floating bottom dock in the still frames; the Home tab overlaps the third row's left label. |
 | VIA-home-a472b982 | home | low | fixed | lib/ui/home\_screen.dart\:1211 | The unlock strip cuts the reward name at the default font size too on small phones (pre-existing). |
+| VIA-home-aa790e0b | home | med | new | lib/logic/unlocks.dart\:46 | Gardening opens from the start but sits after four star-locked courses (Cat Café to Retro Games), so the order reads like a progression it does not follow. |
 | VIA-home-b40beffb | home | low | fixed | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
 | VIA-home-badd4dfa | home | med | rejected | lib/ui/home\_screen.dart\:1138 | In dark mode the greyed, locked Sea World cover is darker and muddier than the greyed Cat Cafe cover. |
 | VIA-home-cdfeea20 | home | low | fixed | lib/ui/home\_screen.dart\:580 | Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing). |
 | VIA-home-df3cb321 | home | med | fixed | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
+| VIA-home-e0276052 | home | med | new | lib/data/courses.dart\:359 | Home now shows both "Garden" and "Gardening"; the names are close, so players may not tell the two courses apart. |
 | VIA-home-ef750cd1 | home | med | rejected | lib/ui/home\_screen.dart | The rank pill truncates its title on small screens. |
 | VIA-launch-screen-06e297c9 | launch-screen | low | open | ios/Runner/Base.lproj/LaunchScreen.storyboard\:22 | The iOS launch screen and the Android 11-and-older launch background use \#FDEAF0 instead of the spec's \#FCE4EC\: the opaque app\_icon.png tile (\#FDEAF0) showed a visible square edge on \#FCE4EC. Android 12+ splash and the adaptive icon keep \#FCE4EC. |
 | VIA-launch-screen-7c88fe00 | launch-screen | low | open | ios/Runner/Info.plist\:1 | In dark mode the iOS launch screen's status bar text is white on the light blush background, so the clock is hard to read for the second the launch screen shows (pre-existing\: the background was blush before PAP-125 too). |
@@ -3152,6 +3193,7 @@
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
+| VIA-paint-gardening-ad970b5a | paint-gardening | low | new | lib/ui/game\_screen.dart | The board header truncates "Mystery picture" on a 360 wide phone. |
 | VIA-picture-viewer-68ee0f44 | picture-viewer | low | new | lib/ui/gallery\_screen.dart\:182 | The gallery fills the frame opening with the canvas theme sheet colour, while saves use the default paper; on non-linen themes the preview and the photo differ (the unframed viewer already did). |
 | VIA-puzzle-board-2b9c3945 | puzzle-board | low | new | lib/ui/game\_screen.dart\:688 | The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing). |
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
