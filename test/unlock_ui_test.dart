@@ -214,11 +214,11 @@ void main() {
         }
       });
 
-      testWidgets('courses that are not in the game yet are never announced', (tester) async {
+      testWidgets('Retro Games is announced once its stars are in (PAP-11)', (tester) async {
         final store = await _load(courses, _save(courses, paint: 60, stars: 3)); // 180 stars
         final s = store.unlockState(courses);
         expect(s.isUnlocked('course.retro'), isTrue);
-        expect(s.summary, isNot(contains('course.retro')));
+        expect(s.summary, contains('course.retro'));
       });
 
       testWidgets('a save from a newer build shows the notice', (tester) async {

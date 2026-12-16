@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-16T10:26:07",
-      "run": "20261216T152305Z"
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z"
     },
     {
       "id": "VIA-assets-96526e95",
@@ -1615,6 +1615,58 @@
       "run": "20261216T152305Z"
     },
     {
+      "id": "VIA-course-retro-353f7953",
+      "status": "new",
+      "first_seen": "2026-12-16T11:55:56",
+      "screen": "course-retro",
+      "rule": "retro-art-flat-blocks",
+      "severity": "low",
+      "file": "design/assets/puzzle_retro_arcade_hall.png",
+      "line": null,
+      "issue": "Arcade Hall screens and the Home Computer screen are large flat blocks at 40x40.",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z"
+    },
+    {
+      "id": "VIA-course-retro-93c2cae6",
+      "status": "new",
+      "first_seen": "2026-12-16T11:55:56",
+      "screen": "course-retro",
+      "rule": "retro-art-space-level",
+      "severity": "med",
+      "file": "design/assets/puzzle_retro_space_level.png",
+      "line": null,
+      "issue": "Space Level (extreme) is a ringed planet with a bump on its left edge and a mostly flat background, so it reads as a planet rather than a level.",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z"
+    },
+    {
+      "id": "VIA-course-retro-941e6a02",
+      "status": "new",
+      "first_seen": "2026-12-16T11:55:56",
+      "screen": "course-retro",
+      "rule": "retro-art-duplicate-tv",
+      "severity": "med",
+      "file": "design/assets/puzzle_retro_game_room.png",
+      "line": null,
+      "issue": "Game Room (extreme) is another CRT TV, close to Old TV Set (hard), and reads as a TV more than a room.",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z"
+    },
+    {
+      "id": "VIA-course-retro-ca95a578",
+      "status": "new",
+      "first_seen": "2026-12-16T11:55:56",
+      "screen": "course-retro",
+      "rule": "retro-art-sprite-cues",
+      "severity": "med",
+      "file": "design/assets/puzzle_retro_cartridge.png",
+      "line": null,
+      "issue": "Game Cartridge (easy) lacks cartridge cues and can read as a framed square; Joystick has a dark nub on the ball.",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z"
+    },
+    {
       "id": "VIA-course-seaworld-618b17ce",
       "status": "open",
       "first_seen": "2026-12-15T11:19:57",
@@ -1948,16 +2000,16 @@
     },
     {
       "id": "VIA-home-2cba522f",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-16T10:26:07",
       "screen": "home",
       "rule": "counter-format",
       "severity": "low",
       "file": "lib/ui/home_screen.dart",
       "line": null,
-      "issue": "Slash spacing and star icons differ across counters; locked courses sit between open ones.",
-      "last_seen": "2026-12-16T10:26:07",
-      "run": "20261216T152305Z"
+      "issue": "Slash spacing differs across counters; locked courses sit between open ones.",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z"
     },
     {
       "id": "VIA-home-3b3f8bba",
@@ -1980,12 +2032,12 @@
       "first_seen": "2026-12-16T10:26:07",
       "screen": "home",
       "rule": "locked-counter-stars",
-      "severity": "high",
+      "severity": "med",
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "Locked courses show 36 stars while the header shows 42.",
-      "last_seen": "2026-12-16T10:26:07",
-      "run": "20261216T152305Z",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z",
       "reason": "Cesar 2026-12-16 (PAP-10 thread): pre-existing Home counter, outside the Jungle ticket",
       "rejected_at": "2026-12-16T11:24:13"
     },
@@ -2245,9 +2297,9 @@
       "severity": "high",
       "file": "lib/ui/home_screen.dart",
       "line": null,
-      "issue": "Course shelf content shows under the floating bottom dock in the still frames.",
-      "last_seen": "2026-12-16T10:26:07",
-      "run": "20261216T152305Z",
+      "issue": "Course shelf content shows under the floating bottom dock in the still frames; the Home tab overlaps the third row's left label.",
+      "last_seen": "2026-12-16T11:55:56",
+      "run": "20261216T165031Z",
       "reason": "Pre-existing home layout; this branch changes no layout code (same in the before goldens).",
       "rejected_at": "2026-12-15T21:11:27"
     },
@@ -3032,6 +3084,10 @@
 | VIA-course-jungle-9da9fe4d | course-jungle | med | new | design/assets.toml | Easy and Medium use saturated backgrounds and outlines; Hard and Extreme are softer and partly lineless. |
 | VIA-course-jungle-a9b8843d | course-jungle | med | new | design/assets.toml | Stray red pixels on the banana, hollow-looking elephant ears, plain snake, owl merging with the moon, a pale patch on the waterfall. |
 | VIA-course-jungle-cad8c3b2 | course-jungle | med | new | design/assets.toml | Frog, toucan, elephant and tiger each appear twice (face at Easy/Medium, scene later); red panda is not a jungle animal. |
+| VIA-course-retro-353f7953 | course-retro | low | new | design/assets/puzzle\_retro\_arcade\_hall.png | Arcade Hall screens and the Home Computer screen are large flat blocks at 40x40. |
+| VIA-course-retro-93c2cae6 | course-retro | med | new | design/assets/puzzle\_retro\_space\_level.png | Space Level (extreme) is a ringed planet with a bump on its left edge and a mostly flat background, so it reads as a planet rather than a level. |
+| VIA-course-retro-941e6a02 | course-retro | med | new | design/assets/puzzle\_retro\_game\_room.png | Game Room (extreme) is another CRT TV, close to Old TV Set (hard), and reads as a TV more than a room. |
+| VIA-course-retro-ca95a578 | course-retro | med | new | design/assets/puzzle\_retro\_cartridge.png | Game Cartridge (easy) lacks cartridge cues and can read as a framed square; Joystick has a dark nub on the ball. |
 | VIA-course-seaworld-618b17ce | course-seaworld | med | open | lib/ui/course\_screen.dart\:133 | The Paint/Sort track and star pill keep warm beige/brown surfaces on the first cool (blue) course header tint. |
 | VIA-finish-sheet-1f1f0fbf | finish-sheet | low | open | lib/ui/completion\_sheet.dart\:116 | Stats use spaceEvenly with different label widths, so the middle stat sits slightly off the centre axis (pre-existing). |
 | VIA-finish-sheet-ac5f9a53 | finish-sheet | med | fixed | lib/ui/completion\_sheet.dart\:100 | The 'New best score' chip uses the default chip label color on tertiaryContainer, so its text and trophy icon are low contrast, worst in dark mode (pre-existing, not changed by PAP-124). |
@@ -3055,9 +3111,9 @@
 | VIA-home-11c0cf1d | home | med | fixed | lib/ui/home\_screen.dart\:910 | The "Cozy Christmas" label is wider than its ring and sits about 5 px from the screen edge when the row is scrolled to it. |
 | VIA-home-1ae165fd | home | med | fixed | assets/art/courses/seaworld.png | Sea World is wide and fills the bubble edge to edge, so the lock badge sits on the scallop shell. |
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
-| VIA-home-2cba522f | home | low | new | lib/ui/home\_screen.dart | Slash spacing and star icons differ across counters; locked courses sit between open ones. |
+| VIA-home-2cba522f | home | low | open | lib/ui/home\_screen.dart | Slash spacing differs across counters; locked courses sit between open ones. |
 | VIA-home-3b3f8bba | home | med | fixed | lib/ui/home\_screen.dart\:228 | On a 360x640 phone the floating unlock strip ("3 more 3-star pictures") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing). |
-| VIA-home-3d372d36 | home | high | rejected | lib/ui/home\_screen.dart | Locked courses show 36 stars while the header shows 42. |
+| VIA-home-3d372d36 | home | med | rejected | lib/ui/home\_screen.dart | Locked courses show 36 stars while the header shows 42. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
 | VIA-home-5d313516 | home | med | fixed | lib/ui/theme/paw\_widgets.dart\:26 | Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row. |
 | VIA-home-66983016 | home | low | fixed | lib/ui/home\_screen.dart\:742 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
@@ -3075,7 +3131,7 @@
 | VIA-home-9707b192 | home | low | rejected | lib/ui/home\_screen.dart\:977 | The Now painting progress track nearly blends into the dark card. |
 | VIA-home-98e2f29c | home | low | rejected | lib/ui/home\_screen.dart | Argon asks for a peek or See all cue for more courses; the row holds every unlocked course, so it is unclear from the shot. |
 | VIA-home-9a1723e8 | home | low | fixed | lib/ui/home\_screen.dart\:295 | The raised Home tab nearly touches the unlock strip above it when the page is short (pre-existing; same gap as before). |
-| VIA-home-9d8535f4 | home | high | rejected | lib/ui/home\_screen.dart | Course shelf content shows under the floating bottom dock in the still frames. |
+| VIA-home-9d8535f4 | home | high | rejected | lib/ui/home\_screen.dart | Course shelf content shows under the floating bottom dock in the still frames; the Home tab overlaps the third row's left label. |
 | VIA-home-a472b982 | home | low | fixed | lib/ui/home\_screen.dart\:1211 | The unlock strip cuts the reward name at the default font size too on small phones (pre-existing). |
 | VIA-home-b40beffb | home | low | fixed | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
 | VIA-home-badd4dfa | home | med | rejected | lib/ui/home\_screen.dart\:1138 | In dark mode the greyed, locked Sea World cover is darker and muddier than the greyed Cat Cafe cover. |
