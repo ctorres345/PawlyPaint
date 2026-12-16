@@ -216,14 +216,16 @@ void main() {
   }
 
   // PAP-137: the unlock strip scrolls with the page and never covers a course.
-  for (final (size, store) in [
-    (const Size(360, 640), false),
-    (const Size(430, 932), false),
-    (const Size(430, 932), true)
+  // Since Gardening (PAP-103) the store build fills 430x932 too, so a trimmed
+  // two-row list keeps the short-page case covered.
+  final shortList = storeCourses.take(8).toList();
+  for (final (size, label, shown, short) in [
+    (const Size(360, 640), '', courses, false),
+    (const Size(430, 932), '', courses, false),
+    (const Size(430, 932), ' (store build)', storeCourses, false),
+    (const Size(430, 932), ' (two rows of courses)', shortList, true),
   ]) {
-    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}${store ? ' (store build)' : ''}',
-        (tester) async {
-      final shown = store ? storeCourses : courses;
+    testWidgets('the unlock strip on ${size.width.round()}x${size.height.round()}$label', (tester) async {
       await launch(tester, size: size, shown: shown);
       final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
       for (final c in shown.skip(1)) {
@@ -231,7 +233,7 @@ void main() {
         expect(strip.overlaps(cell), isFalse, reason: 'the strip never covers ${c.title}');
         expect(strip.top, greaterThan(cell.bottom), reason: 'the strip follows ${c.title}');
       }
-      if (store) {
+      if (short) {
         expect(strip.bottom, closeTo(size.height - dockClearance, 0.5),
             reason: 'a short page puts the strip just above the dock');
       } else {
@@ -448,20 +450,20 @@ void main() {
       });
     }
 
-    for (final (size, store) in [
-      (const Size(430, 932), true),
-      (const Size(430, 932), false),
-      (const Size(360, 640), false)
+    for (final (size, label, shown) in [
+      (const Size(430, 932), ' (store build)', storeCourses),
+      (const Size(430, 932), ' (two rows of courses)', storeCourses.take(8).toList()),
+      (const Size(430, 932), '', courses),
+      (const Size(360, 640), '', courses)
     ]) {
       testWidgets(
-          'unlock strip keeps >= PawSpace.md visual clearance above raised dock button on ${size.width.round()}x${size.height.round()}${store ? ' (store build)' : ''}',
+          'unlock strip keeps >= PawSpace.md visual clearance above raised dock button on ${size.width.round()}x${size.height.round()}$label',
           (tester) async {
-        await launch(tester, size: size, shown: store ? storeCourses : courses);
-        if (!store) {
-          final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
-          position.jumpTo(position.maxScrollExtent);
-          await tester.pumpAndSettle();
-        }
+        await launch(tester, size: size, shown: shown);
+        // A short page has no scroll extent, so this only moves a long one.
+        final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pumpAndSettle();
         final strip = tester.getRect(find.bySemanticsLabel(RegExp(r'^Unlocks\. ')));
         final raised = tester.getRect(
           find.byWidgetPredicate((w) => w is Container && w.constraints == BoxConstraints.tight(const Size(84, 78))),

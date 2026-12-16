@@ -887,6 +887,63 @@ const _shippedRetroTitles = {
     'retro-space-level': 'Space Level',
   },
 };
+
+/// The Gardening PNGs as built for PAP-103 (`tool/art_to_puzzle.py --build`).
+const _gardeningSignaturesPap103 = {
+  'gardening-boots': 2144291354,
+  'gardening-flower-pot': 2367382383,
+  'gardening-radish': 3530625449,
+  'gardening-seed-packet': 3102809456,
+  'gardening-tomato': 824415576,
+  'gardening-beehive': 1613467206,
+  'gardening-corn': 1942667282,
+  'gardening-eggplant': 1335814769,
+  'gardening-ladybug': 1946053143,
+  'gardening-scarecrow': 2472723666,
+  'gardening-cabbage': 4116797069,
+  'gardening-hedgehog': 2676339934,
+  'gardening-herb-pots': 3359425364,
+  'gardening-pumpkin': 1771646727,
+  'gardening-shed': 2115333821,
+  'gardening-farmers-market': 1424796313,
+  'gardening-garden-cat': 434040803,
+  'gardening-harvest-day': 655707256,
+  'gardening-lantern-garden': 1719830117,
+  'gardening-rabbit-raid': 2772438388,
+};
+
+/// Gardening (PAP-103): a new course, so it has no shape-art saves to guard against.
+const _shippedGardeningTitles = {
+  Difficulty.easy: {
+    'gardening-boots': 'Rain Boots',
+    'gardening-flower-pot': 'Seedling Pot',
+    'gardening-radish': 'Radish',
+    'gardening-seed-packet': 'Seed Packet',
+    'gardening-tomato': 'Tomato',
+  },
+  Difficulty.medium: {
+    'gardening-beehive': 'Beehive',
+    'gardening-corn': 'Sweet Corn',
+    'gardening-eggplant': 'Eggplant',
+    'gardening-ladybug': 'Ladybird',
+    'gardening-scarecrow': 'Scarecrow',
+  },
+  Difficulty.hard: {
+    'gardening-cabbage': 'Cabbage',
+    'gardening-hedgehog': 'Garden Hedgehog',
+    'gardening-herb-pots': 'Herb Pots',
+    'gardening-pumpkin': 'Prize Pumpkin',
+    'gardening-shed': 'Garden Shed',
+  },
+  Difficulty.extreme: {
+    'gardening-farmers-market': 'Market Stall',
+    'gardening-garden-cat': 'Garden Cat',
+    'gardening-harvest-day': 'Harvest Day',
+    'gardening-lantern-garden': 'Lantern Garden',
+    'gardening-rabbit-raid': 'Rabbit Raid',
+  },
+};
+
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -900,6 +957,7 @@ const _pngCourses = {
   'seaworld': (null, _shippedSeaworldTitles),
   'jungle': (null, _shippedJungleTitles),
   'retro': (null, _shippedRetroTitles),
+  'gardening': (null, _shippedGardeningTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -1125,6 +1183,11 @@ void main() {
     test('the Retro Games PNGs are the converter build pinned for PAP-11', () {
       final retro = buildCourses(store: true).firstWhere((c) => c.id == 'retro');
       expect({for (final p in retro.puzzles) p.id: p.signature}, _retroSignaturesPap11);
+    });
+
+    test('the Gardening PNGs are the converter build pinned for PAP-103', () {
+      final gardening = buildCourses(store: true).firstWhere((c) => c.id == 'gardening');
+      expect({for (final p in gardening.puzzles) p.id: p.signature}, _gardeningSignaturesPap103);
     });
 
     test('saved games and records survive a JSON round trip', () {

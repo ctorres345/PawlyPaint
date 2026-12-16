@@ -355,6 +355,43 @@ List<Course> sharedCourses() => [
         },
         tint: CourseTint.purple,
       ),
+      buildCourse(
+        'gardening',
+        'Gardening',
+        'Seeds, veggies and harvest days in the vegetable patch',
+        const Color(0xFFE57360),
+        {
+          Difficulty.easy: {
+            'boots': 'Rain Boots',
+            'flower-pot': 'Seedling Pot',
+            'radish': 'Radish',
+            'seed-packet': 'Seed Packet',
+            'tomato': 'Tomato',
+          },
+          Difficulty.medium: {
+            'beehive': 'Beehive',
+            'corn': 'Sweet Corn',
+            'eggplant': 'Eggplant',
+            'ladybug': 'Ladybird',
+            'scarecrow': 'Scarecrow',
+          },
+          Difficulty.hard: {
+            'cabbage': 'Cabbage',
+            'hedgehog': 'Garden Hedgehog',
+            'herb-pots': 'Herb Pots',
+            'pumpkin': 'Prize Pumpkin',
+            'shed': 'Garden Shed',
+          },
+          Difficulty.extreme: {
+            'farmers-market': 'Market Stall',
+            'garden-cat': 'Garden Cat',
+            'harvest-day': 'Harvest Day',
+            'lantern-garden': 'Lantern Garden',
+            'rabbit-raid': 'Rabbit Raid',
+          },
+        },
+        tint: CourseTint.orange,
+      ),
     ];
 
 /// Every course for tests: the store list, or the sideload list with all.
