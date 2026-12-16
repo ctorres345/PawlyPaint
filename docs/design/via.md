@@ -1976,7 +1976,7 @@
     },
     {
       "id": "VIA-home-3d372d36",
-      "status": "new",
+      "status": "rejected",
       "first_seen": "2026-12-16T10:26:07",
       "screen": "home",
       "rule": "locked-counter-stars",
@@ -1985,7 +1985,9 @@
       "line": null,
       "issue": "Locked courses show 36 stars while the header shows 42.",
       "last_seen": "2026-12-16T10:26:07",
-      "run": "20261216T152305Z"
+      "run": "20261216T152305Z",
+      "reason": "Cesar 2026-12-16 (PAP-10 thread): pre-existing Home counter, outside the Jungle ticket",
+      "rejected_at": "2026-12-16T11:24:13"
     },
     {
       "id": "VIA-home-50f280ae",
@@ -2119,7 +2121,7 @@
     },
     {
       "id": "VIA-home-86265846",
-      "status": "new",
+      "status": "rejected",
       "first_seen": "2026-12-16T10:26:07",
       "screen": "home",
       "rule": "locked-cover-dark-contrast",
@@ -2128,7 +2130,9 @@
       "line": null,
       "issue": "The locked Jungle cover is muddy on the dark bubble.",
       "last_seen": "2026-12-16T10:26:07",
-      "run": "20261216T152305Z"
+      "run": "20261216T152305Z",
+      "reason": "Locked covers look faded on purpose; Cesar rejected this finding class before (PAP-143) and approved rejecting the old Home findings on 2026-12-16",
+      "rejected_at": "2026-12-16T11:24:13"
     },
     {
       "id": "VIA-home-8b896d83",
@@ -3053,7 +3057,7 @@
 | VIA-home-1cffbe82 | home | low | fixed | lib/ui/home\_screen.dart\:156 | Dismissing the card removes it in one frame, so the cards below jump up. |
 | VIA-home-2cba522f | home | low | new | lib/ui/home\_screen.dart | Slash spacing and star icons differ across counters; locked courses sit between open ones. |
 | VIA-home-3b3f8bba | home | med | fixed | lib/ui/home\_screen.dart\:228 | On a 360x640 phone the floating unlock strip ("3 more 3-star pictures") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing). |
-| VIA-home-3d372d36 | home | high | new | lib/ui/home\_screen.dart | Locked courses show 36 stars while the header shows 42. |
+| VIA-home-3d372d36 | home | high | rejected | lib/ui/home\_screen.dart | Locked courses show 36 stars while the header shows 42. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
 | VIA-home-5d313516 | home | med | fixed | lib/ui/theme/paw\_widgets.dart\:26 | Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row. |
 | VIA-home-66983016 | home | low | fixed | lib/ui/home\_screen.dart\:742 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
@@ -3063,7 +3067,7 @@
 | VIA-home-7d19a298 | home | low | fixed | lib/ui/home\_screen.dart\:702 | Gallery/How to play pills, the Unlocks strip and the Time Attack bar each use a different treatment; the strip has no progress bar. |
 | VIA-home-8079118f | home | low | fixed | lib/ui/home\_screen.dart\:333 | The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing). |
 | VIA-home-8461cd8d | home | low | fixed | lib/ui/home\_screen.dart\:832 | In dark mode the empty Now painting progress track is barely visible on the card (pre-existing). |
-| VIA-home-86265846 | home | med | new | assets/art/courses/jungle.png | The locked Jungle cover is muddy on the dark bubble. |
+| VIA-home-86265846 | home | med | rejected | assets/art/courses/jungle.png | The locked Jungle cover is muddy on the dark bubble. |
 | VIA-home-8b896d83 | home | med | rejected | lib/ui/home\_screen.dart\:1138 | Locked course counters (36/90) look like progress, not an unlock goal, and slash spacing differs from 42 / 1200. |
 | VIA-home-8d8818fd | home | low | fixed | lib/ui/home\_screen.dart\:1211 | At the largest font the unlock strip cuts the reward name with an ellipsis (pre-existing). |
 | VIA-home-91d23438 | home | low | fixed | lib/ui/home\_screen.dart\:295 | On 430x932 about 100 pt stay empty between the course grid and the unlock strip (was about 190); the strip is anchored above the dock by design. |
