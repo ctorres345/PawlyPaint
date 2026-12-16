@@ -233,6 +233,12 @@ void main() {
       expect(eval(stars: 125).isCourseOpen('jungle'), isTrue);
     });
 
+    test('Retro Games opens at 165 stars, also for a version-1 save (PAP-11)', () {
+      expect(eval(stars: 164).isCourseOpen('retro'), isFalse);
+      expect(eval(stars: 164, legacy: UnlockTables.legacyIds).isCourseOpen('retro'), isFalse);
+      expect(eval(stars: 165).isCourseOpen('retro'), isTrue);
+    });
+
     test('courses that do not exist yet are not in keptOpen', () {
       final s = eval(legacy: UnlockTables.legacyIds);
       for (final id in UnlockTables.futureCourseIds) {
@@ -241,8 +247,9 @@ void main() {
     });
 
     test('"next course" never points at a course that is not in the game', () {
-      expect(eval(stars: 130, legacy: UnlockTables.legacyIds).nextCourse, isNull);
-      expect(eval(stars: 130).nextCourse, isNull, reason: 'every real course is open at 130 stars');
+      expect(eval(stars: 170, legacy: UnlockTables.legacyIds).nextCourse, isNull);
+      expect(eval(stars: 170).nextCourse, isNull, reason: 'every real course is open at 170 stars');
+      expect(eval(stars: 130).nextCourse?.id, 'course.retro');
       expect(eval(stars: 100).nextCourse?.id, 'course.jungle');
       expect(eval(stars: 20).nextCourse?.id, 'course.sweets');
     });

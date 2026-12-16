@@ -832,6 +832,61 @@ const _shippedJungleTitles = {
   },
 };
 
+/// The Retro Games PNGs as built for PAP-11 (`tool/art_to_puzzle.py --build`).
+const _retroSignaturesPap11 = {
+  'retro-bolt': 3834250380,
+  'retro-cartridge': 3596846031,
+  'retro-joystick': 502541562,
+  'retro-pixel-heart': 2395425638,
+  'retro-potion': 3509544706,
+  'retro-camera': 3807953029,
+  'retro-cassette': 289684394,
+  'retro-handheld': 3616966451,
+  'retro-trophy': 3862867994,
+  'retro-ufo': 2986271661,
+  'retro-boombox': 1590792580,
+  'retro-retro-tv': 2769812052,
+  'retro-robot': 2865064623,
+  'retro-rocket': 2687178473,
+  'retro-roller-skate': 3727157148,
+  'retro-arcade-hall': 1966319221,
+  'retro-desktop-pc': 2272370990,
+  'retro-dungeon': 955233962,
+  'retro-game-room': 2783029002,
+  'retro-space-level': 1064294773,
+};
+
+/// Retro Games (PAP-11): a new course, so it has no shape-art saves to guard against.
+const _shippedRetroTitles = {
+  Difficulty.easy: {
+    'retro-bolt': 'Power Bolt',
+    'retro-cartridge': 'Game Cartridge',
+    'retro-joystick': 'Joystick',
+    'retro-pixel-heart': 'Pixel Heart',
+    'retro-potion': 'Red Potion',
+  },
+  Difficulty.medium: {
+    'retro-camera': 'Instant Camera',
+    'retro-cassette': 'Mixtape',
+    'retro-handheld': 'Pocket Console',
+    'retro-trophy': 'High Score Cup',
+    'retro-ufo': 'Flying Saucer',
+  },
+  Difficulty.hard: {
+    'retro-boombox': 'Boombox',
+    'retro-retro-tv': 'Color Bars TV',
+    'retro-robot': 'Toy Robot',
+    'retro-rocket': 'Rocket Launch',
+    'retro-roller-skate': 'Roller Skate',
+  },
+  Difficulty.extreme: {
+    'retro-arcade-hall': 'Arcade Hall',
+    'retro-desktop-pc': 'Home Computer',
+    'retro-dungeon': 'Treasure Room',
+    'retro-game-room': 'Game Night',
+    'retro-space-level': 'Space Level',
+  },
+};
 const _pngCourses = {
   'classics': (_classicsSignaturesOn946505c, _shippedClassicsTitles),
   'animals': (_animalsSignaturesOnC3d419c, _shippedAnimalsTitles),
@@ -844,6 +899,7 @@ const _pngCourses = {
   'christmas': (null, _shippedChristmasTitles),
   'seaworld': (null, _shippedSeaworldTitles),
   'jungle': (null, _shippedJungleTitles),
+  'retro': (null, _shippedRetroTitles),
 };
 
 const _pngGrid = {Difficulty.easy: 16, Difficulty.medium: 24, Difficulty.hard: 32, Difficulty.extreme: 40};
@@ -1064,6 +1120,11 @@ void main() {
     test('the Jungle PNGs are the converter build pinned for PAP-10', () {
       final jungle = buildCourses(store: true).firstWhere((c) => c.id == 'jungle');
       expect({for (final p in jungle.puzzles) p.id: p.signature}, _jungleSignaturesPap10);
+    });
+
+    test('the Retro Games PNGs are the converter build pinned for PAP-11', () {
+      final retro = buildCourses(store: true).firstWhere((c) => c.id == 'retro');
+      expect({for (final p in retro.puzzles) p.id: p.signature}, _retroSignaturesPap11);
     });
 
     test('saved games and records survive a JSON round trip', () {

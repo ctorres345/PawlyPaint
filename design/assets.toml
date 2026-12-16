@@ -3660,3 +3660,323 @@ fit = "scene"
 prompt = "one wide pale blue waterfall between two brown cliffs with green plants, lush tropical jungle theme, background: a blue pool and a plain sky"
 seed = 4016
 scale = 16
+
+[[asset]]
+name = "puzzle_retro_bolt"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_bolt.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-11 Retro Games Easy (16x16 pixel art): Power Bolt (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "bolt"
+grid = 16
+fit = "subject"
+prompt = "one big bold yellow lightning bolt with an orange shadow side, retro 1980s and 1990s gadget and game room theme, solid royal purple background"
+seed = 16008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_cartridge"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_cartridge.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-11 Retro Games Easy (16x16 pixel art): Game Cartridge (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "cartridge"
+grid = 16
+fit = "subject"
+prompt = "a plain grey game cartridge with a blank orange label, retro 1980s and 1990s gadget and game room theme, solid mint green background"
+seed = 9016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_joystick"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_joystick.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-11 Retro Games Easy (16x16 pixel art): Joystick (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "joystick"
+grid = 16
+fit = "subject"
+prompt = "a joystick with a big red ball top on a square black base with one yellow button, retro 1980s and 1990s gadget and game room theme, solid sky blue background"
+seed = 8008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_pixel_heart"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_pixel_heart.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-11 Retro Games Easy (16x16 pixel art): Pixel Heart (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "pixel-heart"
+grid = 16
+fit = "subject"
+prompt = "one chunky stepped red heart icon with a white highlight and a dark outline, retro 1980s and 1990s gadget and game room theme, solid teal background"
+seed = 13016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_potion"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_potion.png"
+platforms = ["web"]
+size = "128x128"
+usage = "PAP-11 Retro Games Easy (16x16 pixel art): Red Potion (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "potion"
+grid = 16
+fit = "subject"
+prompt = "a round glass bottle of bright red potion with a cork, retro 1980s and 1990s gadget and game room theme, solid mint green background"
+seed = 13008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_camera"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_camera.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-11 Retro Games Medium (24x24 pixel art): Instant Camera (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "camera"
+grid = 24
+fit = "subject"
+prompt = "a cream instant camera with a big dark lens and a rainbow stripe, retro 1980s and 1990s gadget and game room theme, solid teal background"
+seed = 16008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_cassette"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_cassette.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-11 Retro Games Medium (24x24 pixel art): Mixtape (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "cassette"
+grid = 24
+fit = "subject"
+prompt = "a black cassette tape with two reels and a pink and yellow blank label, retro 1980s and 1990s gadget and game room theme, solid sky blue background"
+seed = 14008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_handheld"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_handheld.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-11 Retro Games Medium (24x24 pixel art): Pocket Console (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "handheld"
+grid = 24
+fit = "subject"
+prompt = "a generic purple handheld game console with a green blank screen and a few buttons, retro 1980s and 1990s gadget and game room theme, solid warm yellow background"
+seed = 11016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_trophy"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_trophy.png"
+platforms = ["web"]
+size = "384x384"
+usage = "PAP-11 Retro Games Medium (24x24 pixel art): High Score Cup (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "trophy"
+grid = 24
+fit = "subject"
+prompt = "a gold trophy cup with two handles on a brown base, retro 1980s and 1990s gadget and game room theme, solid royal blue background"
+seed = 12016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_ufo"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_ufo.png"
+platforms = ["web"]
+size = "192x192"
+usage = "PAP-11 Retro Games Medium (24x24 pixel art): Flying Saucer (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "ufo"
+grid = 24
+fit = "subject"
+prompt = "a silver flying saucer with a green dome and a yellow beam, retro 1980s and 1990s gadget and game room theme, solid deep purple background"
+seed = 22008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_boombox"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_boombox.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-11 Retro Games Hard (32x32 pixel art): Boombox (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "boombox"
+grid = 32
+fit = "scene"
+prompt = "a pink and silver boombox with two big round speakers and a handle, retro 1980s and 1990s gadget and game room theme, background: a plain yellow wall"
+seed = 31016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_retro_tv"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_retro_tv.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-11 Retro Games Hard (32x32 pixel art): Color Bars TV (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "retro-tv"
+grid = 32
+fit = "scene"
+prompt = "an old wooden television with two antennas and bold colour bars on the screen, retro 1980s and 1990s gadget and game room theme, background: a plain teal wall"
+seed = 30016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_robot"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_robot.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-11 Retro Games Hard (32x32 pixel art): Toy Robot (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "robot"
+grid = 32
+fit = "scene"
+prompt = "a boxy silver toy robot with yellow eyes, red buttons and a small antenna, retro 1980s and 1990s gadget and game room theme, background: a plain orange wall"
+seed = 12016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_rocket"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_rocket.png"
+platforms = ["web"]
+size = "512x512"
+usage = "PAP-11 Retro Games Hard (32x32 pixel art): Rocket Launch (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "rocket"
+grid = 32
+fit = "scene"
+prompt = "a red and white rocket with an orange flame flying up, retro 1980s and 1990s gadget and game room theme, background: a dark blue sky with a few stars"
+seed = 30016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_roller_skate"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_roller_skate.png"
+platforms = ["web"]
+size = "256x256"
+usage = "PAP-11 Retro Games Hard (32x32 pixel art): Roller Skate (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "roller-skate"
+grid = 32
+fit = "scene"
+prompt = "one white roller skate with pink laces and blue wheels, retro 1980s and 1990s gadget and game room theme, background: a purple floor and a pink wall"
+seed = 27008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_arcade_hall"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_arcade_hall.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-11 Retro Games Extreme (40x40 pixel art): Arcade Hall (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "arcade-hall"
+grid = 40
+fit = "scene"
+prompt = "two tall arcade cabinets side by side with bright blank screens, retro 1980s and 1990s gadget and game room theme, background: a dark wall and a red floor"
+seed = 22016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_desktop_pc"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_desktop_pc.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-11 Retro Games Extreme (40x40 pixel art): Home Computer (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "desktop-pc"
+grid = 40
+fit = "scene"
+prompt = "a beige computer with a blank green screen, a keyboard and a mug, retro 1980s and 1990s gadget and game room theme, background: a wooden desk and a plain blue wall"
+seed = 20008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_dungeon"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_dungeon.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-11 Retro Games Extreme (40x40 pixel art): Treasure Room (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "dungeon"
+grid = 40
+fit = "scene"
+prompt = "a wooden treasure chest between two wall torches, retro 1980s and 1990s gadget and game room theme, background: a plain grey-blue brick wall"
+seed = 29008
+scale = 8
+
+[[asset]]
+name = "puzzle_retro_game_room"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_game_room.png"
+platforms = ["web"]
+size = "640x640"
+usage = "PAP-11 Retro Games Extreme (40x40 pixel art): Game Night (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "game-room"
+grid = 40
+fit = "scene"
+prompt = "an old television and a generic game console on a low wooden table, retro 1980s and 1990s gadget and game room theme, background: a plain purple wall with one picture"
+seed = 27016
+scale = 16
+
+[[asset]]
+name = "puzzle_retro_space_level"
+kind = "image"
+maker = "local"
+source = "design/assets/puzzle_retro_space_level.png"
+platforms = ["web"]
+size = "320x320"
+usage = "PAP-11 Retro Games Extreme (40x40 pixel art): Space Level (Cesar's Dec 1 pick, overnight style; not reproducible with --entry)"
+course = "retro"
+slug = "space-level"
+grid = 40
+fit = "scene"
+prompt = "one big ringed orange planet with a small red spaceship, retro 1980s and 1990s gadget and game room theme, background: a dark purple sky with a few stars"
+seed = 24008
+scale = 8

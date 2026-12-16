@@ -318,6 +318,43 @@ List<Course> sharedCourses() => [
         },
         tint: CourseTint.green,
       ),
+      buildCourse(
+        'retro',
+        'Retro Games',
+        'Joysticks, cartridges and arcade nights',
+        const Color(0xFF8E5BD8),
+        {
+          Difficulty.easy: {
+            'bolt': 'Power Bolt',
+            'cartridge': 'Game Cartridge',
+            'joystick': 'Joystick',
+            'pixel-heart': 'Pixel Heart',
+            'potion': 'Red Potion',
+          },
+          Difficulty.medium: {
+            'camera': 'Instant Camera',
+            'cassette': 'Mixtape',
+            'handheld': 'Pocket Console',
+            'trophy': 'High Score Cup',
+            'ufo': 'Flying Saucer',
+          },
+          Difficulty.hard: {
+            'boombox': 'Boombox',
+            'retro-tv': 'Color Bars TV',
+            'robot': 'Toy Robot',
+            'rocket': 'Rocket Launch',
+            'roller-skate': 'Roller Skate',
+          },
+          Difficulty.extreme: {
+            'arcade-hall': 'Arcade Hall',
+            'desktop-pc': 'Home Computer',
+            'dungeon': 'Treasure Room',
+            'game-room': 'Game Night',
+            'space-level': 'Space Level',
+          },
+        },
+        tint: CourseTint.purple,
+      ),
     ];
 
 /// Every course for tests: the store list, or the sideload list with all.

@@ -41,8 +41,8 @@ String courseArt(Course c) =>
       'christmas' => 'courses/christmas.png',
       'seaworld' => 'courses/seaworld.png',
       'jungle' => 'courses/jungle.png',
-      // PAP-143 covers for courses whose tickets have not landed yet.
       'retro' => 'courses/retro.png',
+      // PAP-143 covers for courses whose tickets have not landed yet.
       'gardening' => 'courses/gardening.png',
       'tarot' => 'courses/tarot.png',
       _ => fallbackArt,
