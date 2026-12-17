@@ -192,6 +192,22 @@ void main() {
       expect(settings.palette, AppPalette.latte);
     });
 
+    testWidgets('on a small phone every palette label stays whole and the swatches line up', (tester) async {
+      await pump(tester, threeStars: 100);
+      tester.view.physicalSize = const Size(360, 1600) * 3;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final tops = {
+        for (final p in AppPalette.values)
+          tester
+              .getTopLeft(find
+                  .byWidgetPredicate((w) => w is ColoredBox && w.color == PawTokens.forPalette(p, Brightness.light).bg))
+              .dy,
+      };
+      expect(tops, hasLength(1), reason: 'all swatches at the same height');
+      expect(find.text('Strawberry'), findsOneWidget);
+    });
+
     testWidgets('an open palette applies to the whole app at once', (tester) async {
       final (settings, store) = await pump(tester, threeStars: 10);
       expect(find.text('Matcha palette'), findsNothing, reason: 'no locked row once it is open');

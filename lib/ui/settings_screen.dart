@@ -538,7 +538,14 @@ class _Option extends StatelessWidget {
   /// four columns "Strawberry" shrinks to fit instead (PAP-44).
   Widget _label(TextStyle style) => label.contains(' ')
       ? Text(label, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: style)
-      : FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: style));
+      : Stack(
+          alignment: Alignment.center,
+          children: [
+            // Keeps a full line's height, so a shrunk label doesn't move its picture down.
+            Text(' ', style: style),
+            FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: style)),
+          ],
+        );
 
   @override
   Widget build(BuildContext context) {
