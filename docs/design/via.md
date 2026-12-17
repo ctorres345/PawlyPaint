@@ -1349,12 +1349,12 @@
       "file": "lib/ui/completion_sheet.dart",
       "line": null,
       "issue": "On small phones the completion sheet scrolls: the frame picker and the main button sit below the fold.",
-      "last_seen": "2026-12-16T22:31:21",
-      "run": "20261217T033120Z"
+      "last_seen": "2026-12-17T03:24:11",
+      "run": "20261217T082142Z"
     },
     {
       "id": "VIA-completion-eea9255a",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-17T01:42:39",
       "screen": "completion",
       "rule": "secret-cards-height",
@@ -1363,7 +1363,8 @@
       "line": 248,
       "issue": "Two secret cards take much of the finish sheet height.",
       "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "run": "20261217T063657Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-completion-sheet-56b8f47f",
@@ -2600,7 +2601,7 @@
       "severity": "med",
       "file": "lib/state/music.dart",
       "line": 16,
-      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '<thing> and a <beat>', so the three rows do not scan as a set.",
+      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '\u003cthing> and a \u003cbeat>', so the three rows do not scan as a set.",
       "last_seen": "2026-12-05T01:43:30",
       "run": "20261205T064134Z",
       "fixed_in": "20261205T071425Z"
@@ -2700,7 +2701,7 @@
     },
     {
       "id": "VIA-paint-1ff2fb53",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T12:35:22",
       "screen": "paint",
       "rule": "contrast",
@@ -2709,11 +2710,12 @@
       "line": 96,
       "issue": "Lost-star outline #d5c2c6 on #fff8f8 is about 1.5:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet.",
       "last_seen": "2026-12-17T03:02:57",
-      "run": "20261217T073902Z"
+      "run": "20261217T073902Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-3ba78c04",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T13:48:37",
       "screen": "paint",
       "rule": "overlap-blend",
@@ -2722,11 +2724,12 @@
       "line": null,
       "issue": "Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up.",
       "last_seen": "2026-12-17T03:02:57",
-      "run": "20261217T073902Z"
+      "run": "20261217T073902Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-68a2e6f2",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-17T02:40:28",
       "screen": "paint",
       "rule": "heart-light-color-edge",
@@ -2735,11 +2738,12 @@
       "line": 150,
       "issue": "Very light heart drills (cream) show the white sheet in each cell's corners and separate less from empty spots than square drills do.",
       "last_seen": "2026-12-17T03:02:57",
-      "run": "20261217T073902Z"
+      "run": "20261217T073902Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-699d765c",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-12-17T01:42:47",
       "screen": "paint",
       "rule": "misc",
@@ -2748,7 +2752,8 @@
       "line": null,
       "issue": "Minor spacing and density notes on Paint.",
       "last_seen": "2026-12-17T03:02:57",
-      "run": "20261217T073902Z"
+      "run": "20261217T073902Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-77be3ba4",
@@ -2760,8 +2765,8 @@
       "file": "lib/ui/tray.dart",
       "line": 271,
       "issue": "Selected tray chip count uses --on-soft instead of --accent; accent on soft is 3.9:1 in light, under AA for 13px text.",
-      "last_seen": "2026-12-16T22:31:21",
-      "run": "20261217T033120Z"
+      "last_seen": "2026-12-17T03:24:11",
+      "run": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-7ac8704a",
@@ -2773,12 +2778,12 @@
       "file": "lib/ui/game_screen.dart",
       "line": null,
       "issue": "The HUD chips sit in Flexible(flex: 0) + FittedBox, so they do not scale down; very long scores or large text could squeeze the progress bar.",
-      "last_seen": "2026-12-16T22:31:21",
-      "run": "20261217T033120Z"
+      "last_seen": "2026-12-17T03:24:11",
+      "run": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-bad787f8",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T13:48:37",
       "screen": "paint",
       "rule": "raster-resample",
@@ -2787,11 +2792,12 @@
       "line": null,
       "issue": "The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk.",
       "last_seen": "2026-12-17T03:02:57",
-      "run": "20261217T073902Z"
+      "run": "20261217T073902Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-be662f60",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-12-17T02:40:28",
       "screen": "paint",
       "rule": "glitter-pattern-sort-rect",
@@ -2800,7 +2806,8 @@
       "line": 239,
       "issue": "In Sort, the glitter pattern comes from the deflated bead rect, so a bead's specks can change when picked up, and two vertical neighbours can share a pattern.",
       "last_seen": "2026-12-17T03:02:57",
-      "run": "20261217T073902Z"
+      "run": "20261217T073902Z",
+      "fixed_in": "20261217T082142Z"
     },
     {
       "id": "VIA-paint-gardening-ad970b5a",
@@ -3118,8 +3125,8 @@
       "file": "lib/ui/sort/sort_tray.dart",
       "line": 73,
       "issue": "Empty tray slots use muted at 60% instead of --outline; --outline on --tint is about 1.1:1 and the slots would vanish.",
-      "last_seen": "2026-12-16T22:31:21",
-      "run": "20261217T033120Z"
+      "last_seen": "2026-12-17T03:24:11",
+      "run": "20261217T082142Z"
     },
     {
       "id": "VIA-sort-1e27ace6",
@@ -3159,8 +3166,8 @@
       "file": "lib/ui/sort/sort_layout.dart",
       "line": null,
       "issue": "The Hold to peek card covers the top-left beads at the default fit.",
-      "last_seen": "2026-12-16T22:31:21",
-      "run": "20261217T033120Z"
+      "last_seen": "2026-12-17T03:24:11",
+      "run": "20261217T082142Z"
     },
     {
       "id": "VIA-sort-919b6275",
@@ -3486,7 +3493,7 @@
 | VIA-christmas-course-bbe1c38e | christmas-course | med | open | lib/ui/course\_screen.dart | In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course). |
 | VIA-classics-course-84d92596 | classics-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-completion-12e93899 | completion | med | open | lib/ui/completion\_sheet.dart | On small phones the completion sheet scrolls\: the frame picker and the main button sit below the fold. |
-| VIA-completion-eea9255a | completion | low | new | lib/ui/completion\_sheet.dart\:248 | Two secret cards take much of the finish sheet height. |
+| VIA-completion-eea9255a | completion | low | fixed | lib/ui/completion\_sheet.dart\:248 | Two secret cards take much of the finish sheet height. |
 | VIA-completion-sheet-56b8f47f | completion-sheet | low | new | lib/ui/frame\_picker.dart\:211 | After tapping a locked frame, its tile shows no mark linking it to the hint below. |
 | VIA-completion-sheet-7a4daff4 | completion-sheet | low | open | lib/ui/completion\_sheet.dart\:46 | White Mochi has little contrast on the pale sheet (unchanged from main). |
 | VIA-completion-sheet-b8d5f5eb | completion-sheet | low | open | lib/ui/picture\_export.dart\:207 | Save to Photos is a plain text button (unchanged from main). |
@@ -3582,14 +3589,14 @@
 | VIA-music-sheet-d0612284 | music-sheet | low | open | lib/ui/music\_sheet.dart\:200 | Sound section\: 'Music'/'Effects' sliders and 'Play music'/'Sound effects' switches use different names and text sizes (unchanged from main). |
 | VIA-music-sheet-ef8d73c6 | music-sheet | low | open | lib/ui/locked\_item\_row.dart\:96 | The unfilled progress track of locked rows (Garden song 0/20, Mystery tune) is faint on the locked card in light and dark. |
 | VIA-music-sheet-f7219e28 | music-sheet | low | open | lib/ui/music\_sheet.dart\:330 | Locked jukebox and secret song rows (inline lock, n/N and a bar) differ from the special course song cards below (lock column, 'x of N', no bar). The locked jukebox title is also bolder than the open song titles (Argon). |
-| VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
-| VIA-paint-3ba78c04 | paint | low | open | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
-| VIA-paint-68a2e6f2 | paint | low | new | lib/ui/gem\_style.dart\:150 | Very light heart drills (cream) show the white sheet in each cell's corners and separate less from empty spots than square drills do. |
-| VIA-paint-699d765c | paint | low | open | lib/ui/game\_screen.dart | Minor spacing and density notes on Paint. |
+| VIA-paint-1ff2fb53 | paint | low | fixed | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
+| VIA-paint-3ba78c04 | paint | low | fixed | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
+| VIA-paint-68a2e6f2 | paint | low | fixed | lib/ui/gem\_style.dart\:150 | Very light heart drills (cream) show the white sheet in each cell's corners and separate less from empty spots than square drills do. |
+| VIA-paint-699d765c | paint | low | fixed | lib/ui/game\_screen.dart | Minor spacing and density notes on Paint. |
 | VIA-paint-77be3ba4 | paint | med | open | lib/ui/tray.dart\:271 | Selected tray chip count uses --on-soft instead of --accent; accent on soft is 3.9\:1 in light, under AA for 13px text. |
 | VIA-paint-7ac8704a | paint | low | open | lib/ui/game\_screen.dart | The HUD chips sit in Flexible(flex\: 0) + FittedBox, so they do not scale down; very long scores or large text could squeeze the progress bar. |
-| VIA-paint-bad787f8 | paint | low | open | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
-| VIA-paint-be662f60 | paint | low | new | lib/ui/gem\_style.dart\:239 | In Sort, the glitter pattern comes from the deflated bead rect, so a bead's specks can change when picked up, and two vertical neighbours can share a pattern. |
+| VIA-paint-bad787f8 | paint | low | fixed | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
+| VIA-paint-be662f60 | paint | low | fixed | lib/ui/gem\_style.dart\:239 | In Sort, the glitter pattern comes from the deflated bead rect, so a bead's specks can change when picked up, and two vertical neighbours can share a pattern. |
 | VIA-paint-gardening-ad970b5a | paint-gardening | low | new | lib/ui/game\_screen.dart | The board header truncates "Mystery picture" on a 360 wide phone. |
 | VIA-picture-viewer-68ee0f44 | picture-viewer | low | new | lib/ui/gallery\_screen.dart\:182 | The gallery fills the frame opening with the canvas theme sheet colour, while saves use the default paper; on non-linen themes the preview and the photo differ (the unframed viewer already did). |
 | VIA-puzzle-board-2b9c3945 | puzzle-board | low | new | lib/ui/game\_screen.dart\:688 | The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing). |
