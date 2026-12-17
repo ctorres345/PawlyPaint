@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/build_flavor.dart';
@@ -159,8 +160,9 @@ class SettingsScreen extends StatelessWidget {
                 child: _Row(
                   icon: Icons.cookie_rounded,
                   title: 'Buy Mochi a treat',
-                  caption: 'Tip PawlyPaint on Ko-fi. No in-game perks.',
+                  caption: 'Tip PawlyPaint on Ko-fi. Nothing to unlock.',
                   first: true,
+                  hint: 'Opens Ko-fi in your browser',
                   trailing: Icon(Icons.open_in_new_rounded, color: t.muted),
                   onTap: () => _openSupport(context),
                 ),
@@ -175,9 +177,19 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _openSupport(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     if (!await openLink(supportUri)) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open your browser. The page is ko-fi.com/pandaveloper")),
-      );
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: const Text("Couldn't open your browser. The page is ko-fi.com/pandaveloper"),
+          duration: const Duration(seconds: 8),
+          action: SnackBarAction(
+            label: 'Copy',
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: supportUri.toString()));
+              messenger.showSnackBar(const SnackBar(content: Text('Link copied'), duration: Duration(seconds: 2)));
+            },
+          ),
+        ));
     }
   }
 }
@@ -279,6 +291,7 @@ class _Row extends StatelessWidget {
     this.onChanged,
     this.onTap,
     this.trailing,
+    this.hint,
   });
 
   final IconData icon;
@@ -290,10 +303,14 @@ class _Row extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? trailing;
 
+  /// What a tap does, read by screen readers after the label.
+  final String? hint;
+
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
     final toggle = value != null;
+    final VoidCallback? tap = toggle ? () => onChanged?.call(!value!) : onTap;
     final row = Container(
       constraints: const BoxConstraints(minHeight: 60),
       padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.sm),
@@ -328,10 +345,12 @@ class _Row extends StatelessWidget {
       button: !toggle,
       toggled: toggle ? value : null,
       label: '$title. $caption',
+      hint: hint,
       excludeSemantics: true,
+      onTap: tap,
       child: Material(
         type: MaterialType.transparency,
-        child: InkWell(onTap: toggle ? () => onChanged?.call(!value!) : onTap, child: row),
+        child: InkWell(onTap: tap, child: row),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/state/progress_store.dart';
 import 'package:pawlypaint/state/settings.dart';
@@ -46,11 +47,39 @@ void main() {
     expect((await SharedPreferences.getInstance()).getKeys().length, prefsBefore);
   });
 
-  testWidgets('a browser that does not open shows the address instead', (tester) async {
+  testWidgets('a browser that does not open shows the address, with Copy', (tester) async {
+    final copied = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied.add((call.arguments as Map)['text']);
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
     await pumpSettings(tester, SettingsScreen(showSupport: true, openLink: (_) async => false));
     await tester.tap(find.text('Buy Mochi a treat'));
     await tester.pump();
+    await tester.tap(find.text('Buy Mochi a treat'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('ko-fi.com/pandaveloper'), findsOneWidget);
+    await tester.tap(find.text('Copy'));
+    await tester.pump();
+    expect(copied, ['https://ko-fi.com/pandaveloper']);
+    await tester.pumpAndSettle();
+    expect(find.text('Link copied'), findsOneWidget);
+  });
+
+  testWidgets('screen readers hear that the row opens the browser', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpSettings(tester, SettingsScreen(showSupport: true, openLink: (_) async => true));
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(RegExp('^Buy Mochi a treat'))),
+      matchesSemantics(
+        label: 'Buy Mochi a treat. Tip PawlyPaint on Ko-fi. Nothing to unlock.',
+        hint: 'Opens Ko-fi in your browser',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    semantics.dispose();
   });
 
   testWidgets('the Google Play build has no support row', (tester) async {
@@ -59,8 +88,7 @@ void main() {
     expect(find.text('Support'), findsNothing);
   });
 
-  test('the row is on unless the build is the store flavor', () {
-    // flutter test runs with no flavor, like the sideload and iPhone builds here.
+  test('the row is on in a build without the store flavor, such as flutter test', () {
     expect(const SettingsScreen().showSupport, isTrue);
   });
 }
