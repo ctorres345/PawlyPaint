@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../data/build_flavor.dart';
 
 import '../data/tutorial.dart';
 import '../state/progress_store.dart';
@@ -12,10 +15,30 @@ import 'sort_screen.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 
+/// The developer's Ko-fi page, behind "Buy Mochi a treat" (PAP-34).
+final supportUri = Uri.parse('https://ko-fi.com/pandaveloper');
+
+/// Opens [uri] in the phone's browser, outside the app. False when nothing opened it.
+Future<bool> openInBrowser(Uri uri) async {
+  try {
+    return await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } on Exception {
+    return false;
+  }
+}
+
 /// Theme, canvas and drills, play options, her name and the tutorials
-/// (PAP-19 "Settings" board).
+/// (PAP-19 "Settings" board), and the optional Ko-fi link.
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.showSupport = !isStoreBuild, this.openLink = openInBrowser});
+
+  /// Shows "Buy Mochi a treat". Off in the Google Play build: Play's Payments
+  /// policy doesn't let an app link to a payment method outside Play billing
+  /// (PAP-34), so only the sideload and iPhone builds carry the link.
+  final bool showSupport;
+
+  /// Opens a link outside the app; tests pass a fake.
+  final Future<bool> Function(Uri) openLink;
 
   @override
   Widget build(BuildContext context) {
@@ -130,10 +153,32 @@ class SettingsScreen extends StatelessWidget {
                 onTap: () => editPlayerName(context, settings),
               ),
             ),
+            if (showSupport) ...[
+              const _Section(icon: Icons.favorite_rounded, text: 'Support'),
+              _Card(
+                child: _Row(
+                  icon: Icons.cookie_rounded,
+                  title: 'Buy Mochi a treat',
+                  caption: 'Tip PawlyPaint on Ko-fi. Nothing in the game changes.',
+                  first: true,
+                  trailing: Icon(Icons.open_in_new_rounded, color: t.muted),
+                  onTap: () => _openSupport(context),
+                ),
+              ),
+            ],
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _openSupport(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await openLink(supportUri)) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text("Couldn't open your browser. The page is ko-fi.com/pandaveloper")),
+      );
+    }
   }
 }
 
