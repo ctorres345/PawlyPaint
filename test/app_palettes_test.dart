@@ -180,6 +180,12 @@ void main() {
         expect(find.descendant(of: row, matching: find.text('4/$need')), findsOneWidget, reason: name);
       }
       expect(find.bySemanticsLabel('Midnight, locked'), findsOneWidget);
+      // Each swatch is half page color, half accent, and both halves fill it.
+      for (final c in [PawTokens.midnight.bg, PawTokens.midnight.accent]) {
+        final halves = find.byWidgetPredicate((w) => w is ColoredBox && w.color == c);
+        expect(halves, findsNWidgets(2), reason: 'in the option and in its locked row');
+        expect(tester.getSize(halves.first), const Size(22, 44));
+      }
 
       await tester.tap(find.text('Midnight'));
       await tester.pumpAndSettle();

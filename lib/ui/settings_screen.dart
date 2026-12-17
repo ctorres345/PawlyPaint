@@ -448,6 +448,7 @@ class _PalettePicker extends StatelessWidget {
         decoration: const BoxDecoration(shape: BoxShape.circle),
         foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: outline)),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: ColoredBox(color: colors.bg)),
             Expanded(child: ColoredBox(color: colors.accent)),
@@ -533,6 +534,12 @@ class _Option extends StatelessWidget {
   /// Read by screen readers instead of [label].
   final String? semanticsLabel;
 
+  /// Two lines, so "Wooden desk" fits a small phone's three columns. One word is never broken: on a small phone's
+  /// four columns "Strawberry" shrinks to fit instead (PAP-44).
+  Widget _label(TextStyle style) => label.contains(' ')
+      ? Text(label, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: style)
+      : FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, style: style));
+
   @override
   Widget build(BuildContext context) {
     final t = context.paw;
@@ -571,18 +578,11 @@ class _Option extends StatelessWidget {
                     else
                       child,
                     const SizedBox(height: PawSpace.sm),
-                    Text(
-                      label,
-                      // Two lines, so "Wooden desk" fits a small phone's three columns.
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: selected ? t.onSoft : (locked ? t.muted : t.ink),
-                      ),
-                    ),
+                    _label(TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? t.onSoft : (locked ? t.muted : t.ink),
+                    )),
                   ],
                 ),
               ),

@@ -271,6 +271,10 @@ class _Dialog {
 }
 
 Future<void> _tapText(WidgetTester tester, String text) async {
+  // A long list builds lazily: scroll a row below the fold into being first.
+  if (find.text(text).evaluate().isEmpty) {
+    await tester.scrollUntilVisible(find.text(text), 300, scrollable: find.byType(Scrollable).first);
+  }
   await tester.ensureVisible(find.text(text).first);
   await tester.pump();
   await tester.tap(find.text(text).first);
