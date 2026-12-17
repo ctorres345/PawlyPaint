@@ -6,6 +6,7 @@ import 'data/courses.dart';
 import 'data/pictures.dart';
 import 'data/sideload_songs.dart';
 import 'state/achievements.dart';
+import 'state/cosmetics.dart';
 import 'state/course_song_unlocks.dart';
 import 'state/music.dart';
 import 'state/progress_store.dart';
@@ -25,6 +26,8 @@ Future<void> main() async {
     AppSettings.load(),
   ).wait;
   registerFrameBadge();
+  registerDressedUpBadge();
+  settings.dropLockedTheme(store.currentUnlocks);
   await baselineBadges(allCourses, store);
   bindCourseSongs(store, music, allCourses);
   runApp(PawlyPaintApp(store: store, music: music, settings: settings));

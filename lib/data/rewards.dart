@@ -23,14 +23,15 @@ class RewardInfo {
   final String cheer;
 
   /// Whether the build has the reward's content yet. Until then the Unlocks
-  /// screen and the celebration say it is on its way. Frames shipped in PAP-43;
-  /// the content tickets (PAP-16, PAP-44 to PAP-47) set it for theirs.
+  /// screen and the celebration say it is on its way. Frames shipped in PAP-43,
+  /// canvases in PAP-16; the content tickets (PAP-44 to PAP-47) set it for theirs.
   final bool ready;
 }
 
 const _info = {
   'reward.bg.sakura': RewardInfo('Sakura canvas', 'Background', 'icons/canvas.png',
-      'Soft cherry blossoms behind your pictures.', 'Pretty in pink!'),
+      'Soft cherry blossoms behind your pictures.', 'Pretty in pink!',
+      ready: true),
   'reward.palette.matcha': RewardInfo('Matcha palette', 'Palette', 'icons/palette_matcha.png',
       'A calm green look for the whole app.', 'Green tea time!'),
   'reward.frame.polaroid': RewardInfo('Polaroid frame', 'Photo frame', 'frames/frame_photo_polaroid.png',
@@ -41,7 +42,8 @@ const _info = {
   'reward.drill.glitter':
       RewardInfo('Glitter drills', 'Drill shape', 'icons/gems.png', 'Gems with an extra sparkle.', 'Sparkle sparkle!'),
   'reward.bg.ocean': RewardInfo(
-      'Ocean canvas', 'Background', 'icons/canvas.png', 'Gentle waves behind your pictures.', 'Splish splash!'),
+      'Ocean canvas', 'Background', 'icons/canvas.png', 'Gentle waves behind your pictures.', 'Splish splash!',
+      ready: true),
   'reward.palette.midnight': RewardInfo('Midnight Café palette', 'Palette', 'icons/palette_midnight.png',
       'A cozy evening look for the whole app.', 'Night owl mode!'),
   'reward.frame.lace': RewardInfo('Lace frame', 'Photo frame', 'frames/frame_photo_lace.png',
@@ -51,8 +53,9 @@ const _info = {
       RewardInfo('Secret song', 'Music', 'mochi/music.png', 'A new tune to paint along to.', "Let's dance!"),
   'reward.drill.pastel':
       RewardInfo('Pastel drills', 'Drill shape', 'icons/gems.png', 'Gems in soft candy colors.', 'Sweet as candy!'),
-  'reward.bg.starry': RewardInfo('Starry canvas', 'Background', 'icons/canvas.png',
-      'A night sky full of stars behind your pictures.', 'Wish upon a star!'),
+  'reward.bg.starry': RewardInfo('Starry night canvas', 'Background', 'icons/canvas.png',
+      'A night sky full of stars behind your pictures.', 'Wish upon a star!',
+      ready: true),
   'reward.frame.paw': RewardInfo('Paw print frame', 'Photo frame', 'frames/frame_photo_paw.png',
       'Little paw prints around saved pictures.', 'Paws up!',
       ready: true),

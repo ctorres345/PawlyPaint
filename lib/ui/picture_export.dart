@@ -10,6 +10,7 @@ import '../data/courses.dart' show allCourses;
 import '../logic/photo_frames.dart';
 import '../models/puzzle.dart';
 import '../state/achievements.dart';
+import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
 import '../state/settings.dart' show SettingsScope;
 import 'badges.dart' show newBadgeLabel;
@@ -247,6 +248,7 @@ class _SavePictureButtonState extends State<SavePictureButton> {
     final error = await savePictureToPhotos(widget.puzzle, SettingsScope.read(context).shape, frame: frame);
     final framed = error == null && frame != PhotoFrame.none;
     if (framed) await store.addSecret(framedSaveSecret);
+    if (framed && frame.isEarned) await markCosmeticUsed(store);
     // Closed while saving: leave a new badge unseen, so the next completion sheet shows it.
     if (!mounted) return;
     final badges = framed ? takeNewAchievements(allCourses, store) : const <Achievement>[];

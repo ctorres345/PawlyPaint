@@ -3,22 +3,41 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/photo_frames.dart';
+import '../logic/unlocks.dart';
 import '../ui/gem_style.dart' show GemShape;
 
-/// The table the canvas sits on, and the sheet itself.
+/// The table the canvas sits on, and the sheet itself. Linen, Wooden desk and
+/// Night sky are free; the others are 3-star rewards (PAP-14 tables, PAP-16).
 enum CanvasTheme {
   linen('Linen', Color(0xFFF1E7E1), Color(0xFFFBF8F3), Color(0x14000000)),
   wood('Wooden desk', Color(0xFF9C7457), Color(0xFFFBF5EC), Color(0x22000000)),
-  night('Night sky', Color(0xFF221D3B), Color(0xFFF4F0FA), Color(0x33FFFFFF));
+  night('Night sky', Color(0xFF221D3B), Color(0xFFF4F0FA), Color(0x33FFFFFF)),
+  sakura('Sakura', Color(0xFFF7DCE3), Color(0xFFFFFAFB), Color(0x59E07F9C), rewardId: 'reward.bg.sakura'),
+  ocean('Ocean', Color(0xFF5FA8C4), Color(0xFFF5FAFC), Color(0x40FFFFFF), rewardId: 'reward.bg.ocean'),
+  starry('Starry night', Color(0xFF12203F), Color(0xFFF5F3FA), Color(0xD9FFE9A8), rewardId: 'reward.bg.starry');
 
-  const CanvasTheme(this.label, this.desk, this.sheet, this.pattern);
+  const CanvasTheme(this.label, this.desk, this.sheet, this.pattern, {this.rewardId});
 
   final String label;
   final Color desk;
   final Color sheet;
 
-  /// Colour of the desk's texture (linen weave, wood grain or stars).
+  /// Colour of the desk's texture (linen weave, wood grain, stars, petals or waves).
   final Color pattern;
+
+  /// The 3-star reward that opens it, or null for a free canvas.
+  final String? rewardId;
+
+  /// Earned with 3 stars rather than free, so using it earns Dressed up.
+  bool get isReward => rewardId != null;
+
+  Reward? get reward => UnlockTables.rewardById(rewardId);
+
+  /// Once open it stays open: earned rewards are kept (`keptOpen`), however the build grows.
+  bool isOpen(UnlockState unlocks) {
+    final r = rewardId;
+    return r == null || unlocks.isUnlocked(r);
+  }
 }
 
 /// The canvas theme everything is drawn with; set from the player's settings.
@@ -131,6 +150,16 @@ class AppSettings extends ChangeNotifier {
         theme = v;
         canvasTheme = v;
       }, (p) => p.setString(_themeKey, v.name));
+
+  /// Shows [CanvasTheme.linen] while the saved canvas is not open, as a save
+  /// copied from another phone can hold. Only in memory: a progress read that
+  /// failed for now (a read-only session) must not cost her the canvas she picked.
+  void dropLockedTheme(UnlockState unlocks) {
+    if (theme.isOpen(unlocks)) return;
+    theme = canvasTheme = CanvasTheme.linen;
+    notifyListeners();
+  }
+
   Future<void> setShape(GemShape v) => _set(() {
         _shape = v;
       }, (p) => p.setString(_shapeKey, v.name));

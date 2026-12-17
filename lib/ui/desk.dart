@@ -36,7 +36,9 @@ class _DeskLayerState extends State<DeskLayer> {
       );
 }
 
-/// The surface behind the canvas: a linen weave, wood grain or a starry sky.
+/// The surface behind the canvas: a linen weave, wood grain, a starry sky,
+/// cherry blossoms, waves or a moonlit night. Every desk is still: it is drawn
+/// once into an image, so no theme adds an animation (PAP-18).
 class DeskPainter extends CustomPainter {
   DeskPainter(this.theme, {this.raster, this.pixelRatio = 1});
 
@@ -106,7 +108,97 @@ class DeskPainter extends CustomPainter {
           ));
         }
         canvas.drawPath(stars, p);
+      case CanvasTheme.sakura:
+        _blossoms(canvas, size, p);
+      case CanvasTheme.ocean:
+        _waves(canvas, size, p);
+      case CanvasTheme.starry:
+        _starryNight(canvas, size, p);
     }
+  }
+
+  /// Five-petal blossoms and a few loose petals, scattered the same way every time.
+  static void _blossoms(Canvas canvas, Size size, Paint p) {
+    final rng = math.Random(11);
+    final petals = Path();
+    // At least a handful, so the small Settings preview still reads as blossoms.
+    final count = math.max(6, (size.width * size.height / 2600).round());
+    for (var i = 0; i < count; i++) {
+      final c = Offset(rng.nextDouble() * size.width, rng.nextDouble() * size.height);
+      final turn = rng.nextDouble() * math.pi;
+      if (i % 3 == 0) {
+        petals.addPath(_petal(2.6 + rng.nextDouble() * 1.4), Offset.zero,
+            matrix4: (Matrix4.translationValues(c.dx, c.dy, 0)..rotateZ(turn)).storage);
+        continue;
+      }
+      final r = 3.2 + rng.nextDouble() * 2.2;
+      for (var k = 0; k < 5; k++) {
+        final a = turn + k * 2 * math.pi / 5;
+        final at = Matrix4.translationValues(c.dx + math.cos(a) * r, c.dy + math.sin(a) * r, 0)
+          ..rotateZ(a + math.pi / 2);
+        petals.addPath(_petal(r), Offset.zero, matrix4: at.storage);
+      }
+    }
+    canvas.drawPath(petals, p..style = PaintingStyle.fill);
+  }
+
+  static Path _petal(double r) =>
+      Path()..addOval(Rect.fromCenter(center: Offset.zero, width: r * 0.9, height: r * 1.5));
+
+  /// Rows of waves, every other row a quarter wave along, so the crests don't line up in columns.
+  static void _waves(Canvas canvas, Size size, Paint p) {
+    p
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    final waves = Path();
+    var row = 0;
+    for (var y = 6.0; y < size.height + 8; y += 16, row++) {
+      final shift = row.isEven ? 0.0 : 18.0;
+      waves.moveTo(-2, y);
+      for (var x = -2.0; x <= size.width + 6; x += 4) {
+        waves.lineTo(x, y + 3.2 * math.sin((x + shift) / 36 * math.pi));
+      }
+    }
+    canvas.drawPath(waves, p);
+  }
+
+  /// Faint dust, bright four-point stars and a crescent moon: busier and
+  /// warmer than [CanvasTheme.night]'s plain dots.
+  void _starryNight(Canvas canvas, Size size, Paint p) {
+    final rng = math.Random(23);
+    final dust = Path();
+    for (var i = 0; i < (size.width * size.height / 900).round(); i++) {
+      dust.addOval(Rect.fromCircle(
+        center: Offset(rng.nextDouble() * size.width, rng.nextDouble() * size.height),
+        radius: rng.nextDouble() * 0.7 + 0.3,
+      ));
+    }
+    canvas.drawPath(dust, Paint()..color = theme.pattern.withValues(alpha: 0.5));
+    final sparkles = Path();
+    for (var i = 0; i < math.max(3, (size.width * size.height / 4500).round()); i++) {
+      final c = Offset(rng.nextDouble() * size.width, rng.nextDouble() * size.height);
+      final r = 2.4 + rng.nextDouble() * 2.6;
+      final w = r * 0.28;
+      sparkles
+        ..moveTo(c.dx, c.dy - r)
+        ..quadraticBezierTo(c.dx + w, c.dy - w, c.dx + r, c.dy)
+        ..quadraticBezierTo(c.dx + w, c.dy + w, c.dx, c.dy + r)
+        ..quadraticBezierTo(c.dx - w, c.dy + w, c.dx - r, c.dy)
+        ..quadraticBezierTo(c.dx - w, c.dy - w, c.dx, c.dy - r)
+        ..close();
+    }
+    canvas.drawPath(sparkles, p..style = PaintingStyle.fill);
+    // The moon: a disc with a bite taken out. Low on the left, where the canvas
+    // and the booster buttons leave the desk open on a play screen.
+    final r = math.max(6.0, math.min(size.shortestSide * 0.07, 22.0));
+    final moon = Offset(r * 2, size.height - r * 2.6);
+    final crescent = Path.combine(
+      PathOperation.difference,
+      Path()..addOval(Rect.fromCircle(center: moon, radius: r)),
+      Path()..addOval(Rect.fromCircle(center: moon + Offset(r * 0.45, -r * 0.3), radius: r * 0.85)),
+    );
+    canvas.drawPath(crescent, p);
   }
 
   @override
