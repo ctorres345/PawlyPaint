@@ -159,7 +159,7 @@ class SettingsScreen extends StatelessWidget {
                 child: _Row(
                   icon: Icons.cookie_rounded,
                   title: 'Buy Mochi a treat',
-                  caption: 'Tip PawlyPaint on Ko-fi. Nothing in the game changes.',
+                  caption: 'Tip PawlyPaint on Ko-fi. No in-game perks.',
                   first: true,
                   trailing: Icon(Icons.open_in_new_rounded, color: t.muted),
                   onTap: () => _openSupport(context),
