@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../logic/app_palettes.dart';
 import '../logic/photo_frames.dart';
 import '../logic/unlocks.dart';
 import '../ui/gem_style.dart' show GemShape;
@@ -52,6 +53,7 @@ class AppSettings extends ChangeNotifier {
       required GemShape shape,
       this.frame = PhotoFrame.none,
       this.themeMode = ThemeMode.system,
+      this.palette = AppPalette.latte,
       this.playerName = defaultPlayerName,
       this.playerTitle})
       : _shape = shape {
@@ -64,6 +66,7 @@ class AppSettings extends ChangeNotifier {
   static const _shapeKey = 'drill_shape';
   static const _frameKey = 'photo_frame';
   static const _themeModeKey = 'theme_mode';
+  static const _paletteKey = 'app_palette';
   static const _nameKey = 'player_name';
   static const _titleKey = 'player_title';
 
@@ -106,6 +109,7 @@ class AppSettings extends ChangeNotifier {
       shape: pick(GemShape.values, readString(_shapeKey), GemShape.square),
       frame: pick(PhotoFrame.values, readString(_frameKey), PhotoFrame.none),
       themeMode: pick(ThemeMode.values, readString(_themeModeKey), ThemeMode.system),
+      palette: pick(AppPalette.values, readString(_paletteKey), AppPalette.latte),
       playerName: cleanName(readString(_nameKey)),
       playerTitle: readString(_titleKey),
     );
@@ -129,6 +133,9 @@ class AppSettings extends ChangeNotifier {
 
   /// Light, dark or follow the phone (the default).
   ThemeMode themeMode;
+
+  /// The app palette she picked (PAP-44). It may not be open: use [AppPalette.usable].
+  AppPalette palette;
 
   /// Her name on the nameplate, at most [maxNameLength] characters.
   String playerName;
@@ -165,6 +172,8 @@ class AppSettings extends ChangeNotifier {
       }, (p) => p.setString(_shapeKey, v.name));
 
   Future<void> setThemeMode(ThemeMode v) => _set(() => themeMode = v, (p) => p.setString(_themeModeKey, v.name));
+
+  Future<void> setPalette(AppPalette v) => _set(() => palette = v, (p) => p.setString(_paletteKey, v.name));
 
   Future<void> setPlayerName(String v) {
     final name = cleanName(v);

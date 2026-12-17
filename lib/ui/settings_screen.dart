@@ -34,7 +34,7 @@ Future<bool> openInBrowser(Uri uri) async {
   }
 }
 
-/// Theme, canvas and drills, play options, her name and the tutorials
+/// Theme, palette, canvas and drills, play options, her name and the tutorials
 /// (PAP-19 "Settings" board), and the optional Ko-fi link.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.showSupport = !isStoreBuild, this.openLink = openInBrowser});
@@ -75,6 +75,10 @@ class SettingsScreen extends StatelessWidget {
                     selected: settings.themeMode,
                     onSelect: settings.setThemeMode,
                   ),
+                  const SizedBox(height: PawSpace.lg),
+                  const _Label('Palette'),
+                  const SizedBox(height: PawSpace.sm),
+                  const _PalettePicker(),
                   const SizedBox(height: PawSpace.lg),
                   const _Label('Canvas'),
                   const SizedBox(height: PawSpace.sm),
@@ -382,8 +386,7 @@ class _CanvasPicker extends StatelessWidget {
         label: c.label,
         selected: open && settings.theme == c,
         locked: !open,
-        // The row under the grid reads out what opens it.
-        semanticsLabel: open ? null : '${c.label}, locked',
+        semanticsLabel: open ? null : _lockedLabel(c.label),
         onTap: open
             ? () {
                 settings.setTheme(c);
@@ -419,6 +422,93 @@ class _CanvasPicker extends StatelessWidget {
   }
 }
 
+/// The app palettes in one row, and under it a [LockedItemRow] for each one she
+/// has not earned yet (PAP-44). An open palette recolors the app at once.
+class _PalettePicker extends StatelessWidget {
+  const _PalettePicker();
+
+  /// From this system text scale the palettes go two to a row, so their shrink-to-fit names keep her text size.
+  static const _largeTextScale = 1.3;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final chosen = AppPalette.usable(settings.palette, unlocks);
+    Widget option(AppPalette p) => Expanded(
+          child: _Option(
+            label: p.label,
+            selected: p == chosen,
+            locked: !p.isOpen(unlocks),
+            semanticsLabel: p.isOpen(unlocks) ? null : _lockedLabel(p.label),
+            shrinkToFit: true,
+            onTap: p.isOpen(unlocks)
+                ? () {
+                    settings.setPalette(p);
+                    if (p.reward != null) _announceCosmeticUse(context, store);
+                  }
+                : settings.selection,
+            child: _PaletteSwatch(p),
+          ),
+        );
+    final perRow = MediaQuery.textScalerOf(context).scale(13) / 13 > _largeTextScale ? 2 : AppPalette.values.length;
+    final locked = [
+      for (final p in AppPalette.values)
+        if (!p.isOpen(unlocks)) p
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < AppPalette.values.length; i += perRow) ...[
+          if (i > 0) const SizedBox(height: PawSpace.sm),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final p in AppPalette.values.skip(i).take(perRow)) option(p)],
+          ),
+        ],
+        if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
+        for (final p in locked)
+          LockedItemRow.forReward(p.reward!, unlocks,
+              name: rewardInfo(p.reward!).name, leading: _PaletteSwatch(p, size: 36)),
+      ],
+    );
+  }
+}
+
+/// A palette's round swatch, as on the PAP-19 "Settings" board: half its page color, half its accent, in the
+/// current brightness. Ringed in the outline token, which keeps the pale and dark halves apart from the card in
+/// both brightnesses.
+class _PaletteSwatch extends StatelessWidget {
+  const _PaletteSwatch(this.palette, {this.size = 44});
+
+  final AppPalette palette;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = PawTokens.forPalette(palette, Theme.of(context).brightness);
+    return Container(
+      width: size,
+      height: size,
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(shape: BoxShape.circle),
+      foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: context.paw.outline)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: ColoredBox(color: colors.bg)),
+          Expanded(child: ColoredBox(color: colors.accent)),
+        ],
+      ),
+    );
+  }
+}
+
+/// What a screen reader says for a locked option. It leaves out what opens it, because the [LockedItemRow]
+/// under the grid reads that out.
+String _lockedLabel(String label) => '$label, locked';
+
 /// Records the use of an earned cosmetic and, the first time, says Dressed up is earned right away
 /// rather than at the next finished picture. Other unseen badges stay for the completion sheet.
 Future<void> _announceCosmeticUse(BuildContext context, ProgressStore store) async {
@@ -433,6 +523,24 @@ Future<void> _announceCosmeticUse(BuildContext context, ProgressStore store) asy
     ..showSnackBar(SnackBar(content: Text('${newBadgeLabel(dressedUpBadge)}!'), behavior: SnackBarBehavior.floating));
 }
 
+/// One word on one line that shrinks rather than break, so on a small phone's four palette columns "Strawberry"
+/// stays whole (PAP-44). It keeps a full line's height, so its picture stays level with its neighbours'.
+class _ShrinkToFitLabel extends StatelessWidget {
+  const _ShrinkToFitLabel(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+        alignment: Alignment.center,
+        children: [
+          Text(' ', style: style),
+          FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, style: style)),
+        ],
+      );
+}
+
 /// A picture option (canvas or drill shape); the selected one is soft with an
 /// accent ring. A locked one is dimmed, with a lock over its picture.
 class _Option extends StatelessWidget {
@@ -443,6 +551,7 @@ class _Option extends StatelessWidget {
     required this.child,
     this.locked = false,
     this.semanticsLabel,
+    this.shrinkToFit = false,
   });
 
   final String label;
@@ -453,6 +562,14 @@ class _Option extends StatelessWidget {
 
   /// Read by screen readers instead of [label].
   final String? semanticsLabel;
+
+  /// Shrinks [label] to fit rather than break it, for a row of one-word names (the palettes).
+  final bool shrinkToFit;
+
+  /// Two lines, so "Wooden desk" fits a small phone's three columns.
+  Widget _label(TextStyle style) => shrinkToFit
+      ? _ShrinkToFitLabel(label, style: style)
+      : Text(label, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: style);
 
   @override
   Widget build(BuildContext context) {
@@ -492,18 +609,11 @@ class _Option extends StatelessWidget {
                     else
                       child,
                     const SizedBox(height: PawSpace.sm),
-                    Text(
-                      label,
-                      // Two lines, so "Wooden desk" fits a small phone's three columns.
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: selected ? t.onSoft : (locked ? t.muted : t.ink),
-                      ),
-                    ),
+                    _label(TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? t.onSoft : (locked ? t.muted : t.ink),
+                    )),
                   ],
                 ),
               ),

@@ -2008,8 +2008,8 @@
       "file": "lib/ui/home_screen.dart",
       "line": null,
       "issue": "Slash spacing differs across counters; locked courses sit between open ones.",
-      "last_seen": "2026-12-16T12:50:16",
-      "run": "20261216T175015Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-home-3b3f8bba",
@@ -2054,6 +2054,19 @@
       "last_seen": "2026-11-12T03:55:25",
       "run": "20261112T085516Z",
       "fixed_in": "20261118T223303Z"
+    },
+    {
+      "id": "VIA-home-56d4d620",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "home",
+      "rule": "course-tint",
+      "severity": "med",
+      "file": "lib/ui/theme/tokens.dart",
+      "line": null,
+      "issue": "The Now painting card keeps its course tint under every palette.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-home-5d313516",
@@ -2128,6 +2141,19 @@
       "last_seen": "2026-11-18T19:04:51",
       "run": "20261118T234807Z",
       "fixed_in": "20261119T002037Z"
+    },
+    {
+      "id": "VIA-home-79034fa9",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "home",
+      "rule": "text-truncation",
+      "severity": "med",
+      "file": "lib/ui/home_screen.dart",
+      "line": null,
+      "issue": "Course Champ label truncates on a small phone.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-home-7d19a298",
@@ -2327,8 +2353,8 @@
       "file": "lib/logic/unlocks.dart",
       "line": 46,
       "issue": "Gardening opens from the start but sits after four star-locked courses (Cat Café to Retro Games), so the order reads like a progression it does not follow.",
-      "last_seen": "2026-12-16T12:50:16",
-      "run": "20261216T175015Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-home-b40beffb",
@@ -2375,6 +2401,19 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-home-ceb49d42",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "home",
+      "rule": "dock-gap",
+      "severity": "low",
+      "file": "lib/ui/home_screen.dart",
+      "line": null,
+      "issue": "Gap above the bottom dock looks uneven.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
+    },
+    {
       "id": "VIA-home-df3cb321",
       "status": "fixed",
       "first_seen": "2026-12-03T10:12:43",
@@ -2399,8 +2438,8 @@
       "file": "lib/data/courses.dart",
       "line": 359,
       "issue": "Home now shows both \"Garden\" and \"Gardening\"; the names are close, so players may not tell the two courses apart.",
-      "last_seen": "2026-12-16T12:50:16",
-      "run": "20261216T175015Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-home-ef750cd1",
@@ -2578,12 +2617,12 @@
       "file": "lib/ui/star_meter.dart",
       "line": 96,
       "issue": "Lost-star outline #d5c2c6 on #fff8f8 is about 1.5:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet.",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-paint-3ba78c04",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-16T13:48:37",
       "screen": "paint",
       "rule": "overlap-blend",
@@ -2591,12 +2630,25 @@
       "file": "lib/ui/board.dart",
       "line": null,
       "issue": "Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up.",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
+    },
+    {
+      "id": "VIA-paint-699d765c",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "paint",
+      "rule": "misc",
+      "severity": "low",
+      "file": "lib/ui/game_screen.dart",
+      "line": null,
+      "issue": "Minor spacing and density notes on Paint.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-paint-bad787f8",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-11-16T13:48:37",
       "screen": "paint",
       "rule": "raster-resample",
@@ -2604,8 +2656,8 @@
       "file": "lib/ui/desk.dart",
       "line": null,
       "issue": "The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk.",
-      "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-paint-gardening-ad970b5a",
@@ -2686,6 +2738,32 @@
       "run": "20261203T180907Z"
     },
     {
+      "id": "VIA-settings-04914688",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "settings",
+      "rule": "label-fit",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": null,
+      "issue": "Palette row is tight on a small phone; Strawberry shrinks to fit (misalignment fixed).",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
+    },
+    {
+      "id": "VIA-settings-17aac124",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "settings",
+      "rule": "palette-distinct",
+      "severity": "med",
+      "file": "lib/ui/theme/tokens.dart",
+      "line": null,
+      "issue": "Latte and Strawberry swatches and accents look alike at a glance.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
+    },
+    {
       "id": "VIA-settings-1be40a32",
       "status": "open",
       "first_seen": "2026-12-16T21:22:12",
@@ -2695,8 +2773,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 80,
       "issue": "'Drills' and 'beads' used side by side.",
-      "last_seen": "2026-12-16T22:15:08",
-      "run": "20261217T031022Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-settings-1c77d747",
@@ -2778,8 +2856,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 52,
       "issue": "Scrolled cards clip under the Settings bar with no separation.",
-      "last_seen": "2026-12-16T22:15:08",
-      "run": "20261217T031022Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-settings-975fc607",
@@ -2811,7 +2889,7 @@
     },
     {
       "id": "VIA-settings-b9c9aed9",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-16T22:15:08",
       "screen": "settings",
       "rule": "locked-rows-repeat-grid",
@@ -2819,8 +2897,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 410,
       "issue": "Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones.",
-      "last_seen": "2026-12-16T22:15:08",
-      "run": "20261217T031022Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-settings-cb99352a",
@@ -2832,8 +2910,21 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 153,
       "issue": "Trailing icons differ in style and optical size.",
-      "last_seen": "2026-12-16T22:15:08",
-      "run": "20261217T031022Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
+    },
+    {
+      "id": "VIA-settings-fa05bce2",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "settings",
+      "rule": "swatch-ring",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": null,
+      "issue": "Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-sort-1e27ace6",
@@ -3032,6 +3123,19 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-unlocks-c5808877",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:47",
+      "screen": "unlocks",
+      "rule": "copy",
+      "severity": "low",
+      "file": "lib/ui/unlocks_screen.dart",
+      "line": null,
+      "issue": "Unlocks copy mixes Background and Canvas.",
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
+    },
+    {
       "id": "VIA-unlocks-de3de95e",
       "status": "fixed",
       "first_seen": "2026-11-18T17:37:35",
@@ -3055,8 +3159,8 @@
       "file": "lib/ui/unlocks_screen.dart",
       "line": 46,
       "issue": "At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-111 scope).",
-      "last_seen": "2026-12-06T23:55:13",
-      "run": "20261207T045137Z"
+      "last_seen": "2026-12-17T01:42:47",
+      "run": "20261217T035231Z"
     },
     {
       "id": "VIA-vocaloid-course-a39285ba",
@@ -3220,11 +3324,13 @@
 | VIA-home-3b3f8bba | home | med | fixed | lib/ui/home\_screen.dart\:228 | On a 360x640 phone the floating unlock strip ("3 more 3-star pictures") sits over the course row and hides the course names and star counts (seen in docs/screens/home-light-small.png; pre-existing). |
 | VIA-home-3d372d36 | home | med | rejected | lib/ui/home\_screen.dart | Locked courses show 36 stars while the header shows 42. |
 | VIA-home-50f280ae | home | low | fixed | lib/ui/home\_screen.dart\:300 | Level pills and mode bars on open course cards use Colors.white70 and white54, so they cannot follow a dark theme. Existing code, not added by PAP-41. |
+| VIA-home-56d4d620 | home | med | new | lib/ui/theme/tokens.dart | The Now painting card keeps its course tint under every palette. |
 | VIA-home-5d313516 | home | med | fixed | lib/ui/theme/paw\_widgets.dart\:26 | Cozy Christmas shows the default Mochi cover, like Blocky World, Virtual Stage and K-Pop Stage, so it is hard to tell apart in the home row. |
 | VIA-home-66983016 | home | low | fixed | lib/ui/home\_screen.dart\:742 | The locked Time Attack card leaves its lower half empty and shows no Sort progress (pre-existing). |
 | VIA-home-6c3129fb | home | low | fixed | lib/ui/theme/paw\_widgets.dart\:636 | The pink cat-gem Home icon sits on the pink accent pill of the active dock tab, weakest in dark mode (pre-existing). |
 | VIA-home-709d46fe | home | med | fixed | lib/ui/home\_screen.dart\:607 | At the largest font the locked Today's picture and Time Attack cards cut their hint text (fixed-height \_LockedHero). It is the same on main without the new card; the course labels under the tip bar are only the list's scroll edge, since Home is a ListView. |
 | VIA-home-774c8889 | home | low | fixed | lib/ui/home\_screen.dart\:683 | Course shelf titles like Animal Friends were cut with an ellipsis at 78 wide. |
+| VIA-home-79034fa9 | home | med | new | lib/ui/home\_screen.dart | Course Champ label truncates on a small phone. |
 | VIA-home-7d19a298 | home | low | fixed | lib/ui/home\_screen.dart\:702 | Gallery/How to play pills, the Unlocks strip and the Time Attack bar each use a different treatment; the strip has no progress bar. |
 | VIA-home-8079118f | home | low | fixed | lib/ui/home\_screen.dart\:333 | The visible gaps between nameplate, music and settings are 10 and 12, not 8 (pre-existing). |
 | VIA-home-8461cd8d | home | low | fixed | lib/ui/home\_screen.dart\:832 | In dark mode the empty Now painting progress track is barely visible on the card (pre-existing). |
@@ -3242,6 +3348,7 @@
 | VIA-home-b40beffb | home | low | fixed | lib/ui/badges\_screen.dart\:130 | The badge summary note uses a fixed 164 pt bottom margin to clear the unlock strip and dock (pre-existing). |
 | VIA-home-badd4dfa | home | med | rejected | lib/ui/home\_screen.dart\:1138 | In dark mode the greyed, locked Sea World cover is darker and muddier than the greyed Cat Cafe cover. |
 | VIA-home-cdfeea20 | home | low | fixed | lib/ui/home\_screen.dart\:580 | Today's picture mystery thumb keeps a light checkerboard in dark mode (pre-existing). |
+| VIA-home-ceb49d42 | home | low | new | lib/ui/home\_screen.dart | Gap above the bottom dock looks uneven. |
 | VIA-home-df3cb321 | home | med | fixed | lib/ui/home\_screen.dart\:888 | Four course rings fill the row edge to edge with no peeking fifth item, so more courses may be missed (pre-existing; the row does scroll). |
 | VIA-home-e0276052 | home | med | open | lib/data/courses.dart\:359 | Home now shows both "Garden" and "Gardening"; the names are close, so players may not tell the two courses apart. |
 | VIA-home-ef750cd1 | home | med | rejected | lib/ui/home\_screen.dart | The rank pill truncates its title on small screens. |
@@ -3257,14 +3364,17 @@
 | VIA-music-sheet-a18aa9bd | music-sheet | low | fixed | lib/ui/music\_sheet.dart\:169 | With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone. |
 | VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:67 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
-| VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
-| VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
+| VIA-paint-3ba78c04 | paint | low | open | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
+| VIA-paint-699d765c | paint | low | new | lib/ui/game\_screen.dart | Minor spacing and density notes on Paint. |
+| VIA-paint-bad787f8 | paint | low | open | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
 | VIA-paint-gardening-ad970b5a | paint-gardening | low | new | lib/ui/game\_screen.dart | The board header truncates "Mystery picture" on a 360 wide phone. |
 | VIA-picture-viewer-68ee0f44 | picture-viewer | low | new | lib/ui/gallery\_screen.dart\:182 | The gallery fills the frame opening with the canvas theme sheet colour, while saves use the default paper; on non-linen themes the preview and the photo differ (the unframed viewer already did). |
 | VIA-puzzle-board-2b9c3945 | puzzle-board | low | new | lib/ui/game\_screen.dart\:688 | The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing). |
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
 | VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
 | VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
+| VIA-settings-04914688 | settings | low | new | lib/ui/settings\_screen.dart | Palette row is tight on a small phone; Strawberry shrinks to fit (misalignment fixed). |
+| VIA-settings-17aac124 | settings | med | new | lib/ui/theme/tokens.dart | Latte and Strawberry swatches and accents look alike at a glance. |
 | VIA-settings-1be40a32 | settings | low | open | lib/ui/settings\_screen.dart\:80 | 'Drills' and 'beads' used side by side. |
 | VIA-settings-1c77d747 | settings | low | fixed | lib/ui/settings\_screen.dart\:70 | Night sky swatch blends into the dark card. |
 | VIA-settings-20443350 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
@@ -3274,8 +3384,9 @@
 | VIA-settings-40c90000 | settings | low | open | lib/ui/settings\_screen.dart\:52 | Scrolled cards clip under the Settings bar with no separation. |
 | VIA-settings-975fc607 | settings | low | fixed | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again). |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
-| VIA-settings-b9c9aed9 | settings | low | new | lib/ui/settings\_screen.dart\:410 | Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones. |
+| VIA-settings-b9c9aed9 | settings | low | open | lib/ui/settings\_screen.dart\:410 | Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones. |
 | VIA-settings-cb99352a | settings | low | open | lib/ui/settings\_screen.dart\:153 | Trailing icons differ in style and optical size. |
+| VIA-settings-fa05bce2 | settings | low | new | lib/ui/settings\_screen.dart | Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch. |
 | VIA-sort-1e27ace6 | sort | low | open | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
 | VIA-sort-919b6275 | sort | low | open | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |
@@ -3290,6 +3401,7 @@
 | VIA-unlocks-b9b8c3e0 | unlocks | low | fixed | lib/main.dart\:40 | The app has no dark theme yet, so dark screenshots cannot be taken. Colors come from ColorScheme, so the new screens follow one when PAP-20 adds it. |
 | VIA-unlocks-ba02ff9c | unlocks | low | fixed | lib/ui/unlocks\_screen.dart\:54 | The same gold star marks total stars on Home and three-star pictures on Unlocks. |
 | VIA-unlocks-bc103898 | unlocks | med | fixed | lib/ui/unlocks\_screen.dart\:332 | The PAP-19 board ends each earned row with a tonal 'Use' / 'Try it' button. The build has none\: only frames have content yet, and frames are picked when saving from Gallery or the finish sheet, so there is nothing to use from here. |
+| VIA-unlocks-c5808877 | unlocks | low | new | lib/ui/unlocks\_screen.dart | Unlocks copy mixes Background and Canvas. |
 | VIA-unlocks-de3de95e | unlocks | low | fixed | lib/ui/unlocks\_screen.dart\:326 | Short forms vary\: '7 three-star', 'at 5 three-star', '3 more three-star pictures'. |
 | VIA-unlocks-f6c2b39d | unlocks | low | open | lib/ui/unlocks\_screen.dart\:46 | At 360 pt width and 2.0x text scale, the Unlocks AppBar title and three-star chip overflow by 13 px (pre-existing; out of PAP-111 scope). |
 | VIA-vocaloid-course-a39285ba | vocaloid-course | med | rejected | lib/ui/course\_screen.dart\:53 | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |

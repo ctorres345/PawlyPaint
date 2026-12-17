@@ -271,9 +271,16 @@ class _Dialog {
 }
 
 Future<void> _tapText(WidgetTester tester, String text) async {
+  await _scrollIntoBeing(tester, text);
   await tester.ensureVisible(find.text(text).first);
   await tester.pump();
   await tester.tap(find.text(text).first);
+}
+
+/// A long list builds its rows lazily, so a row below the fold has no widget until it is scrolled to.
+Future<void> _scrollIntoBeing(WidgetTester tester, String text) async {
+  if (find.text(text).evaluate().isNotEmpty) return;
+  await tester.scrollUntilVisible(find.text(text), 300, scrollable: find.byType(Scrollable).first);
 }
 
 Future<void> _startOver(WidgetTester tester, ProgressStore _) async {
