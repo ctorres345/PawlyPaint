@@ -569,8 +569,8 @@
       "file": "build/via-puzzle-art/pixel_vs_grid.png",
       "line": null,
       "issue": "pixel_vs_grid.png is not in design/assets.toml.",
-      "last_seen": "2026-12-16T12:50:16",
-      "run": "20261216T175015Z"
+      "last_seen": "2026-12-16T21:40:33",
+      "run": "20261217T024033Z"
     },
     {
       "id": "VIA-assets-96526e95",
