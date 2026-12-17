@@ -460,11 +460,13 @@ class _PalettePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < AppPalette.values.length; i += perRow)
+        for (var i = 0; i < AppPalette.values.length; i += perRow) ...[
+          if (i > 0) const SizedBox(height: PawSpace.sm),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [for (final p in AppPalette.values.skip(i).take(perRow)) option(p)],
           ),
+        ],
         if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
         for (final p in locked)
           LockedItemRow.forReward(p.reward!, unlocks,
