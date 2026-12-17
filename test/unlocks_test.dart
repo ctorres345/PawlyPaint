@@ -239,6 +239,12 @@ void main() {
       expect(eval(stars: 165).isCourseOpen('retro'), isTrue);
     });
 
+    test('Tarot opens at 210 stars, also for a version-1 save (PAP-104)', () {
+      expect(eval(stars: 209).isCourseOpen('tarot'), isFalse);
+      expect(eval(stars: 209, legacy: UnlockTables.legacyIds).isCourseOpen('tarot'), isFalse);
+      expect(eval(stars: 210).isCourseOpen('tarot'), isTrue);
+    });
+
     test('courses that do not exist yet are not in keptOpen', () {
       final s = eval(legacy: UnlockTables.legacyIds);
       for (final id in UnlockTables.futureCourseIds) {
@@ -247,8 +253,9 @@ void main() {
     });
 
     test('"next course" never points at a course that is not in the game', () {
-      expect(eval(stars: 170, legacy: UnlockTables.legacyIds).nextCourse, isNull);
-      expect(eval(stars: 170).nextCourse, isNull, reason: 'every real course is open at 170 stars');
+      expect(eval(stars: 215, legacy: UnlockTables.legacyIds).nextCourse, isNull);
+      expect(eval(stars: 215).nextCourse, isNull, reason: 'every real course is open at 215 stars');
+      expect(eval(stars: 170).nextCourse?.id, 'course.tarot');
       expect(eval(stars: 130).nextCourse?.id, 'course.retro');
       expect(eval(stars: 100).nextCourse?.id, 'course.jungle');
       expect(eval(stars: 20).nextCourse?.id, 'course.sweets');
