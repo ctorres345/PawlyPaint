@@ -101,6 +101,15 @@ void main() {
       await _settle(tester);
       await tester.ensureVisible(find.text('Blocky World songs'));
     }),
+    // PAP-47: Cozy Classics and Animal Friends finished (their jukebox songs open, one picked), the rest locked.
+    'music-sheet-jukebox': _Dialog(shows: 'Café jukebox', 'home', screens['home']!, (tester, _) async {
+      final music = MusicScope.read(tester.element(find.byType(HomeScreen)));
+      music.setFinishedCourses({'classics', 'animals'});
+      await tester.runAsync(() => music.setChoice(jukeboxSongOf('animals')));
+      showMusicSheet(tester.element(find.byType(HomeScreen)));
+      await _settle(tester);
+      await tester.ensureVisible(find.text('Café jukebox'));
+    }),
     'paint-restart': _Dialog(shows: 'Start over?', 'paint', screens['paint']!, _startOver),
     'finish-sheet':
         _Dialog(shows: 'New best score', 'paint', screens['paint']!, (tester, _) async => openFinishSheet(tester)),

@@ -14,6 +14,7 @@ void main() {
       for (final t in MusicTheme.values) t.asset,
       'music/menu.m4a',
       for (final s in rewardSongs) s.asset,
+      for (final s in jukeboxSongs) s.asset,
       for (final s in sideloadCourseSongs(sideloadOnlyCourseIds)) s.asset,
     ];
     for (final asset in assets) {

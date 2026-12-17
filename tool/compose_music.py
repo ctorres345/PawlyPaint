@@ -11,6 +11,7 @@ Usage:
     python3 tool/compose_music.py <out-dir> [menu chill fever hip]
     python3 tool/compose_music.py <out-dir> moonlight-purr   # the secret song, a 3-star reward (PAP-45)
     python3 tool/compose_music.py <out-dir> <special course song ids from tool/course_music.py>
+    python3 tool/compose_music.py <out-dir> <café jukebox song ids from tool/jukebox_music.py>   # PAP-47
 """
 
 import array
@@ -1725,12 +1726,14 @@ SECRET_SONGS = [('moonlight-purr', moonlight_purr)]
 
 
 def all_songs():
-    """The Pixel café loops, the secret song (PAP-45), then the special courses' loops from course_music.py (PAP-132)."""
+    """The Pixel café loops, the secret song (PAP-45), the special courses' loops from course_music.py (PAP-132), then
+    the café jukebox's course songs from jukebox_music.py (PAP-47)."""
     here = os.path.dirname(os.path.abspath(__file__))
     if here not in sys.path:
         sys.path.insert(0, here)  # python3 -I leaves the script's folder off the path
     import course_music
-    return SONGS + SECRET_SONGS + course_music.SONGS
+    import jukebox_music
+    return SONGS + SECRET_SONGS + course_music.SONGS + jukebox_music.SONGS
 
 
 if __name__ == '__main__':

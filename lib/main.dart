@@ -33,6 +33,7 @@ Future<void> main() async {
   await baselineBadges(allCourses, store);
   bindCourseSongs(store, music, allCourses);
   bindRewardSongs(store, music);
+  bindJukeboxSongs(store, music, allCourses);
   runApp(PawlyPaintApp(store: store, music: music, settings: settings));
   music.playMenu();
 }

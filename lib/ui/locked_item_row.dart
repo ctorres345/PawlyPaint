@@ -17,16 +17,20 @@ class LockedItemRow extends StatelessWidget {
     required this.need,
     required this.have,
     this.leading,
+    this.hint,
   });
 
   /// The item, like "Ocean canvas".
   final String name;
 
-  /// 3-star pictures it needs in this build.
+  /// 3-star pictures it needs in this build (or what [hint] counts).
   final int need;
 
-  /// 3-star pictures she has. Shown up to [need].
+  /// 3-star pictures she has (or what [hint] counts). Shown up to [need].
   final int have;
+
+  /// What opens it, when that is not 3-star pictures: like "Finish every Garden picture" for a jukebox song.
+  final String? hint;
 
   /// A small picture of the item, in its true colors.
   final Widget? leading;
@@ -52,8 +56,9 @@ class LockedItemRow extends StatelessWidget {
     final t = context.paw;
     final shown = have.clamp(0, need);
     final text = Theme.of(context).textTheme;
+    final opens = hint ?? unlocksAtText(need);
     return Semantics(
-      label: '$name, locked. ${unlocksAtText(need)}. You have $shown.',
+      label: '$name, locked. $opens. ${hint == null ? 'You have $shown' : '$shown of $need done'}.',
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: PawSpace.sm),
@@ -85,7 +90,7 @@ class LockedItemRow extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text(unlocksAtText(need), style: text.bodySmall),
+                  Text(opens, style: text.bodySmall),
                   const SizedBox(height: PawSpace.xs),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(4),

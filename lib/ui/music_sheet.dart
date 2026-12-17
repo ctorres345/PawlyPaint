@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/courses.dart';
 import '../data/rewards.dart';
 import '../logic/unlocks.dart';
 import '../models/puzzle.dart';
+import '../state/cosmetics.dart';
 import '../state/music.dart';
 import '../state/progress_store.dart';
 import 'locked_item_row.dart';
@@ -85,7 +88,12 @@ class _MusicSheet extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: music.muted ? null : () => music.setChoice(theme),
+              onTap: music.muted
+                  ? null
+                  : () {
+                      _countJukeboxPickForDressedUp(context, music, theme);
+                      music.setChoice(theme);
+                    },
               child: Opacity(
                 opacity: music.muted ? .5 : 1,
                 child: ConstrainedBox(
@@ -174,6 +182,7 @@ class _MusicSheet extends StatelessWidget {
                       ),
                     ),
                 ],
+              ..._jukeboxRowsWithNearestLock(context, music, courses, option, header),
               // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars;
               // until then one locked card per course, so the sheet stays short.
               for (final course in courses)
@@ -226,6 +235,81 @@ class _MusicSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+void _countJukeboxPickForDressedUp(BuildContext context, MusicController music, Song? picked) {
+  final store = ProgressScope.maybeOf(context);
+  if (picked is JukeboxSong && music.isOpen(picked) && store != null && !store.isReadOnly) {
+    unawaited(markCosmeticUsed(store).catchError((Object e) => debugPrint('Dressed up not saved: $e')));
+  }
+}
+
+/// Of the [locked] courses, the one with the largest share of pictures [done]; the earliest wins a tie.
+T _closestToDone<T extends ({Course course, JukeboxSong song})>(List<T> locked, Map<Course, int> done) => locked
+    .reduce((a, b) => done[b.course]! * a.course.puzzles.length > done[a.course]! * b.course.puzzles.length ? b : a);
+
+List<Widget> _jukeboxRowsWithNearestLock(
+  BuildContext context,
+  MusicController music,
+  List<Course> buildCourses,
+  Widget Function(Song?, IconData, String, String, {Color? background}) option,
+  Widget Function(String) header,
+) {
+  final courses = [
+    for (final c in buildCourses)
+      if (jukeboxSongOf(c.id) case final song?) (course: c, song: song),
+  ];
+  if (courses.isEmpty) return const [];
+  final open = [
+    for (final e in courses)
+      if (music.isOpen(e.song)) e
+  ];
+  final locked = [
+    for (final e in courses)
+      if (!music.isOpen(e.song)) e
+  ];
+  final store = ProgressScope.maybeOf(context);
+  final done = {for (final e in locked) e.course: store?.completedIn(e.course.puzzles) ?? 0};
+  final next = locked.isEmpty ? null : _closestToDone(locked, done);
+  final more = locked.length - 1;
+  return [
+    const SizedBox(height: PawSpace.sm),
+    header('Café jukebox'),
+    const SizedBox(height: PawSpace.sm),
+    // On the plain row fill: Cozy Classics' pink tint looked like the selected row (Via, PAP-47).
+    for (final e in open) option(e.song, Icons.album_rounded, e.song.label, '${e.course.title} · ${e.song.blurb}'),
+    if (next != null)
+      Padding(
+        padding: const EdgeInsets.only(bottom: PawSpace.sm),
+        child: Opacity(
+          opacity: music.muted ? .5 : 1,
+          child: LockedSurface(
+            radius: 16,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: PawSpace.md),
+              child: LockedItemRow(
+                name: '${next.course.title} song',
+                need: next.course.puzzles.length,
+                have: done[next.course]!,
+                hint: 'Finish every picture in ${next.course.title}',
+              ),
+            ),
+          ),
+        ),
+      ),
+    // Below the card, so the count reads as the section's and not that course's (Via, PAP-47).
+    if (more > 0)
+      Padding(
+        padding: const EdgeInsets.only(bottom: PawSpace.md),
+        child: Opacity(
+          opacity: music.muted ? .5 : 1,
+          child: Text(
+            more == 1 ? '1 more jukebox song to unlock' : '$more more jukebox songs to unlock',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+      ),
+  ];
 }
 
 /// A special course's songs before the course is mastered: one lock card naming them, and what it needs.

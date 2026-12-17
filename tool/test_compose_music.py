@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 import check_music_loops  # noqa: E402
 import compose_music  # noqa: E402
 import course_music  # noqa: E402
+import jukebox_music  # noqa: E402
 
 N = 16000  # half a second at 32 kHz
 
@@ -300,7 +301,8 @@ class CourseSongsTest(unittest.TestCase):
         self.assertEqual(len(ids), 9)
         self.assertEqual(len(set(ids)), 9)
         self.assertEqual([n for n, _ in compose_music.all_songs()],
-                         ['menu', 'chill', 'fever', 'hip', 'moonlight-purr'] + ids)
+                         ['menu', 'chill', 'fever', 'hip', 'moonlight-purr'] + ids
+                         + [n for n, _ in jukebox_music.SONGS])
 
     @classmethod
     def setUpClass(cls):
@@ -368,6 +370,43 @@ class SecretSongTest(unittest.TestCase):
         shipped = os.path.join(os.path.dirname(HERE), 'assets', 'music', 'moonlight-purr.m4a')
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(_decoded(self.wav, d, 'render'), _decoded(shipped, d, 'ship'))
+
+
+class JukeboxSongsTest(unittest.TestCase):
+    """The café jukebox (PAP-47): one loop per shared course, played from assets/music/."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._dir = tempfile.TemporaryDirectory()
+        ids = [name for name, _ in jukebox_music.SONGS]
+        subprocess.run([sys.executable, '-B', os.path.join(HERE, 'compose_music.py'), cls._dir.name, *ids],
+                       check=True, stdout=subprocess.DEVNULL)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._dir.cleanup()
+
+    def test_eleven_songs_with_their_own_ids(self):
+        ids = [name for name, _ in jukebox_music.SONGS]
+        self.assertEqual(len(ids), 11)
+        self.assertEqual(len(set(ids)), 11)
+        others = [n for n, _ in compose_music.SONGS + compose_music.SECRET_SONGS + course_music.SONGS]
+        self.assertFalse(set(ids) & set(others))
+
+    def test_every_song_is_a_passing_loop(self):
+        for name, _ in jukebox_music.SONGS:
+            with self.subTest(song=name):
+                result = check_music_loops.measure(os.path.join(self._dir.name, name + '.wav'))
+                self.assertEqual(check_music_loops.problems(*result), [], result)
+
+    @unittest.skipUnless(sys.platform == 'darwin' and shutil.which('afconvert'),
+                         'the assets were rendered with macOS libm and encoded with macOS afconvert')
+    def test_every_shipped_song_is_the_render_of_its_code(self):
+        music = os.path.join(os.path.dirname(HERE), 'assets', 'music')
+        for name, _ in jukebox_music.SONGS:
+            with self.subTest(song=name), tempfile.TemporaryDirectory() as d:
+                rendered = _decoded(os.path.join(self._dir.name, name + '.wav'), d, 'render')
+                self.assertEqual(rendered, _decoded(os.path.join(music, name + '.m4a'), d, 'ship'))
 
 
 if __name__ == '__main__':
