@@ -640,21 +640,6 @@ enum DockItem {
   final String art;
 }
 
-/// Keeps a play screen (Paint, Sort, Time Attack) in the light Latte look. They
-/// still draw some light-only colors, so they follow dark mode only once PAP-22
-/// restyles them. Wrap the whole stateful page in it, so dialogs and sheets
-/// opened from the page's own context take this theme too.
-class LightPlayTheme extends StatelessWidget {
-  const LightPlayTheme({super.key, required this.builder});
-
-  static final _theme = pawTheme(PawTokens.latte, Brightness.light);
-
-  final WidgetBuilder builder;
-
-  @override
-  Widget build(BuildContext context) => Theme(data: _theme, child: Builder(builder: builder));
-}
-
 /// The floating game dock at the bottom of Home (PAP-19 Home C).
 class PawDock extends StatelessWidget {
   const PawDock({super.key, required this.onSelect, this.selected = DockItem.home, this.dots = const {}});

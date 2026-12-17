@@ -519,18 +519,6 @@ void main() {
     });
   });
 
-  testWidgets('play screens keep the light look in dark mode until PAP-22', (tester) async {
-    late Brightness seen;
-    await tester.pumpWidget(MaterialApp(
-      theme: pawTheme(PawTokens.espresso, Brightness.dark),
-      home: LightPlayTheme(builder: (context) {
-        seen = Theme.of(context).brightness;
-        return const SizedBox();
-      }),
-    ));
-    expect(seen, Brightness.light);
-  });
-
   testWidgets('the name dialog saves and closes cleanly', (tester) async {
     final settings = await AppSettings.load();
     await tester.pumpWidget(MaterialApp(

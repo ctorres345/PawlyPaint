@@ -103,16 +103,41 @@ void main() {
     expect(find.byType(StarMeterBar), findsNothing);
   });
 
-  // PAP-20: until PAP-22 the play pages stay light, and so does the context
+  // PAP-22: the play pages follow the app theme, and so does the context
   // their dialogs and sheets open from.
   for (final (name, page) in [
     ('_GamePage', (ProgressStore store) => GameScreen(puzzle: puzzle, store: store)),
     ('_SortPage', (ProgressStore store) => SortScreen(puzzle: puzzle, store: store)),
   ]) {
-    testWidgets('$name and its dialogs stay light under a dark app theme', (tester) async {
+    testWidgets('$name follows a dark app theme (PAP-22)', (tester) async {
       await pumpScreen(tester, page, theme: pawTheme(PawTokens.espresso, Brightness.dark));
       final state = tester.element(find.byWidgetPredicate((w) => w.runtimeType.toString() == name));
-      expect(Theme.of(state).brightness, Brightness.light);
+      expect(Theme.of(state).brightness, Brightness.dark);
+    });
+  }
+
+  // PAP-22: in dark mode the boards paint the board tokens, not the near-white canvas sheet.
+  for (final (name, page) in [
+    ('Paint', (ProgressStore store) => GameScreen(puzzle: puzzle, store: store)),
+    ('Sort', (ProgressStore store) => SortScreen(puzzle: puzzle, store: store)),
+  ]) {
+    Object? boardTokens(WidgetTester tester) {
+      final painters = [
+        for (final w in tester.widgetList<CustomPaint>(find.byType(CustomPaint)))
+          if (w.painter != null && w.painter.runtimeType.toString().endsWith('BoardPainter')) w.painter!
+      ];
+      expect(painters, hasLength(1));
+      return (painters.single as dynamic).dark;
+    }
+
+    testWidgets('$name board uses the dark board tokens under Espresso', (tester) async {
+      await pumpScreen(tester, page, theme: pawTheme(PawTokens.espresso, Brightness.dark));
+      expect(boardTokens(tester), same(PawTokens.espresso));
+    });
+
+    testWidgets('$name board keeps the canvas sheet under Latte', (tester) async {
+      await pumpScreen(tester, page, theme: pawTheme(PawTokens.latte, Brightness.light));
+      expect(boardTokens(tester), isNull);
     });
   }
 }

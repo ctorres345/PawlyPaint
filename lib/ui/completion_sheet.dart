@@ -7,7 +7,7 @@ import '../state/achievements.dart';
 import 'badges.dart';
 import 'cat_mascot.dart';
 import 'frame_picker.dart';
-import 'booster_bar.dart' show boosterIcon;
+import 'booster_bar.dart' show boosterArt;
 import 'gem_style.dart';
 import 'picture_export.dart';
 import 'replay.dart';
@@ -38,7 +38,7 @@ Future<void> showCompletionSheet(
     showDragHandle: true,
     builder: (context) {
       final text = Theme.of(context).textTheme;
-      final scheme = Theme.of(context).colorScheme;
+      final t = context.paw;
       final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
       return SafeArea(
         child: SingleChildScrollView(
@@ -51,16 +51,14 @@ Future<void> showCompletionSheet(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Art('mochi/trophy.png', size: 72),
-                    const SizedBox(height: PawSpace.sm),
+                    const Art('mochi/happy.png', size: 88, label: 'Happy Mochi'),
                     Text(
                       title == 'Masterpiece complete!' ? completionPun(puzzle.id) : title,
                       textAlign: TextAlign.center,
-                      style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                      style: text.headlineSmall,
                     ),
                     const SizedBox(height: PawSpace.xs),
-                    Text(puzzle.title,
-                        textAlign: TextAlign.center, style: text.titleMedium?.copyWith(color: scheme.primary)),
+                    Text(puzzle.title, textAlign: TextAlign.center, style: text.titleMedium?.copyWith(color: t.accent)),
                     const SizedBox(height: PawSpace.lg),
                     Builder(builder: (context) {
                       final frame = usableFrame(context);
@@ -85,6 +83,7 @@ Future<void> showCompletionSheet(
                           final reduceMotion = MediaQuery.disableAnimationsOf(context);
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               for (var i = 0; i < 3; i++)
                                 TweenAnimationBuilder<double>(
@@ -92,10 +91,14 @@ Future<void> showCompletionSheet(
                                   duration: reduceMotion ? Duration.zero : Duration(milliseconds: 400 + i * 250),
                                   curve: Curves.elasticOut,
                                   builder: (context, v, child) => Transform.scale(scale: v, child: child),
-                                  child: Icon(
-                                    i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
-                                    size: 48,
-                                    color: i < stars ? const Color(0xFFFFC107) : scheme.outlineVariant,
+                                  // The middle star sits higher and bigger, like the prototype.
+                                  child: Padding(
+                                    padding: i.isOdd ? const EdgeInsets.only(bottom: PawSpace.md) : EdgeInsets.zero,
+                                    child: Icon(
+                                      i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                                      size: i == 1 ? 52 : 44,
+                                      color: i < stars ? t.star : t.outline,
+                                    ),
                                   ),
                                 ),
                             ],
@@ -104,61 +107,83 @@ Future<void> showCompletionSheet(
                       ),
                     if (isBest && !relaxed) ...[
                       const SizedBox(height: PawSpace.sm),
-                      Chip(
-                        avatar: Icon(Icons.emoji_events_rounded, size: 18, color: scheme.onTertiaryContainer),
-                        label: const Text('New best score'),
-                        labelStyle: TextStyle(color: scheme.onTertiaryContainer),
-                        backgroundColor: scheme.tertiaryContainer,
+                      _SheetChip(
+                        icon: Icons.emoji_events_rounded,
+                        iconColor: t.star,
+                        label: 'New best score',
+                        background: t.soft,
+                        foreground: t.onSoft,
                       ),
                     ],
-                    const SizedBox(height: PawSpace.lg),
+                    const SizedBox(height: PawSpace.md),
                     if (!relaxed)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      Wrap(
+                        spacing: PawSpace.sm,
+                        runSpacing: PawSpace.sm,
+                        alignment: WrapAlignment.center,
                         children: [
-                          _Stat(label: 'Score', value: '$score'),
                           if (secondsLeft != null)
-                            _Stat(
-                                label: 'Time left',
-                                value: '${secondsLeft ~/ 60}:${(secondsLeft % 60).toString().padLeft(2, '0')}')
+                            _SheetChip(
+                                icon: Icons.timer_rounded,
+                                label: '${secondsLeft ~/ 60}:${(secondsLeft % 60).toString().padLeft(2, '0')} left',
+                                semantic: 'Time left')
                           else
-                            _Stat(label: 'Time', value: time),
+                            _SheetChip(icon: Icons.schedule_rounded, label: time, semantic: 'Time'),
+                          if (bestCombo == null || bestCombo <= 1)
+                            _SheetChip(
+                                icon: Icons.close_rounded,
+                                label: '$mistakes ${mistakes == 1 ? 'mistake' : 'mistakes'}'),
+                          _SheetChip(icon: Icons.diamond_rounded, label: '$score', semantic: 'Score'),
                           if (bestCombo != null && bestCombo > 1)
-                            _Stat(label: 'Best combo', value: '×$bestCombo')
-                          else
-                            _Stat(label: 'Mistakes', value: '$mistakes'),
-                        ],
-                      ),
-                    if (boosters.isNotEmpty) ...[
-                      const SizedBox(height: PawSpace.lg),
-                      Wrap(
-                        spacing: PawSpace.sm,
-                        runSpacing: PawSpace.sm,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (final MapEntry(key: b, value: n) in boosters.entries)
-                            Chip(
-                              avatar: Icon(boosterIcon(b), size: 18, color: scheme.primary),
-                              label: Text('+$n ${b.label}'),
-                              backgroundColor: scheme.primaryContainer,
+                            _SheetChip(
+                              icon: Icons.local_fire_department_rounded,
+                              iconColor: t.streak,
+                              label: 'Best ×$bestCombo',
+                              semantic: 'Combo',
                             ),
                         ],
                       ),
-                    ],
-                    if (unlocked.isNotEmpty) ...[
-                      const SizedBox(height: PawSpace.lg),
-                      Wrap(
-                        spacing: PawSpace.sm,
-                        runSpacing: PawSpace.sm,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (final name in unlocked)
-                            Chip(
-                              avatar: Icon(Icons.lock_open_rounded, size: 18, color: scheme.primary),
-                              label: Text('New! $name'),
-                              backgroundColor: scheme.secondaryContainer,
-                            ),
-                        ],
+                    if (boosters.isNotEmpty || unlocked.isNotEmpty) ...[
+                      const SizedBox(height: PawSpace.md),
+                      // Rewards with the illustrated icons (PAP-19).
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.md),
+                        decoration: BoxDecoration(color: t.tint, borderRadius: BorderRadius.circular(PawRadius.tile)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (boosters.isNotEmpty)
+                              Wrap(
+                                spacing: PawSpace.md,
+                                runSpacing: PawSpace.xs,
+                                children: [
+                                  for (final MapEntry(key: b, value: n) in boosters.entries)
+                                    Row(mainAxisSize: MainAxisSize.min, children: [
+                                      Art(boosterArt(b), size: 32),
+                                      const SizedBox(width: PawSpace.xs),
+                                      Text('+$n ${b.label}', style: text.labelMedium),
+                                    ]),
+                                ],
+                              ),
+                            for (final name in unlocked) ...[
+                              if (boosters.isNotEmpty || name != unlocked.first) const SizedBox(height: PawSpace.sm),
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.sm),
+                                decoration:
+                                    BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(PawRadius.chip)),
+                                child: Row(children: [
+                                  Icon(Icons.auto_awesome_rounded, size: 20, color: t.onSoft),
+                                  const SizedBox(width: PawSpace.sm),
+                                  Expanded(
+                                      child: Text('New! $name unlocked',
+                                          style: text.labelMedium?.copyWith(color: t.onSoft))),
+                                ]),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
                     ],
                     if (badges.isNotEmpty) ...[
@@ -209,6 +234,7 @@ Future<void> showCompletionSheet(
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
+                        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                         onPressed: () => Navigator.pop(context),
                         child: Text(done),
                       ),
@@ -224,20 +250,43 @@ Future<void> showCompletionSheet(
   );
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value});
+/// A stat or reward chip on the sheet: an icon and a short value on the tint (PAP-19).
+class _SheetChip extends StatelessWidget {
+  const _SheetChip({
+    required this.icon,
+    required this.label,
+    this.semantic,
+    this.iconColor,
+    this.background,
+    this.foreground,
+  });
 
+  final IconData icon;
   final String label;
-  final String value;
+
+  /// What the value means, read first ("Score 120").
+  final String? semantic;
+  final Color? iconColor;
+  final Color? background;
+  final Color? foreground;
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        Text(value, style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-        Text(label, style: text.labelMedium),
-      ],
+    final t = context.paw;
+    final fg = foreground ?? t.ink;
+    return Semantics(
+      label: semantic == null ? label : '$semantic $label',
+      excludeSemantics: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 32),
+        padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.xs),
+        decoration: BoxDecoration(color: background ?? t.tint, borderRadius: BorderRadius.circular(PawRadius.chip)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 16, color: iconColor ?? fg),
+          const SizedBox(width: PawSpace.xs),
+          Text(label, style: TextStyle(fontFamily: 'Quicksand', fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
+        ]),
+      ),
     );
   }
 }

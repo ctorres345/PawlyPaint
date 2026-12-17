@@ -36,7 +36,7 @@ class _SortStats extends StatelessWidget {
             excludeSemantics: true,
             child: Container(
               constraints: const BoxConstraints(minHeight: 40),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: PawSpace.xs),
+              padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.xs),
               decoration: BoxDecoration(
                 color: urgent ? t.danger : t.soft,
                 borderRadius: BorderRadius.circular(PawRadius.pill),

@@ -8,8 +8,9 @@ import '../models/puzzle.dart';
 import '../state/progress_store.dart';
 import 'coach.dart';
 import 'sort_screen.dart';
-import 'theme/paw_widgets.dart' show LightPlayTheme;
-import 'theme/tokens.dart' show PawSpace, difficultyColors;
+import 'theme/paw_widgets.dart' show Art, StickerTitle;
+import 'theme/tokens.dart';
+import 'unlock_ui.dart' show DashedBorder;
 
 /// Time Attack: pick a difficulty, then sort a random picture of that size
 /// before the clock runs out.
@@ -54,31 +55,32 @@ class TimeAttackScreen extends StatelessWidget {
         open: open,
       );
 
+  // Follows the app's light or dark theme like the menus (PAP-22).
   @override
-  Widget build(BuildContext context) => LightPlayTheme(builder: _build);
-
-  Widget _build(BuildContext context) {
+  Widget build(BuildContext context) {
     final store = ProgressScope.of(context);
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Time Attack')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.sm, PawSpace.lg, PawSpace.xl),
+        padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.xs, PawSpace.lg, PawSpace.xl),
         children: [
           Text(
             'Sort a surprise picture before the clock runs out. Every good drop adds a second, '
             'big combos add two. Hints and shakes cost ${TimeAttack.helpCost} seconds.',
-            style: text.bodyMedium,
+            style: text.bodyMedium?.copyWith(color: t.muted, fontSize: 14, height: 1.45),
           ),
-          const SizedBox(height: PawSpace.lg),
+          // Room for the card's ears above it.
+          const SizedBox(height: PawSpace.xl),
           _DailyChallengeCard(
             difficulty: TimeAttack.daily(ProgressStore.clock(), courses).difficulty,
             record: store.dailyTimeAttack(ProgressStore.clock()),
             onPlay: () => _playDaily(context, store),
           ),
+          const SizedBox(height: PawSpace.xl),
+          const StickerTitle(art: 'icons/hourglass.png', text: 'Free play', artSize: 30),
           const SizedBox(height: PawSpace.lg),
-          Text('Free play', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: PawSpace.sm),
           for (final d in Difficulty.values) ...[
             _DifficultyCard(
               difficulty: d,
@@ -94,6 +96,8 @@ class TimeAttackScreen extends StatelessWidget {
   }
 }
 
+String _clock(int seconds) => '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+
 class _DifficultyCard extends StatelessWidget {
   const _DifficultyCard({required this.difficulty, required this.record, required this.unlocked, required this.onPlay});
 
@@ -104,68 +108,77 @@ class _DifficultyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
-    final accent = difficultyColors[difficulty]!;
     final previous = difficulty.index > 0 ? Difficulty.values[difficulty.index - 1] : null;
-    final left = record.bestLeft;
+    final caption = text.bodySmall?.copyWith(color: t.muted);
+    final lines = unlocked
+        ? [
+            record.plays == 0
+                ? 'Not played yet'
+                : '${record.wins > 0 ? 'Best ${record.bestScore} · ' : ''}${record.wins}/${record.plays} won'
+                    '${record.bestCombo > 1 ? ' · combo ×${record.bestCombo}' : ''}',
+            if (record.wins > 0) 'Most time left: ${_clock(record.bestLeft)}',
+          ]
+        : ['Win a ${previous!.label} round to unlock'];
+    final row = Row(
+      children: [
+        unlocked
+            ? const Art('mochi/stopwatch.png', size: 48)
+            : Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(16)),
+                child: Icon(Icons.lock_rounded, color: t.muted),
+              ),
+        const SizedBox(width: PawSpace.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(difficulty.label, style: text.titleMedium?.copyWith(color: unlocked ? t.ink : t.muted)),
+              for (final l in lines) Text(l, style: caption),
+            ],
+          ),
+        ),
+        if (unlocked) Icon(Icons.chevron_right_rounded, color: t.muted),
+      ],
+    );
+    final radius = BorderRadius.circular(PawRadius.tile);
     return Semantics(
       button: true,
       label: unlocked
           ? '${difficulty.label}, best score ${record.bestScore}, ${record.wins} wins'
           : '${difficulty.label}, locked',
       excludeSemantics: true,
-      child: Material(
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: Ink(
+      child: CustomPaint(
+        foregroundPainter: unlocked ? null : DashedBorder(t.outline, PawRadius.tile, width: 2),
+        child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [accent, Color.lerp(accent, Colors.white, 0.6)!],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            color: unlocked ? t.surface : t.tint,
+            borderRadius: radius,
+            border: unlocked ? Border.all(color: t.outline) : null,
+            boxShadow: unlocked ? t.shadow : null,
           ),
-          child: InkWell(
-            onTap: unlocked
-                ? onPlay
-                : () => ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(
-                    content: Text('Win a ${previous!.label} round to unlock ${difficulty.label}.'),
-                    behavior: SnackBarBehavior.floating,
-                  )),
-            child: Padding(
-              padding: const EdgeInsets.all(PawSpace.lg),
-              child: Row(
-                children: [
-                  Icon(unlocked ? Icons.timer_rounded : Icons.lock_rounded, size: 36, color: scheme.onSurface),
-                  const SizedBox(width: PawSpace.lg),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(difficulty.label, style: text.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                        const SizedBox(height: PawSpace.xs),
-                        Text(
-                          unlocked
-                              ? record.plays == 0
-                                  ? 'Not played yet'
-                                  : '${record.wins > 0 ? 'Best ${record.bestScore} · ' : ''}${record.wins}/${record.plays} won'
-                                      '${record.bestCombo > 1 ? ' · combo ×${record.bestCombo}' : ''}'
-                              : 'Win a ${previous!.label} round to unlock',
-                          style: text.bodyMedium,
-                        ),
-                        if (unlocked && record.wins > 0)
-                          Text(
-                            'Most time left: ${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}',
-                            style: text.bodySmall,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (unlocked) const Icon(Icons.play_arrow_rounded, size: 32),
-                ],
+          child: Material(
+            type: MaterialType.transparency,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: unlocked
+                  ? onPlay
+                  : () => ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(SnackBar(
+                      content: Text('Win a ${previous!.label} round to unlock ${difficulty.label}.'),
+                      behavior: SnackBarBehavior.floating,
+                    )),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 72),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.md),
+                  child: row,
+                ),
               ),
             ),
           ),
@@ -176,7 +189,7 @@ class _DifficultyCard extends StatelessWidget {
 }
 
 /// Today's challenge: the same surprise board all day, so every try is a
-/// shot at a better score.
+/// shot at a better score. The screen's one card with cat ears (PAP-19).
 class _DailyChallengeCard extends StatelessWidget {
   const _DailyChallengeCard({required this.difficulty, required this.record, required this.onPlay});
 
@@ -186,49 +199,78 @@ class _DailyChallengeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
+    final tries = '${record.plays} ${record.plays == 1 ? 'try' : 'tries'}';
     final status = record.plays == 0
-        ? 'A new board every day. Same picture on every try.'
+        ? 'Not played yet'
         : record.wins == 0
-            ? 'Not beaten yet · ${record.plays} ${record.plays == 1 ? 'try' : 'tries'}'
-            : 'Best today ${record.bestScore} · ${record.plays} ${record.plays == 1 ? 'try' : 'tries'}';
+            ? 'Not beaten yet · $tries'
+            : 'Best today ${record.bestScore} · $tries';
+    Widget ear({double? left, double? right}) => Positioned(
+          top: -7,
+          left: left,
+          right: right,
+          child: Transform.rotate(
+            angle: math.pi / 4,
+            child: Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(6)),
+            ),
+          ),
+        );
+    final radius = BorderRadius.circular(PawRadius.hero);
     return Semantics(
       button: true,
       label: "Today's challenge, ${difficulty.label}. $status",
       excludeSemantics: true,
-      child: Material(
-        color: scheme.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPlay,
-          child: Padding(
-            padding: const EdgeInsets.all(PawSpace.lg),
-            child: Row(
-              children: [
-                Icon(
-                  record.wins > 0 ? Icons.emoji_events_rounded : Icons.today_rounded,
-                  size: 36,
-                  color: record.wins > 0 ? const Color(0xFFFFB300) : scheme.onPrimaryContainer,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          ear(left: 30),
+          ear(right: 30),
+          Material(
+            color: t.soft,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onPlay,
+              child: Padding(
+                padding: const EdgeInsets.all(PawSpace.xl),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      const Art('mochi/stopwatch.png', size: 40),
+                      const SizedBox(width: PawSpace.sm),
+                      Expanded(
+                        child: Text("Today's challenge · ${difficulty.label}",
+                            style: text.titleMedium?.copyWith(color: t.onSoft)),
+                      ),
+                    ]),
+                    const SizedBox(height: PawSpace.sm),
+                    Text('A new board every day. Same picture on every try.',
+                        style: text.bodyMedium?.copyWith(color: t.onSoft, fontSize: 14)),
+                    const SizedBox(height: PawSpace.md),
+                    Row(
+                      children: [
+                        Expanded(child: Text(status, style: text.labelMedium?.copyWith(color: t.onSoft))),
+                        const SizedBox(width: PawSpace.sm),
+                        FilledButton.icon(
+                          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                          onPressed: onPlay,
+                          icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                          label: const Text('Play'),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(width: PawSpace.lg),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Today's challenge · ${difficulty.label}",
-                          style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                      const SizedBox(height: PawSpace.xs),
-                      Text(status, style: text.bodyMedium),
-                    ],
-                  ),
-                ),
-                const Icon(Icons.play_arrow_rounded, size: 32),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
