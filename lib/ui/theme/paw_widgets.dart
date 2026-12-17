@@ -652,7 +652,7 @@ class LightPlayTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Theme(data: paletteTheme(PawTokens.paletteOf(context.paw), Brightness.light), child: Builder(builder: builder));
+      Theme(data: paletteTheme(context.paw.palette, Brightness.light), child: Builder(builder: builder));
 }
 
 /// The floating game dock at the bottom of Home (PAP-19 Home C).

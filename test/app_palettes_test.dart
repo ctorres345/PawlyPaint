@@ -49,7 +49,7 @@ void main() {
         expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '${p.name} ships now');
       }
       for (final (p, need) in [(AppPalette.matcha, 10), (AppPalette.midnight, 40), (AppPalette.strawberry, 100)]) {
-        expect(p.threshold(_unlocks(0)), need);
+        expect(_unlocks(0).threshold(p.reward!), need);
         expect(p.isOpen(_unlocks(need - 1)), isFalse, reason: '${p.name} at ${need - 1}');
         expect(p.isOpen(_unlocks(need)), isTrue, reason: '${p.name} at $need');
       }
@@ -98,7 +98,7 @@ void main() {
           expect(t.shadow, base.shadow);
           expect(t.courseTints, base.courseTints);
           expect(t.tiers, base.tiers);
-          expect(PawTokens.paletteOf(t), p);
+          expect(t.palette, p);
         });
 
         test('${p.name} $b text is AA on every surface it sits on', () {

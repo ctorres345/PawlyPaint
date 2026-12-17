@@ -36,6 +36,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
     required this.shadow,
     required this.courseTints,
     required this.tiers,
+    this.palette = AppPalette.latte,
   });
 
   // Palette tokens: a palette swaps these.
@@ -71,6 +72,9 @@ class PawTokens extends ThemeExtension<PawTokens> {
 
   /// Frame, fill and text color per badge tier (rainbow is a placeholder).
   final Map<BadgeTier, TierColors> tiers;
+
+  /// The palette these tokens belong to (PAP-44).
+  final AppPalette palette;
 
   Color courseTint(CourseTint t) => courseTints[t.index];
 
@@ -155,6 +159,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   // as the surface, like Latte. Dark ones follow Espresso's PAP-106 fix: raised is the board's outline, and the
   // outline is lifted toward muted until it reads against the card (1.9:1) and the page (2.1:1).
   static final matcha = latte._swap(
+    AppPalette.matcha,
     bg: const Color(0xFFF6F5EC),
     surface: const Color(0xFFFDFDF8),
     raised: const Color(0xFFFDFDF8),
@@ -170,6 +175,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   );
 
   static final matchaDark = espresso._swap(
+    AppPalette.matcha,
     bg: const Color(0xFF181A15),
     surface: const Color(0xFF22251E),
     raised: const Color(0xFF3E4537),
@@ -185,6 +191,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   );
 
   static final midnight = latte._swap(
+    AppPalette.midnight,
     bg: const Color(0xFFF4F2F7),
     surface: const Color(0xFFFCFBFE),
     raised: const Color(0xFFFCFBFE),
@@ -200,6 +207,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   );
 
   static final midnightDark = espresso._swap(
+    AppPalette.midnight,
     bg: const Color(0xFF16151F),
     surface: const Color(0xFF201E2B),
     raised: const Color(0xFF3D3A52),
@@ -215,6 +223,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   );
 
   static final strawberry = latte._swap(
+    AppPalette.strawberry,
     bg: const Color(0xFFFFF4F7),
     surface: const Color(0xFFFFFCFD),
     raised: const Color(0xFFFFFCFD),
@@ -230,6 +239,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
   );
 
   static final strawberryDark = espresso._swap(
+    AppPalette.strawberry,
     bg: const Color(0xFF221519),
     surface: const Color(0xFF2D1C21),
     raised: const Color(0xFF55303C),
@@ -255,13 +265,8 @@ class PawTokens extends ThemeExtension<PawTokens> {
     };
   }
 
-  /// The palette [t] belongs to, in either brightness; Latte for tokens of no palette (tests).
-  static AppPalette paletteOf(PawTokens t) => AppPalette.values.firstWhere(
-        (p) => identical(forPalette(p, Brightness.light), t) || identical(forPalette(p, Brightness.dark), t),
-        orElse: () => AppPalette.latte,
-      );
-
-  PawTokens _swap({
+  PawTokens _swap(
+    AppPalette palette, {
     required Color bg,
     required Color surface,
     required Color raised,
@@ -297,6 +302,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
         shadow: shadow,
         courseTints: courseTints,
         tiers: tiers,
+        palette: palette,
       );
 
   static PawTokens of(BuildContext context) => Theme.of(context).extension<PawTokens>() ?? latte;

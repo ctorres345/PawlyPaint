@@ -23,11 +23,8 @@ enum AppPalette {
     return r == null || unlocks.isUnlocked(r);
   }
 
-  /// 3-star pictures needed in this build, or null for the free default.
-  int? threshold(UnlockState unlocks) {
-    final r = UnlockTables.rewardById(rewardId);
-    return r == null ? null : unlocks.threshold(r);
-  }
+  /// The reward that opens it, or null for the free default.
+  Reward? get reward => UnlockTables.rewardById(rewardId);
 
   /// [chosen] if it is open, or the default. A save can hold a palette that is
   /// not open (a save copied from another phone, or progress reset).

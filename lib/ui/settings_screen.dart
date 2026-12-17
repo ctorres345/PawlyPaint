@@ -7,7 +7,6 @@ import '../data/courses.dart' show allCourses;
 import '../data/rewards.dart';
 
 import '../data/tutorial.dart';
-import '../logic/unlocks.dart' show UnlockTables;
 import '../state/achievements.dart';
 import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
@@ -459,7 +458,7 @@ class _PalettePicker extends StatelessWidget {
 
     final locked = [
       for (final p in AppPalette.values)
-        if (UnlockTables.rewardById(p.rewardId) case final reward? when !p.isOpen(unlocks)) (p, reward),
+        if (!p.isOpen(unlocks)) p
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -469,31 +468,26 @@ class _PalettePicker extends StatelessWidget {
           children: [
             for (final p in AppPalette.values)
               Expanded(
-                child: p.isOpen(unlocks)
-                    ? _Option(
-                        label: p.label,
-                        selected: p == chosen,
-                        onTap: () {
+                child: _Option(
+                  label: p.label,
+                  selected: p == chosen,
+                  locked: !p.isOpen(unlocks),
+                  // The row under the grid reads out what opens it.
+                  semanticsLabel: p.isOpen(unlocks) ? null : '${p.label}, locked',
+                  onTap: p.isOpen(unlocks)
+                      ? () {
                           settings.setPalette(p);
-                          if (p.rewardId != null) _announceCosmeticUse(context, store);
-                        },
-                        child: swatch(p),
-                      )
-                    : _Option(
-                        label: p.label,
-                        selected: false,
-                        locked: true,
-                        // The row under the grid reads out what opens it.
-                        semanticsLabel: '${p.label}, locked',
-                        onTap: settings.selection,
-                        child: swatch(p),
-                      ),
+                          if (p.reward != null) _announceCosmeticUse(context, store);
+                        }
+                      : settings.selection,
+                  child: swatch(p),
+                ),
               ),
           ],
         ),
         if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
-        for (final (p, reward) in locked)
-          LockedItemRow.forReward(reward, unlocks, name: rewardInfo(reward).name, leading: swatch(p, size: 36)),
+        for (final p in locked)
+          LockedItemRow.forReward(p.reward!, unlocks, name: rewardInfo(p.reward!).name, leading: swatch(p, size: 36)),
       ],
     );
   }
