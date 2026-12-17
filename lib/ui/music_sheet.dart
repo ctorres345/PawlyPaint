@@ -4,6 +4,7 @@ import '../data/courses.dart';
 import '../data/rewards.dart';
 import '../logic/unlocks.dart';
 import '../models/puzzle.dart';
+import '../state/cosmetics.dart';
 import '../state/music.dart';
 import '../state/progress_store.dart';
 import 'locked_item_row.dart';
@@ -85,7 +86,17 @@ class _MusicSheet extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: music.muted ? null : () => music.setChoice(theme),
+              onTap: music.muted
+                  ? null
+                  : () {
+                      music.setChoice(theme);
+                      // A jukebox song is a cosmetic she earned: picking one counts for Dressed up.
+                      if (theme is JukeboxSong && music.isOpen(theme)) {
+                        if (ProgressScope.maybeOf(context) case final store? when !store.isReadOnly) {
+                          markCosmeticUsed(store);
+                        }
+                      }
+                    },
               child: Opacity(
                 opacity: music.muted ? .5 : 1,
                 child: ConstrainedBox(
@@ -174,6 +185,9 @@ class _MusicSheet extends StatelessWidget {
                       ),
                     ),
                 ],
+              // PAP-47: the café jukebox, a song for each course, on the course's tint once every picture is
+              // finished; until then one locked row for the course closest to done, so the sheet stays short.
+              ..._jukebox(context, music, courses, option, header),
               // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars;
               // until then one locked card per course, so the sheet stays short.
               for (final course in courses)
@@ -226,6 +240,80 @@ class _MusicSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The café jukebox rows: the open songs, then one locked row for the nearest course and how many more there are.
+List<Widget> _jukebox(
+  BuildContext context,
+  MusicController music,
+  List<Course> buildCourses,
+  Widget Function(Song?, IconData, String, String, {Color? background}) option,
+  Widget Function(String) header,
+) {
+  final courses = [
+    for (final c in buildCourses)
+      if (jukeboxSongOf(c.id) case final song?) (course: c, song: song),
+  ];
+  if (courses.isEmpty) return const [];
+  final t = context.paw;
+  final open = [
+    for (final e in courses)
+      if (music.isOpen(e.song)) e
+  ];
+  final locked = [
+    for (final e in courses)
+      if (!music.isOpen(e.song)) e
+  ];
+  final finished = ProgressScope.maybeOf(context)?.finishedPictures ?? const <String>{};
+  int done(Course c) => c.puzzles.where((p) => finished.contains(p.id)).length;
+  // The locked course she is closest to finishing; the first in the list on a tie.
+  final next = locked.isEmpty
+      ? null
+      : locked.reduce(
+          (a, b) => done(b.course) * a.course.puzzles.length > done(a.course) * b.course.puzzles.length ? b : a);
+  final more = locked.length - 1;
+  return [
+    const SizedBox(height: PawSpace.sm),
+    header('Café jukebox'),
+    const SizedBox(height: PawSpace.sm),
+    for (final e in open)
+      option(e.song, Icons.album_rounded, e.song.label, '${e.course.title} · ${e.song.blurb}',
+          background: t.courseTint(courseTintOf(e.course))),
+    if (next != null)
+      Padding(
+        padding: const EdgeInsets.only(bottom: PawSpace.sm),
+        child: Opacity(
+          opacity: music.muted ? .5 : 1,
+          child: LockedSurface(
+            radius: 16,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: PawSpace.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LockedItemRow(
+                    name: '${next.course.title} song',
+                    need: next.course.puzzles.length,
+                    have: done(next.course),
+                    hint: 'Finish every ${next.course.title} picture',
+                  ),
+                  if (more > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: PawSpace.sm),
+                      child: Text(
+                        more == 1
+                            ? '1 more song: finish its course to hear it'
+                            : '$more more songs: finish a course to hear its song',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+  ];
 }
 
 /// A special course's songs before the course is mastered: one lock card naming them, and what it needs.

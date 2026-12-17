@@ -271,7 +271,16 @@ abstract final class Unlocks {
 /// The courses in [picturesByCourse] (course id to its picture ids) whose every picture has 3 stars, in Paint or
 /// Sort. A special course's songs open this way (PAP-132). Computed from the records, never saved, so a course
 /// that gets a new picture closes again until that one has 3 stars. A course with no pictures stays closed.
-Set<String> masteredCourses(Map<String, Iterable<String>> picturesByCourse, Set<String> threeStarPictures) => {
+Set<String> masteredCourses(Map<String, Iterable<String>> picturesByCourse, Set<String> threeStarPictures) =>
+    _coursesWithAll(picturesByCourse, threeStarPictures);
+
+/// The courses in [picturesByCourse] whose every picture is finished, in Paint or Sort, with any stars: PAP-14's
+/// "the course is finished", which opens its café jukebox song (PAP-47). Computed from the records like
+/// [masteredCourses], so a course that gets a new picture closes again until that one is finished.
+Set<String> finishedCourses(Map<String, Iterable<String>> picturesByCourse, Set<String> finishedPictures) =>
+    _coursesWithAll(picturesByCourse, finishedPictures);
+
+Set<String> _coursesWithAll(Map<String, Iterable<String>> picturesByCourse, Set<String> pictureIds) => {
       for (final MapEntry(key: id, value: pictures) in picturesByCourse.entries)
-        if (pictures.isNotEmpty && pictures.every(threeStarPictures.contains)) id,
+        if (pictures.isNotEmpty && pictures.every(pictureIds.contains)) id,
     };

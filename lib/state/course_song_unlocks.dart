@@ -24,6 +24,16 @@ void Function() bindRewardSongs(ProgressStore store, MusicController music) {
           }));
 }
 
+/// Opens each café jukebox song (PAP-47) once every picture of its course in [courses] is finished, and keeps
+/// that in step. A course this build doesn't ship never opens its song. Returns the call that stops listening.
+void Function() bindJukeboxSongs(ProgressStore store, MusicController music, List<Course> courses) {
+  final pictures = {
+    for (final c in courses)
+      if (jukeboxSongOf(c.id) != null) c.id: [for (final p in c.puzzles) p.id],
+  };
+  return _bind(store, () => music.setFinishedCourses(finishedCourses(pictures, store.finishedPictures)));
+}
+
 /// Runs [sync] now and after every store change; returns the call that stops it.
 void Function() _bind(ProgressStore store, void Function() sync) {
   store.addListener(sync);
