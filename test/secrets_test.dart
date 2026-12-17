@@ -387,7 +387,7 @@ void main() {
     group('Settings', () {
       late AppSettings settings;
       Future<void> pump(WidgetTester tester, ProgressStore store, {Brightness brightness = Brightness.light}) async {
-        tester.view.physicalSize = const Size(360, 1900) * 3;
+        tester.view.physicalSize = const Size(360, 2600) * 3;
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         settings = AppSettings.memory();
@@ -410,12 +410,16 @@ void main() {
           final store = (await tester.runAsync(() => _store(80)))!;
           await pump(tester, store, brightness: brightness);
           expect(find.text('Mochi outfit'), findsNothing);
-          expect(find.text('Classic'), findsOneWidget);
+          // Drill finishes have a Classic too; this is Mochi's.
+          final classic = find.descendant(
+              of: find.byWidgetPredicate((w) => w.runtimeType.toString() == '_OutfitPicker'),
+              matching: find.text('Classic'));
+          expect(classic, findsOneWidget);
           await tester.tap(find.text(mochiOutfitName));
           await tester.pump();
           expect(settings.mochiOutfit, isTrue);
           expect(store.secrets, contains(cosmeticUsedSecret));
-          await tester.tap(find.text('Classic'));
+          await tester.tap(classic);
           await tester.pump();
           expect(settings.mochiOutfit, isFalse);
           expect(tester.takeException(), isNull);

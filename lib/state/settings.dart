@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/app_palettes.dart';
+import '../logic/drill_looks.dart';
 import '../logic/photo_frames.dart';
 import '../logic/unlocks.dart';
-import '../ui/gem_style.dart' show GemShape;
 
 /// The table the canvas sits on, and the sheet itself. Linen, Wooden desk and
 /// Night sky are free; the others are 3-star rewards (PAP-14 tables, PAP-16).
@@ -51,13 +51,14 @@ class AppSettings extends ChangeNotifier {
       required this.haptics,
       required this.theme,
       required GemShape shape,
+      GemFinish finish = GemFinish.classic,
       this.frame = PhotoFrame.none,
       this.themeMode = ThemeMode.system,
       this.palette = AppPalette.latte,
       this.playerName = defaultPlayerName,
       this.playerTitle,
       this.mochiOutfit = false})
-      : _shape = shape {
+      : _look = DrillLook(shape, finish) {
     canvasTheme = theme;
   }
 
@@ -65,6 +66,7 @@ class AppSettings extends ChangeNotifier {
   static const _hapticsKey = 'haptics_on';
   static const _themeKey = 'canvas_theme';
   static const _shapeKey = 'drill_shape';
+  static const _finishKey = 'drill_finish';
   static const _frameKey = 'photo_frame';
   static const _themeModeKey = 'theme_mode';
   static const _paletteKey = 'app_palette';
@@ -109,6 +111,7 @@ class AppSettings extends ChangeNotifier {
       haptics: readBool(_hapticsKey) ?? true,
       theme: pick(CanvasTheme.values, readString(_themeKey), CanvasTheme.linen),
       shape: pick(GemShape.values, readString(_shapeKey), GemShape.square),
+      finish: pick(GemFinish.values, readString(_finishKey), GemFinish.classic),
       frame: pick(PhotoFrame.values, readString(_frameKey), PhotoFrame.none),
       themeMode: pick(ThemeMode.values, readString(_themeModeKey), ThemeMode.system),
       palette: pick(AppPalette.values, readString(_paletteKey), AppPalette.latte),
@@ -128,8 +131,12 @@ class AppSettings extends ChangeNotifier {
   bool relaxed;
   bool haptics;
   CanvasTheme theme;
-  GemShape _shape;
-  GemShape get shape => _shape;
+  DrillLook _look;
+
+  /// The drill shape and finish she picked (PAP-46). Painters cache by it, so a change repaints the board.
+  DrillLook get look => _look;
+  GemShape get shape => _look.shape;
+  GemFinish get finish => _look.finish;
 
   /// The frame last picked for Save to Photos. It may not be open: use [PhotoFrame.usable].
   PhotoFrame frame;
@@ -173,9 +180,20 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setShape(GemShape v) => _set(() {
-        _shape = v;
-      }, (p) => p.setString(_shapeKey, v.name));
+  /// Shows the free square, Classic drills in place of any half of the saved
+  /// look that is not open, as for [dropLockedTheme]. Only in memory.
+  void dropLockedLook(UnlockState unlocks) {
+    final usable = _look.usable(unlocks);
+    if (usable == _look) return;
+    _look = usable;
+    notifyListeners();
+  }
+
+  Future<void> setShape(GemShape v) =>
+      _set(() => _look = DrillLook(v, _look.finish), (p) => p.setString(_shapeKey, v.name));
+
+  Future<void> setFinish(GemFinish v) =>
+      _set(() => _look = DrillLook(_look.shape, v), (p) => p.setString(_finishKey, v.name));
 
   Future<void> setThemeMode(ThemeMode v) => _set(() => themeMode = v, (p) => p.setString(_themeModeKey, v.name));
 

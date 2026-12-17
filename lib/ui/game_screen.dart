@@ -149,7 +149,7 @@ class _GameScreenState extends State<_GamePage>
       resume: widget.tutorial ? null : widget.store.savedFor(widget.puzzle),
       clock: EffectClock.wallNow,
     )..addListener(_armLapse);
-    paints = GemPaints.forPuzzle(widget.puzzle, _settings.shape);
+    paints = GemPaints.forPuzzle(widget.puzzle, _settings.look);
     _effects = EffectClock()..poke();
     clock.value = game.seconds;
     _startClockTick();
@@ -183,8 +183,8 @@ class _GameScreenState extends State<_GamePage>
   void didChangeDependencies() {
     super.didChangeDependencies();
     game.relaxed = SettingsScope.of(context).relaxed;
-    final shape = SettingsScope.of(context).shape;
-    if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
+    final look = SettingsScope.of(context).look;
+    if (paints.first.look != look) paints = GemPaints.forPuzzle(widget.puzzle, look);
     if (_music == null) {
       final music = _music = MusicScope.read(context);
       Future.microtask(() {

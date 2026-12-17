@@ -302,7 +302,7 @@ class PictureViewer extends StatefulWidget {
 
 class _PictureViewerState extends State<PictureViewer> {
   late final EffectClock _shimmer = EffectClock(idleAfter: const Duration(seconds: 30))..poke();
-  late final paints = GemPaints.forPuzzle(widget.puzzle, SettingsScope.read(context).shape);
+  late final paints = GemPaints.forPuzzle(widget.puzzle, SettingsScope.read(context).look);
   final _cache = _GemsCache();
 
   @override
@@ -408,7 +408,7 @@ class _FinishedPainter extends CustomPainter {
   final ValueListenable<double> shimmer;
   final _GemsCache cache;
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.first.shape);
+  Object get look => (_theme, paints.first.look);
 
   @override
   void paint(Canvas canvas, Size size) {

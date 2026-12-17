@@ -65,7 +65,7 @@ void main() {
       game: game,
       view: view,
       shimmer: shimmer,
-      paints: GemPaints.forPuzzle(puzzle, GemShape.square),
+      paints: GemPaints.forPuzzle(puzzle, DrillLook.standard),
       highlight: true,
       celebrate: false,
       cache: cache,

@@ -31,7 +31,7 @@ class _Replay extends StatefulWidget {
 }
 
 class _ReplayState extends State<_Replay> with SingleTickerProviderStateMixin {
-  late final paints = GemPaints.forPuzzle(widget.puzzle, SettingsScope.read(context).shape);
+  late final paints = GemPaints.forPuzzle(widget.puzzle, SettingsScope.read(context).look);
   late final _cache = _ChunkCache();
 
   // About 4ms a drill, kept between 3 and 8 seconds.

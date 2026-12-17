@@ -30,6 +30,7 @@ Future<void> main() async {
   registerDressedUpBadge();
   registerSecretBadges();
   settings.dropLockedTheme(store.currentUnlocks);
+  settings.dropLockedLook(store.currentUnlocks);
   await baselineBadges(allCourses, store);
   bindCourseSongs(store, music, allCourses);
   bindRewardSongs(store, music);
