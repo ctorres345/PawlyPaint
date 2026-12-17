@@ -24,7 +24,7 @@ class RewardInfo {
 
   /// Whether the build has the reward's content yet. Until then the Unlocks
   /// screen and the celebration say it is on its way. Frames shipped in PAP-43,
-  /// canvases in PAP-16; the content tickets (PAP-44 to PAP-47) set it for theirs.
+  /// canvases in PAP-16, palettes in PAP-44; the content tickets (PAP-45 to PAP-47) set it for theirs.
   final bool ready;
 }
 
@@ -33,7 +33,8 @@ const _info = {
       'Soft cherry blossoms behind your pictures.', 'Pretty in pink!',
       ready: true),
   'reward.palette.matcha': RewardInfo('Matcha palette', 'Palette', 'icons/palette_matcha.png',
-      'A calm green look for the whole app.', 'Green tea time!'),
+      'A calm green look for the whole app.', 'Green tea time!',
+      ready: true),
   'reward.frame.polaroid': RewardInfo('Polaroid frame', 'Photo frame', 'frames/frame_photo_polaroid.png',
       'Save your pictures to Photos like an instant photo.', 'Say cheese!',
       ready: true),
@@ -45,7 +46,8 @@ const _info = {
       'Ocean canvas', 'Background', 'icons/canvas.png', 'Gentle waves behind your pictures.', 'Splish splash!',
       ready: true),
   'reward.palette.midnight': RewardInfo('Midnight Café palette', 'Palette', 'icons/palette_midnight.png',
-      'A cozy evening look for the whole app.', 'Night owl mode!'),
+      'A cozy evening look for the whole app.', 'Night owl mode!',
+      ready: true),
   'reward.frame.lace': RewardInfo('Lace frame', 'Photo frame', 'frames/frame_photo_lace.png',
       'A delicate lace border for saved pictures.', 'So fancy!',
       ready: true),
@@ -64,7 +66,8 @@ const _info = {
   'reward.drill.holographic': RewardInfo(
       'Holographic drills', 'Drill shape', 'icons/gems.png', 'Gems that shimmer with every color.', 'Shiny!'),
   'reward.palette.strawberry': RewardInfo('Strawberry Milk palette', 'Palette', 'icons/palette_strawberry.png',
-      'A sweet pink look for the whole app.', 'Berry nice!'),
+      'A sweet pink look for the whole app.', 'Berry nice!',
+      ready: true),
   'reward.drill.golden': RewardInfo(
       'Golden drills', 'Drill shape', 'icons/gems.png', 'Gems of pure gold, for a true master.', "You're a legend!"),
 };

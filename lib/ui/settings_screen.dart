@@ -7,6 +7,7 @@ import '../data/courses.dart' show allCourses;
 import '../data/rewards.dart';
 
 import '../data/tutorial.dart';
+import '../logic/unlocks.dart' show UnlockTables;
 import '../state/achievements.dart';
 import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
@@ -34,7 +35,7 @@ Future<bool> openInBrowser(Uri uri) async {
   }
 }
 
-/// Theme, canvas and drills, play options, her name and the tutorials
+/// Theme, palette, canvas and drills, play options, her name and the tutorials
 /// (PAP-19 "Settings" board), and the optional Ko-fi link.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.showSupport = !isStoreBuild, this.openLink = openInBrowser});
@@ -75,6 +76,10 @@ class SettingsScreen extends StatelessWidget {
                     selected: settings.themeMode,
                     onSelect: settings.setThemeMode,
                   ),
+                  const SizedBox(height: PawSpace.lg),
+                  const _Label('Palette'),
+                  const SizedBox(height: PawSpace.sm),
+                  const _PalettePicker(),
                   const SizedBox(height: PawSpace.lg),
                   const _Label('Canvas'),
                   const SizedBox(height: PawSpace.sm),
@@ -414,6 +419,80 @@ class _CanvasPicker extends StatelessWidget {
             // Full color here: the row shows what she is working toward.
             leading: preview(c, size: 36),
           ),
+      ],
+    );
+  }
+}
+
+/// The app palettes in one row, and under it a [LockedItemRow] for each one she
+/// has not earned yet (PAP-44). An open palette recolors the app at once.
+class _PalettePicker extends StatelessWidget {
+  const _PalettePicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final chosen = AppPalette.usable(settings.palette, unlocks);
+    final brightness = Theme.of(context).brightness;
+    final outline = context.paw.outline;
+    // Half its page color, half its accent, in the current brightness (PAP-19 "Settings" board). The outline
+    // keeps the pale and dark halves apart from the card.
+    Widget swatch(AppPalette p, {double size = 44}) {
+      final colors = PawTokens.forPalette(p, brightness);
+      return Container(
+        width: size,
+        height: size,
+        clipBehavior: Clip.antiAlias,
+        decoration: const BoxDecoration(shape: BoxShape.circle),
+        foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: outline)),
+        child: Row(
+          children: [
+            Expanded(child: ColoredBox(color: colors.bg)),
+            Expanded(child: ColoredBox(color: colors.accent)),
+          ],
+        ),
+      );
+    }
+
+    final locked = [
+      for (final p in AppPalette.values)
+        if (UnlockTables.rewardById(p.rewardId) case final reward? when !p.isOpen(unlocks)) (p, reward),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final p in AppPalette.values)
+              Expanded(
+                child: p.isOpen(unlocks)
+                    ? _Option(
+                        label: p.label,
+                        selected: p == chosen,
+                        onTap: () {
+                          settings.setPalette(p);
+                          if (p.rewardId != null) _announceCosmeticUse(context, store);
+                        },
+                        child: swatch(p),
+                      )
+                    : _Option(
+                        label: p.label,
+                        selected: false,
+                        locked: true,
+                        // The row under the grid reads out what opens it.
+                        semanticsLabel: '${p.label}, locked',
+                        onTap: settings.selection,
+                        child: swatch(p),
+                      ),
+              ),
+          ],
+        ),
+        if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
+        for (final (p, reward) in locked)
+          LockedItemRow.forReward(reward, unlocks, name: rewardInfo(reward).name, leading: swatch(p, size: 36)),
       ],
     );
   }
