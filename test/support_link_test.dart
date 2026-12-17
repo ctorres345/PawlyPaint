@@ -13,8 +13,8 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Future<void> pumpSettings(WidgetTester tester, SettingsScreen screen) async {
-    // Tall enough for the whole page, palettes' locked rows included (PAP-44).
-    tester.view.physicalSize = const Size(360, 2400) * 3;
+    const wholeSettingsPage = Size(360, 2400);
+    tester.view.physicalSize = wholeSettingsPage * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final settings = await AppSettings.load();

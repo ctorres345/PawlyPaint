@@ -452,7 +452,7 @@ class _PalettePicker extends StatelessWidget {
             child: _PaletteSwatch(p),
           ),
         );
-    final perRow = MediaQuery.textScalerOf(context).scale(1) > _largeTextScale ? 2 : AppPalette.values.length;
+    final perRow = MediaQuery.textScalerOf(context).scale(13) / 13 > _largeTextScale ? 2 : AppPalette.values.length;
     final locked = [
       for (final p in AppPalette.values)
         if (!p.isOpen(unlocks)) p

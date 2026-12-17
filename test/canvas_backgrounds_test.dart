@@ -163,8 +163,8 @@ void main() {
 
     testWidgets('every canvas open: no locked rows', (tester) async {
       await pump(tester, await _store(65));
-      // Palettes have locked rows of their own (PAP-44).
-      expect(find.byWidgetPredicate((w) => w is LockedItemRow && w.name.endsWith('canvas')), findsNothing);
+      final lockedCanvasRows = find.byWidgetPredicate((w) => w is LockedItemRow && w.name.endsWith('canvas'));
+      expect(lockedCanvasRows, findsNothing, reason: 'palettes have locked rows of their own');
     });
   });
 }
