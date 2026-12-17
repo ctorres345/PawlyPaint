@@ -65,7 +65,7 @@ void main() {
       }
     });
 
-    test('frames and canvases are ready, rewards without content are not yet', () {
+    test('frames, canvases and palettes are ready, rewards without content are not yet', () {
       for (final f in PhotoFrame.values) {
         final id = f.rewardId;
         if (id != null) expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: id);
@@ -74,7 +74,10 @@ void main() {
       for (final id in ['reward.bg.sakura', 'reward.bg.ocean', 'reward.bg.starry']) {
         expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-16');
       }
-      expect(rewardInfo(UnlockTables.rewardById('reward.palette.matcha')!).ready, isFalse);
+      for (final id in ['reward.palette.matcha', 'reward.palette.midnight', 'reward.palette.strawberry']) {
+        expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-44');
+      }
+      expect(rewardInfo(UnlockTables.rewardById('reward.drill.heart')!).ready, isFalse);
     });
   });
 
@@ -108,8 +111,8 @@ void main() {
     });
 
     testWidgets('an earned reward whose content has not shipped says Coming soon', (tester) async {
-      await _pump(tester, await _store(10), const UnlocksScreen());
-      expect(find.text('Matcha palette'), findsOneWidget);
+      await _pump(tester, await _store(20), const UnlocksScreen());
+      expect(find.text('Heart drills'), findsOneWidget);
       expect(find.text('Coming soon'), findsOneWidget);
     });
 
