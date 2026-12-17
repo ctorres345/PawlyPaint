@@ -10,7 +10,22 @@ void Function() bindCourseSongs(ProgressStore store, MusicController music, List
     for (final c in courses)
       if (music.songsOf(c.id).isNotEmpty) c.id: [for (final p in c.puzzles) p.id],
   };
-  void sync() => music.setOpenCourses(masteredCourses(pictures, store.threeStarPictures));
+  return _bind(store, () => music.setOpenCourses(masteredCourses(pictures, store.threeStarPictures)));
+}
+
+/// Opens the reward songs (the secret song, PAP-45) once their 3-star rewards are unlocked, and keeps that in step.
+/// Returns the call that stops listening.
+void Function() bindRewardSongs(ProgressStore store, MusicController music) {
+  return _bind(
+      store,
+      () => music.setOpenRewards({
+            for (final s in rewardSongs)
+              if (store.currentUnlocks.isUnlocked(s.rewardId)) s.rewardId,
+          }));
+}
+
+/// Runs [sync] now and after every store change; returns the call that stops it.
+void Function() _bind(ProgressStore store, void Function() sync) {
   store.addListener(sync);
   sync();
   return () => store.removeListener(sync);

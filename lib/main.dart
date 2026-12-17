@@ -10,6 +10,7 @@ import 'state/cosmetics.dart';
 import 'state/course_song_unlocks.dart';
 import 'state/music.dart';
 import 'state/progress_store.dart';
+import 'state/secrets.dart';
 import 'state/settings.dart';
 import 'ui/frame_picker.dart';
 import 'ui/home_screen.dart';
@@ -27,9 +28,11 @@ Future<void> main() async {
   ).wait;
   registerFrameBadge();
   registerDressedUpBadge();
+  registerSecretBadges();
   settings.dropLockedTheme(store.currentUnlocks);
   await baselineBadges(allCourses, store);
   bindCourseSongs(store, music, allCourses);
+  bindRewardSongs(store, music);
   runApp(PawlyPaintApp(store: store, music: music, settings: settings));
   music.playMenu();
 }

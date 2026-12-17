@@ -1,10 +1,10 @@
+import 'mochi_outfit.dart';
 import 'package:flutter/material.dart';
 
 import '../logic/boosters.dart';
 import '../logic/unlocks.dart';
 import '../models/puzzle.dart';
 import '../state/progress_store.dart';
-import 'theme/paw_widgets.dart';
 
 /// "picture" or "pictures" for [n].
 String picturesWord(int n) => n == 1 ? 'picture' : 'pictures';
@@ -116,7 +116,7 @@ Future<void> showMochiDialog(
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
-      icon: Art(art, size: 72),
+      icon: MochiArt(art, size: 72),
       title: Text(title, textAlign: TextAlign.center),
       content: Text(message, textAlign: TextAlign.center),
       actionsAlignment: MainAxisAlignment.center,

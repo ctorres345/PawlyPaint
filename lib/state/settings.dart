@@ -55,7 +55,8 @@ class AppSettings extends ChangeNotifier {
       this.themeMode = ThemeMode.system,
       this.palette = AppPalette.latte,
       this.playerName = defaultPlayerName,
-      this.playerTitle})
+      this.playerTitle,
+      this.mochiOutfit = false})
       : _shape = shape {
     canvasTheme = theme;
   }
@@ -69,6 +70,7 @@ class AppSettings extends ChangeNotifier {
   static const _paletteKey = 'app_palette';
   static const _nameKey = 'player_name';
   static const _titleKey = 'player_title';
+  static const _outfitKey = 'mochi_outfit';
 
   /// The name on the nameplate until she picks one.
   static const defaultPlayerName = 'Painter';
@@ -112,6 +114,7 @@ class AppSettings extends ChangeNotifier {
       palette: pick(AppPalette.values, readString(_paletteKey), AppPalette.latte),
       playerName: cleanName(readString(_nameKey)),
       playerTitle: readString(_titleKey),
+      mochiOutfit: readBool(_outfitKey) ?? false,
     );
   }
 
@@ -142,6 +145,9 @@ class AppSettings extends ChangeNotifier {
 
   /// The Mochi title she picked in Badges, or null to wear her best one. Badges checks it is still earned.
   String? playerTitle;
+
+  /// Mochi wears her painter's beret (PAP-45). Only shown while the reward is open: see `mochiOutfitWorn`.
+  bool mochiOutfit;
 
   /// [raw] trimmed and cut to [maxNameLength], or the default when empty.
   static String cleanName(String? raw) {
@@ -185,6 +191,8 @@ class AppSettings extends ChangeNotifier {
         () => playerTitle = v,
         (p) => v == null ? p.remove(_titleKey) : p.setString(_titleKey, v),
       );
+
+  Future<void> setMochiOutfit(bool v) => _set(() => mochiOutfit = v, (p) => p.setBool(_outfitKey, v));
 
   Future<void> setFrame(PhotoFrame v) => _set(() => frame = v, (p) => p.setString(_frameKey, v.name));
 

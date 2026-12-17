@@ -161,7 +161,7 @@ void main() {
       expect(find.textContaining('Dressed up'), findsNothing);
     });
 
-    testWidgets('every canvas open: no locked rows', (tester) async {
+    testWidgets('every canvas open: no locked canvas rows', (tester) async {
       await pump(tester, await _store(65));
       final lockedCanvasRows = find.byWidgetPredicate((w) => w is LockedItemRow && w.name.endsWith('canvas'));
       expect(lockedCanvasRows, findsNothing, reason: 'palettes have locked rows of their own');

@@ -7,6 +7,7 @@ import '../state/achievements.dart';
 import '../state/progress_store.dart';
 import '../state/settings.dart';
 import 'badges.dart';
+import 'pettable_mochi.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 
@@ -224,7 +225,7 @@ class _OverallHero extends StatelessWidget {
               decoration: BoxDecoration(color: t.soft, borderRadius: BorderRadius.circular(PawRadius.hero)),
               child: Row(
                 children: [
-                  const Art('mochi/waving.png', size: 64),
+                  const PettableMochi('mochi/waving.png', size: 64),
                   const SizedBox(width: PawSpace.md),
                   Expanded(
                     child: Column(

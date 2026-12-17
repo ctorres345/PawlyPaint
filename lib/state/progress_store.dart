@@ -932,6 +932,10 @@ class ProgressScope extends InheritedNotifier<ProgressStore> {
   static ProgressStore of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ProgressScope>()!.notifier!;
 
+  /// The store, or null when the tree has none (some widget tests).
+  static ProgressStore? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ProgressScope>()?.notifier;
+
   /// The store without listening to it, for event handlers.
   static ProgressStore read(BuildContext context) => context.getInheritedWidgetOfExactType<ProgressScope>()!.notifier!;
 }

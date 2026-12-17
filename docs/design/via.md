@@ -1140,6 +1140,19 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-badges-adeeb7fd",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:39",
+      "screen": "badges",
+      "rule": "title-list-alignment",
+      "severity": "low",
+      "file": "lib/ui/badges_screen.dart",
+      "line": 1,
+      "issue": "Selected title row aligns unlock text differently; nav bar overlaps rows.",
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
+    },
+    {
       "id": "VIA-badges-db3fe00a",
       "status": "fixed",
       "first_seen": "2026-11-19T01:03:54",
@@ -1325,6 +1338,19 @@
       "last_seen": "2026-12-03T13:13:00",
       "run": "20261203T180907Z",
       "ticket": "PAP-112"
+    },
+    {
+      "id": "VIA-completion-eea9255a",
+      "status": "new",
+      "first_seen": "2026-12-17T01:42:39",
+      "screen": "completion",
+      "rule": "secret-cards-height",
+      "severity": "low",
+      "file": "lib/ui/completion_sheet.dart",
+      "line": 248,
+      "issue": "Two secret cards take much of the finish sheet height.",
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-completion-sheet-56b8f47f",
@@ -2739,7 +2765,7 @@
     },
     {
       "id": "VIA-settings-04914688",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-17T01:42:47",
       "screen": "settings",
       "rule": "label-fit",
@@ -2747,12 +2773,12 @@
       "file": "lib/ui/settings_screen.dart",
       "line": null,
       "issue": "Palette row is tight on a small phone; Strawberry shrinks to fit (misalignment fixed).",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-settings-17aac124",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-17T01:42:47",
       "screen": "settings",
       "rule": "palette-distinct",
@@ -2760,8 +2786,8 @@
       "file": "lib/ui/theme/tokens.dart",
       "line": null,
       "issue": "Latte and Strawberry swatches and accents look alike at a glance.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-settings-1be40a32",
@@ -2773,8 +2799,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 80,
       "issue": "'Drills' and 'beads' used side by side.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-settings-1c77d747",
@@ -2856,8 +2882,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 52,
       "issue": "Scrolled cards clip under the Settings bar with no separation.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-settings-975fc607",
@@ -2897,8 +2923,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 410,
       "issue": "Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-settings-cb99352a",
@@ -2910,12 +2936,12 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 153,
       "issue": "Trailing icons differ in style and optical size.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-settings-fa05bce2",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-17T01:42:47",
       "screen": "settings",
       "rule": "swatch-ring",
@@ -2923,8 +2949,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": null,
       "issue": "Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T02:03:02",
+      "run": "20261217T063657Z"
     },
     {
       "id": "VIA-sort-1e27ace6",
@@ -3259,6 +3285,7 @@
 | VIA-badges-35bfaa7f | badges | low | fixed | lib/ui/theme/paw\_widgets.dart\:375 | A chosen rainbow title would show a flat beige medal on the nameplate instead of the rainbow ring. |
 | VIA-badges-82d5e463 | badges | low | fixed | lib/ui/badges\_screen.dart\:227 | Locked badges show no progress counter and tier names are plain text. |
 | VIA-badges-a8faa03e | badges | low | fixed | lib/ui/badges\_screen.dart\:54 | Prototype caption mentions multiplayer; the app says "Your nameplate. It shows on Home." because multiplayer does not exist yet. |
+| VIA-badges-adeeb7fd | badges | low | new | lib/ui/badges\_screen.dart\:1 | Selected title row aligns unlock text differently; nav bar overlaps rows. |
 | VIA-badges-db3fe00a | badges | low | fixed | lib/ui/badges\_screen.dart\:458 | Prototype shows Sort combo as "x72 / x60" with her best above target; the app shows "30 / 30" capped, with no x prefix. |
 | VIA-badges-f2ac400e | badges | low | fixed | lib/ui/theme/tokens.dart\:94 | Light-theme gold medal frame \#C48F12 on surface is 2.84\:1, under 3\:1 for non-text. The tier label beside it (\#7D5A00, 6.2\:1) carries the meaning, and the frame is the prototype --gold token. |
 | VIA-badges-fc5dea80 | badges | low | fixed | lib/ui/badges\_screen.dart\:58 | The nameplate pill on Badges does nothing when tapped; only the Name button edits. |
@@ -3272,6 +3299,7 @@
 | VIA-christmas-course-976ae685 | christmas-course | med | rejected | lib/ui/course\_screen.dart | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-christmas-course-bbe1c38e | christmas-course | med | open | lib/ui/course\_screen.dart | In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course). |
 | VIA-classics-course-84d92596 | classics-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
+| VIA-completion-eea9255a | completion | low | new | lib/ui/completion\_sheet.dart\:248 | Two secret cards take much of the finish sheet height. |
 | VIA-completion-sheet-56b8f47f | completion-sheet | low | new | lib/ui/frame\_picker.dart\:211 | After tapping a locked frame, its tile shows no mark linking it to the hint below. |
 | VIA-completion-sheet-7a4daff4 | completion-sheet | low | open | lib/ui/completion\_sheet.dart\:46 | White Mochi has little contrast on the pale sheet (unchanged from main). |
 | VIA-completion-sheet-b8d5f5eb | completion-sheet | low | open | lib/ui/picture\_export.dart\:207 | Save to Photos is a plain text button (unchanged from main). |
@@ -3373,8 +3401,8 @@
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
 | VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
 | VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
-| VIA-settings-04914688 | settings | low | new | lib/ui/settings\_screen.dart | Palette row is tight on a small phone; Strawberry shrinks to fit (misalignment fixed). |
-| VIA-settings-17aac124 | settings | med | new | lib/ui/theme/tokens.dart | Latte and Strawberry swatches and accents look alike at a glance. |
+| VIA-settings-04914688 | settings | low | open | lib/ui/settings\_screen.dart | Palette row is tight on a small phone; Strawberry shrinks to fit (misalignment fixed). |
+| VIA-settings-17aac124 | settings | med | open | lib/ui/theme/tokens.dart | Latte and Strawberry swatches and accents look alike at a glance. |
 | VIA-settings-1be40a32 | settings | low | open | lib/ui/settings\_screen.dart\:80 | 'Drills' and 'beads' used side by side. |
 | VIA-settings-1c77d747 | settings | low | fixed | lib/ui/settings\_screen.dart\:70 | Night sky swatch blends into the dark card. |
 | VIA-settings-20443350 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
@@ -3386,7 +3414,7 @@
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
 | VIA-settings-b9c9aed9 | settings | low | open | lib/ui/settings\_screen.dart\:410 | Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones. |
 | VIA-settings-cb99352a | settings | low | open | lib/ui/settings\_screen.dart\:153 | Trailing icons differ in style and optical size. |
-| VIA-settings-fa05bce2 | settings | low | new | lib/ui/settings\_screen.dart | Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch. |
+| VIA-settings-fa05bce2 | settings | low | open | lib/ui/settings\_screen.dart | Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch. |
 | VIA-sort-1e27ace6 | sort | low | open | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
 | VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
 | VIA-sort-919b6275 | sort | low | open | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |

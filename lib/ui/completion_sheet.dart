@@ -1,3 +1,4 @@
+import '../state/secrets.dart';
 import 'package:flutter/material.dart';
 
 import '../logic/boosters.dart';
@@ -9,9 +10,9 @@ import 'cat_mascot.dart';
 import 'frame_picker.dart';
 import 'booster_bar.dart' show boosterIcon;
 import 'gem_style.dart';
+import 'pettable_mochi.dart';
 import 'picture_export.dart';
 import 'replay.dart';
-import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 
 Future<void> showCompletionSheet(
@@ -25,6 +26,7 @@ Future<void> showCompletionSheet(
   bool relaxed = false,
   List<Achievement> badges = const [],
   List<String> unlocked = const [],
+  List<SecretInfo> secrets = const [],
   Map<Booster, int> boosters = const {},
   int? bestCombo,
   int? secondsLeft,
@@ -51,7 +53,7 @@ Future<void> showCompletionSheet(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Art('mochi/trophy.png', size: 72),
+                    const PettableMochi('mochi/trophy.png', size: 72),
                     const SizedBox(height: PawSpace.sm),
                     Text(
                       title == 'Masterpiece complete!' ? completionPun(puzzle.id) : title,
@@ -105,9 +107,9 @@ Future<void> showCompletionSheet(
                     if (isBest && !relaxed) ...[
                       const SizedBox(height: PawSpace.sm),
                       Chip(
-                        avatar: Icon(Icons.emoji_events_rounded, size: 18, color: scheme.onTertiaryContainer),
+                        avatar: Icon(Icons.emoji_events_rounded, size: 18, color: scheme.onSurface),
                         label: const Text('New best score'),
-                        labelStyle: TextStyle(color: scheme.onTertiaryContainer),
+                        labelStyle: TextStyle(color: scheme.onSurface),
                         backgroundColor: scheme.tertiaryContainer,
                       ),
                     ],
@@ -179,6 +181,10 @@ Future<void> showCompletionSheet(
                         ],
                       ),
                     ],
+                    for (final (i, s) in secrets.indexed) ...[
+                      SizedBox(height: i == 0 ? PawSpace.lg : PawSpace.sm),
+                      SecretCard(secret: s),
+                    ],
                     const SizedBox(height: PawSpace.lg),
                   ],
                 ),
@@ -222,6 +228,56 @@ Future<void> showCompletionSheet(
       );
     },
   );
+}
+
+/// "Secret found!": what she found and what it gives, on a starry card (PAP-45).
+class SecretCard extends StatelessWidget {
+  const SecretCard({super.key, required this.secret});
+
+  final SecretInfo secret;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.paw;
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: 'Secret found! ${secret.title}. ${secret.message}',
+      excludeSemantics: true,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(PawSpace.md),
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(t.star.withValues(alpha: 0.16), scheme.surface),
+          borderRadius: BorderRadius.circular(PawRadius.tile),
+          border: Border.all(color: t.star, width: 2),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(color: t.star.withValues(alpha: 0.28), shape: BoxShape.circle),
+              child: Icon(secret.icon, color: scheme.onSurface),
+            ),
+            const SizedBox(width: PawSpace.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Secret found! ${secret.title}',
+                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: scheme.onSurface)),
+                  const SizedBox(height: PawSpace.xs),
+                  Text(secret.message, style: TextStyle(fontSize: 13, color: scheme.onSurface)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _Stat extends StatelessWidget {
