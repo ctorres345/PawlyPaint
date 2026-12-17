@@ -2535,7 +2535,7 @@
       "severity": "med",
       "file": "lib/state/music.dart",
       "line": 16,
-      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '\u003cthing> and a \u003cbeat>', so the three rows do not scan as a set.",
+      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '<thing> and a <beat>', so the three rows do not scan as a set.",
       "last_seen": "2026-12-05T01:43:30",
       "run": "20261205T064134Z",
       "fixed_in": "20261205T071425Z"
@@ -2728,6 +2728,32 @@
       "run": "20261203T180907Z"
     },
     {
+      "id": "VIA-settings-1be40a32",
+      "status": "open",
+      "first_seen": "2026-12-16T21:22:12",
+      "screen": "settings",
+      "rule": "drills-vs-beads-wording",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 106,
+      "issue": "'Drills' and 'beads' used side by side.",
+      "last_seen": "2026-12-16T21:40:33",
+      "run": "20261217T024033Z"
+    },
+    {
+      "id": "VIA-settings-1c77d747",
+      "status": "open",
+      "first_seen": "2026-12-16T21:22:12",
+      "screen": "settings",
+      "rule": "night-sky-swatch-outline",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 70,
+      "issue": "Night sky swatch blends into the dark card.",
+      "last_seen": "2026-12-16T21:40:33",
+      "run": "20261217T024033Z"
+    },
+    {
       "id": "VIA-settings-20443350",
       "status": "fixed",
       "first_seen": "2026-12-05T19:45:55",
@@ -2784,6 +2810,19 @@
       "fixed_in": "20261206T195841Z"
     },
     {
+      "id": "VIA-settings-40c90000",
+      "status": "open",
+      "first_seen": "2026-12-16T21:22:12",
+      "screen": "settings",
+      "rule": "scrolled-header-separation",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 49,
+      "issue": "Scrolled cards clip under the Settings bar with no separation.",
+      "last_seen": "2026-12-16T21:40:33",
+      "run": "20261217T024033Z"
+    },
+    {
       "id": "VIA-settings-975fc607",
       "status": "fixed",
       "first_seen": "2026-12-05T12:24:54",
@@ -2810,6 +2849,19 @@
       "last_seen": "2026-11-18T19:04:51",
       "run": "20261118T234807Z",
       "fixed_in": "20261119T034952Z"
+    },
+    {
+      "id": "VIA-settings-cb99352a",
+      "status": "open",
+      "first_seen": "2026-12-16T21:22:12",
+      "screen": "settings",
+      "rule": "trailing-icon-weight",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 165,
+      "issue": "Trailing icons differ in style and optical size.",
+      "last_seen": "2026-12-16T21:40:33",
+      "run": "20261217T024033Z"
     },
     {
       "id": "VIA-sort-15cb250a",
@@ -3274,12 +3326,16 @@
 | VIA-puzzle-board-54fc0be9 | puzzle-board | med | new | lib/ui/tray.dart\:102 | With 7 colours the tray shows chips 1 to 5 flush to the edge; nothing hints that 6 and 7 scroll in (pre-existing, horizontal ListView with no edge fade). |
 | VIA-puzzle-board-789bcba1 | puzzle-board | med | new | lib/ui/game\_screen.dart\:605 | The app bar cuts "Party Cupcake" to "Party Cup..." because four actions crowd the title (pre-existing). |
 | VIA-puzzle-board-7e3c2523 | puzzle-board | med | new | lib/ui/board.dart\:1 | Small grey digits on pale pink and green cells are hard to read at the default zoom (pre-existing, every board). |
+| VIA-settings-1be40a32 | settings | low | open | lib/ui/settings\_screen.dart\:106 | 'Drills' and 'beads' used side by side. |
+| VIA-settings-1c77d747 | settings | low | open | lib/ui/settings\_screen.dart\:70 | Night sky swatch blends into the dark card. |
 | VIA-settings-20443350 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings labels the bead-shape picker 'Drills' while the Vibration caption says 'beads'. The ledger marked this fixed earlier but the label still reads Drills. Out of PAP-133 scope. |
 | VIA-settings-2504a3fc | settings | low | fixed | lib/ui/settings\_screen.dart\:295 | On a 360 px phone the Canvas option 'Wooden desk' is cut to 'Wooden de...'; at 430 px it fits. Pre-existing. |
 | VIA-settings-25814e62 | settings | low | fixed | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again). |
 | VIA-settings-30672869 | settings | low | fixed | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
+| VIA-settings-40c90000 | settings | low | open | lib/ui/settings\_screen.dart\:49 | Scrolled cards clip under the Settings bar with no separation. |
 | VIA-settings-975fc607 | settings | low | fixed | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again). |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
+| VIA-settings-cb99352a | settings | low | open | lib/ui/settings\_screen.dart\:165 | Trailing icons differ in style and optical size. |
 | VIA-sort-15cb250a | sort | med | open | lib/ui/sort/sort\_tray.dart\:73 | Empty tray slots use muted at 60% instead of --outline; --outline on --tint is about 1.1\:1 and the slots would vanish. |
 | VIA-sort-1e27ace6 | sort | low | fixed | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
 | VIA-sort-2f359c0e | sort | low | fixed | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
