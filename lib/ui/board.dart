@@ -667,11 +667,19 @@ class BoardPainter extends CustomPainter {
 
     // Drills that just landed pop above their neighbours. Booster drills land
     // in a wave, so the ones still waiting show their empty cell.
+    final dark = this.dark, smart = _smart;
     for (final MapEntry(key: i, value: at) in game.recentPlacements.entries) {
       final age = now.difference(at).inMilliseconds;
       if (game.placed[i] == 0) continue;
       if (age < 0) {
-        canvas.drawRect(cellRect(i), paints[p.cells[i]].pale);
+        final color = p.cells[i];
+        canvas.drawRect(
+            cellRect(i),
+            dark == null
+                ? paints[color].pale
+                : smart && color == game.selected
+                    ? (_cellN..color = dark.cellN)
+                    : (_cellE..color = dark.cellE));
       } else if (age < popShows.inMilliseconds) {
         drawGem(canvas, cellRect(i), paints[p.cells[i]], pop: 0.3 * (1 - age / popShows.inMilliseconds));
       }
