@@ -50,7 +50,6 @@ void main() {
     await pump(PawTokens.espresso, Brightness.dark);
     expect(seen, PawTokens.espresso.desk);
     await pump(PawTokens.latte, Brightness.light);
-    // The theme change animates; let it land.
     await tester.pumpAndSettle();
     expect(seen, PawTokens.latte.desk);
   });

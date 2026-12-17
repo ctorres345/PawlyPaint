@@ -31,6 +31,7 @@ import 'tray.dart';
 import 'unlock_ui.dart';
 import 'unlock_celebration.dart';
 import 'play_hud.dart';
+import 'theme/paw_widgets.dart' show PawBar;
 import 'theme/tokens.dart';
 
 class GameScreen extends StatelessWidget {
@@ -55,7 +56,6 @@ class GameScreen extends StatelessWidget {
   /// Open course this picture was launched from, for Home's Now painting card.
   final String? courseId;
 
-  // Follows the app's light or dark theme like the menus (PAP-22).
   @override
   Widget build(BuildContext context) => _GamePage(this);
 }
@@ -81,6 +81,7 @@ class _GameScreenState extends State<_GamePage>
 
   late final GameController game;
   late List<GemPaints> paints;
+  final _mapEmpty = Paint();
   final view = BoardView();
   late final EffectClock _effects;
   ValueListenable<double> get shimmer => _effects;
@@ -669,7 +670,7 @@ class _GameScreenState extends State<_GamePage>
             // The booster buttons sit beside the fitted canvas, never on it.
             view.reserve = widget.tutorial || _finished
                 ? EdgeInsets.zero
-                : (landscape ? const EdgeInsets.only(right: 64) : const EdgeInsets.only(bottom: 64));
+                : (landscape ? const EdgeInsets.only(right: 70) : const EdgeInsets.only(bottom: 70));
             final canvas = ClipRect(
               child: Stack(
                 children: [
@@ -698,7 +699,17 @@ class _GameScreenState extends State<_GamePage>
                     ),
                   ),
                   if (!widget.tutorial && !_showTips)
-                    Positioned(top: 10, right: 10, child: MiniMap.paint(game: game, view: view, paints: paints)),
+                    Positioned(
+                        top: 10,
+                        right: 10,
+                        child: MiniMap.paint(
+                          game: game,
+                          view: view,
+                          paints: paints,
+                          empty: Theme.of(context).brightness == Brightness.dark
+                              ? (_mapEmpty..color = context.paw.cellE)
+                              : null,
+                        )),
                   if (_pop != null && !_finished)
                     Positioned(
                       top: 24,
@@ -835,7 +846,7 @@ class _StatsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.paw;
     final text = Theme.of(context).textTheme;
-    final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+    final time = formatClock(seconds);
     final meter = this.meter;
     final level = Scoring.paintStreakLevel(combo);
     return Container(
@@ -844,7 +855,7 @@ class _StatsBar extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Row(
           children: [
-            Expanded(child: HudProgress(value: progress)),
+            Expanded(child: PawBar(value: progress, height: 8)),
             const SizedBox(width: PawSpace.sm),
             Flexible(
               flex: 0,
@@ -856,15 +867,13 @@ class _StatsBar extends StatelessWidget {
                     if (relaxed) ...[
                       const SizedBox(width: PawSpace.sm),
                       Icon(Icons.spa_rounded, size: 18, color: t.accent, semanticLabel: 'Relaxed mode'),
-                    ],
-                    if (!relaxed) ...[
+                    ] else ...[
                       const SizedBox(width: PawSpace.sm),
                       HudChip(icon: Icons.schedule_rounded, label: time, semanticLabel: 'Time'),
                       const SizedBox(width: PawSpace.sm),
                       HudChip(icon: Icons.diamond_rounded, label: '$score', semanticLabel: 'Score'),
                       if (combo >= 10) ...[
                         const SizedBox(width: PawSpace.sm),
-                        // Grows a little as the streak gets longer; one tween per level, never looping.
                         AnimatedScale(
                           scale: 1 + 0.06 * level,
                           duration: const Duration(milliseconds: 250),

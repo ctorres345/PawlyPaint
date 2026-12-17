@@ -115,8 +115,8 @@ class _SortCache {
   /// The recorded board as one bitmap at screen resolution.
   final raster = LayerRaster();
 
-  /// Dark mode's spot and socket tints per color, made with the picture.
   List<(Paint, Paint)>? darkSpots;
+  Object? darkSpotsKey;
 
   void dispose() {
     picture?.dispose();
@@ -185,7 +185,6 @@ class _SortBoardPainter extends CustomPainter {
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round;
 
-  /// The printed tint of a spot whose bead is [color], and of its empty socket.
   (Paint, Paint) _spotTint(int color) => cache.darkSpots?[color] ?? (paints[color].pale, paints[color].paleSelected);
 
   Rect _cell(int i) {
@@ -200,15 +199,19 @@ class _SortBoardPainter extends CustomPainter {
     if (cache.key == key && cache.picture != null) return;
     cache.dispose();
     cache.key = key;
-    cache.darkSpots = dark == null
-        ? null
-        : [
-            for (final g in paints)
-              (
-                Paint()..color = Color.lerp(g.color, dark.board, 0.72)!,
-                Paint()..color = Color.lerp(g.color, dark.board, 0.5)!,
-              )
-          ];
+    final spotsKey = (paints, dark);
+    if (cache.darkSpotsKey != spotsKey) {
+      cache.darkSpotsKey = spotsKey;
+      cache.darkSpots = dark == null
+          ? null
+          : [
+              for (final g in paints)
+                (
+                  Paint()..color = Color.lerp(g.color, dark.board, 0.55)!,
+                  Paint()..color = Color.lerp(g.color, dark.board, 0.35)!,
+                )
+            ];
+    }
     final p = game.puzzle;
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);

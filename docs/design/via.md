@@ -1327,6 +1327,19 @@
       "ticket": "PAP-112"
     },
     {
+      "id": "VIA-completion-12e93899",
+      "status": "open",
+      "first_seen": "2026-12-16T22:08:06",
+      "screen": "completion",
+      "rule": "primary-button-below-fold",
+      "severity": "med",
+      "file": "lib/ui/completion_sheet.dart",
+      "line": null,
+      "issue": "On small phones the completion sheet scrolls: the frame picker and the main button sit below the fold.",
+      "last_seen": "2026-12-16T22:18:33",
+      "run": "20261217T031833Z"
+    },
+    {
       "id": "VIA-completion-sheet-56b8f47f",
       "status": "new",
       "first_seen": "2026-11-18T15:42:45",
@@ -2570,7 +2583,7 @@
     },
     {
       "id": "VIA-paint-1ff2fb53",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T12:35:22",
       "screen": "paint",
       "rule": "contrast",
@@ -2579,11 +2592,12 @@
       "line": 96,
       "issue": "Lost-star outline #d5c2c6 on #fff8f8 is about 1.5:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet.",
       "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "run": "20261116T180954Z",
+      "fixed_in": "20261217T030626Z"
     },
     {
       "id": "VIA-paint-3ba78c04",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-16T13:48:37",
       "screen": "paint",
       "rule": "overlap-blend",
@@ -2592,11 +2606,38 @@
       "line": null,
       "issue": "Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up.",
       "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "run": "20261116T180954Z",
+      "fixed_in": "20261217T030626Z"
+    },
+    {
+      "id": "VIA-paint-77be3ba4",
+      "status": "open",
+      "first_seen": "2026-12-16T22:08:06",
+      "screen": "paint",
+      "rule": "spec-selected-count-color",
+      "severity": "med",
+      "file": "lib/ui/tray.dart",
+      "line": 271,
+      "issue": "Selected tray chip count uses --on-soft instead of --accent; accent on soft is 3.9:1 in light, under AA for 13px text.",
+      "last_seen": "2026-12-16T22:18:33",
+      "run": "20261217T031833Z"
+    },
+    {
+      "id": "VIA-paint-7ac8704a",
+      "status": "open",
+      "first_seen": "2026-12-16T22:08:06",
+      "screen": "paint",
+      "rule": "hud-flex-zero-fittedbox",
+      "severity": "low",
+      "file": "lib/ui/game_screen.dart",
+      "line": null,
+      "issue": "The HUD chips sit in Flexible(flex: 0) + FittedBox, so they do not scale down; very long scores or large text could squeeze the progress bar.",
+      "last_seen": "2026-12-16T22:18:33",
+      "run": "20261217T031833Z"
     },
     {
       "id": "VIA-paint-bad787f8",
-      "status": "new",
+      "status": "fixed",
       "first_seen": "2026-11-16T13:48:37",
       "screen": "paint",
       "rule": "raster-resample",
@@ -2605,7 +2646,8 @@
       "line": null,
       "issue": "The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk.",
       "last_seen": "2026-11-16T13:48:37",
-      "run": "20261116T180954Z"
+      "run": "20261116T180954Z",
+      "fixed_in": "20261217T030626Z"
     },
     {
       "id": "VIA-paint-gardening-ad970b5a",
@@ -2770,8 +2812,21 @@
       "fixed_in": "20261119T034952Z"
     },
     {
-      "id": "VIA-sort-1e27ace6",
+      "id": "VIA-sort-15cb250a",
       "status": "open",
+      "first_seen": "2026-12-16T22:08:06",
+      "screen": "sort",
+      "rule": "spec-empty-slot-border",
+      "severity": "med",
+      "file": "lib/ui/sort/sort_tray.dart",
+      "line": 73,
+      "issue": "Empty tray slots use muted at 60% instead of --outline; --outline on --tint is about 1.1:1 and the slots would vanish.",
+      "last_seen": "2026-12-16T22:18:33",
+      "run": "20261217T031833Z"
+    },
+    {
+      "id": "VIA-sort-1e27ace6",
+      "status": "fixed",
       "first_seen": "2026-11-16T12:35:22",
       "screen": "sort",
       "rule": "spec-meter-text-copy",
@@ -2780,11 +2835,12 @@
       "line": 33,
       "issue": "Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261217T030626Z"
     },
     {
       "id": "VIA-sort-2f359c0e",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T12:35:22",
       "screen": "sort",
       "rule": "peek-overlap",
@@ -2793,11 +2849,25 @@
       "line": 106,
       "issue": "At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8: the before build overlaps by about the same amount, and the meter adds about 13 dp.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261217T030626Z"
+    },
+    {
+      "id": "VIA-sort-3d265aa9",
+      "status": "open",
+      "first_seen": "2026-12-16T22:08:06",
+      "screen": "sort",
+      "rule": "peek-card-covers-beads",
+      "severity": "low",
+      "file": "lib/ui/sort/sort_layout.dart",
+      "line": null,
+      "issue": "The Hold to peek card covers the top-left beads at the default fit.",
+      "last_seen": "2026-12-16T22:18:33",
+      "run": "20261217T031833Z"
     },
     {
       "id": "VIA-sort-919b6275",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T12:35:22",
       "screen": "sort",
       "rule": "hierarchy",
@@ -2806,11 +2876,12 @@
       "line": 140,
       "issue": "The last-chance warning differs only by primary color; the star at risk looks the same as the others.",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261217T030626Z"
     },
     {
       "id": "VIA-sort-f202061c",
-      "status": "open",
+      "status": "fixed",
       "first_seen": "2026-11-16T12:35:22",
       "screen": "sort",
       "rule": "text-scaling",
@@ -2819,7 +2890,8 @@
       "line": 95,
       "issue": "At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix).",
       "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "run": "20261206T065006Z",
+      "fixed_in": "20261217T030626Z"
     },
     {
       "id": "VIA-sweets-course-13334bc9",
@@ -3102,6 +3174,7 @@
 | VIA-christmas-course-976ae685 | christmas-course | med | rejected | lib/ui/course\_screen.dart | Scrolled to Hard and Extreme, the header scrolls off and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
 | VIA-christmas-course-bbe1c38e | christmas-course | med | open | lib/ui/course\_screen.dart | In dark mode the card fill is close to the page background, so dark-background tiles sink in (pre-existing, every course). |
 | VIA-classics-course-84d92596 | classics-course | med | new | lib/ui/course\_screen.dart\:53 | Scrolled down, the Easy header and tiles pass under the status bar with only a light blur (all courses, pre-existing; PAP-112). |
+| VIA-completion-12e93899 | completion | med | open | lib/ui/completion\_sheet.dart | On small phones the completion sheet scrolls\: the frame picker and the main button sit below the fold. |
 | VIA-completion-sheet-56b8f47f | completion-sheet | low | new | lib/ui/frame\_picker.dart\:211 | After tapping a locked frame, its tile shows no mark linking it to the hint below. |
 | VIA-completion-sheet-7a4daff4 | completion-sheet | low | open | lib/ui/completion\_sheet.dart\:46 | White Mochi has little contrast on the pale sheet (unchanged from main). |
 | VIA-completion-sheet-b8d5f5eb | completion-sheet | low | open | lib/ui/picture\_export.dart\:207 | Save to Photos is a plain text button (unchanged from main). |
@@ -3190,9 +3263,11 @@
 | VIA-music-sheet-5d84789f | music-sheet | low | open | lib/ui/music\_sheet.dart\:172 | Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone. |
 | VIA-music-sheet-a18aa9bd | music-sheet | low | fixed | lib/ui/music\_sheet.dart\:169 | With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone. |
 | VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:67 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
-| VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
-| VIA-paint-3ba78c04 | paint | low | new | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
-| VIA-paint-bad787f8 | paint | low | new | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
+| VIA-paint-1ff2fb53 | paint | low | fixed | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
+| VIA-paint-3ba78c04 | paint | low | fixed | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
+| VIA-paint-77be3ba4 | paint | med | open | lib/ui/tray.dart\:271 | Selected tray chip count uses --on-soft instead of --accent; accent on soft is 3.9\:1 in light, under AA for 13px text. |
+| VIA-paint-7ac8704a | paint | low | open | lib/ui/game\_screen.dart | The HUD chips sit in Flexible(flex\: 0) + FittedBox, so they do not scale down; very long scores or large text could squeeze the progress bar. |
+| VIA-paint-bad787f8 | paint | low | fixed | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
 | VIA-paint-gardening-ad970b5a | paint-gardening | low | new | lib/ui/game\_screen.dart | The board header truncates "Mystery picture" on a 360 wide phone. |
 | VIA-picture-viewer-68ee0f44 | picture-viewer | low | new | lib/ui/gallery\_screen.dart\:182 | The gallery fills the frame opening with the canvas theme sheet colour, while saves use the default paper; on non-linen themes the preview and the photo differ (the unframed viewer already did). |
 | VIA-puzzle-board-2b9c3945 | puzzle-board | low | new | lib/ui/game\_screen.dart\:688 | The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing). |
@@ -3205,10 +3280,12 @@
 | VIA-settings-30672869 | settings | low | fixed | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
 | VIA-settings-975fc607 | settings | low | fixed | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again). |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
-| VIA-sort-1e27ace6 | sort | low | open | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
-| VIA-sort-2f359c0e | sort | low | open | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
-| VIA-sort-919b6275 | sort | low | open | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |
-| VIA-sort-f202061c | sort | low | open | lib/ui/star\_meter.dart\:95 | At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix). |
+| VIA-sort-15cb250a | sort | med | open | lib/ui/sort/sort\_tray.dart\:73 | Empty tray slots use muted at 60% instead of --outline; --outline on --tint is about 1.1\:1 and the slots would vanish. |
+| VIA-sort-1e27ace6 | sort | low | fixed | lib/ui/star\_meter.dart\:33 | Sort's 3-star line reads '… left for 3 stars · no shakes', not the target's '… · a shake costs the 3rd star'. It was shortened so it fits on one line at 360 dp. |
+| VIA-sort-2f359c0e | sort | low | fixed | lib/ui/sort/sort\_layout.dart\:106 | At 360 dp the Hold-to-peek card covers about 2x4 beads at the top left of the board. This predates PAP-8\: the before build overlaps by about the same amount, and the meter adds about 13 dp. |
+| VIA-sort-3d265aa9 | sort | low | open | lib/ui/sort/sort\_layout.dart | The Hold to peek card covers the top-left beads at the default fit. |
+| VIA-sort-919b6275 | sort | low | fixed | lib/ui/star\_meter.dart\:140 | The last-chance warning differs only by primary color; the star at risk looks the same as the others. |
+| VIA-sort-f202061c | sort | low | fixed | lib/ui/star\_meter.dart\:95 | At 2x font the line fills the width while the 16 dp stars stay fixed. The line stays one line and readable (verified on device after the minHeight fix). |
 | VIA-sweets-course-13334bc9 | sweets-course | low | fixed | lib/ui/theme/tokens.dart | Dark-mode level cards sit close to the page colour with a faint outline (pre-existing tokens). |
 | VIA-sweets-course-3a2222cc | sweets-course | med | fixed | lib/ui/theme/paw\_widgets.dart\:787 | In dark mode the selected Paint/Sort segment uses the surface colour, darker than the track, so selection rests on the pink label (pre-existing, every course; seen on Garden too). |
 | VIA-sweets-course-45896e67 | sweets-course | low | fixed | lib/ui/gem\_style.dart\:274 | Finished Easy tiles show dark cell gaps in dark mode; Hard and Extreme show none (pre-existing, all courses). |

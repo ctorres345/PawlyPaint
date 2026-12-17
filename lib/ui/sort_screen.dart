@@ -32,6 +32,7 @@ import 'star_meter.dart';
 import 'unlock_ui.dart';
 import 'unlock_celebration.dart';
 import 'play_hud.dart';
+import 'theme/paw_widgets.dart' show PawBar;
 import 'theme/tokens.dart';
 
 part 'sort/sort_state.dart';
@@ -77,7 +78,6 @@ class SortScreen extends StatelessWidget {
   /// Open course this picture was launched from, for Home's Now painting card.
   final String? courseId;
 
-  // Follows the app's light or dark theme like the menus (PAP-22).
   @override
   Widget build(BuildContext context) => _SortPage(this);
 }

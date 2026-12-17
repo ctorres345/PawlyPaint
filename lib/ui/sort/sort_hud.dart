@@ -26,9 +26,8 @@ class _SortStats extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.paw;
     final text = Theme.of(context).textTheme;
-    final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+    final time = formatClock(seconds);
     final meter = this.meter;
-    // Under 10 seconds the clock turns danger red once and stays still: no pulsing.
     final urgent = countdown && seconds <= 10;
     final Widget clock = countdown
         ? Semantics(
@@ -38,29 +37,29 @@ class _SortStats extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 40),
               padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.xs),
               decoration: BoxDecoration(
-                color: urgent ? t.danger : t.soft,
+                color: t.soft,
                 borderRadius: BorderRadius.circular(PawRadius.pill),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.timer_rounded, size: 22, color: urgent ? t.surface : t.onSoft),
+                Icon(Icons.hourglass_bottom_rounded, size: 22, color: urgent ? t.danger : t.onSoft),
                 const SizedBox(width: PawSpace.xs),
                 Text(time,
                     style: TextStyle(
                         fontFamily: 'Quicksand',
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
-                        color: urgent ? t.surface : t.onSoft)),
+                        color: urgent ? t.danger : t.onSoft)),
               ]),
             ),
           )
-        : HudChip(icon: Icons.hourglass_top_rounded, label: time, semanticLabel: 'Time');
+        : HudChip(icon: Icons.schedule_rounded, label: time, semanticLabel: 'Time');
     return Container(
       color: t.bg,
       padding: const EdgeInsets.fromLTRB(PawSpace.md, 0, PawSpace.md, PawSpace.sm),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Row(
           children: [
-            Expanded(child: HudProgress(value: progress)),
+            Expanded(child: PawBar(value: progress, height: 8)),
             const SizedBox(width: PawSpace.sm),
             Flexible(
               flex: 0,

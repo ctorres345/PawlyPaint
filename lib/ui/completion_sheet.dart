@@ -10,6 +10,7 @@ import 'frame_picker.dart';
 import 'booster_bar.dart' show boosterArt;
 import 'gem_style.dart';
 import 'picture_export.dart';
+import 'play_hud.dart' show formatClock;
 import 'replay.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
@@ -39,7 +40,7 @@ Future<void> showCompletionSheet(
     builder: (context) {
       final text = Theme.of(context).textTheme;
       final t = context.paw;
-      final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+      final time = formatClock(seconds);
       return SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: PawSpace.xl),
@@ -91,13 +92,12 @@ Future<void> showCompletionSheet(
                                   duration: reduceMotion ? Duration.zero : Duration(milliseconds: 400 + i * 250),
                                   curve: Curves.elasticOut,
                                   builder: (context, v, child) => Transform.scale(scale: v, child: child),
-                                  // The middle star sits higher and bigger, like the prototype.
                                   child: Padding(
                                     padding: i.isOdd ? const EdgeInsets.only(bottom: PawSpace.md) : EdgeInsets.zero,
                                     child: Icon(
                                       i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
                                       size: i == 1 ? 52 : 44,
-                                      color: i < stars ? t.star : t.outline,
+                                      color: i < stars ? t.star : t.muted,
                                     ),
                                   ),
                                 ),
@@ -107,13 +107,11 @@ Future<void> showCompletionSheet(
                       ),
                     if (isBest && !relaxed) ...[
                       const SizedBox(height: PawSpace.sm),
-                      _SheetChip(
-                        icon: Icons.emoji_events_rounded,
-                        iconColor: t.star,
-                        label: 'New best score',
-                        background: t.soft,
-                        foreground: t.onSoft,
-                      ),
+                      PawChip(
+                          icon: Icons.emoji_events_rounded,
+                          iconColor: t.onSoft,
+                          label: 'New best score',
+                          color: t.soft),
                     ],
                     const SizedBox(height: PawSpace.md),
                     if (!relaxed)
@@ -123,29 +121,40 @@ Future<void> showCompletionSheet(
                         alignment: WrapAlignment.center,
                         children: [
                           if (secondsLeft != null)
-                            _SheetChip(
-                                icon: Icons.timer_rounded,
-                                label: '${secondsLeft ~/ 60}:${(secondsLeft % 60).toString().padLeft(2, '0')} left',
-                                semantic: 'Time left')
+                            PawChip(
+                              icon: Icons.timer_rounded,
+                              iconColor: t.ink,
+                              label: '${formatClock(secondsLeft)} left',
+                              semanticLabel: 'Time left ${formatClock(secondsLeft)}',
+                            )
                           else
-                            _SheetChip(icon: Icons.schedule_rounded, label: time, semantic: 'Time'),
+                            PawChip(
+                                icon: Icons.schedule_rounded,
+                                iconColor: t.ink,
+                                label: time,
+                                semanticLabel: 'Time $time'),
                           if (bestCombo == null || bestCombo <= 1)
-                            _SheetChip(
-                                icon: Icons.close_rounded,
-                                label: '$mistakes ${mistakes == 1 ? 'mistake' : 'mistakes'}'),
-                          _SheetChip(icon: Icons.diamond_rounded, label: '$score', semantic: 'Score'),
+                            PawChip(
+                              icon: Icons.close_rounded,
+                              iconColor: t.ink,
+                              label: '$mistakes ${mistakes == 1 ? 'mistake' : 'mistakes'}',
+                            ),
+                          PawChip(
+                              icon: Icons.diamond_rounded,
+                              iconColor: t.ink,
+                              label: '$score',
+                              semanticLabel: 'Score $score'),
                           if (bestCombo != null && bestCombo > 1)
-                            _SheetChip(
+                            PawChip(
                               icon: Icons.local_fire_department_rounded,
                               iconColor: t.streak,
                               label: 'Best ×$bestCombo',
-                              semantic: 'Combo',
+                              semanticLabel: 'Best combo ×$bestCombo',
                             ),
                         ],
                       ),
                     if (boosters.isNotEmpty || unlocked.isNotEmpty) ...[
                       const SizedBox(height: PawSpace.md),
-                      // Rewards with the illustrated icons (PAP-19).
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: PawSpace.lg, vertical: PawSpace.md),
@@ -166,8 +175,8 @@ Future<void> showCompletionSheet(
                                     ]),
                                 ],
                               ),
-                            for (final name in unlocked) ...[
-                              if (boosters.isNotEmpty || name != unlocked.first) const SizedBox(height: PawSpace.sm),
+                            for (final (i, name) in unlocked.indexed) ...[
+                              if (boosters.isNotEmpty || i > 0) const SizedBox(height: PawSpace.sm),
                               Container(
                                 width: double.infinity,
                                 padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.sm),
@@ -248,45 +257,4 @@ Future<void> showCompletionSheet(
       );
     },
   );
-}
-
-/// A stat or reward chip on the sheet: an icon and a short value on the tint (PAP-19).
-class _SheetChip extends StatelessWidget {
-  const _SheetChip({
-    required this.icon,
-    required this.label,
-    this.semantic,
-    this.iconColor,
-    this.background,
-    this.foreground,
-  });
-
-  final IconData icon;
-  final String label;
-
-  /// What the value means, read first ("Score 120").
-  final String? semantic;
-  final Color? iconColor;
-  final Color? background;
-  final Color? foreground;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.paw;
-    final fg = foreground ?? t.ink;
-    return Semantics(
-      label: semantic == null ? label : '$semantic $label',
-      excludeSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 32),
-        padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.xs),
-        decoration: BoxDecoration(color: background ?? t.tint, borderRadius: BorderRadius.circular(PawRadius.chip)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 16, color: iconColor ?? fg),
-          const SizedBox(width: PawSpace.xs),
-          Text(label, style: TextStyle(fontFamily: 'Quicksand', fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
-        ]),
-      ),
-    );
-  }
 }

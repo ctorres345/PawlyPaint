@@ -92,7 +92,7 @@ class _StarMeterBarState extends State<StarMeterBar> with SingleTickerProviderSt
       final icon = Icon(
         on ? Icons.star_rounded : Icons.star_outline_rounded,
         size: 18,
-        color: on ? gold : t.outline,
+        color: on ? gold : t.muted,
       );
       // Only the star that was just lost wobbles: it stays gold while it
       // shakes and fades into its outline, so the loss is easy to see.

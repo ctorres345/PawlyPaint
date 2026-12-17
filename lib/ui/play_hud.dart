@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'theme/paw_widgets.dart' show Art;
 import 'theme/tokens.dart';
 
+/// A clock reading: minutes and two-digit seconds, like 1:05.
+String formatClock(int seconds) => '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+
 /// A stat chip in the Paint and Sort top bar (PAP-22): an icon and a short
 /// value on the tint, like the PAP-19 prototype's HUD chips.
 class HudChip extends StatelessWidget {
@@ -51,22 +54,6 @@ class HudChip extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// The slim progress bar of the Paint and Sort top bar: the accent on the tint.
-class HudProgress extends StatelessWidget {
-  const HudProgress({super.key, required this.value});
-
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.paw;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(PawRadius.pill),
-      child: LinearProgressIndicator(value: value, minHeight: 8, color: t.accent, backgroundColor: t.tint),
     );
   }
 }

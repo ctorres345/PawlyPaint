@@ -85,7 +85,6 @@ class DeskPainter extends CustomPainter {
         // Two paths instead of hundreds of lines. Warp and weft stay separate
         // draws, so the crossings still darken.
         p.style = PaintingStyle.stroke;
-        // The café desk is the prototype's 12 pt grid; the old weave was 6.
         final step = cafe ? 12.0 : 6.0;
         final warp = Path(), weft = Path();
         for (var x = 0.0; x < size.width; x += step) {

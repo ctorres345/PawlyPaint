@@ -4,12 +4,6 @@ import '../logic/boosters.dart';
 import 'theme/paw_widgets.dart' show Art;
 import 'theme/tokens.dart';
 
-IconData boosterIcon(Booster b) => switch (b) {
-      Booster.bomb => Icons.flare_rounded,
-      Booster.wand => Icons.auto_fix_high_rounded,
-      Booster.brush => Icons.brush_rounded,
-    };
-
 /// The illustrated booster art under `assets/art/` (PAP-19, PAP-61).
 String boosterArt(Booster b) => switch (b) {
       Booster.bomb => 'icons/bomb.png',
@@ -18,7 +12,7 @@ String boosterArt(Booster b) => switch (b) {
     };
 
 /// The round booster buttons floating over the canvas corner, each with how
-/// many are left. An armed bomb or a running brush glows.
+/// many are left. An armed bomb or a running brush gets the accent ring.
 class BoosterBar extends StatelessWidget {
   const BoosterBar({
     super.key,
@@ -80,14 +74,13 @@ class _BoosterButton extends StatelessWidget {
           backgroundColor: empty ? t.muted : t.accent,
           textColor: empty ? t.surface : t.onAccent,
           offset: const Offset(-2, 2),
-          // An armed bomb or a running brush is ringed in the accent on the soft fill: one change, no glow loop.
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             width: 56,
             height: 56,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: active ? t.soft : t.surface,
+              color: t.surface,
               border: Border.all(color: active ? t.accent : t.outline, width: active ? 2 : 1),
               boxShadow: t.shadow,
             ),

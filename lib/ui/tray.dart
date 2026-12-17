@@ -131,26 +131,27 @@ class _TrayState extends State<Tray> {
         // rather than overflowing them.
         return MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.3,
-          child: Material(
-            color: t.surface,
-            shape: horizontal
-                ? RoundedRectangleBorder(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(PawRadius.hero)),
-                    side: BorderSide(color: t.outline),
-                  )
-                : RoundedRectangleBorder(
-                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(PawRadius.hero)),
-                    side: BorderSide(color: t.outline),
-                  ),
-            child: SizedBox(
-              height: horizontal ? 108 : null,
-              width: horizontal ? null : 96,
-              child: Flex(
-                direction: widget.axis,
-                children: [
-                  Padding(padding: const EdgeInsets.all(4), child: sortButton),
-                  Expanded(child: list),
-                ],
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: t.surface,
+              border:
+                  horizontal ? Border(top: BorderSide(color: t.outline)) : Border(left: BorderSide(color: t.outline)),
+              borderRadius: horizontal
+                  ? const BorderRadius.vertical(top: Radius.circular(PawRadius.hero))
+                  : const BorderRadius.horizontal(left: Radius.circular(PawRadius.hero)),
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: SizedBox(
+                height: horizontal ? 108 : null,
+                width: horizontal ? null : 96,
+                child: Flex(
+                  direction: widget.axis,
+                  children: [
+                    Padding(padding: const EdgeInsets.all(4), child: sortButton),
+                    Expanded(child: list),
+                  ],
+                ),
               ),
             ),
           ),
@@ -249,7 +250,8 @@ class _ColorChipState extends State<_ColorChip> with SingleTickerProviderStateMi
                     width: 44,
                     height: 44,
                     child: CustomPaint(
-                      painter: _ChipGemPainter(paints, progress, t.outline),
+                      painter: _ChipGemPainter(paints, progress, t.outline, t.ink,
+                          dark: Theme.of(context).brightness == Brightness.dark),
                       child: Center(
                         child: done
                             ? Icon(Icons.check_rounded, size: 22, color: paints.onColor)
@@ -266,7 +268,7 @@ class _ColorChipState extends State<_ColorChip> with SingleTickerProviderStateMi
                     style: Theme.of(context)
                         .textTheme
                         .labelMedium
-                        ?.copyWith(fontWeight: FontWeight.w700, color: selected ? t.accent : t.ink),
+                        ?.copyWith(fontWeight: FontWeight.w700, color: selected ? t.onSoft : t.ink),
                   ),
                 ],
               ),
@@ -317,11 +319,13 @@ class _BurstPainter extends CustomPainter {
 
 /// The chip's gem with a ring around it that fills as the color is painted.
 class _ChipGemPainter extends CustomPainter {
-  _ChipGemPainter(this.paints, this.progress, this.track);
+  _ChipGemPainter(this.paints, this.progress, this.track, this.ink, {required this.dark});
 
   final GemPaints paints;
   final double progress;
   final Color track;
+  final Color ink;
+  final bool dark;
   final CanvasTheme _theme = canvasTheme;
   Object get look => (_theme, paints.shape);
 
@@ -336,13 +340,19 @@ class _ChipGemPainter extends CustomPainter {
     drawGem(canvas, box.deflate(5), paints);
     final arc = box.deflate(1.5);
     canvas.drawArc(arc, 0, 2 * math.pi, false, _ring..color = track);
-    // Very light colors get a darker ring so it shows on the light tray.
-    final c =
-        paints.color.computeLuminance() > 0.7 ? Color.lerp(paints.color, const Color(0xFF000000), 0.35)! : paints.color;
+    final lum = paints.color.computeLuminance();
+    final c = dark
+        ? (lum < 0.15 ? Color.lerp(paints.color, ink, 0.5)! : paints.color)
+        : (lum > 0.7 ? Color.lerp(paints.color, const Color(0xFF000000), 0.35)! : paints.color);
     if (progress > 0) canvas.drawArc(arc, -math.pi / 2, 2 * math.pi * progress, false, _ring..color = c);
   }
 
   @override
   bool shouldRepaint(_ChipGemPainter old) =>
-      old.paints != paints || old.look != look || old.progress != progress || old.track != track;
+      old.paints != paints ||
+      old.look != look ||
+      old.progress != progress ||
+      old.track != track ||
+      old.ink != ink ||
+      old.dark != dark;
 }

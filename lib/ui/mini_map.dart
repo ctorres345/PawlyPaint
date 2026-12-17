@@ -20,18 +20,26 @@ class MiniMap extends StatefulWidget {
     required this.cellPaint,
     required this.view,
     this.maxSide = 96,
+    this.look,
   });
 
   /// The Paint canvas: painted drills in color, the rest pale.
-  MiniMap.paint({Key? key, required GameController game, required BoardView view, required List<GemPaints> paints})
-      : this(
+  MiniMap.paint({
+    Key? key,
+    required GameController game,
+    required BoardView view,
+    required List<GemPaints> paints,
+    Paint? empty,
+  }) : this(
           key: key,
           width: game.puzzle.width,
           height: game.puzzle.height,
           board: game,
           version: () => game.boardVersion,
-          cellPaint: (i) => game.placed[i] == 1 ? paints[game.puzzle.cells[i]].base : paints[game.puzzle.cells[i]].pale,
+          cellPaint: (i) =>
+              game.placed[i] == 1 ? paints[game.puzzle.cells[i]].base : empty ?? paints[game.puzzle.cells[i]].pale,
           view: view,
+          look: empty?.color,
         );
 
   final int width;
@@ -43,6 +51,9 @@ class MiniMap extends StatefulWidget {
 
   /// How cell i looks on the map, or null to leave it empty.
   final Paint? Function(int i) cellPaint;
+
+  /// Changes when [cellPaint]'s colors change without a board change, such as a theme switch.
+  final Object? look;
   final BoardView view;
   final double maxSide;
 
@@ -151,8 +162,6 @@ class _MiniMapPainter extends CustomPainter {
 
   final MiniMap map;
   final _MapCache cache;
-
-  /// The box around the part on screen: the theme's accent.
   final Color frameColor;
 
   static final _frame = Paint()
@@ -187,7 +196,7 @@ class _MiniMapPainter extends CustomPainter {
   @override
   bool shouldRepaint(_MiniMapPainter old) {
     // A new board (a restart) means the cached picture is stale too.
-    if (old.map.board != map.board) cache.version = null;
+    if (old.map.board != map.board || old.map.look != map.look) cache.version = null;
     return old.map != map || old.frameColor != frameColor;
   }
 }

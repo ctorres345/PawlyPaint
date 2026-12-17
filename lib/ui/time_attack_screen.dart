@@ -7,6 +7,7 @@ import '../logic/time_attack.dart';
 import '../models/puzzle.dart';
 import '../state/progress_store.dart';
 import 'coach.dart';
+import 'play_hud.dart' show formatClock;
 import 'sort_screen.dart';
 import 'theme/paw_widgets.dart' show Art, StickerTitle;
 import 'theme/tokens.dart';
@@ -55,7 +56,6 @@ class TimeAttackScreen extends StatelessWidget {
         open: open,
       );
 
-  // Follows the app's light or dark theme like the menus (PAP-22).
   @override
   Widget build(BuildContext context) {
     final store = ProgressScope.of(context);
@@ -71,7 +71,6 @@ class TimeAttackScreen extends StatelessWidget {
             'big combos add two. Hints and shakes cost ${TimeAttack.helpCost} seconds.',
             style: text.bodyMedium?.copyWith(color: t.muted, fontSize: 14, height: 1.45),
           ),
-          // Room for the card's ears above it.
           const SizedBox(height: PawSpace.xl),
           _DailyChallengeCard(
             difficulty: TimeAttack.daily(ProgressStore.clock(), courses).difficulty,
@@ -96,8 +95,6 @@ class TimeAttackScreen extends StatelessWidget {
   }
 }
 
-String _clock(int seconds) => '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
-
 class _DifficultyCard extends StatelessWidget {
   const _DifficultyCard({required this.difficulty, required this.record, required this.unlocked, required this.onPlay});
 
@@ -118,7 +115,7 @@ class _DifficultyCard extends StatelessWidget {
                 ? 'Not played yet'
                 : '${record.wins > 0 ? 'Best ${record.bestScore} · ' : ''}${record.wins}/${record.plays} won'
                     '${record.bestCombo > 1 ? ' · combo ×${record.bestCombo}' : ''}',
-            if (record.wins > 0) 'Most time left: ${_clock(record.bestLeft)}',
+            if (record.wins > 0) 'Most time left: ${formatClock(record.bestLeft)}',
           ]
         : ['Win a ${previous!.label} round to unlock'];
     final row = Row(
@@ -145,11 +142,20 @@ class _DifficultyCard extends StatelessWidget {
       ],
     );
     final radius = BorderRadius.circular(PawRadius.tile);
+    final VoidCallback onTap = unlocked
+        ? onPlay
+        : () => ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(
+            content: Text('Win a ${previous!.label} round to unlock ${difficulty.label}.'),
+            behavior: SnackBarBehavior.floating,
+          ));
     return Semantics(
       button: true,
       label: unlocked
           ? '${difficulty.label}, best score ${record.bestScore}, ${record.wins} wins'
           : '${difficulty.label}, locked',
+      onTap: onTap,
       excludeSemantics: true,
       child: CustomPaint(
         foregroundPainter: unlocked ? null : DashedBorder(t.outline, PawRadius.tile, width: 2),
@@ -165,14 +171,7 @@ class _DifficultyCard extends StatelessWidget {
             borderRadius: radius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: unlocked
-                  ? onPlay
-                  : () => ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(
-                      content: Text('Win a ${previous!.label} round to unlock ${difficulty.label}.'),
-                      behavior: SnackBarBehavior.floating,
-                    )),
+              onTap: onTap,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 72),
                 child: Padding(
@@ -189,7 +188,7 @@ class _DifficultyCard extends StatelessWidget {
 }
 
 /// Today's challenge: the same surprise board all day, so every try is a
-/// shot at a better score. The screen's one card with cat ears (PAP-19).
+/// shot at a better score.
 class _DailyChallengeCard extends StatelessWidget {
   const _DailyChallengeCard({required this.difficulty, required this.record, required this.onPlay});
 
@@ -223,7 +222,8 @@ class _DailyChallengeCard extends StatelessWidget {
     final radius = BorderRadius.circular(PawRadius.hero);
     return Semantics(
       button: true,
-      label: "Today's challenge, ${difficulty.label}. $status",
+      label: "Today's challenge, ${difficulty.label}. A new board every day, same picture on every try. $status",
+      onTap: onPlay,
       excludeSemantics: true,
       child: Stack(
         clipBehavior: Clip.none,
