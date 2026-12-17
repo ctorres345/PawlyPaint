@@ -393,9 +393,6 @@ class JukeboxSongsTest(unittest.TestCase):
         others = [n for n, _ in compose_music.SONGS + compose_music.SECRET_SONGS + course_music.SONGS]
         self.assertFalse(set(ids) & set(others))
 
-    def test_they_are_not_rendered_by_default(self):
-        self.assertFalse({n for n, _ in jukebox_music.SONGS} & {n for n, _ in compose_music.SONGS})
-
     def test_every_song_is_a_passing_loop(self):
         for name, _ in jukebox_music.SONGS:
             with self.subTest(song=name):

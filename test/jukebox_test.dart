@@ -28,9 +28,8 @@ void main() {
 
   JukeboxSong song(String courseId) => jukeboxSongOf(courseId)!;
 
-  Future<void> finish(ProgressStore store, Iterable<Puzzle> pictures, {int stars = 1}) async {
+  Future<void> finishInPaintAndSort(ProgressStore store, Iterable<Puzzle> pictures, {int stars = 1}) async {
     for (final (i, p) in pictures.indexed) {
-      // Paint and Sort both count, with any stars.
       await store.recordCompletion(i.isEven ? p.id : PlayMode.sort.key(p.id), score: 1, stars: stars, seconds: 1);
     }
   }
@@ -63,6 +62,24 @@ void main() {
       expect(labels.toSet(), hasLength(labels.length));
     });
 
+    test('the ids never change: they are the saved choice and the asset names', () {
+      expect([
+        for (final s in jukeboxSongs) s.id
+      ], [
+        'cozy-corner',
+        'paw-parade',
+        'petal-breeze',
+        'candy-jar',
+        'purring-latte',
+        'snowy-window',
+        'bubble-lagoon',
+        'canopy-stroll',
+        'pixel-picnic',
+        'sunny-seedlings',
+        'starlit-cards',
+      ]);
+    });
+
     test('finishedCourses wants every picture, and an empty course never counts', () {
       final courses = {
         'a': ['a1', 'a2'],
@@ -82,15 +99,15 @@ void main() {
       addTearDown(unbind);
       final animals = courses.firstWhere((c) => c.id == 'animals').puzzles;
       final garden = courses.firstWhere((c) => c.id == 'garden').puzzles;
-      await finish(store, animals);
-      await finish(store, garden.skip(1));
+      await finishInPaintAndSort(store, animals);
+      await finishInPaintAndSort(store, garden.skip(1));
       expect(music.isOpen(song('animals')), isTrue);
       expect(music.isOpen(song('garden')), isFalse);
       expect(music.isOpen(song('classics')), isFalse);
       expect(music.shufflePool, contains(song('animals')));
       expect(music.shufflePool, isNot(contains(song('garden'))));
 
-      await finish(store, [garden.first]);
+      await finishInPaintAndSort(store, [garden.first]);
       expect(music.isOpen(song('garden')), isTrue);
     });
 
@@ -99,7 +116,7 @@ void main() {
       final courses = buildCourses().where((c) => c.id != 'tarot').toList();
       final unbind = bindJukeboxSongs(store, music, courses);
       addTearDown(unbind);
-      await finish(store, buildCourses().firstWhere((c) => c.id == 'tarot').puzzles);
+      await finishInPaintAndSort(store, buildCourses().firstWhere((c) => c.id == 'tarot').puzzles);
       expect(music.isOpen(song('tarot')), isFalse);
     });
 
@@ -172,7 +189,7 @@ void main() {
     testWidgets('locked: one row for the course closest to done, and how many more', (tester) async {
       final store = ProgressStore.memory(pictureCount: 100);
       final garden = courses.firstWhere((c) => c.id == 'garden');
-      await tester.runAsync(() => finish(store, garden.puzzles.take(3)));
+      await tester.runAsync(() => finishInPaintAndSort(store, garden.puzzles.take(3)));
       final unbind = bindJukeboxSongs(store, music, courses);
       addTearDown(unbind);
       await openSheet(tester, store);
@@ -180,22 +197,22 @@ void main() {
       final row = find.widgetWithText(LockedItemRow, 'Garden song');
       await showRow(tester, row);
       expect(row, findsOneWidget);
-      expect(find.text('Finish every Garden picture'), findsOneWidget);
+      expect(find.text('Finish every picture in Garden'), findsOneWidget);
       expect(find.text('3/${garden.puzzles.length}'), findsOneWidget);
-      expect(find.text('${courses.length - 1} more course songs to find'), findsOneWidget);
+      expect(find.text('${courses.length - 1} more jukebox songs to unlock'), findsOneWidget);
       expect(find.text(song('garden').label), findsNothing, reason: 'its name stays a surprise');
       expect(
         tester.getSemantics(row),
-        matchesSemantics(label: 'Garden song, locked. Finish every Garden picture. You have 3.'),
+        matchesSemantics(
+            label: 'Garden song, locked. Finish every picture in Garden. 3 of ${garden.puzzles.length} done.'),
       );
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('open: the song can be picked on its course tint, and picking it counts for Dressed up',
-        (tester) async {
+    testWidgets('open: the song can be picked, and picking it counts for Dressed up', (tester) async {
       final store = ProgressStore.memory(pictureCount: 100);
       final classics = courses.firstWhere((c) => c.id == 'classics');
-      await tester.runAsync(() => finish(store, classics.puzzles));
+      await tester.runAsync(() => finishInPaintAndSort(store, classics.puzzles));
       final unbind = bindJukeboxSongs(store, music, courses);
       addTearDown(unbind);
       await openSheet(tester, store);
@@ -221,7 +238,7 @@ void main() {
       for (final c in courses) {
         await showRow(tester, find.text(song(c.id).label));
       }
-      expect(find.textContaining('more course song'), findsNothing);
+      expect(find.textContaining('more jukebox song'), findsNothing);
       expect(find.byWidgetPredicate((w) => w is LockedItemRow && w.name.endsWith(' song')), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
@@ -233,7 +250,7 @@ void main() {
         await openSheet(tester, store, brightness: brightness, textScale: 2, size: const Size(320, 640));
         await showRow(tester, find.text(song('animals').label));
         await showRow(tester, find.widgetWithText(LockedItemRow, 'Garden song'));
-        await showRow(tester, find.textContaining('more course songs'));
+        await showRow(tester, find.textContaining('more jukebox songs'));
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
       });

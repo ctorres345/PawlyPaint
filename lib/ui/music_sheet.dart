@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/courses.dart';
@@ -89,13 +91,8 @@ class _MusicSheet extends StatelessWidget {
               onTap: music.muted
                   ? null
                   : () {
+                      _countJukeboxPickForDressedUp(context, music, theme);
                       music.setChoice(theme);
-                      // A jukebox song is a cosmetic she earned: picking one counts for Dressed up.
-                      if (theme is JukeboxSong && music.isOpen(theme)) {
-                        if (ProgressScope.maybeOf(context) case final store? when !store.isReadOnly) {
-                          markCosmeticUsed(store);
-                        }
-                      }
                     },
               child: Opacity(
                 opacity: music.muted ? .5 : 1,
@@ -185,9 +182,7 @@ class _MusicSheet extends StatelessWidget {
                       ),
                     ),
                 ],
-              // PAP-47: the café jukebox, a song for each course, on the course's tint once every picture is
-              // finished; until then one locked row for the course closest to done, so the sheet stays short.
-              ..._jukebox(context, music, courses, option, header),
+              ..._jukeboxRowsWithNearestLock(context, music, courses, option, header),
               // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars;
               // until then one locked card per course, so the sheet stays short.
               for (final course in courses)
@@ -242,8 +237,18 @@ class _MusicSheet extends StatelessWidget {
   }
 }
 
-/// The café jukebox rows: the open songs, then one locked row for the nearest course and how many more there are.
-List<Widget> _jukebox(
+void _countJukeboxPickForDressedUp(BuildContext context, MusicController music, Song? picked) {
+  final store = ProgressScope.maybeOf(context);
+  if (picked is JukeboxSong && music.isOpen(picked) && store != null && !store.isReadOnly) {
+    unawaited(markCosmeticUsed(store).catchError((Object e) => debugPrint('Dressed up not saved: $e')));
+  }
+}
+
+/// Of the [locked] courses, the one with the largest share of pictures [done]; the earliest wins a tie.
+T _closestToDone<T extends ({Course course, JukeboxSong song})>(List<T> locked, Map<Course, int> done) => locked
+    .reduce((a, b) => done[b.course]! * a.course.puzzles.length > done[a.course]! * b.course.puzzles.length ? b : a);
+
+List<Widget> _jukeboxRowsWithNearestLock(
   BuildContext context,
   MusicController music,
   List<Course> buildCourses,
@@ -263,13 +268,9 @@ List<Widget> _jukebox(
     for (final e in courses)
       if (!music.isOpen(e.song)) e
   ];
-  final finished = ProgressScope.maybeOf(context)?.finishedPictures ?? const <String>{};
-  int done(Course c) => c.puzzles.where((p) => finished.contains(p.id)).length;
-  // The locked course she is closest to finishing; the first in the list on a tie.
-  final next = locked.isEmpty
-      ? null
-      : locked.reduce(
-          (a, b) => done(b.course) * a.course.puzzles.length > done(a.course) * b.course.puzzles.length ? b : a);
+  final store = ProgressScope.maybeOf(context);
+  final done = {for (final e in locked) e.course: store?.completedIn(e.course.puzzles) ?? 0};
+  final next = locked.isEmpty ? null : _closestToDone(locked, done);
   final more = locked.length - 1;
   return [
     const SizedBox(height: PawSpace.sm),
@@ -289,20 +290,23 @@ List<Widget> _jukebox(
               child: LockedItemRow(
                 name: '${next.course.title} song',
                 need: next.course.puzzles.length,
-                have: done(next.course),
-                hint: 'Finish every ${next.course.title} picture',
+                have: done[next.course]!,
+                hint: 'Finish every picture in ${next.course.title}',
               ),
             ),
           ),
         ),
       ),
-    // Below the card, so the count reads as the section's and not that course's.
+    // Below the card, so the count reads as the section's and not that course's (Via, PAP-47).
     if (more > 0)
       Padding(
-        padding: const EdgeInsets.only(bottom: PawSpace.sm),
-        child: Text(
-          more == 1 ? '1 more course song to find' : '$more more course songs to find',
-          style: Theme.of(context).textTheme.bodySmall,
+        padding: const EdgeInsets.only(bottom: PawSpace.md),
+        child: Opacity(
+          opacity: music.muted ? .5 : 1,
+          child: Text(
+            more == 1 ? '1 more jukebox song to unlock' : '$more more jukebox songs to unlock',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
       ),
   ];

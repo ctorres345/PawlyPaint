@@ -108,7 +108,7 @@ class JukeboxSong implements Song {
 /// the sideload-only courses have their own songs ([CourseSong]). The ids are the saved choice: never rename them.
 const jukeboxSongs = [
   JukeboxSong('cozy-corner', 'Cozy Corner', 'Felt piano and warm keys', 'music/cozy-corner.m4a', courseId: 'classics'),
-  JukeboxSong('paw-parade', 'Paw Parade', 'Bouncy marimba and guitar', 'music/paw-parade.m4a', courseId: 'animals'),
+  JukeboxSong('paw-parade', 'Paw Parade', 'Marimba and guitar', 'music/paw-parade.m4a', courseId: 'animals'),
   JukeboxSong('petal-breeze', 'Petal Breeze', 'A hummed tune and soft guitar', 'music/petal-breeze.m4a',
       courseId: 'garden'),
   JukeboxSong('candy-jar', 'Candy Jar', 'Music box and sugar sparkles', 'music/candy-jar.m4a', courseId: 'sweets'),
@@ -381,11 +381,7 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
   /// What Random shuffles: the Pixel café themes and every unlocked reward, jukebox and course song.
   List<Song> get shufflePool => [
         ...MusicTheme.values,
-        for (final s in rewardSongs)
-          if (isOpen(s)) s,
-        for (final s in jukeboxSongs)
-          if (isOpen(s)) s,
-        for (final s in courseSongs)
+        for (final s in <Song>[...rewardSongs, ...jukeboxSongs, ...courseSongs])
           if (isOpen(s)) s
       ];
 

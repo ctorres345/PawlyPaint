@@ -58,7 +58,7 @@ class LockedItemRow extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final opens = hint ?? unlocksAtText(need);
     return Semantics(
-      label: '$name, locked. $opens. You have $shown.',
+      label: '$name, locked. $opens. ${hint == null ? 'You have $shown' : '$shown of $need done'}.',
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: PawSpace.sm),

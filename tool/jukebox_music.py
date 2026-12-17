@@ -12,25 +12,31 @@ Rendered through compose_music.py:
 
 import os
 import random
+from typing import NamedTuple
 
 import compose_music as cm
 import course_music as crs
 
+class _Lead(NamedTuple):
+    voice: object
+    gain: float
+    tail_beats: float
+    kwargs: dict
+
+
 _LEADS = {
-    # name: (voice, gain, extra beats of tail, keyword arguments)
-    'marimba': (crs.voice_marimba, 0.24, 0.8, {}),
-    'music_box': (crs.voice_music_box, 0.20, 1.0, {}),
-    'guitar': (crs.voice_soft_guitar, 0.24, 0.6, {}),
-    'felt': (crs.voice_felt_piano, 0.20, 0.8, {}),
-    'pluck': (crs.voice_sparkle_pluck, 0.17, 0.6, {}),
-    'breathy': (crs.voice_breathy_lead, 0.16, 0.2, {'vowel': 'oo'}),
-    'triangle': (cm.voice_triangle_lead, 0.17, 0.1, {'sustain': 0.60, 'release_sec': 0.13}),
-    'pulse': (cm.voice_pulse_lead, 0.14, 0.0, {'duty': 0.25, 'cutoff_hz': 2800.0, 'vib_cents': 6.0}),
+    'marimba': _Lead(crs.voice_marimba, 0.24, 0.8, {}),
+    'music_box': _Lead(crs.voice_music_box, 0.20, 1.0, {}),
+    'guitar': _Lead(crs.voice_soft_guitar, 0.24, 0.6, {}),
+    'felt': _Lead(crs.voice_felt_piano, 0.20, 0.8, {}),
+    'pluck': _Lead(crs.voice_sparkle_pluck, 0.17, 0.6, {}),
+    'breathy': _Lead(crs.voice_breathy_lead, 0.16, 0.2, {'vowel': 'oo'}),
+    'triangle': _Lead(cm.voice_triangle_lead, 0.17, 0.1, {'sustain': 0.60, 'release_sec': 0.13}),
+    'pulse': _Lead(cm.voice_pulse_lead, 0.14, 0.0, {'duty': 0.25, 'cutoff_hz': 2800.0, 'vib_cents': 6.0}),
 }
 
 
-def _comp(track, comp, chord, s):
-    """One bar of accompaniment from `s`."""
+def _comp_bar(track, comp, chord, s):
     if comp == 'guitar':
         for off, dur, g in ((0.0, 1.4, 0.075), (1.5, 0.9, 0.05), (2.5, 1.4, 0.06), (3.5, 0.5, 0.045)):
             track.add_chord(crs.voice_soft_guitar, crs.voicing(chord, low=55)[:4], s + off, dur, gain=g,
@@ -54,8 +60,7 @@ def _comp(track, comp, chord, s):
                            gain=g if e % 2 == 0 else g * 0.75, pan=-0.2 + 0.05 * (e % 3))
 
 
-def _groove(track, groove, kit, s):
-    """One bar of drums from `s`."""
+def _drum_bar(track, groove, kit, s):
     kick, rim, shaker, snare, hat = kit
     if groove == 'soft':
         track.add_hit(kick, s, gain=0.16)
@@ -103,8 +108,8 @@ def _tune(out_dir, name, seed, bpm, key, mode, bars, lead, comp, groove, lo, hi,
         root = crs.bass_midi(chord, low=36)
         track.add_note(cm.voice_warm_bass, root, s, 1.5, gain=0.20, style='acoustic')
         track.add_note(cm.voice_warm_bass, root + 7, s + 2.0, 1.2, gain=0.15, style='acoustic')
-        _comp(track, comp, chord, s)
-        _groove(track, groove, kit, s)
+        _comp_bar(track, comp, chord, s)
+        _drum_bar(track, groove, kit, s)
         track.add_chord(crs.voice_air_pad, crs.voicing(chord, low=52)[:3], s, 3.8, gain=0.028, strum_sec=0.0,
                         pan_spread=0.7, attack=0.5)
         if twinkle and b % 2 == 1:
@@ -204,8 +209,8 @@ def starlit_cards(out_dir):
                  twinkle=True)
 
 
-# The ids are the asset names (assets/music/<id>.m4a) and the saved music choice: never rename them.
-# Course ids are in lib/state/music.dart (jukeboxSongs).
+# Ids are the asset names and the saved music choice; test/jukebox_test.dart pins them. Course ids: jukeboxSongs in
+# lib/state/music.dart.
 SONGS = [
     ('cozy-corner', cozy_corner),
     ('paw-parade', paw_parade),
