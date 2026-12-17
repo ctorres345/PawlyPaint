@@ -299,7 +299,8 @@ class CourseSongsTest(unittest.TestCase):
         ids = [name for name, _ in course_music.SONGS]
         self.assertEqual(len(ids), 9)
         self.assertEqual(len(set(ids)), 9)
-        self.assertEqual([n for n, _ in compose_music.all_songs()], ['menu', 'chill', 'fever', 'hip'] + ids)
+        self.assertEqual([n for n, _ in compose_music.all_songs()],
+                         ['menu', 'chill', 'fever', 'hip', 'moonlight-purr'] + ids)
 
     @classmethod
     def setUpClass(cls):
@@ -339,6 +340,35 @@ class CourseSongsTest(unittest.TestCase):
             with self.subTest(song=name), tempfile.TemporaryDirectory() as d:
                 rendered = _decoded(os.path.join(self.renders, name + '.wav'), d, 'render')
                 self.assertEqual(rendered, _decoded(os.path.join(music, name + '.m4a'), d, 'ship'))
+
+class SecretSongTest(unittest.TestCase):
+    """The secret song (PAP-45), a 3-star reward the app plays from assets/music/."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._dir = tempfile.TemporaryDirectory()
+        cls.wav = os.path.join(cls._dir.name, 'moonlight-purr.wav')
+        subprocess.run([sys.executable, '-B', os.path.join(HERE, 'compose_music.py'), cls._dir.name, 'moonlight-purr'],
+                       check=True, stdout=subprocess.DEVNULL)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._dir.cleanup()
+
+    def test_it_is_not_rendered_by_default(self):
+        self.assertNotIn('moonlight-purr', [n for n, _ in compose_music.SONGS])
+
+    def test_it_is_a_passing_loop(self):
+        result = check_music_loops.measure(self.wav)
+        self.assertEqual(check_music_loops.problems(*result), [], result)
+
+    @unittest.skipUnless(sys.platform == 'darwin' and shutil.which('afconvert'),
+                         'the asset was rendered with macOS libm and encoded with macOS afconvert')
+    def test_the_shipped_file_is_the_render_of_its_code(self):
+        shipped = os.path.join(os.path.dirname(HERE), 'assets', 'music', 'moonlight-purr.m4a')
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(_decoded(self.wav, d, 'render'), _decoded(shipped, d, 'ship'))
+
 
 if __name__ == '__main__':
     unittest.main()

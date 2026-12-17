@@ -16,6 +16,7 @@ import '../state/achievements.dart';
 import '../state/display_rate.dart';
 import '../state/music.dart';
 import '../state/progress_store.dart';
+import '../state/secrets.dart';
 import '../state/settings.dart';
 import '../state/sort_controller.dart';
 import 'badges.dart' show newBadgeLabel;

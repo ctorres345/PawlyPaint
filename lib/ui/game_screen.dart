@@ -1,3 +1,4 @@
+import '../state/secrets.dart';
 import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
@@ -413,6 +414,7 @@ class _GameScreenState extends State<_GamePage>
       seconds: game.seconds,
       courseId: widget.courseId,
     );
+    final secrets = takeFinishSecrets(allCourses, widget.store, ProgressStore.clock());
     // Taken now so a gift is never shown on a later finish if this screen closes early.
     final gifts = widget.store.takeDaysPlayedBonus();
     setState(() => _celebrate = true);
@@ -447,6 +449,7 @@ class _GameScreenState extends State<_GamePage>
       relaxed: relaxed,
       badges: badges,
       unlocked: takeNewUnlocks(widget.store, allCourses),
+      secrets: secrets,
       boosters: reward,
       replayOrder: game.order,
     );

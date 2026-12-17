@@ -55,6 +55,9 @@ mixin _SortFlow on _SortStateBase {
         courseId: widget.courseId,
       );
     }
+    final finishedPicture = difficulty == null;
+    final secrets =
+        finishedPicture ? takeFinishSecrets(allCourses, widget.store, ProgressStore.clock()) : const <SecretInfo>[];
     // Taken now so a gift is never shown on a later finish if this screen closes early.
     final gifts = widget.store.takeDaysPlayedBonus();
     // Let the last beads land, then glide out to the whole picture.
@@ -88,6 +91,7 @@ mixin _SortFlow on _SortStateBase {
       relaxed: relaxed,
       badges: badges,
       unlocked: takeNewUnlocks(widget.store, allCourses),
+      secrets: secrets,
       bestCombo: game.bestCombo,
       secondsLeft: difficulty == null ? null : secondsLeft,
       title: difficulty == null ? 'Masterpiece complete!' : 'You beat the clock!',

@@ -7,6 +7,7 @@ import '../data/courses.dart' show allCourses;
 import '../data/rewards.dart';
 
 import '../data/tutorial.dart';
+import '../logic/unlocks.dart';
 import '../state/achievements.dart';
 import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
@@ -17,6 +18,7 @@ import 'desk.dart';
 import 'game_screen.dart';
 import 'gem_style.dart';
 import 'locked_item_row.dart';
+import 'mochi_outfit.dart';
 import 'music_sheet.dart';
 import 'sort_screen.dart';
 import 'theme/paw_widgets.dart';
@@ -34,7 +36,7 @@ Future<bool> openInBrowser(Uri uri) async {
   }
 }
 
-/// Theme, palette, canvas and drills, play options, her name and the tutorials
+/// Theme, palette, canvas, drills and Mochi's look, play options, her name and the tutorials
 /// (PAP-19 "Settings" board), and the optional Ko-fi link.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.showSupport = !isStoreBuild, this.openLink = openInBrowser});
@@ -100,6 +102,10 @@ class SettingsScreen extends StatelessWidget {
                         ),
                     ],
                   ),
+                  const SizedBox(height: PawSpace.lg),
+                  const _Label('Mochi'),
+                  const SizedBox(height: PawSpace.sm),
+                  const _OutfitPicker(),
                 ],
               ),
             ),
@@ -472,6 +478,41 @@ class _PalettePicker extends StatelessWidget {
           LockedItemRow.forReward(p.reward!, unlocks,
               name: rewardInfo(p.reward!).name, leading: _PaletteSwatch(p, size: 36)),
       ],
+    );
+  }
+}
+
+class _OutfitPicker extends StatelessWidget {
+  const _OutfitPicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final reward = UnlockTables.rewardById(mochiOutfitRewardId)!;
+    if (!mochiOutfitOpen(unlocks)) {
+      return LockedItemRow.forReward(
+        reward,
+        unlocks,
+        name: rewardInfo(reward).name,
+        leading: const MochiArt('mochi/avatar.png', size: 36, outfit: true),
+      );
+    }
+    Widget option(String label, bool beret) => Expanded(
+          child: _Option(
+            label: label,
+            selected: settings.mochiOutfit == beret,
+            onTap: () {
+              settings.setMochiOutfit(beret);
+              if (beret) _announceCosmeticUse(context, store);
+            },
+            child: MochiArt('mochi/avatar.png', size: 44, outfit: beret),
+          ),
+        );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [option('Classic', false), option(mochiOutfitName, true), const Spacer()],
     );
   }
 }

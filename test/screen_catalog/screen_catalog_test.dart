@@ -10,11 +10,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawlypaint/data/courses.dart';
 import 'package:pawlypaint/data/sideload_songs.dart';
+import 'package:pawlypaint/logic/photo_frames.dart' show secretFrameId;
 import 'package:pawlypaint/logic/unlocks.dart';
 import 'package:pawlypaint/models/puzzle.dart';
 import 'package:pawlypaint/state/achievements.dart';
 import 'package:pawlypaint/state/music.dart';
 import 'package:pawlypaint/state/progress_store.dart';
+import 'package:pawlypaint/state/secrets.dart';
 import 'package:pawlypaint/state/settings.dart';
 import 'package:pawlypaint/ui/completion_sheet.dart';
 import 'package:pawlypaint/ui/course_screen.dart';
@@ -23,6 +25,7 @@ import 'package:pawlypaint/ui/gallery_screen.dart';
 import 'package:pawlypaint/ui/game_screen.dart';
 import 'package:pawlypaint/ui/home_screen.dart';
 import 'package:pawlypaint/ui/music_sheet.dart';
+import 'package:pawlypaint/ui/pettable_mochi.dart';
 import 'package:pawlypaint/ui/settings_screen.dart';
 import 'package:pawlypaint/ui/sort_screen.dart';
 import 'package:pawlypaint/ui/theme/paw_widgets.dart' show DockItem;
@@ -63,7 +66,7 @@ void main() {
     'settings': (_) => const SettingsScreen(),
   };
 
-  void openFinishSheet(WidgetTester tester) => unawaited(showCompletionSheet(
+  void openFinishSheet(WidgetTester tester, {List<SecretInfo> secrets = const []}) => unawaited(showCompletionSheet(
         tester.element(find.byType(GameScreen)),
         puzzle: puzzle,
         score: 1200,
@@ -73,6 +76,7 @@ void main() {
         isBest: true,
         bestCombo: 9,
         replayOrder: _oldSaveReplayOrder(puzzle),
+        secrets: secrets,
       ));
 
   final dialogs = <String, _Dialog>{
@@ -100,6 +104,13 @@ void main() {
     'paint-restart': _Dialog(shows: 'Start over?', 'paint', screens['paint']!, _startOver),
     'finish-sheet':
         _Dialog(shows: 'New best score', 'paint', screens['paint']!, (tester, _) async => openFinishSheet(tester)),
+    // PAP-45: a picture finished after midnight that also completes a course's Extreme pictures.
+    'finish-sheet-secret': _Dialog(shows: 'Secret found! Night owl', 'paint', screens['paint']!, (tester, store) async {
+      await tester.runAsync(() => store.addSecret(secretFrameId));
+      openFinishSheet(tester, secrets: [secretInfo(nightOwlSecret), secretInfo(secretFrameId)]);
+      await _settle(tester);
+      await tester.ensureVisible(find.text('Secret found! Night owl'));
+    }),
     'replay': _Dialog(shows: 'How you painted it', 'finish sheet', screens['paint']!, (tester, _) async {
       openFinishSheet(tester);
       await _settle(tester);
@@ -136,6 +147,16 @@ void main() {
     ),
     'how-to-play-sheet': _Dialog(
         shows: 'Paint tutorial', 'settings', screens['settings']!, (tester, _) => _tapText(tester, 'How to play')),
+    // PAP-45: ten pats on the Badges Mochi.
+    'mochi-friend-dialog': _Dialog(shows: 'You found a secret!', 'badges', screens['badges']!, (tester, _) async {
+      final mochi = find.byType(PettableMochi);
+      await tester.ensureVisible(mochi);
+      await tester.pump();
+      for (var i = 0; i < mochiPatsNeeded; i++) {
+        await tester.tap(mochi);
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }),
     'name-dialog': _Dialog(shows: 'Your name', 'badges', screens['badges']!, (tester, _) async {
       // EditableText's cursor timer asks for a frame every half second, so the dialog would never rest.
       EditableText.debugDeterministicCursor = true;

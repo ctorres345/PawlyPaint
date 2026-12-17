@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'mochi_outfit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
@@ -1468,7 +1469,7 @@ class _UnlockStrip extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(PawSpace.sm, PawSpace.sm, PawSpace.md, PawSpace.sm),
               child: Row(
                 children: [
-                  const Art('mochi/avatar.png', size: 40),
+                  const MochiArt('mochi/avatar.png', size: 40),
                   const SizedBox(width: PawSpace.sm),
                   Expanded(
                     child: Column(

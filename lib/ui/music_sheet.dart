@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../data/courses.dart';
+import '../data/rewards.dart';
+import '../logic/unlocks.dart';
 import '../models/puzzle.dart';
 import '../state/music.dart';
 import '../state/progress_store.dart';
+import 'locked_item_row.dart';
+import 'pettable_mochi.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
 import 'unlock_ui.dart';
@@ -123,7 +127,7 @@ class _MusicSheet extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Art('mochi/music.png', size: 52),
+                  const PettableMochi('mochi/music.png', size: 52),
                   const SizedBox(width: PawSpace.md),
                   Expanded(child: Text('Music & sounds', style: text.titleLarge)),
                   IconButton(
@@ -149,6 +153,27 @@ class _MusicSheet extends StatelessWidget {
                   m.label,
                   m.blurb,
                 ),
+              // PAP-45: the secret song, a 3-star reward; until then a locked row keeps its name a secret.
+              for (final song in rewardSongs)
+                if (UnlockTables.rewardById(song.rewardId) case final reward?) ...[
+                  const SizedBox(height: PawSpace.sm),
+                  header(rewardInfo(reward).name),
+                  const SizedBox(height: PawSpace.sm),
+                  if (music.isOpen(song))
+                    option(song, Icons.nightlight_round, song.label, song.blurb)
+                  else
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: PawSpace.sm),
+                      child: LockedSurface(
+                        radius: 16,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: PawSpace.md),
+                          child: LockedItemRow.forReward(reward, ProgressScope.of(context).currentUnlocks,
+                              name: 'Mystery tune'),
+                        ),
+                      ),
+                    ),
+                ],
               // PAP-132: each special course's songs, on the course's tint once every picture has 3 stars;
               // until then one locked card per course, so the sheet stays short.
               for (final course in courses)

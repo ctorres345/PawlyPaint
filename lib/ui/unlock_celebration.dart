@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'mochi_outfit.dart';
 import 'package:flutter/material.dart';
 
 import '../data/rewards.dart';
@@ -172,13 +173,7 @@ class _UnlockCelebrationState extends State<UnlockCelebration> with TickerProvid
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset(
-                            'assets/art/mochi/celebrate.png',
-                            width: 72,
-                            height: 72,
-                            cacheWidth:
-                                math.max(1, (72 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
-                          ),
+                          MochiArt('mochi/celebrate.png', size: 72, outfit: celebratesOutfit(rewards) ? true : null),
                           const SizedBox(width: PawSpace.sm),
                           Flexible(
                             child: Text(

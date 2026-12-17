@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'mochi_outfit.dart';
 import 'package:flutter/material.dart';
 
 import '../data/rewards.dart';
@@ -205,13 +206,7 @@ class _AllEarnedCard extends StatelessWidget {
         decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(28)),
         child: Row(
           children: [
-            Image.asset(
-              'assets/art/mochi/celebrate.png',
-              width: 64,
-              height: 64,
-              cacheWidth: math.max(1, (64 * math.max(2.0, MediaQuery.devicePixelRatioOf(context))).round()),
-              excludeFromSemantics: true,
-            ),
+            const MochiArt('mochi/celebrate.png', size: 64),
             const SizedBox(width: PawSpace.md),
             Expanded(
               child: Text(

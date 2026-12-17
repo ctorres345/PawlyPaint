@@ -24,7 +24,8 @@ class RewardInfo {
 
   /// Whether the build has the reward's content yet. Until then the Unlocks
   /// screen and the celebration say it is on its way. Frames shipped in PAP-43,
-  /// canvases in PAP-16, palettes in PAP-44; the content tickets (PAP-45 to PAP-47) set it for theirs.
+  /// canvases in PAP-16, palettes in PAP-44, the secret song and Mochi outfit in PAP-45; the
+  /// other content tickets (PAP-46, PAP-47) set it for theirs.
   final bool ready;
 }
 
@@ -51,8 +52,9 @@ const _info = {
   'reward.frame.lace': RewardInfo('Lace frame', 'Photo frame', 'frames/frame_photo_lace.png',
       'A delicate lace border for saved pictures.', 'So fancy!',
       ready: true),
-  'reward.secret.song':
-      RewardInfo('Secret song', 'Music', 'mochi/music.png', 'A new tune to paint along to.', "Let's dance!"),
+  'reward.secret.song': RewardInfo('Secret song', 'Music', 'mochi/music.png',
+      'Moonlight Purr, a new tune to paint along to. Pick it in Music & sounds.', "Let's dance!",
+      ready: true),
   'reward.drill.pastel':
       RewardInfo('Pastel drills', 'Drill shape', 'icons/gems.png', 'Gems in soft candy colors.', 'Sweet as candy!'),
   'reward.bg.starry': RewardInfo('Starry night canvas', 'Background', 'icons/canvas.png',
@@ -61,8 +63,9 @@ const _info = {
   'reward.frame.paw': RewardInfo('Paw print frame', 'Photo frame', 'frames/frame_photo_paw.png',
       'Little paw prints around saved pictures.', 'Paws up!',
       ready: true),
-  'reward.mochi.outfit':
-      RewardInfo('Mochi outfit', 'For Mochi', 'mochi/happy.png', 'A new outfit for Mochi.', 'Do I look cute?'),
+  'reward.mochi.outfit': RewardInfo('Mochi outfit', 'For Mochi', 'mochi/happy.png',
+      "A painter's beret for Mochi. Put it on in Settings.", 'Do I look cute?',
+      ready: true),
   'reward.drill.holographic': RewardInfo(
       'Holographic drills', 'Drill shape', 'icons/gems.png', 'Gems that shimmer with every color.', 'Shiny!'),
   'reward.palette.strawberry': RewardInfo('Strawberry Milk palette', 'Palette', 'icons/palette_strawberry.png',
