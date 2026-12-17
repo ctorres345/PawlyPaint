@@ -1336,8 +1336,8 @@
       "file": "lib/ui/completion_sheet.dart",
       "line": null,
       "issue": "On small phones the completion sheet scrolls: the frame picker and the main button sit below the fold.",
-      "last_seen": "2026-12-16T22:18:33",
-      "run": "20261217T031833Z"
+      "last_seen": "2026-12-16T22:31:21",
+      "run": "20261217T033120Z"
     },
     {
       "id": "VIA-completion-sheet-56b8f47f",
@@ -2535,7 +2535,7 @@
       "severity": "med",
       "file": "lib/state/music.dart",
       "line": 16,
-      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '<thing> and a <beat>', so the three rows do not scan as a set.",
+      "issue": "Hip's blurb is a comma fragment while Chill and Fever use '\u003cthing> and a \u003cbeat>', so the three rows do not scan as a set.",
       "last_seen": "2026-12-05T01:43:30",
       "run": "20261205T064134Z",
       "fixed_in": "20261205T071425Z"
@@ -2619,8 +2619,8 @@
       "file": "lib/ui/tray.dart",
       "line": 271,
       "issue": "Selected tray chip count uses --on-soft instead of --accent; accent on soft is 3.9:1 in light, under AA for 13px text.",
-      "last_seen": "2026-12-16T22:18:33",
-      "run": "20261217T031833Z"
+      "last_seen": "2026-12-16T22:31:21",
+      "run": "20261217T033120Z"
     },
     {
       "id": "VIA-paint-7ac8704a",
@@ -2632,8 +2632,8 @@
       "file": "lib/ui/game_screen.dart",
       "line": null,
       "issue": "The HUD chips sit in Flexible(flex: 0) + FittedBox, so they do not scale down; very long scores or large text could squeeze the progress bar.",
-      "last_seen": "2026-12-16T22:18:33",
-      "run": "20261217T031833Z"
+      "last_seen": "2026-12-16T22:31:21",
+      "run": "20261217T033120Z"
     },
     {
       "id": "VIA-paint-bad787f8",
@@ -2873,8 +2873,8 @@
       "file": "lib/ui/sort/sort_tray.dart",
       "line": 73,
       "issue": "Empty tray slots use muted at 60% instead of --outline; --outline on --tint is about 1.1:1 and the slots would vanish.",
-      "last_seen": "2026-12-16T22:18:33",
-      "run": "20261217T031833Z"
+      "last_seen": "2026-12-16T22:31:21",
+      "run": "20261217T033120Z"
     },
     {
       "id": "VIA-sort-1e27ace6",
@@ -2914,8 +2914,8 @@
       "file": "lib/ui/sort/sort_layout.dart",
       "line": null,
       "issue": "The Hold to peek card covers the top-left beads at the default fit.",
-      "last_seen": "2026-12-16T22:18:33",
-      "run": "20261217T031833Z"
+      "last_seen": "2026-12-16T22:31:21",
+      "run": "20261217T033120Z"
     },
     {
       "id": "VIA-sort-919b6275",
