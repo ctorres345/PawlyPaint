@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../state/game_controller.dart';
 import '../state/settings.dart' show CanvasTheme, canvasTheme;
 import 'gem_style.dart';
+import 'theme/tokens.dart';
 
 enum TraySort { number, remaining }
 
@@ -91,7 +92,7 @@ class _TrayState extends State<Tray> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.paw;
     final sort = widget.sort;
     return ListenableBuilder(
       listenable: game,
@@ -121,6 +122,7 @@ class _TrayState extends State<Tray> {
           },
         );
         final sortButton = IconButton(
+          style: IconButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: t.ink),
           tooltip: sort == TraySort.number ? 'Sorted by number' : 'Sorted by drills left',
           icon: Icon(sort == TraySort.number ? Icons.format_list_numbered_rounded : Icons.sort_rounded),
           onPressed: () => widget.onSortChanged(sort == TraySort.number ? TraySort.remaining : TraySort.number),
@@ -129,22 +131,27 @@ class _TrayState extends State<Tray> {
         // rather than overflowing them.
         return MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.3,
-          child: Material(
-            color: scheme.surface,
-            elevation: 6,
-            shadowColor: const Color(0x55000000),
-            borderRadius: horizontal
-                ? const BorderRadius.vertical(top: Radius.circular(20))
-                : const BorderRadius.horizontal(left: Radius.circular(20)),
-            child: SizedBox(
-              height: horizontal ? 108 : null,
-              width: horizontal ? null : 96,
-              child: Flex(
-                direction: widget.axis,
-                children: [
-                  Padding(padding: const EdgeInsets.all(4), child: sortButton),
-                  Expanded(child: list),
-                ],
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: t.surface,
+              border:
+                  horizontal ? Border(top: BorderSide(color: t.outline)) : Border(left: BorderSide(color: t.outline)),
+              borderRadius: horizontal
+                  ? const BorderRadius.vertical(top: Radius.circular(PawRadius.hero))
+                  : const BorderRadius.horizontal(left: Radius.circular(PawRadius.hero)),
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: SizedBox(
+                height: horizontal ? 108 : null,
+                width: horizontal ? null : 96,
+                child: Flex(
+                  direction: widget.axis,
+                  children: [
+                    Padding(padding: const EdgeInsets.all(4), child: sortButton),
+                    Expanded(child: list),
+                  ],
+                ),
               ),
             ),
           ),
@@ -196,7 +203,7 @@ class _ColorChipState extends State<_ColorChip> with SingleTickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.paw;
     final remaining = widget.remaining, symbol = widget.symbol, paints = widget.paints, selected = widget.selected;
     final done = remaining == 0;
     final progress = widget.total == 0 ? 1.0 : 1 - remaining / widget.total;
@@ -233,8 +240,8 @@ class _ColorChipState extends State<_ColorChip> with SingleTickerProviderStateMi
               padding: const EdgeInsets.symmetric(vertical: 4),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                color: selected ? scheme.primaryContainer : Colors.transparent,
-                border: Border.all(color: selected ? scheme.primary : Colors.transparent, width: 2),
+                color: selected ? t.soft : Colors.transparent,
+                border: Border.all(color: selected ? t.accent : Colors.transparent, width: 3),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -243,7 +250,8 @@ class _ColorChipState extends State<_ColorChip> with SingleTickerProviderStateMi
                     width: 44,
                     height: 44,
                     child: CustomPaint(
-                      painter: _ChipGemPainter(paints, progress, scheme.outlineVariant),
+                      painter: _ChipGemPainter(paints, progress, t.outline, t.ink,
+                          dark: Theme.of(context).brightness == Brightness.dark),
                       child: Center(
                         child: done
                             ? Icon(Icons.check_rounded, size: 22, color: paints.onColor)
@@ -257,7 +265,10 @@ class _ColorChipState extends State<_ColorChip> with SingleTickerProviderStateMi
                   const SizedBox(height: 2),
                   Text(
                     done ? 'Done' : '$remaining',
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelMedium
+                        ?.copyWith(fontWeight: FontWeight.w700, color: selected ? t.onSoft : t.ink),
                   ),
                 ],
               ),
@@ -308,11 +319,13 @@ class _BurstPainter extends CustomPainter {
 
 /// The chip's gem with a ring around it that fills as the color is painted.
 class _ChipGemPainter extends CustomPainter {
-  _ChipGemPainter(this.paints, this.progress, this.track);
+  _ChipGemPainter(this.paints, this.progress, this.track, this.ink, {required this.dark});
 
   final GemPaints paints;
   final double progress;
   final Color track;
+  final Color ink;
+  final bool dark;
   final CanvasTheme _theme = canvasTheme;
   Object get look => (_theme, paints.look);
 
@@ -328,12 +341,19 @@ class _ChipGemPainter extends CustomPainter {
     final arc = box.deflate(1.5);
     canvas.drawArc(arc, 0, 2 * math.pi, false, _ring..color = track);
     final bead = paints.base.color;
-    // Very light colors get a darker ring so it shows on the light tray.
-    final c = bead.computeLuminance() > 0.7 ? Color.lerp(bead, const Color(0xFF000000), 0.35)! : bead;
+    final lum = bead.computeLuminance();
+    final c = dark
+        ? (lum < 0.15 ? Color.lerp(bead, ink, 0.5)! : bead)
+        : (lum > 0.7 ? Color.lerp(bead, const Color(0xFF000000), 0.35)! : bead);
     if (progress > 0) canvas.drawArc(arc, -math.pi / 2, 2 * math.pi * progress, false, _ring..color = c);
   }
 
   @override
   bool shouldRepaint(_ChipGemPainter old) =>
-      old.paints != paints || old.look != look || old.progress != progress || old.track != track;
+      old.paints != paints ||
+      old.look != look ||
+      old.progress != progress ||
+      old.track != track ||
+      old.ink != ink ||
+      old.dark != dark;
 }

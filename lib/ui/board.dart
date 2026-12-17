@@ -12,6 +12,7 @@ import '../state/settings.dart';
 import 'effect_clock.dart';
 import 'gem_style.dart';
 import 'layer_raster.dart';
+import 'theme/tokens.dart';
 
 /// Size of one cell at zoom 1, in logical pixels.
 const double kCell = 24;
@@ -294,6 +295,7 @@ class _BoardState extends State<Board> {
               sweepAt: widget.sweepAt,
               lapse: widget.lapse,
               cache: _cache,
+              dark: Theme.of(context).brightness == Brightness.dark ? context.paw : null,
               pixelRatio: MediaQuery.devicePixelRatioOf(context),
             ),
           ),
@@ -377,6 +379,7 @@ class BoardPainter extends CustomPainter {
     Listenable? lapse,
     required this.cache,
     required this.pixelRatio,
+    this.dark,
   }) : super(repaint: Listenable.merge([game, view, shimmer, lapse]));
 
   /// How long a wrong tap's red cross shows.
@@ -430,7 +433,13 @@ class BoardPainter extends CustomPainter {
   /// Device pixels per logical pixel, so the cached bitmap is crisp.
   final double pixelRatio;
 
+  /// The dark theme's tokens, or null in light. Dark paints the sheet and the open spots from the board
+  /// tokens instead of the near-white canvas (PAP-22).
+  final PawTokens? dark;
+
   static final _sheet = Paint();
+  static final _cellE = Paint();
+  static final _cellN = Paint();
   static final _gridFine = Paint()
     ..color = const Color(0x14000000)
     ..strokeWidth = 0.6;
@@ -446,6 +455,11 @@ class BoardPainter extends CustomPainter {
 
   bool get _smart => highlight && !game.isColorDone(game.selected) && !game.isComplete;
 
+  static double _contrast(Color a, Color b) {
+    final la = a.computeLuminance(), lb = b.computeLuminance();
+    return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+  }
+
   static Rect _cellRect(Puzzle p, int i) => Rect.fromLTWH((i % p.width) * kCell, (i ~/ p.width) * kCell, kCell, kCell);
 
   /// The sheet with every spot tinted, the grid, and the numbers. Placed
@@ -454,7 +468,8 @@ class BoardPainter extends CustomPainter {
     final smart = _smart;
     final sel = game.selected;
     final key = (smart, sel, game.isComplete, look);
-    _sheet.color = canvasTheme.sheet;
+    final dark = this.dark;
+    _sheet.color = dark?.board ?? canvasTheme.sheet;
     if (cache.key == key && cache.base != null) return;
     cache.base?.dispose();
     cache.labels?.dispose();
@@ -470,8 +485,16 @@ class BoardPainter extends CustomPainter {
       for (var i = 0; i < p.cellCount; i++) {
         final color = p.cells[i];
         final g = paints[color];
-        c.drawRect(_cellRect(p, i), !smart ? g.pale : (color == sel ? g.paleSelected : g.dim));
+        final Paint fill;
+        if (dark != null) {
+          fill = smart && color == sel ? (_cellN..color = dark.cellN) : (_cellE..color = dark.cellE);
+        } else {
+          fill = !smart ? g.pale : (color == sel ? g.paleSelected : g.dim);
+        }
+        c.drawRect(_cellRect(p, i), fill);
       }
+      _gridFine.color = dark == null ? const Color(0x14000000) : const Color(0x14FFFFFF);
+      _gridMajor.color = dark == null ? const Color(0x2E000000) : const Color(0x2EFFFFFF);
       for (var x = 0; x <= p.width; x++) {
         c.drawLine(Offset(x * kCell, 0), Offset(x * kCell, board.bottom), x % 10 == 0 ? _gridMajor : _gridFine);
       }
@@ -492,7 +515,9 @@ class BoardPainter extends CustomPainter {
         final dimmed = smart && !isSel;
         final label = labels.putIfAbsent((color, isSel, dimmed), () {
           final g = paints[color];
-          final ink = GemPaints.inkOn(isSel ? g.paleSelected : (dimmed ? g.dim : g.pale));
+          final ink = dark != null
+              ? (isSel ? dark.cellNInk : dark.cellEInk)
+              : GemPaints.inkOn(isSel ? g.paleSelected : (dimmed ? g.dim : g.pale));
           return TextPainter(
             text: TextSpan(
               text: p.symbolFor(color),
@@ -500,7 +525,7 @@ class BoardPainter extends CustomPainter {
                 fontFamily: 'Quicksand',
                 fontSize: kCell * 0.42,
                 // Dimmed numbers stay readable but quieter.
-                color: dimmed ? ink.withValues(alpha: 0.55) : ink,
+                color: dimmed && dark == null ? ink.withValues(alpha: 0.55) : ink,
                 fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
               ),
             ),
@@ -587,11 +612,11 @@ class BoardPainter extends CustomPainter {
     // Pulsing outline on the cells still waiting for the selected color.
     if (_smart) {
       final pulse = 0.5 + 0.5 * math.sin(t * math.pi * 8);
-      // Light colors (white, cream) would vanish against their pale spot, so
-      // they get the dark ring ink instead.
       final selColor = paints[game.selected].color;
+      final dark = this.dark;
+      final blends = dark == null ? selColor.computeLuminance() > 0.55 : _contrast(selColor, dark.cellN) < 3;
       _ring
-        ..color = (selColor.computeLuminance() > 0.55 ? ringInk : selColor).withValues(alpha: 0.35 + 0.45 * pulse)
+        ..color = (blends ? (dark?.cellNInk ?? ringInk) : selColor).withValues(alpha: 0.35 + 0.45 * pulse)
         ..strokeWidth = math.max(kCell * 0.08, 1.5 / view.scale);
       // One path for every ring: a single draw instead of one per cell.
       final rings = Path();
@@ -642,11 +667,19 @@ class BoardPainter extends CustomPainter {
 
     // Drills that just landed pop above their neighbours. Booster drills land
     // in a wave, so the ones still waiting show their empty cell.
+    final dark = this.dark, smart = _smart;
     for (final MapEntry(key: i, value: at) in game.recentPlacements.entries) {
       final age = now.difference(at).inMilliseconds;
       if (game.placed[i] == 0) continue;
       if (age < 0) {
-        canvas.drawRect(cellRect(i), paints[p.cells[i]].pale);
+        final color = p.cells[i];
+        canvas.drawRect(
+            cellRect(i),
+            dark == null
+                ? paints[color].pale
+                : smart && color == game.selected
+                    ? (_cellN..color = dark.cellN)
+                    : (_cellE..color = dark.cellE));
       } else if (age < popShows.inMilliseconds) {
         drawGem(canvas, cellRect(i), paints[p.cells[i]], pop: 0.3 * (1 - age / popShows.inMilliseconds));
       }
@@ -698,7 +731,7 @@ class BoardPainter extends CustomPainter {
   }
 
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.first.look);
+  Object get look => (_theme, paints.first.look, dark?.boardLook);
 
   @override
   bool shouldRepaint(BoardPainter old) =>

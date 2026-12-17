@@ -17,7 +17,6 @@ import 'package:pawlypaint/ui/effect_clock.dart';
 import 'package:pawlypaint/ui/gem_style.dart';
 import 'package:pawlypaint/ui/locked_item_row.dart';
 import 'package:pawlypaint/ui/settings_screen.dart';
-import 'package:pawlypaint/ui/theme/paw_widgets.dart';
 import 'package:pawlypaint/ui/theme/tokens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -235,24 +234,7 @@ void main() {
   });
 
   group('PAP-44 play screens', () {
-    testWidgets('take the light tokens of her palette in either brightness', (tester) async {
-      for (final p in AppPalette.values) {
-        for (final b in Brightness.values) {
-          late PawTokens seen;
-          await tester.pumpWidget(MaterialApp(
-            theme: paletteTheme(p, b),
-            home: LightPlayTheme(builder: (context) {
-              seen = context.paw;
-              return const SizedBox();
-            }),
-          ));
-          await _pastThemeAnimation(tester);
-          expect(identical(seen, PawTokens.forPalette(p, Brightness.light)), isTrue, reason: '${p.name} $b');
-        }
-      }
-    });
-
-    testWidgets('a half-painted picture renders pixel for pixel like this run\'s Latte render under every palette',
+    testWidgets('a half-painted picture renders the same board under every palette, per brightness (PAP-22)',
         (tester) async {
       tester.view.physicalSize = const Size(400, 400);
       tester.view.devicePixelRatio = 1;
@@ -273,7 +255,7 @@ void main() {
       Future<Uint8List> render(AppPalette p, Brightness b) async {
         await tester.pumpWidget(MaterialApp(
           theme: paletteTheme(p, b),
-          home: LightPlayTheme(
+          home: Builder(
             builder: (_) => RepaintBoundary(
               key: boundary,
               child: SizedBox.square(
@@ -302,12 +284,12 @@ void main() {
         return bytes!;
       }
 
-      final latteReference = await render(AppPalette.latte, Brightness.light);
-      expect(latteReference.any((v) => v != 0), isTrue, reason: 'the board drew something');
-      for (final p in AppPalette.values) {
-        for (final b in Brightness.values) {
+      for (final b in Brightness.values) {
+        final reference = await render(AppPalette.latte, b);
+        expect(reference.any((v) => v != 0), isTrue, reason: 'the board drew something');
+        for (final p in AppPalette.values) {
           final x = await render(p, b);
-          expect(listEquals(x, latteReference), isTrue, reason: '${p.name} $b');
+          expect(listEquals(x, reference), isTrue, reason: '${p.name} $b');
         }
       }
     });

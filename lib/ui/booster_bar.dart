@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../logic/boosters.dart';
+import 'theme/paw_widgets.dart' show Art;
+import 'theme/tokens.dart';
 
-IconData boosterIcon(Booster b) => switch (b) {
-      Booster.bomb => Icons.flare_rounded,
-      Booster.wand => Icons.auto_fix_high_rounded,
-      Booster.brush => Icons.brush_rounded,
+/// The illustrated booster art under `assets/art/` (PAP-19, PAP-61).
+String boosterArt(Booster b) => switch (b) {
+      Booster.bomb => 'icons/bomb.png',
+      Booster.wand => 'icons/wand.png',
+      Booster.brush => 'icons/brush.png',
     };
 
 /// The round booster buttons floating over the canvas corner, each with how
-/// many are left. An armed bomb or a running brush glows.
+/// many are left. An armed bomb or a running brush gets the accent ring.
 class BoosterBar extends StatelessWidget {
   const BoosterBar({
     super.key,
@@ -56,8 +59,7 @@ class _BoosterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    const gold = Color(0xFFFFC107);
+    final t = context.paw;
     final empty = count == 0 && !active;
     return Tooltip(
       message: '${booster.label}: ${booster.help}',
@@ -68,24 +70,19 @@ class _BoosterButton extends StatelessWidget {
         excludeSemantics: true,
         child: Badge(
           isLabelVisible: !active,
-          label: Text('$count'),
-          backgroundColor: empty ? scheme.outline : scheme.primary,
+          label: Text('$count', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+          backgroundColor: empty ? t.muted : t.accent,
+          textColor: empty ? t.surface : t.onAccent,
           offset: const Offset(-2, 2),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            width: 48,
-            height: 48,
+            width: 56,
+            height: 56,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: active ? const Color(0xFFFFF3C4) : scheme.surface,
-              border: Border.all(color: active ? gold : scheme.outlineVariant, width: active ? 3 : 1),
-              boxShadow: [
-                BoxShadow(
-                  color: active ? gold.withValues(alpha: 0.6) : const Color(0x33000000),
-                  blurRadius: active ? 12 : 6,
-                  offset: active ? Offset.zero : const Offset(0, 2),
-                ),
-              ],
+              color: t.surface,
+              border: Border.all(color: active ? t.accent : t.outline, width: active ? 2 : 1),
+              boxShadow: t.shadow,
             ),
             child: Material(
               type: MaterialType.transparency,
@@ -93,9 +90,8 @@ class _BoosterButton extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: onTap,
-                child: Icon(
-                  boosterIcon(booster),
-                  color: empty ? scheme.outline : (active ? const Color(0xFFE65100) : scheme.primary),
+                child: Center(
+                  child: Opacity(opacity: empty ? 0.45 : 1, child: Art(boosterArt(booster), size: 44)),
                 ),
               ),
             ),

@@ -120,20 +120,20 @@ void main() {
     expect(pose(tester), artAssetPath('mochi/stopwatch.png'));
   });
 
-  testWidgets('a new booster is introduced by a happy Mochi', (tester) async {
+  testWidgets('a new booster is introduced by a thinking Mochi (PAP-22 hint card)', (tester) async {
     final store = await load(tester, paint: 1);
     await pumpApp(tester, store: store);
     Navigator.of(inside(tester)).push(MaterialPageRoute(builder: (_) => GameScreen(puzzle: puzzle, store: store)));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.textContaining('New: '), findsOneWidget);
-    expect(pose(tester), artAssetPath('mochi/happy.png'));
+    expect(pose(tester), artAssetPath('mochi/thinking.png'));
   });
 
-  testWidgets('the finish sheet shows Mochi with the trophy', (tester) async {
+  testWidgets('the finish sheet shows a happy Mochi (PAP-22)', (tester) async {
     await pumpApp(tester, store: await load(tester));
     showCompletionSheet(inside(tester), puzzle: puzzle, score: 900, stars: 3, seconds: 80, mistakes: 0, isBest: true);
     await tester.pumpAndSettle();
-    expect(pose(tester, sheet: true), artAssetPath('mochi/trophy.png'));
+    expect(pose(tester, sheet: true), artAssetPath('mochi/happy.png'));
   });
 }

@@ -23,7 +23,7 @@ mixin _SortFlow on _SortStateBase {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          icon: const Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFC107), size: 40),
+          icon: Icon(Icons.auto_awesome_rounded, color: context.paw.star, size: 40),
           title: const Text("You're ready!"),
           content: const Text('Every Sort picture works just like this one. Keep your combo going and have fun!'),
           actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text("Let's go"))],

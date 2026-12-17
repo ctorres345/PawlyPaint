@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../state/game_controller.dart';
 import 'board.dart';
 import 'gem_style.dart';
+import 'theme/tokens.dart';
 
 /// A small copy of the whole canvas with a box around the part on screen.
 /// Shown only while zoomed in; tap or drag it to move around.
@@ -19,18 +20,26 @@ class MiniMap extends StatefulWidget {
     required this.cellPaint,
     required this.view,
     this.maxSide = 96,
+    this.look,
   });
 
   /// The Paint canvas: painted drills in color, the rest pale.
-  MiniMap.paint({Key? key, required GameController game, required BoardView view, required List<GemPaints> paints})
-      : this(
+  MiniMap.paint({
+    Key? key,
+    required GameController game,
+    required BoardView view,
+    required List<GemPaints> paints,
+    Paint? empty,
+  }) : this(
           key: key,
           width: game.puzzle.width,
           height: game.puzzle.height,
           board: game,
           version: () => game.boardVersion,
-          cellPaint: (i) => game.placed[i] == 1 ? paints[game.puzzle.cells[i]].base : paints[game.puzzle.cells[i]].pale,
+          cellPaint: (i) =>
+              game.placed[i] == 1 ? paints[game.puzzle.cells[i]].base : empty ?? paints[game.puzzle.cells[i]].pale,
           view: view,
+          look: empty?.color,
         );
 
   final int width;
@@ -42,6 +51,9 @@ class MiniMap extends StatefulWidget {
 
   /// How cell i looks on the map, or null to leave it empty.
   final Paint? Function(int i) cellPaint;
+
+  /// Changes when [cellPaint]'s colors change without a board change, such as a theme switch.
+  final Object? look;
   final BoardView view;
   final double maxSide;
 
@@ -115,14 +127,15 @@ class _MiniMapState extends State<MiniMap> {
               child: Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))],
+                  color: context.paw.surface.withValues(alpha: 0.92),
+                  borderRadius: BorderRadius.circular(PawRadius.chip),
+                  border: Border.all(color: context.paw.outline),
+                  boxShadow: context.paw.shadow,
                 ),
                 child: RepaintBoundary(
                   child: CustomPaint(
                     size: size,
-                    painter: _MiniMapPainter(widget, _cache),
+                    painter: _MiniMapPainter(widget, _cache, context.paw.accent),
                   ),
                 ),
               ),
@@ -145,17 +158,18 @@ class _MapCache {
 }
 
 class _MiniMapPainter extends CustomPainter {
-  _MiniMapPainter(this.map, this.cache) : super(repaint: Listenable.merge([map.board, map.view]));
+  _MiniMapPainter(this.map, this.cache, this.frameColor) : super(repaint: Listenable.merge([map.board, map.view]));
 
   final MiniMap map;
   final _MapCache cache;
+  final Color frameColor;
 
   static final _frame = Paint()
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 2
-    ..color = const Color(0xFFE91E63);
+    ..strokeWidth = 2;
   @override
   void paint(Canvas canvas, Size size) {
+    _frame.color = frameColor;
     final w = map.width;
     final cell = size.width / w;
     final version = map.version();
@@ -182,7 +196,7 @@ class _MiniMapPainter extends CustomPainter {
   @override
   bool shouldRepaint(_MiniMapPainter old) {
     // A new board (a restart) means the cached picture is stale too.
-    if (old.map.board != map.board) cache.version = null;
-    return old.map != map;
+    if (old.map.board != map.board || old.map.look != map.look) cache.version = null;
+    return old.map != map || old.frameColor != frameColor;
   }
 }

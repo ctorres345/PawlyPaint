@@ -384,7 +384,7 @@ class _CanvasPicker extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(PawRadius.chip),
-            child: SizedBox.square(dimension: size, child: CustomPaint(painter: DeskPainter(c))),
+            child: SizedBox.square(dimension: size, child: CustomPaint(painter: DeskPainter(c, tokens: context.paw))),
           ),
         );
     Widget option(CanvasTheme c) {

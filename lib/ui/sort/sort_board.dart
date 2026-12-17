@@ -99,6 +99,7 @@ class _SortBoardState extends State<_SortBoard> {
               sweepAt: widget.sweepAt,
               cache: _cache,
               pixelRatio: MediaQuery.devicePixelRatioOf(context),
+              dark: Theme.of(context).brightness == Brightness.dark ? context.paw : null,
             ),
           ),
         ),
@@ -113,6 +114,9 @@ class _SortCache {
 
   /// The recorded board as one bitmap at screen resolution.
   final raster = LayerRaster();
+
+  List<(Paint, Paint)>? darkSpots;
+  Object? darkSpotsKey;
 
   void dispose() {
     picture?.dispose();
@@ -148,6 +152,7 @@ class _SortBoardPainter extends CustomPainter {
     this.sweepAt,
     required this.cache,
     required this.pixelRatio,
+    this.dark,
   }) : super(repaint: Listenable.merge([game, view, shimmer, frame]));
 
   final SortController game;
@@ -164,6 +169,10 @@ class _SortBoardPainter extends CustomPainter {
   /// Device pixels per logical pixel, so the cached bitmap is crisp.
   final double pixelRatio;
 
+  /// The dark theme's tokens, or null in light. Dark paints the sheet in the board token and sinks the
+  /// printed spot colors into it, so there is no near-white board (PAP-22).
+  final PawTokens? dark;
+
   static final _sheet = Paint();
   static final _wrongDot = Paint()..color = const Color(0xCC3B2F36);
   // Two soft rings instead of a blur, which would cost an offscreen pass per
@@ -176,6 +185,8 @@ class _SortBoardPainter extends CustomPainter {
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round;
 
+  (Paint, Paint) _spotTint(int color) => cache.darkSpots?[color] ?? (paints[color].pale, paints[color].paleSelected);
+
   Rect _cell(int i) {
     final w = game.puzzle.width;
     return Rect.fromLTWH((i % w) * kCell, (i ~/ w) * kCell, kCell, kCell);
@@ -183,10 +194,24 @@ class _SortBoardPainter extends CustomPainter {
 
   void _record() {
     final key = (game.boardVersion, showWrong, peek, look);
-    _sheet.color = canvasTheme.sheet;
+    final dark = this.dark;
+    _sheet.color = dark?.board ?? canvasTheme.sheet;
     if (cache.key == key && cache.picture != null) return;
     cache.dispose();
     cache.key = key;
+    final spotsKey = (paints, dark);
+    if (cache.darkSpotsKey != spotsKey) {
+      cache.darkSpotsKey = spotsKey;
+      cache.darkSpots = dark == null
+          ? null
+          : [
+              for (final g in paints)
+                (
+                  Paint()..color = Color.lerp(g.color, dark.board, 0.55)!,
+                  Paint()..color = Color.lerp(g.color, dark.board, 0.35)!,
+                )
+            ];
+    }
     final p = game.puzzle;
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
@@ -199,10 +224,10 @@ class _SortBoardPainter extends CustomPainter {
       final rect = _cell(i);
       // Each spot shows the color that belongs there, like a printed canvas,
       // so a bead in the wrong place stands out against it.
-      final spot = paints[game.game.target[i]];
-      if (!peek) c.drawRect(rect, spot.pale);
+      final (spot, socket) = _spotTint(game.game.target[i]);
+      if (!peek) c.drawRect(rect, spot);
       if (cur[i] < 0) {
-        drawSocket(c, rect, spot.paleSelected);
+        drawSocket(c, rect, socket);
         continue;
       }
       drawGem(c, peek ? rect : rect.deflate(kCell * 0.07), paints[cur[i]]);
@@ -233,9 +258,9 @@ class _SortBoardPainter extends CustomPainter {
     // Spots whose bead is still on its way stay empty until it lands.
     for (final cell in peek ? const <int>[] : game.arriving.keys) {
       final rect = _cell(cell);
-      final spot = paints[game.game.target[cell]];
-      canvas.drawRect(rect, spot.pale);
-      drawSocket(canvas, rect, spot.paleSelected);
+      final (spot, socket) = _spotTint(game.game.target[cell]);
+      canvas.drawRect(rect, spot);
+      drawSocket(canvas, rect, socket);
     }
 
     // Shimmer band, brighter and with sparkles once the picture is done.
@@ -317,7 +342,7 @@ class _SortBoardPainter extends CustomPainter {
   }
 
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.first.look);
+  Object get look => (_theme, paints.first.look, dark?.boardLook);
 
   @override
   bool shouldRepaint(_SortBoardPainter old) =>

@@ -32,7 +32,9 @@ import 'music_sheet.dart';
 import 'star_meter.dart';
 import 'unlock_ui.dart';
 import 'unlock_celebration.dart';
-import 'theme/paw_widgets.dart' show LightPlayTheme;
+import 'play_hud.dart';
+import 'theme/paw_widgets.dart' show PawBar;
+import 'theme/tokens.dart';
 
 part 'sort/sort_state.dart';
 part 'sort/sort_flow.dart';
@@ -77,10 +79,8 @@ class SortScreen extends StatelessWidget {
   /// Open course this picture was launched from, for Home's Now painting card.
   final String? courseId;
 
-  // The page sits under the light theme, so the dialogs and sheets it opens
-  // from its own context are light too.
   @override
-  Widget build(BuildContext context) => LightPlayTheme(builder: (_) => _SortPage(this));
+  Widget build(BuildContext context) => _SortPage(this);
 }
 
 class _SortPage extends StatefulWidget {

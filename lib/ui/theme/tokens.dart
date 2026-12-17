@@ -33,6 +33,11 @@ class PawTokens extends ThemeExtension<PawTokens> {
     required this.success,
     required this.streak,
     required this.scrim,
+    required this.board,
+    required this.cellE,
+    required this.cellEInk,
+    required this.cellN,
+    required this.cellNInk,
     required this.shadow,
     required this.courseTints,
     required this.tiers,
@@ -63,6 +68,18 @@ class PawTokens extends ThemeExtension<PawTokens> {
   final Color success;
   final Color streak;
   final Color scrim;
+
+  /// The play board (PAP-22). Dark mode paints the canvas sheet in [board], spots of other colors in [cellE]
+  /// with [cellEInk] numbers and spots of the selected color in [cellN] with [cellNInk], so there is no
+  /// near-white sheet. Light mode keeps the realistic per-color canvas and uses only [board].
+  final Color board;
+  final Color cellE;
+  final Color cellEInk;
+  final Color cellN;
+  final Color cellNInk;
+
+  /// The board colors as a value, for painter cache keys: palettes that share them share cached layers.
+  Object get boardLook => (board, cellE, cellEInk, cellN, cellNInk);
 
   /// The one card shadow. Dark themes use the outline only.
   final List<BoxShadow> shadow;
@@ -97,6 +114,11 @@ class PawTokens extends ThemeExtension<PawTokens> {
     success: Color(0xFF3F7F52),
     streak: Color(0xFFD9622B),
     scrim: Color(0x731E1715),
+    board: Color(0xFFFBF8F4),
+    cellE: Color(0xFFF3ECEA),
+    cellEInk: Color(0xFFA8968F),
+    cellN: Color(0xFFF6CDD6),
+    cellNInk: Color(0xFF9B4A5E),
     shadow: [
       BoxShadow(color: Color(0x0F3B2A24), offset: Offset(0, 1), blurRadius: 2),
       BoxShadow(color: Color(0x123B2A24), offset: Offset(0, 4), blurRadius: 12),
@@ -137,6 +159,11 @@ class PawTokens extends ThemeExtension<PawTokens> {
     success: Color(0xFF8FD3A0),
     streak: Color(0xFFFF9A62),
     scrim: Color(0x99000000),
+    board: Color(0xFF2E2522),
+    cellE: Color(0xFF3A2F2B),
+    cellEInk: Color(0xFFB9A79F),
+    cellN: Color(0xFF5A3440),
+    cellNInk: Color(0xFFF6CDD6),
     shadow: [],
     courseTints: [
       Color(0xFF3A2730),
@@ -300,6 +327,11 @@ class PawTokens extends ThemeExtension<PawTokens> {
         success: success,
         streak: streak,
         scrim: scrim,
+        board: board,
+        cellE: cellE,
+        cellEInk: cellEInk,
+        cellN: cellN,
+        cellNInk: cellNInk,
         shadow: shadow,
         courseTints: courseTints,
         tiers: tiers,

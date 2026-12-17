@@ -24,59 +24,59 @@ class _SortStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
-    final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+    final time = formatClock(seconds);
     final meter = this.meter;
-    return Container(
-      color: scheme.surface,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        _progressRow(scheme, text, time),
-        if (meter != null) ...[const SizedBox(height: 6), meter],
-      ]),
-    );
-  }
-
-  Widget _progressRow(ColorScheme scheme, TextTheme text, String time) {
-    return Row(
-      children: [
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(value: progress, minHeight: 8),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Flexible(
-          flex: 0,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              children: [
-                Text('$left to sort', style: text.labelLarge),
-                if (!relaxed) ...[
-                  const SizedBox(width: 16),
-                  Icon(
-                    countdown ? Icons.hourglass_bottom_rounded : Icons.timer_outlined,
-                    size: 18,
-                    semanticLabel: countdown ? 'Time left' : 'Time',
-                    color: countdown && seconds <= 10 ? scheme.error : null,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    time,
-                    style: text.labelLarge?.copyWith(
-                      color: countdown && seconds <= 10 ? scheme.error : null,
-                      fontWeight: countdown ? FontWeight.w800 : null,
-                    ),
-                  ),
-                ],
-              ],
+    final urgent = countdown && seconds <= 10;
+    final Widget clock = countdown
+        ? Semantics(
+            label: 'Time left $time',
+            excludeSemantics: true,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 40),
+              padding: const EdgeInsets.symmetric(horizontal: PawSpace.md, vertical: PawSpace.xs),
+              decoration: BoxDecoration(
+                color: t.soft,
+                borderRadius: BorderRadius.circular(PawRadius.pill),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.hourglass_bottom_rounded, size: 22, color: urgent ? t.danger : t.onSoft),
+                const SizedBox(width: PawSpace.xs),
+                Text(time,
+                    style: TextStyle(
+                        fontFamily: 'Quicksand',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: urgent ? t.danger : t.onSoft)),
+              ]),
             ),
-          ),
+          )
+        : HudChip(icon: Icons.schedule_rounded, label: time, semanticLabel: 'Time');
+    return Container(
+      color: t.bg,
+      padding: const EdgeInsets.fromLTRB(PawSpace.md, 0, PawSpace.md, PawSpace.sm),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Row(
+          children: [
+            Expanded(child: PawBar(value: progress, height: 8)),
+            const SizedBox(width: PawSpace.sm),
+            Flexible(
+              flex: 0,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    Text('$left to sort', style: text.labelMedium),
+                    if (!relaxed) ...[const SizedBox(width: PawSpace.sm), clock],
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+        if (meter != null) ...[const SizedBox(height: PawSpace.sm), meter],
+      ]),
     );
   }
 }
@@ -87,43 +87,20 @@ class _SortTips extends StatelessWidget {
   final VoidCallback onDone;
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    Widget tip(IconData icon, String label) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
-            children: [
-              Icon(icon, size: 20),
-              const SizedBox(width: 10),
-              Expanded(child: Text(label, style: text.bodyMedium)),
-            ],
+  Widget build(BuildContext context) => MochiTipsCard(
+        title: 'Sort the beads',
+        onDone: onDone,
+        tips: const [
+          (
+            Icons.touch_app_outlined,
+            'Tap a misplaced bead to pick it up, together with the misplaced beads of its color touching it.'
           ),
-        );
-    return Card(
-      elevation: 6,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Sort the beads', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 6),
-            tip(Icons.touch_app_outlined,
-                'Tap a misplaced bead to pick it up, together with the misplaced beads of its color touching it.'),
-            tip(Icons.inventory_2_outlined, 'Tap the tray to put them there. That leaves empty spots behind.'),
-            tip(Icons.auto_awesome_rounded, 'Pick up the color an empty spot needs, then tap the glowing spot.'),
-            tip(Icons.bolt_rounded, 'Good drops in a row build a combo for bonus points.'),
-            tip(Icons.tips_and_updates_outlined, 'Stuck? The hint button shows a good next move.'),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(onPressed: onDone, child: const Text('Got it')),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+          (Icons.inventory_2_outlined, 'Tap the tray to put them there. That leaves empty spots behind.'),
+          (Icons.auto_awesome_rounded, 'Pick up the color an empty spot needs, then tap the glowing spot.'),
+          (Icons.bolt_rounded, 'Good drops in a row build a combo for bonus points.'),
+          (Icons.tips_and_updates_outlined, 'Stuck? The hint button shows a good next move.'),
+        ],
+      );
 }
 
 /// The live combo: a badge that pops on each good drop, with a bar that
@@ -220,24 +197,27 @@ class _PeekThumb extends StatelessWidget {
         onPointerDown: (_) => onPeek(true),
         onPointerUp: (_) => onPeek(false),
         onPointerCancel: (_) => onPeek(false),
-        child: Material(
-          elevation: 4,
-          borderRadius: BorderRadius.circular(12),
-          color: Theme.of(context).colorScheme.surface,
+        child: Container(
+          decoration: BoxDecoration(
+            color: context.paw.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: context.paw.outline),
+            boxShadow: context.paw.shadow,
+          ),
           child: Padding(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.fromLTRB(6, 6, 6, 4),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(10),
                   child: SizedBox.square(
                     dimension: 56,
                     child: CustomPaint(painter: PuzzleThumbPainter(puzzle, complete: true)),
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text('Hold to peek', style: text.labelSmall),
+                Text('Hold to peek', style: text.labelSmall?.copyWith(color: context.paw.ink)),
               ],
             ),
           ),
