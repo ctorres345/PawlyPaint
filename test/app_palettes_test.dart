@@ -180,11 +180,10 @@ void main() {
         expect(find.descendant(of: row, matching: find.text('4/$need')), findsOneWidget, reason: name);
       }
       expect(find.bySemanticsLabel('Midnight, locked'), findsOneWidget);
-      // Each swatch is half page color, half accent, and both halves fill it.
       for (final c in [PawTokens.midnight.bg, PawTokens.midnight.accent]) {
         final halves = find.byWidgetPredicate((w) => w is ColoredBox && w.color == c);
         expect(halves, findsNWidgets(2), reason: 'in the option and in its locked row');
-        expect(tester.getSize(halves.first), const Size(22, 44));
+        expect(tester.getSize(halves.first), const Size(22, 44), reason: 'half page color, half accent, both full');
       }
 
       await tester.tap(find.text('Midnight'));
@@ -206,6 +205,20 @@ void main() {
       };
       expect(tops, hasLength(1), reason: 'all swatches at the same height');
       expect(find.text('Strawberry'), findsOneWidget);
+    });
+
+    testWidgets('at a large system text size the palettes go two to a row', (tester) async {
+      await pump(tester, threeStars: 100);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpAndSettle();
+      double top(AppPalette p) => tester
+          .getTopLeft(
+              find.byWidgetPredicate((w) => w is ColoredBox && w.color == PawTokens.forPalette(p, Brightness.light).bg))
+          .dy;
+      expect(top(AppPalette.matcha), top(AppPalette.latte));
+      expect(top(AppPalette.strawberry), top(AppPalette.midnight));
+      expect(top(AppPalette.midnight), greaterThan(top(AppPalette.latte)));
     });
 
     testWidgets('an open palette applies to the whole app at once', (tester) async {
@@ -233,15 +246,14 @@ void main() {
               return const SizedBox();
             }),
           ));
-          await tester.pumpAndSettle(); // past the theme change animation
+          await _pastThemeAnimation(tester);
           expect(identical(seen, PawTokens.forPalette(p, Brightness.light)), isTrue, reason: '${p.name} $b');
         }
       }
     });
 
-    // The golden is the Latte render: the same picture, half painted, must come out pixel for pixel the same under
-    // every palette and brightness. Comparing against a render from this run keeps it the same on Mac and CI.
-    testWidgets('pictures render identically under every palette', (tester) async {
+    testWidgets('a half-painted picture renders pixel for pixel like this run\'s Latte render under every palette',
+        (tester) async {
       tester.view.physicalSize = const Size(400, 400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -252,9 +264,8 @@ void main() {
       for (var i = 0; i < puzzle.cells.length; i++) {
         if (puzzle.cells[i] == first) game.place(i);
       }
-      // Every placement's pop is long over, so the render doesn't depend on how fast the test runs.
-      final later = DateTime.now().add(const Duration(hours: 1));
-      EffectClock.wallNow = () => later;
+      final afterEveryPop = DateTime.now().add(const Duration(hours: 1));
+      EffectClock.wallNow = () => afterEveryPop;
       addTearDown(() => EffectClock.wallNow = DateTime.now);
       final boundary = GlobalKey();
       final view = BoardView();
@@ -280,7 +291,7 @@ void main() {
             ),
           ),
         ));
-        await tester.pumpAndSettle(); // past the theme change animation
+        await _pastThemeAnimation(tester);
         final render = boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final bytes = await tester.runAsync(() async {
           final image = await render.toImage();
@@ -291,14 +302,16 @@ void main() {
         return bytes!;
       }
 
-      final golden = await render(AppPalette.latte, Brightness.light);
-      expect(golden.any((v) => v != 0), isTrue, reason: 'the board drew something');
+      final latteReference = await render(AppPalette.latte, Brightness.light);
+      expect(latteReference.any((v) => v != 0), isTrue, reason: 'the board drew something');
       for (final p in AppPalette.values) {
         for (final b in Brightness.values) {
           final x = await render(p, b);
-          expect(listEquals(x, golden), isTrue, reason: '${p.name} $b');
+          expect(listEquals(x, latteReference), isTrue, reason: '${p.name} $b');
         }
       }
     });
   });
 }
+
+Future<void> _pastThemeAnimation(WidgetTester tester) => tester.pumpAndSettle();

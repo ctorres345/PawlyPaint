@@ -56,8 +56,6 @@ class PawlyPaintApp extends StatelessWidget {
           child: ListenableBuilder(
             listenable: settings,
             builder: (context, _) {
-              // Rebuilt on settings changes only: a palette is picked only once it is open, and an earned one
-              // never locks again, so a finished picture needs no theme rebuild.
               final palette = AppPalette.usable(settings.palette, store.currentUnlocks);
               return MaterialApp(
                 title: 'PawlyPaint',

@@ -28,5 +28,8 @@ enum AppPalette {
 
   /// [chosen] if it is open, or the default. A save can hold a palette that is
   /// not open (a save copied from another phone, or progress reset).
+  ///
+  /// An earned palette never locks again (ProgressStore keeps earned rewards
+  /// open), so the app theme only needs to follow the settings, not progress.
   static AppPalette usable(AppPalette chosen, UnlockState unlocks) => chosen.isOpen(unlocks) ? chosen : latte;
 }

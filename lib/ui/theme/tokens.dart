@@ -155,9 +155,10 @@ class PawTokens extends ThemeExtension<PawTokens> {
     },
   );
 
-  // The PAP-19 Tokens board's palettes (PAP-44). Each swaps only the palette tokens. Light palettes keep raised
-  // as the surface, like Latte. Dark ones follow Espresso's PAP-106 fix: raised is the board's outline, and the
-  // outline is lifted toward muted until it reads against the card (1.9:1) and the page (2.1:1).
+  /// The PAP-19 Tokens board's palettes (PAP-44), [matcha] to [strawberryDark]. Each swaps only the palette
+  /// tokens. Light palettes keep raised as the surface, like Latte. Dark ones follow Espresso's PAP-106 fix:
+  /// raised is the board's outline, and the outline is lifted toward muted until it reads against the card
+  /// (1.9:1) and the page (2.1:1).
   static final matcha = latte._swap(
     AppPalette.matcha,
     bg: const Color(0xFFF6F5EC),
