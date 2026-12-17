@@ -49,6 +49,9 @@ enum PhotoFrame {
     return true;
   }
 
+  /// Earned (a reward or a secret) rather than free, so saving in it earns Dressed up.
+  bool get isEarned => rewardId != null || secretId != null;
+
   /// Shown in the picker: everything but a hidden frame that is still a secret.
   bool isVisible(Set<String> secrets) => secretId == null || secrets.contains(secretId);
 

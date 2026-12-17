@@ -3,14 +3,20 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/build_flavor.dart';
+import '../data/courses.dart' show allCourses;
+import '../data/rewards.dart';
 
 import '../data/tutorial.dart';
+import '../state/achievements.dart';
+import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
 import '../state/settings.dart';
+import 'badges.dart' show newBadgeLabel;
 import 'badges_screen.dart' show editPlayerName;
 import 'desk.dart';
 import 'game_screen.dart';
 import 'gem_style.dart';
+import 'locked_item_row.dart';
 import 'music_sheet.dart';
 import 'sort_screen.dart';
 import 'theme/paw_widgets.dart';
@@ -72,23 +78,7 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: PawSpace.lg),
                   const _Label('Canvas'),
                   const SizedBox(height: PawSpace.sm),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final c in CanvasTheme.values)
-                        Expanded(
-                          child: _Option(
-                            label: c.label,
-                            selected: settings.theme == c,
-                            onTap: () => settings.setTheme(c),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(PawRadius.chip),
-                              child: SizedBox.square(dimension: 44, child: CustomPaint(painter: DeskPainter(c))),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
+                  const _CanvasPicker(),
                   const SizedBox(height: PawSpace.lg),
                   const _Label('Drills'),
                   const SizedBox(height: PawSpace.sm),
@@ -356,14 +346,113 @@ class _Row extends StatelessWidget {
   }
 }
 
-/// A picture option (canvas or drill shape); the selected one is soft with an accent ring.
+/// The canvases, three to a row, and under them a [LockedItemRow] for each
+/// reward canvas she has not earned yet (PAP-16).
+class _CanvasPicker extends StatelessWidget {
+  const _CanvasPicker();
+
+  static const _perRow = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    const all = CanvasTheme.values;
+    final locked = [
+      for (final c in all)
+        if (c.reward case final reward? when !c.isOpen(unlocks)) (c, reward),
+    ];
+    final outline = context.paw.outline;
+    // The outline keeps the dark swatches (Night sky, Starry night) apart from a dark card.
+    Widget preview(CanvasTheme c, {double size = 44}) => DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(PawRadius.chip),
+            border: Border.all(color: outline),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(PawRadius.chip),
+            child: SizedBox.square(dimension: size, child: CustomPaint(painter: DeskPainter(c))),
+          ),
+        );
+    Widget option(CanvasTheme c) {
+      final open = c.isOpen(unlocks);
+      return _Option(
+        label: c.label,
+        selected: open && settings.theme == c,
+        locked: !open,
+        // The row under the grid reads out what opens it.
+        semanticsLabel: open ? null : '${c.label}, locked',
+        onTap: open
+            ? () {
+                settings.setTheme(c);
+                if (c.isReward) _announceCosmeticUse(context, store);
+              }
+            : settings.selection,
+        child: preview(c),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < all.length; i += _perRow)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var j = i; j < i + _perRow; j++)
+                Expanded(child: j < all.length ? option(all[j]) : const SizedBox.shrink()),
+            ],
+          ),
+        if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
+        for (final (c, reward) in locked)
+          LockedItemRow.forReward(
+            reward,
+            unlocks,
+            name: rewardInfo(reward).name,
+            // Full color here: the row shows what she is working toward.
+            leading: preview(c, size: 36),
+          ),
+      ],
+    );
+  }
+}
+
+/// Records the use of an earned cosmetic and, the first time, says Dressed up is earned right away
+/// rather than at the next finished picture. Other unseen badges stay for the completion sheet.
+Future<void> _announceCosmeticUse(BuildContext context, ProgressStore store) async {
+  // A read-only save keeps nothing, so the "first time" would come back every launch.
+  if (store.isReadOnly || store.secrets.contains(cosmeticUsedSecret) || store.hasSeenBadge(dressedUpBadge.id)) return;
+  final messenger = ScaffoldMessenger.of(context);
+  await markCosmeticUsed(store);
+  if (!earnedAchievements(allCourses, store).contains(dressedUpBadge.id)) return;
+  await store.markBadgesSeen([dressedUpBadge.id]);
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text('${newBadgeLabel(dressedUpBadge)}!'), behavior: SnackBarBehavior.floating));
+}
+
+/// A picture option (canvas or drill shape); the selected one is soft with an
+/// accent ring. A locked one is dimmed, with a lock over its picture.
 class _Option extends StatelessWidget {
-  const _Option({required this.label, required this.selected, required this.onTap, required this.child});
+  const _Option({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.child,
+    this.locked = false,
+    this.semanticsLabel,
+  });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
   final Widget child;
+  final bool locked;
+
+  /// Read by screen readers instead of [label].
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -371,8 +460,9 @@ class _Option extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: semanticsLabel ?? label,
       excludeSemantics: true,
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: PawSpace.xs),
         child: Material(
@@ -391,16 +481,27 @@ class _Option extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    child,
+                    if (locked)
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Opacity(opacity: 0.4, child: child),
+                          Icon(Icons.lock_rounded, size: 20, color: t.ink),
+                        ],
+                      )
+                    else
+                      child,
                     const SizedBox(height: PawSpace.sm),
                     Text(
                       label,
-                      maxLines: 1,
+                      // Two lines, so "Wooden desk" fits a small phone's three columns.
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: selected ? t.onSoft : t.ink,
+                        color: selected ? t.onSoft : (locked ? t.muted : t.ink),
                       ),
                     ),
                   ],

@@ -65,13 +65,16 @@ void main() {
       }
     });
 
-    test('frames are ready, rewards without content are not yet', () {
+    test('frames and canvases are ready, rewards without content are not yet', () {
       for (final f in PhotoFrame.values) {
         final id = f.rewardId;
         if (id != null) expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: id);
       }
       expect(rewardInfo(UnlockTables.rewardById('reward.frame.polaroid')!).ready, isTrue);
-      expect(rewardInfo(UnlockTables.rewardById('reward.bg.sakura')!).ready, isFalse);
+      for (final id in ['reward.bg.sakura', 'reward.bg.ocean', 'reward.bg.starry']) {
+        expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-16');
+      }
+      expect(rewardInfo(UnlockTables.rewardById('reward.palette.matcha')!).ready, isFalse);
     });
   });
 
@@ -104,14 +107,20 @@ void main() {
       expect(find.text('At 10 three-star pictures'), findsOneWidget);
     });
 
+    testWidgets('an earned reward whose content has not shipped says Coming soon', (tester) async {
+      await _pump(tester, await _store(10), const UnlocksScreen());
+      expect(find.text('Matcha palette'), findsOneWidget);
+      expect(find.text('Coming soon'), findsOneWidget);
+    });
+
     testWidgets('earned, next and locked states follow the engine', (tester) async {
       final store = await _store(7);
       await _pump(tester, store, const UnlocksScreen());
       expect(find.text('7 three-star'), findsOneWidget);
-      // Earned: Sakura, whose content has not shipped yet.
+      // Earned: Sakura, which shipped in PAP-16.
       expect(find.text('Sakura canvas'), findsOneWidget);
       expect(find.text('Background · at 5 three-star'), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.text('Coming soon'), findsNothing);
       // Next: Matcha, 3 to go.
       expect(find.text('Matcha palette'), findsOneWidget);
       expect(find.text('3 more three-star pictures'), findsOneWidget);
