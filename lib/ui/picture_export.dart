@@ -10,6 +10,7 @@ import '../data/courses.dart' show allCourses;
 import '../logic/photo_frames.dart';
 import '../models/puzzle.dart';
 import '../state/achievements.dart';
+import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
 import '../state/settings.dart' show SettingsScope;
 import 'badges.dart' show newBadgeLabel;
@@ -145,12 +146,12 @@ const maxFramedSide = 2560.0;
 /// stretched, and the gems shrink as needed to keep the image within [maxFramedSide].
 Future<ui.Image> renderPicture(
   Puzzle puzzle, {
-  required GemShape shape,
+  required DrillLook look,
   Color sheet = const Color(0xFFFFFBF7),
   PhotoFrame frame = PhotoFrame.none,
 }) async {
   var cell = (1600 / math.max(puzzle.width, puzzle.height)).floorToDouble().clamp(24.0, 96.0);
-  final paints = GemPaints.forPuzzle(puzzle, shape);
+  final paints = GemPaints.forPuzzle(puzzle, look);
   // The measured shares are cached, so a save only decodes the art to draw it.
   final geometry = frame == PhotoFrame.none ? null : await FrameGeometry.of(frame);
   final art = geometry == null ? null : await FrameArt.decode(frame);
@@ -201,12 +202,12 @@ Future<ui.Image> renderPicture(
 
 /// Saves the finished [puzzle] to the phone's photos, in [frame]. Returns null
 /// when it worked, or what went wrong.
-Future<String?> savePictureToPhotos(Puzzle puzzle, GemShape shape, {PhotoFrame frame = PhotoFrame.none}) async {
+Future<String?> savePictureToPhotos(Puzzle puzzle, DrillLook look, {PhotoFrame frame = PhotoFrame.none}) async {
   try {
     if (!await Gal.hasAccess() && !await Gal.requestAccess()) {
       return 'PawlyPaint needs permission to add photos. You can allow it in Settings.';
     }
-    final image = await renderPicture(puzzle, shape: shape, frame: frame);
+    final image = await renderPicture(puzzle, look: look, frame: frame);
     final ByteData? png;
     try {
       png = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -244,9 +245,10 @@ class _SavePictureButtonState extends State<SavePictureButton> {
   Future<void> _save(PhotoFrame frame) async {
     setState(() => _busy = true);
     final store = ProgressScope.read(context);
-    final error = await savePictureToPhotos(widget.puzzle, SettingsScope.read(context).shape, frame: frame);
+    final error = await savePictureToPhotos(widget.puzzle, SettingsScope.read(context).look, frame: frame);
     final framed = error == null && frame != PhotoFrame.none;
     if (framed) await store.addSecret(framedSaveSecret);
+    if (framed && frame.isEarned) await markCosmeticUsed(store);
     // Closed while saving: leave a new badge unseen, so the next completion sheet shows it.
     if (!mounted) return;
     final badges = framed ? takeNewAchievements(allCourses, store) : const <Achievement>[];

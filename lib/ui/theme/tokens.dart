@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../logic/app_palettes.dart';
 import '../../models/puzzle.dart' show CourseTint, Difficulty;
 import '../../state/achievements.dart' show BadgeTier;
 
+export '../../logic/app_palettes.dart' show AppPalette;
 export '../../models/puzzle.dart' show CourseTint;
 
 /// The redesign tokens (PAP-19 "Tokens" board, approved 2026-11-16).
@@ -39,6 +41,7 @@ class PawTokens extends ThemeExtension<PawTokens> {
     required this.shadow,
     required this.courseTints,
     required this.tiers,
+    this.palette = AppPalette.latte,
   });
 
   // Palette tokens: a palette swaps these.
@@ -75,6 +78,9 @@ class PawTokens extends ThemeExtension<PawTokens> {
   final Color cellN;
   final Color cellNInk;
 
+  /// The board colors as a value, for painter cache keys: palettes that share them share cached layers.
+  Object get boardLook => (board, cellE, cellEInk, cellN, cellNInk);
+
   /// The one card shadow. Dark themes use the outline only.
   final List<BoxShadow> shadow;
 
@@ -83,6 +89,9 @@ class PawTokens extends ThemeExtension<PawTokens> {
 
   /// Frame, fill and text color per badge tier (rainbow is a placeholder).
   final Map<BadgeTier, TierColors> tiers;
+
+  /// The palette these tokens belong to (PAP-44).
+  final AppPalette palette;
 
   Color courseTint(CourseTint t) => courseTints[t.index];
 
@@ -173,6 +182,162 @@ class PawTokens extends ThemeExtension<PawTokens> {
     },
   );
 
+  /// The PAP-19 Tokens board's palettes (PAP-44), [matcha] to [strawberryDark]. Each swaps only the palette
+  /// tokens. Light palettes keep raised as the surface, like Latte. Dark ones follow Espresso's PAP-106 fix:
+  /// raised is the board's outline, and the outline is lifted toward muted until it reads against the card
+  /// (1.9:1) and the page (2.1:1).
+  static final matcha = latte._swap(
+    AppPalette.matcha,
+    bg: const Color(0xFFF6F5EC),
+    surface: const Color(0xFFFDFDF8),
+    raised: const Color(0xFFFDFDF8),
+    tint: const Color(0xFFE9ECDC),
+    outline: const Color(0xFFD6DCC6),
+    accent: const Color(0xFF4A7A43),
+    onAccent: const Color(0xFFFFFFFF),
+    soft: const Color(0xFFDCEBD3),
+    onSoft: const Color(0xFF2E4A29),
+    muted: const Color(0xFF655F50),
+    desk: const Color(0xFFECEADD),
+    deskLine: const Color(0xFFDFDDCB),
+  );
+
+  static final matchaDark = espresso._swap(
+    AppPalette.matcha,
+    bg: const Color(0xFF181A15),
+    surface: const Color(0xFF22251E),
+    raised: const Color(0xFF3E4537),
+    tint: const Color(0xFF2C3027),
+    outline: const Color(0xFF4B5243),
+    accent: const Color(0xFF9CCB8F),
+    onAccent: const Color(0xFF13240F),
+    soft: const Color(0xFF2C3A28),
+    onSoft: const Color(0xFFD7F0CE),
+    muted: const Color(0xFFB5B8A6),
+    desk: const Color(0xFF1B1D18),
+    deskLine: const Color(0xFF262922),
+  );
+
+  static final midnight = latte._swap(
+    AppPalette.midnight,
+    bg: const Color(0xFFF4F2F7),
+    surface: const Color(0xFFFCFBFE),
+    raised: const Color(0xFFFCFBFE),
+    tint: const Color(0xFFE8E5F0),
+    outline: const Color(0xFFD6D2E4),
+    accent: const Color(0xFF5650A8),
+    onAccent: const Color(0xFFFFFFFF),
+    soft: const Color(0xFFE3E1F7),
+    onSoft: const Color(0xFF35307A),
+    muted: const Color(0xFF625B74),
+    desk: const Color(0xFFECE9F2),
+    deskLine: const Color(0xFFDEDAE8),
+  );
+
+  static final midnightDark = espresso._swap(
+    AppPalette.midnight,
+    bg: const Color(0xFF16151F),
+    surface: const Color(0xFF201E2B),
+    raised: const Color(0xFF3D3A52),
+    tint: const Color(0xFF2A2838),
+    outline: const Color(0xFF4E4A63),
+    accent: const Color(0xFFAFA9F5),
+    onAccent: const Color(0xFF17153A),
+    soft: const Color(0xFF302D50),
+    onSoft: const Color(0xFFE3E1FF),
+    muted: const Color(0xFFB3AECB),
+    desk: const Color(0xFF191823),
+    deskLine: const Color(0xFF24222F),
+  );
+
+  static final strawberry = latte._swap(
+    AppPalette.strawberry,
+    bg: const Color(0xFFFFF4F7),
+    surface: const Color(0xFFFFFCFD),
+    raised: const Color(0xFFFFFCFD),
+    tint: const Color(0xFFFBE3EA),
+    outline: const Color(0xFFF2D3DC),
+    accent: const Color(0xFFC2406E),
+    onAccent: const Color(0xFFFFFFFF),
+    soft: const Color(0xFFFFD6E3),
+    onSoft: const Color(0xFF7E2246),
+    muted: const Color(0xFF7A5A63),
+    desk: const Color(0xFFF9E8EE),
+    deskLine: const Color(0xFFF0D8E0),
+  );
+
+  static final strawberryDark = espresso._swap(
+    AppPalette.strawberry,
+    bg: const Color(0xFF221519),
+    surface: const Color(0xFF2D1C21),
+    raised: const Color(0xFF55303C),
+    tint: const Color(0xFF3A2229),
+    outline: const Color(0xFF68444F),
+    accent: const Color(0xFFFF94B8),
+    onAccent: const Color(0xFF3D0A1E),
+    soft: const Color(0xFF55233A),
+    onSoft: const Color(0xFFFFD9E6),
+    muted: const Color(0xFFCDAAB4),
+    desk: const Color(0xFF25171B),
+    deskLine: const Color(0xFF311F25),
+  );
+
+  /// The tokens of [palette] in [brightness].
+  static PawTokens forPalette(AppPalette palette, Brightness brightness) {
+    final light = brightness == Brightness.light;
+    return switch (palette) {
+      AppPalette.latte => light ? latte : espresso,
+      AppPalette.matcha => light ? matcha : matchaDark,
+      AppPalette.midnight => light ? midnight : midnightDark,
+      AppPalette.strawberry => light ? strawberry : strawberryDark,
+    };
+  }
+
+  PawTokens _swap(
+    AppPalette palette, {
+    required Color bg,
+    required Color surface,
+    required Color raised,
+    required Color tint,
+    required Color outline,
+    required Color accent,
+    required Color onAccent,
+    required Color soft,
+    required Color onSoft,
+    required Color muted,
+    required Color desk,
+    required Color deskLine,
+  }) =>
+      PawTokens(
+        bg: bg,
+        surface: surface,
+        raised: raised,
+        tint: tint,
+        outline: outline,
+        accent: accent,
+        onAccent: onAccent,
+        soft: soft,
+        onSoft: onSoft,
+        muted: muted,
+        desk: desk,
+        deskLine: deskLine,
+        ink: ink,
+        star: star,
+        danger: danger,
+        success: success,
+        streak: streak,
+        scrim: scrim,
+        board: board,
+        cellE: cellE,
+        cellEInk: cellEInk,
+        cellN: cellN,
+        cellNInk: cellNInk,
+        shadow: shadow,
+        courseTints: courseTints,
+        tiers: tiers,
+        palette: palette,
+      );
+
   static PawTokens of(BuildContext context) => Theme.of(context).extension<PawTokens>() ?? latte;
 
   @override
@@ -236,6 +401,12 @@ abstract final class PawSpace {
   static const xl = 24.0;
   static const xxl = 32.0;
 }
+
+final _paletteThemes = <(AppPalette, Brightness), ThemeData>{};
+
+/// The app theme of [palette] in [brightness], built once and kept, so a rebuild hands Flutter the same theme.
+ThemeData paletteTheme(AppPalette palette, Brightness brightness) =>
+    _paletteThemes[(palette, brightness)] ??= pawTheme(PawTokens.forPalette(palette, brightness), brightness);
 
 /// Builds the app theme for [t], with Quicksand and the PAP-19 type scale.
 ThemeData pawTheme(PawTokens t, Brightness brightness) {

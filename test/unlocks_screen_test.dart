@@ -65,13 +65,21 @@ void main() {
       }
     });
 
-    test('frames are ready, rewards without content are not yet', () {
+    test('frames, canvases and palettes are ready, rewards without content are not yet', () {
       for (final f in PhotoFrame.values) {
         final id = f.rewardId;
         if (id != null) expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: id);
       }
       expect(rewardInfo(UnlockTables.rewardById('reward.frame.polaroid')!).ready, isTrue);
-      expect(rewardInfo(UnlockTables.rewardById('reward.bg.sakura')!).ready, isFalse);
+      for (final id in ['reward.bg.sakura', 'reward.bg.ocean', 'reward.bg.starry']) {
+        expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-16');
+      }
+      for (final id in ['reward.palette.matcha', 'reward.palette.midnight', 'reward.palette.strawberry']) {
+        expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-44');
+      }
+      for (final id in UnlockTables.rewards.map((r) => r.id).where((id) => id.startsWith('reward.drill.'))) {
+        expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-46');
+      }
     });
   });
 
@@ -104,14 +112,20 @@ void main() {
       expect(find.text('At 10 three-star pictures'), findsOneWidget);
     });
 
+    test('every reward has shipped, so none says Coming soon', () {
+      for (final r in UnlockTables.rewards) {
+        expect(rewardInfo(r).ready, isTrue, reason: r.id);
+      }
+    });
+
     testWidgets('earned, next and locked states follow the engine', (tester) async {
       final store = await _store(7);
       await _pump(tester, store, const UnlocksScreen());
       expect(find.text('7 three-star'), findsOneWidget);
-      // Earned: Sakura, whose content has not shipped yet.
+      // Earned: Sakura, which shipped in PAP-16.
       expect(find.text('Sakura canvas'), findsOneWidget);
       expect(find.text('Background · at 5 three-star'), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.text('Coming soon'), findsNothing);
       // Next: Matcha, 3 to go.
       expect(find.text('Matcha palette'), findsOneWidget);
       expect(find.text('3 more three-star pictures'), findsOneWidget);

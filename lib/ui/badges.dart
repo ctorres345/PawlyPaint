@@ -42,6 +42,9 @@ IconData badgeIcon(String id) => switch (id) {
       'gallery.bronze' => Icons.photo_library_rounded,
       'platinum' => Icons.diamond_rounded,
       'frame.it' => Icons.filter_frames_rounded,
+      'dressed.up' => Icons.checkroom_rounded,
+      'night.owl' => Icons.nights_stay_rounded,
+      'mochi.friend' => Icons.pets_rounded,
       _ when id.startsWith('course.') => Icons.collections_bookmark_rounded,
       _ => Icons.military_tech_rounded,
     };

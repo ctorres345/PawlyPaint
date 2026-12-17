@@ -11,6 +11,7 @@ import '../state/settings.dart';
 import 'effect_clock.dart';
 import 'frame_picker.dart';
 import 'gem_style.dart';
+import 'pettable_mochi.dart';
 import 'picture_export.dart';
 import 'theme/paw_widgets.dart';
 import 'theme/tokens.dart';
@@ -110,7 +111,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                 padding: EdgeInsets.fromLTRB(PawSpace.xxl, PawSpace.xxl, PawSpace.xxl, bottomPad),
                 child: Column(
                   children: [
-                    const Art('mochi/painting.png', size: 96),
+                    const PettableMochi('mochi/painting.png', size: 96),
                     const SizedBox(height: PawSpace.md),
                     Text(
                       finished == 0 ? 'Finished pictures will hang here.' : 'No pictures match this filter yet.',
@@ -301,7 +302,7 @@ class PictureViewer extends StatefulWidget {
 
 class _PictureViewerState extends State<PictureViewer> {
   late final EffectClock _shimmer = EffectClock(idleAfter: const Duration(seconds: 30))..poke();
-  late final paints = GemPaints.forPuzzle(widget.puzzle, SettingsScope.read(context).shape);
+  late final paints = GemPaints.forPuzzle(widget.puzzle, SettingsScope.read(context).look);
   final _cache = _GemsCache();
 
   @override
@@ -407,7 +408,7 @@ class _FinishedPainter extends CustomPainter {
   final ValueListenable<double> shimmer;
   final _GemsCache cache;
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.first.shape);
+  Object get look => (_theme, paints.first.look);
 
   @override
   void paint(Canvas canvas, Size size) {

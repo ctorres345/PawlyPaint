@@ -60,6 +60,75 @@ class CourseSong implements Song {
   bool playsFor(String pictureId) => pictureId.startsWith('$courseId-');
 }
 
+/// A song a 3-star reward unlocks (PAP-45): both builds ship it, and it can be picked and joins Random once its
+/// reward is open.
+class RewardSong implements Song {
+  const RewardSong(this.id, this.label, this.blurb, this.asset, {required this.rewardId});
+
+  @override
+  final String id;
+  @override
+  final String label;
+  @override
+  final String blurb;
+  @override
+  final String asset;
+
+  /// The reward in `UnlockTables` that opens it.
+  final String rewardId;
+}
+
+/// The secret song, composed by `tool/compose_music.py moonlight-purr`. Its id is the saved choice: never rename it.
+const secretSong = RewardSong(
+    'moonlight-purr', 'Moonlight Purr', 'A sleepy lullaby for night owls', 'music/moonlight-purr.m4a',
+    rewardId: 'reward.secret.song');
+
+/// Every reward song the game has.
+const rewardSongs = [secretSong];
+
+/// A café jukebox song (PAP-47): one for each course both builds ship, opened by finishing every picture of the
+/// course. It can then be picked and joins Random; it does not take over the course's own pictures.
+class JukeboxSong implements Song {
+  const JukeboxSong(this.id, this.label, this.blurb, this.asset, {required this.courseId});
+
+  @override
+  final String id;
+  @override
+  final String label;
+  @override
+  final String blurb;
+  @override
+  final String asset;
+
+  /// The course whose finished pictures open it.
+  final String courseId;
+}
+
+/// The café jukebox, composed by `tool/jukebox_music.py` through `tool/compose_music.py`. Only shared courses:
+/// the sideload-only courses have their own songs ([CourseSong]). The ids are the saved choice: never rename them.
+const jukeboxSongs = [
+  JukeboxSong('cozy-corner', 'Cozy Corner', 'Felt piano and warm keys', 'music/cozy-corner.m4a', courseId: 'classics'),
+  JukeboxSong('paw-parade', 'Paw Parade', 'Marimba and guitar', 'music/paw-parade.m4a', courseId: 'animals'),
+  JukeboxSong('petal-breeze', 'Petal Breeze', 'A hummed tune and soft guitar', 'music/petal-breeze.m4a',
+      courseId: 'garden'),
+  JukeboxSong('candy-jar', 'Candy Jar', 'Music box and sugar sparkles', 'music/candy-jar.m4a', courseId: 'sweets'),
+  JukeboxSong('purring-latte', 'Purring Latte', 'Jazzy keys and brushes', 'music/purring-latte.m4a',
+      courseId: 'catcafe'),
+  JukeboxSong('snowy-window', 'Snowy Window', 'Music box by the fire', 'music/snowy-window.m4a', courseId: 'christmas'),
+  JukeboxSong('bubble-lagoon', 'Bubble Lagoon', 'Dreamy plucks and ripples', 'music/bubble-lagoon.m4a',
+      courseId: 'seaworld'),
+  JukeboxSong('canopy-stroll', 'Canopy Stroll', 'Marimba and a tropical shake', 'music/canopy-stroll.m4a',
+      courseId: 'jungle'),
+  JukeboxSong('pixel-picnic', 'Pixel Picnic', 'A chiptune romp', 'music/pixel-picnic.m4a', courseId: 'retro'),
+  JukeboxSong('sunny-seedlings', 'Sunny Seedlings', 'Plucked guitar and piano', 'music/sunny-seedlings.m4a',
+      courseId: 'gardening'),
+  JukeboxSong('starlit-cards', 'Starlit Cards', 'A music box under the stars', 'music/starlit-cards.m4a',
+      courseId: 'tarot'),
+];
+
+/// The jukebox song of [courseId], if it has one.
+JukeboxSong? jukeboxSongOf(String courseId) => jukeboxSongs.where((s) => s.courseId == courseId).firstOrNull;
+
 /// Picks a random song from [pool] for the next picture: never the one that just played, unless it is the only one.
 Song nextShuffle(List<Song> pool, Song? last, math.Random rng) {
   final options = pool.length > 1 ? pool.where((t) => t != last).toList() : pool;
@@ -233,7 +302,9 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
       prefs,
       muted: readBool(_mutedKey) ?? false,
       // A choice this build doesn't have (a special song in the store build) falls back to Random.
-      choice: <Song>[...MusicTheme.values, ...courseSongs].where((t) => t.id == name).firstOrNull,
+      choice: <Song>[...MusicTheme.values, ...rewardSongs, ...jukeboxSongs, ...courseSongs]
+          .where((t) => t.id == name)
+          .firstOrNull,
       sfxOn: readBool(_sfxKey) ?? true,
       musicVolume: readDouble(_musicVolumeKey) ?? 0.55,
       sfxVolume: readDouble(_sfxVolumeKey) ?? 0.5,
@@ -253,7 +324,7 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
 
   bool muted;
 
-  /// The song picked in settings, or null to shuffle. A course song stays picked while its course is locked
+  /// The song picked in settings, or null to shuffle. A course, reward or jukebox song stays picked while it is locked
   /// (it can only be picked when open), but then plays as Random: see [effectiveChoice].
   Song? choice;
 
@@ -280,15 +351,37 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
           if (s.courseId == courseId) s
       ];
 
-  bool isOpen(Song song) => song is! CourseSong || _openCourses.contains(song.courseId);
+  Set<String> _openRewards = const {};
+
+  void setOpenRewards(Set<String> rewards) {
+    if (setEquals(rewards, _openRewards)) return;
+    _openRewards = Set.unmodifiable(rewards);
+    notifyListeners();
+  }
+
+  Set<String> _finishedCourses = const {};
+
+  /// Courses whose every picture is finished, which opens their jukebox songs. The app keeps it in step.
+  void setFinishedCourses(Set<String> courses) {
+    if (setEquals(courses, _finishedCourses)) return;
+    _finishedCourses = Set.unmodifiable(courses);
+    notifyListeners();
+  }
+
+  bool isOpen(Song song) => switch (song) {
+        CourseSong(:final courseId) => _openCourses.contains(courseId),
+        RewardSong(:final rewardId) => _openRewards.contains(rewardId),
+        JukeboxSong(:final courseId) => _finishedCourses.contains(courseId),
+        _ => true,
+      };
 
   /// The picked song when it can play, else null (Random).
   Song? get effectiveChoice => choice != null && isOpen(choice!) ? choice : null;
 
-  /// What Random shuffles: the Pixel café themes and every unlocked course song.
+  /// What Random shuffles: the Pixel café themes and every unlocked reward, jukebox and course song.
   List<Song> get shufflePool => [
         ...MusicTheme.values,
-        for (final s in courseSongs)
+        for (final s in <Song>[...rewardSongs, ...jukeboxSongs, ...courseSongs])
           if (isOpen(s)) s
       ];
 
@@ -415,7 +508,7 @@ class MusicController extends ChangeNotifier with WidgetsBindingObserver {
     _start();
   }
 
-  /// Picks a song, or null for Random. A locked course song can't be picked.
+  /// Picks a song, or null for Random. A locked course, reward or jukebox song can't be picked.
   Future<void> setChoice(Song? value) async {
     if (value == choice || (value != null && !isOpen(value))) return;
     choice = value;

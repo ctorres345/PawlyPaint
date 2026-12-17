@@ -333,7 +333,11 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
       expect(find.text('Hip'), findsOneWidget);
-      expect(find.textContaining('songs'), findsNothing);
+      // The café jukebox (PAP-47) is in every build; the special courses' rows are not.
+      for (final c in courses.where((c) => sideloadOnlyCourseIds.contains(c.id))) {
+        expect(find.text('${c.title} songs'), findsNothing);
+      }
+      expect(find.textContaining('Get 3 stars on every picture'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
 

@@ -322,7 +322,7 @@ class _FlightPainter extends CustomPainter {
       final arc = math.sin(math.pi * e) * 60;
       final pos = Offset.lerp(from.$1, to.$1, e)! - Offset(0, arc);
       final s = lerpDouble(from.$2, to.$2, e)!;
-      drawGem(canvas, Rect.fromCenter(center: pos, width: s * 1.1, height: s * 1.1), paints[f.color]);
+      drawGem(canvas, Rect.fromCenter(center: pos, width: s * 1.1, height: s * 1.1), paints[f.color], moving: true);
     }
   }
 

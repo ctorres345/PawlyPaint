@@ -327,7 +327,7 @@ class _ChipGemPainter extends CustomPainter {
   final Color ink;
   final bool dark;
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.shape);
+  Object get look => (_theme, paints.look);
 
   static final _ring = Paint()
     ..style = PaintingStyle.stroke
@@ -337,13 +337,14 @@ class _ChipGemPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final box = Offset.zero & size;
-    drawGem(canvas, box.deflate(5), paints);
+    drawGem(canvas, box.deflate(5), paints, marks: false);
     final arc = box.deflate(1.5);
     canvas.drawArc(arc, 0, 2 * math.pi, false, _ring..color = track);
-    final lum = paints.color.computeLuminance();
+    final bead = paints.base.color;
+    final lum = bead.computeLuminance();
     final c = dark
-        ? (lum < 0.15 ? Color.lerp(paints.color, ink, 0.5)! : paints.color)
-        : (lum > 0.7 ? Color.lerp(paints.color, const Color(0xFF000000), 0.35)! : paints.color);
+        ? (lum < 0.15 ? Color.lerp(bead, ink, 0.5)! : bead)
+        : (lum > 0.7 ? Color.lerp(bead, const Color(0xFF000000), 0.35)! : bead);
     if (progress > 0) canvas.drawArc(arc, -math.pi / 2, 2 * math.pi * progress, false, _ring..color = c);
   }
 

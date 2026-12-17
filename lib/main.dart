@@ -6,9 +6,11 @@ import 'data/courses.dart';
 import 'data/pictures.dart';
 import 'data/sideload_songs.dart';
 import 'state/achievements.dart';
+import 'state/cosmetics.dart';
 import 'state/course_song_unlocks.dart';
 import 'state/music.dart';
 import 'state/progress_store.dart';
+import 'state/secrets.dart';
 import 'state/settings.dart';
 import 'ui/frame_picker.dart';
 import 'ui/home_screen.dart';
@@ -25,8 +27,14 @@ Future<void> main() async {
     AppSettings.load(),
   ).wait;
   registerFrameBadge();
+  registerDressedUpBadge();
+  registerSecretBadges();
+  settings.dropLockedTheme(store.currentUnlocks);
+  settings.dropLockedLook(store.currentUnlocks);
   await baselineBadges(allCourses, store);
   bindCourseSongs(store, music, allCourses);
+  bindRewardSongs(store, music);
+  bindJukeboxSongs(store, music, allCourses);
   runApp(PawlyPaintApp(store: store, music: music, settings: settings));
   music.playMenu();
 }
@@ -52,15 +60,18 @@ class PawlyPaintApp extends StatelessWidget {
           store: store,
           child: ListenableBuilder(
             listenable: settings,
-            builder: (context, _) => MaterialApp(
-              title: 'PawlyPaint',
-              debugShowCheckedModeBanner: false,
-              theme: pawTheme(PawTokens.latte, Brightness.light),
-              darkTheme: pawTheme(PawTokens.espresso, Brightness.dark),
-              themeMode: settings.themeMode,
-              navigatorObservers: [homeRouteObserver],
-              home: HomeScreen(courses: courses),
-            ),
+            builder: (context, _) {
+              final palette = AppPalette.usable(settings.palette, store.currentUnlocks);
+              return MaterialApp(
+                title: 'PawlyPaint',
+                debugShowCheckedModeBanner: false,
+                theme: paletteTheme(palette, Brightness.light),
+                darkTheme: paletteTheme(palette, Brightness.dark),
+                themeMode: settings.themeMode,
+                navigatorObservers: [homeRouteObserver],
+                home: HomeScreen(courses: courses),
+              );
+            },
           ),
         ),
       ),

@@ -3,14 +3,22 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/build_flavor.dart';
+import '../data/courses.dart' show allCourses;
+import '../data/rewards.dart';
 
 import '../data/tutorial.dart';
+import '../logic/unlocks.dart';
+import '../state/achievements.dart';
+import '../state/cosmetics.dart';
 import '../state/progress_store.dart';
 import '../state/settings.dart';
+import 'badges.dart' show newBadgeLabel;
 import 'badges_screen.dart' show editPlayerName;
 import 'desk.dart';
 import 'game_screen.dart';
 import 'gem_style.dart';
+import 'locked_item_row.dart';
+import 'mochi_outfit.dart';
 import 'music_sheet.dart';
 import 'sort_screen.dart';
 import 'theme/paw_widgets.dart';
@@ -28,7 +36,7 @@ Future<bool> openInBrowser(Uri uri) async {
   }
 }
 
-/// Theme, canvas and drills, play options, her name and the tutorials
+/// Theme, palette, canvas, drills and Mochi's look, play options, her name and the tutorials
 /// (PAP-19 "Settings" board), and the optional Ko-fi link.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.showSupport = !isStoreBuild, this.openLink = openInBrowser});
@@ -70,43 +78,35 @@ class SettingsScreen extends StatelessWidget {
                     onSelect: settings.setThemeMode,
                   ),
                   const SizedBox(height: PawSpace.lg),
+                  const _Label('Palette'),
+                  const SizedBox(height: PawSpace.sm),
+                  const _PalettePicker(),
+                  const SizedBox(height: PawSpace.lg),
                   const _Label('Canvas'),
                   const SizedBox(height: PawSpace.sm),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final c in CanvasTheme.values)
-                        Expanded(
-                          child: _Option(
-                            label: c.label,
-                            selected: settings.theme == c,
-                            onTap: () => settings.setTheme(c),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(PawRadius.chip),
-                              child: SizedBox.square(
-                                  dimension: 44, child: CustomPaint(painter: DeskPainter(c, tokens: context.paw))),
-                            ),
-                          ),
-                        ),
-                    ],
+                  const _CanvasPicker(),
+                  const SizedBox(height: PawSpace.lg),
+                  const _Label('Drill shape'),
+                  const SizedBox(height: PawSpace.sm),
+                  _DrillOptions<GemShape>(
+                    values: GemShape.values,
+                    pickOf: (l) => l.shape,
+                    lookWith: (l, s) => DrillLook(s, l.finish),
+                    pick: settings.setShape,
                   ),
                   const SizedBox(height: PawSpace.lg),
-                  const _Label('Drills'),
+                  const _Label('Drill finish'),
                   const SizedBox(height: PawSpace.sm),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final shape in GemShape.values)
-                        Expanded(
-                          child: _Option(
-                            label: shape.label,
-                            selected: settings.shape == shape,
-                            onTap: () => settings.setShape(shape),
-                            child: SizedBox.square(dimension: 44, child: CustomPaint(painter: _DrillPreview(shape))),
-                          ),
-                        ),
-                    ],
+                  _DrillOptions<GemFinish>(
+                    values: GemFinish.values,
+                    pickOf: (l) => l.finish,
+                    lookWith: (l, f) => DrillLook(l.shape, f),
+                    pick: settings.setFinish,
                   ),
+                  const SizedBox(height: PawSpace.lg),
+                  const _Label('Mochi'),
+                  const SizedBox(height: PawSpace.sm),
+                  const _OutfitPicker(),
                 ],
               ),
             ),
@@ -357,14 +357,261 @@ class _Row extends StatelessWidget {
   }
 }
 
-/// A picture option (canvas or drill shape); the selected one is soft with an accent ring.
+/// The canvases, three to a row, and under them a [LockedItemRow] for each
+/// reward canvas she has not earned yet (PAP-16).
+class _CanvasPicker extends StatelessWidget {
+  const _CanvasPicker();
+
+  static const _perRow = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    const all = CanvasTheme.values;
+    final locked = [
+      for (final c in all)
+        if (c.reward case final reward? when !c.isOpen(unlocks)) (c, reward),
+    ];
+    final outline = context.paw.outline;
+    // The outline keeps the dark swatches (Night sky, Starry night) apart from a dark card.
+    Widget preview(CanvasTheme c, {double size = 44}) => DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(PawRadius.chip),
+            border: Border.all(color: outline),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(PawRadius.chip),
+            child: SizedBox.square(dimension: size, child: CustomPaint(painter: DeskPainter(c, tokens: context.paw))),
+          ),
+        );
+    Widget option(CanvasTheme c) {
+      final open = c.isOpen(unlocks);
+      return _Option(
+        label: c.label,
+        selected: open && settings.theme == c,
+        locked: !open,
+        semanticsLabel: open ? null : _lockedLabel(c.label),
+        onTap: open
+            ? () {
+                settings.setTheme(c);
+                if (c.isReward) _announceCosmeticUse(context, store);
+              }
+            : settings.selection,
+        child: preview(c),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < all.length; i += _perRow)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var j = i; j < i + _perRow; j++)
+                Expanded(child: j < all.length ? option(all[j]) : const SizedBox.shrink()),
+            ],
+          ),
+        if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
+        for (final (c, reward) in locked)
+          LockedItemRow.forReward(
+            reward,
+            unlocks,
+            name: rewardInfo(reward).name,
+            // Full color here: the row shows what she is working toward.
+            leading: preview(c, size: 36),
+          ),
+      ],
+    );
+  }
+}
+
+/// The app palettes in one row, and under it a [LockedItemRow] for each one she
+/// has not earned yet (PAP-44). An open palette recolors the app at once.
+class _PalettePicker extends StatelessWidget {
+  const _PalettePicker();
+
+  /// From this system text scale the palettes go two to a row, so their shrink-to-fit names keep her text size.
+  static const _largeTextScale = 1.3;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final chosen = AppPalette.usable(settings.palette, unlocks);
+    Widget option(AppPalette p) => Expanded(
+          child: _Option(
+            label: p.label,
+            selected: p == chosen,
+            locked: !p.isOpen(unlocks),
+            semanticsLabel: p.isOpen(unlocks) ? null : _lockedLabel(p.label),
+            shrinkToFit: true,
+            onTap: p.isOpen(unlocks)
+                ? () {
+                    settings.setPalette(p);
+                    if (p.reward != null) _announceCosmeticUse(context, store);
+                  }
+                : settings.selection,
+            child: _PaletteSwatch(p),
+          ),
+        );
+    final perRow = MediaQuery.textScalerOf(context).scale(13) / 13 > _largeTextScale ? 2 : AppPalette.values.length;
+    final locked = [
+      for (final p in AppPalette.values)
+        if (!p.isOpen(unlocks)) p
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < AppPalette.values.length; i += perRow) ...[
+          if (i > 0) const SizedBox(height: PawSpace.sm),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final p in AppPalette.values.skip(i).take(perRow)) option(p)],
+          ),
+        ],
+        if (locked.isNotEmpty) const SizedBox(height: PawSpace.sm),
+        for (final p in locked)
+          LockedItemRow.forReward(p.reward!, unlocks,
+              name: rewardInfo(p.reward!).name, leading: _PaletteSwatch(p, size: 36)),
+      ],
+    );
+  }
+}
+
+class _OutfitPicker extends StatelessWidget {
+  const _OutfitPicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final reward = UnlockTables.rewardById(mochiOutfitRewardId)!;
+    if (!mochiOutfitOpen(unlocks)) {
+      return LockedItemRow.forReward(
+        reward,
+        unlocks,
+        name: rewardInfo(reward).name,
+        leading: const MochiArt('mochi/avatar.png', size: 36, outfit: true),
+      );
+    }
+    Widget option(String label, bool beret) => Expanded(
+          child: _Option(
+            label: label,
+            selected: settings.mochiOutfit == beret,
+            onTap: () {
+              settings.setMochiOutfit(beret);
+              if (beret) _announceCosmeticUse(context, store);
+            },
+            child: MochiArt('mochi/avatar.png', size: 44, outfit: beret),
+          ),
+        );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [option('Classic', false), option(mochiOutfitName, true), const Spacer()],
+    );
+  }
+}
+
+/// A palette's round swatch, as on the PAP-19 "Settings" board: half its page color, half its accent, in the
+/// current brightness. Ringed in the outline token, which keeps the pale and dark halves apart from the card in
+/// both brightnesses.
+class _PaletteSwatch extends StatelessWidget {
+  const _PaletteSwatch(this.palette, {this.size = 44});
+
+  final AppPalette palette;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = PawTokens.forPalette(palette, Theme.of(context).brightness);
+    return Container(
+      width: size,
+      height: size,
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(shape: BoxShape.circle),
+      foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: context.paw.outline)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: ColoredBox(color: colors.bg)),
+          Expanded(child: ColoredBox(color: colors.accent)),
+        ],
+      ),
+    );
+  }
+}
+
+/// What a screen reader says for a locked option. It leaves out what opens it, because the [LockedItemRow]
+/// under the grid reads that out.
+String _lockedLabel(String label) => '$label, locked';
+
+/// Records the use of an earned cosmetic and, the first time, says Dressed up is earned right away
+/// rather than at the next finished picture. Other unseen badges stay for the completion sheet.
+Future<void> _announceCosmeticUse(BuildContext context, ProgressStore store) async {
+  // A read-only save keeps nothing, so the "first time" would come back every launch.
+  if (store.isReadOnly || store.secrets.contains(cosmeticUsedSecret) || store.hasSeenBadge(dressedUpBadge.id)) return;
+  final messenger = ScaffoldMessenger.of(context);
+  await markCosmeticUsed(store);
+  if (!earnedAchievements(allCourses, store).contains(dressedUpBadge.id)) return;
+  await store.markBadgesSeen([dressedUpBadge.id]);
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text('${newBadgeLabel(dressedUpBadge)}!'), behavior: SnackBarBehavior.floating));
+}
+
+/// One word on one line that shrinks rather than break, so on a small phone's four palette columns "Strawberry"
+/// stays whole (PAP-44). It keeps a full line's height, so its picture stays level with its neighbours'.
+class _ShrinkToFitLabel extends StatelessWidget {
+  const _ShrinkToFitLabel(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+        alignment: Alignment.center,
+        children: [
+          Text(' ', style: style),
+          FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, style: style)),
+        ],
+      );
+}
+
+/// A picture option (canvas or drill look); the selected one is soft with an
+/// accent ring. A locked one is dimmed, with a lock over its picture.
 class _Option extends StatelessWidget {
-  const _Option({required this.label, required this.selected, required this.onTap, required this.child});
+  const _Option({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.child,
+    this.locked = false,
+    this.semanticsLabel,
+    this.shrinkToFit = false,
+  });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
   final Widget child;
+  final bool locked;
+
+  /// Read by screen readers instead of [label].
+  final String? semanticsLabel;
+
+  /// Shrinks [label] to fit rather than break it, for short names in narrow columns (palettes, drill looks).
+  final bool shrinkToFit;
+
+  /// Two lines, so "Wooden desk" fits a small phone's three columns.
+  Widget _label(TextStyle style) => shrinkToFit
+      ? _ShrinkToFitLabel(label, style: style)
+      : Text(label, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: style);
 
   @override
   Widget build(BuildContext context) {
@@ -372,8 +619,9 @@ class _Option extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: semanticsLabel ?? label,
       excludeSemantics: true,
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: PawSpace.xs),
         child: Material(
@@ -392,18 +640,22 @@ class _Option extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    child,
+                    if (locked)
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Opacity(opacity: 0.4, child: child),
+                          Icon(Icons.lock_rounded, size: 20, color: t.ink),
+                        ],
+                      )
+                    else
+                      child,
                     const SizedBox(height: PawSpace.sm),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: selected ? t.onSoft : t.ink,
-                      ),
-                    ),
+                    _label(TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? t.onSoft : (locked ? t.muted : t.ink),
+                    )),
                   ],
                 ),
               ),
@@ -415,11 +667,11 @@ class _Option extends StatelessWidget {
   }
 }
 
-/// One drill in the given shape.
+/// One drill in the given look.
 class _DrillPreview extends CustomPainter {
-  _DrillPreview(this.shape) : _paint = GemPaints(previewGem, shape: shape);
+  _DrillPreview(this.look) : _paint = GemPaints(previewGem, look: look);
 
-  final GemShape shape;
+  final DrillLook look;
   final GemPaints _paint;
 
   @override
@@ -429,5 +681,70 @@ class _DrillPreview extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DrillPreview old) => old.shape != shape;
+  bool shouldRepaint(_DrillPreview old) => old.look != look;
+}
+
+Widget _drillPicture(DrillLook look, {double size = 44}) =>
+    SizedBox.square(dimension: size, child: CustomPaint(painter: _DrillPreview(look)));
+
+/// The drill shapes or finishes, three to a row, and under them a [LockedItemRow] for each one she has not
+/// earned yet (PAP-46). Each option shows a drill in her other pick, so she sees the look she would get.
+class _DrillOptions<T extends DrillLookPart> extends StatelessWidget {
+  const _DrillOptions({required this.values, required this.pickOf, required this.lookWith, required this.pick});
+
+  static const _perRow = 3;
+
+  final List<T> values;
+
+  /// The half of [DrillLook] this picker sets.
+  final T Function(DrillLook) pickOf;
+
+  /// Her look with [T] swapped in.
+  final DrillLook Function(DrillLook, T) lookWith;
+  final Future<void> Function(T) pick;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final look = settings.look.usable(unlocks);
+    Widget option(T v) {
+      final open = v.isOpen(unlocks);
+      return _Option(
+        label: v.label,
+        selected: v == pickOf(look),
+        locked: !open,
+        semanticsLabel: open ? null : _lockedLabel(v.label),
+        shrinkToFit: true,
+        onTap: open
+            ? () {
+                pick(v);
+                if (v.reward != null) _announceCosmeticUse(context, store);
+              }
+            : settings.selection,
+        child: _drillPicture(lookWith(look, v)),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < values.length; i += _perRow) ...[
+          if (i > 0) const SizedBox(height: PawSpace.sm),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var j = i; j < i + _perRow; j++)
+                Expanded(child: j < values.length ? option(values[j]) : const SizedBox.shrink()),
+            ],
+          ),
+        ],
+        for (final v in values)
+          if (v.reward case final r? when !v.isOpen(unlocks))
+            LockedItemRow.forReward(r, unlocks,
+                name: rewardInfo(r).name, leading: _drillPicture(lookWith(look, v), size: 36)),
+      ],
+    );
+  }
 }

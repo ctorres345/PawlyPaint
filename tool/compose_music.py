@@ -1,4 +1,4 @@
-"""Composes PawlyPaint's four Pixel café music loops from scratch (no samples, no
+"""Composes PawlyPaint's four Pixel café music loops and its secret song from scratch (no samples, no
 third-party material), so they are free of copyright concerns.
 
 Soft chiptune blended with warm keys: rounded pulse and triangle leads, pulse twinkle
@@ -9,7 +9,9 @@ loops seamlessly. Fixed seeds: a re-run gives identical files.
 
 Usage:
     python3 tool/compose_music.py <out-dir> [menu chill fever hip]
+    python3 tool/compose_music.py <out-dir> moonlight-purr   # the secret song, a 3-star reward (PAP-45)
     python3 tool/compose_music.py <out-dir> <special course song ids from tool/course_music.py>
+    python3 tool/compose_music.py <out-dir> <café jukebox song ids from tool/jukebox_music.py>   # PAP-47
 """
 
 import array
@@ -1593,16 +1595,145 @@ def hip(out_dir):
     return track.save(os.path.join(out_dir, "hip.wav"), lpf_hz=9500.0)
 
 
+def moonlight_purr(out_dir):
+    """Secret song (PAP-45, the 3-star reward at 50 pictures): Moonlight Purr, a pixel lullaby for night owls.
+    Key: F major | BPM: 80 (16 bars, 48.00s)
+    Progression:
+      A:  Fmaj7 | Dm9 | Bbmaj7 | C9sus4 | Am7 | Dm7 | Gm9 | C13
+      A': Bbmaj7 | Am7 | Gm7 | C9 | Fmaj7 - Dm7 | Bbmaj7 - C7 | Gm9 | C9sus4
+    Instruments: mellow triangle lead (A), rounded 25% pulse lead with the triangle a third or sixth below (A'),
+      music-box pulse twinkles, warm Rhodes, soft pad, acoustic bass, and from bar 5 the lightest brushes.
+    Arrangement idea: the triangle hums a slow lullaby alone over Rhodes, then the pulse takes the tune an
+      octave of brightness higher while the triangle sings under it, and both settle back on C9sus4 to loop.
+    """
+    track = Track(bpm=80.0, bars=16, seed=4507)
+
+    chords = [
+        (0.0, 4.0, ["E3", "F3", "A3", "C4"], ["F3", "C4", "A4"], "F2", "C3"),
+        (4.0, 4.0, ["F3", "A3", "C4", "E4"], ["D3", "A3", "F4"], "D2", "A2"),
+        (8.0, 4.0, ["F3", "A3", "Bb3", "D4"], ["Bb2", "F3", "D4"], "Bb2", "F3"),
+        (12.0, 4.0, ["F3", "G3", "Bb3", "D4"], ["C3", "G3", "F4"], "C2", "G2"),
+        (16.0, 4.0, ["G3", "A3", "C4", "E4"], ["A3", "E4", "C5"], "A2", "E3"),
+        (20.0, 4.0, ["F3", "A3", "C4", "D4"], ["D3", "A3", "F4"], "D2", "A2"),
+        (24.0, 4.0, ["F3", "A3", "Bb3", "D4"], ["G3", "D4", "Bb4"], "G2", "D3"),
+        (28.0, 4.0, ["E3", "A3", "Bb3", "D4"], ["C3", "G3", "E4"], "C2", "G2"),
+        (32.0, 4.0, ["F3", "A3", "Bb3", "D4"], ["Bb2", "F3", "D4"], "Bb2", "F3"),
+        (36.0, 4.0, ["G3", "A3", "C4", "E4"], ["A3", "E4", "C5"], "A2", "E3"),
+        (40.0, 4.0, ["F3", "G3", "Bb3", "D4"], ["G3", "D4", "Bb4"], "G2", "D3"),
+        (44.0, 4.0, ["E3", "G3", "Bb3", "D4"], ["C3", "G3", "E4"], "C2", "G2"),
+        (48.0, 2.0, ["E3", "F3", "A3", "C4"], ["F3", "C4", "A4"], "F2", "C3"),
+        (50.0, 2.0, ["F3", "A3", "C4", "D4"], ["D3", "A3", "F4"], "D2", "A2"),
+        (52.0, 2.0, ["F3", "A3", "Bb3", "D4"], ["Bb2", "F3", "D4"], "Bb2", "F3"),
+        (54.0, 2.0, ["E3", "G3", "Bb3", "C4"], ["C3", "G3", "E4"], "C2", "G2"),
+        (56.0, 4.0, ["F3", "A3", "Bb3", "D4"], ["G3", "D4", "Bb4"], "G2", "D3"),
+        (60.0, 4.0, ["F3", "G3", "Bb3", "D4"], ["C3", "G3", "F4"], "C2", "G2"),
+    ]
+
+    for start, dur, rhodes_p, pad_p, root, fifth in chords:
+        if dur >= 4.0:
+            track.add_chord(
+                voice_rhodes, rhodes_p, start, 3.20, gain=0.100, pan=0.0,
+                strum_sec=0.026, pan_spread=0.44, warm=True,
+            )
+            track.add_note(voice_warm_bass, root, start, 2.20, gain=0.21, style="acoustic")
+            track.add_note(voice_warm_bass, fifth, start + 2.5, 1.20, gain=0.13, style="acoustic")
+        else:
+            track.add_chord(
+                voice_rhodes, rhodes_p, start, 1.85, gain=0.094, pan=0.0,
+                strum_sec=0.020, pan_spread=0.40, warm=True,
+            )
+            track.add_note(voice_warm_bass, root, start, 1.65, gain=0.20, style="acoustic")
+        track.add_chord(
+            voice_soft_pad, pad_p, start, max(1.5, dur - 0.25),
+            gain=0.050 if start < 32.0 else 0.066, pan=0.0, strum_sec=0.0, pan_spread=0.70,
+        )
+
+    tri_tune = [
+        ("C5", 0.0, 1.40), ("A4", 1.5, 0.45), ("G4", 2.0, 0.45), ("A4", 2.5, 1.40),
+        ("F4", 4.0, 0.90), ("A4", 5.0, 0.90), ("E5", 6.0, 1.80),
+        ("D5", 8.0, 0.90), ("C5", 9.0, 0.45), ("Bb4", 9.5, 0.45), ("A4", 10.0, 1.80),
+        ("G4", 12.0, 0.90), ("Bb4", 13.0, 0.90), ("C5", 14.0, 1.80),
+        ("E5", 16.0, 1.40), ("D5", 17.5, 0.45), ("C5", 18.0, 0.90), ("G4", 19.0, 0.90),
+        ("A4", 20.0, 1.40), ("C5", 21.5, 0.45), ("D5", 22.0, 1.80),
+        ("Bb4", 24.0, 0.90), ("D5", 25.0, 0.90), ("F5", 26.0, 1.40), ("D5", 27.5, 0.45),
+        ("E5", 28.0, 1.80), ("C5", 30.0, 0.90), ("G4", 31.0, 0.90),
+    ]
+    tri_harmony = [
+        ("D5", 32.0, 0.90), ("Bb4", 33.0, 0.45), ("A4", 33.5, 0.45), ("Bb4", 34.0, 1.80),
+        ("C5", 36.0, 0.90), ("A4", 37.0, 0.45), ("E4", 37.5, 0.45), ("A4", 38.0, 1.80),
+        ("Bb4", 40.0, 0.90), ("G4", 41.0, 0.90), ("D4", 42.0, 0.90), ("F4", 43.0, 0.90),
+        ("G4", 44.0, 0.90), ("G4", 45.0, 0.90), ("Bb4", 46.0, 0.90), ("C5", 47.0, 0.90),
+        ("C5", 48.0, 0.90), ("C5", 49.0, 0.90), ("A4", 50.0, 0.90), ("A4", 51.0, 0.90),
+        ("Bb4", 52.0, 0.90), ("A4", 53.0, 0.90), ("F4", 54.0, 0.90), ("E4", 55.0, 0.90),
+        ("F4", 56.0, 0.90), ("G4", 57.0, 0.90), ("Bb4", 58.0, 1.80),
+    ]
+    for part, gain in ((tri_tune, 0.170), (tri_harmony, 0.120)):
+        for pitch, beat, dur in part:
+            track.add_note(
+                voice_triangle_lead, pitch, beat, dur, gain=gain, pan=0.18,
+                attack_sec=0.020, sustain=0.60, release_sec=0.13,
+            )
+
+    pulse_tune = [
+        ("F5", 32.0, 0.90), ("D5", 33.0, 0.45), ("C5", 33.5, 0.45), ("D5", 34.0, 1.80),
+        ("E5", 36.0, 0.90), ("C5", 37.0, 0.45), ("A4", 37.5, 0.45), ("C5", 38.0, 1.80),
+        ("D5", 40.0, 0.90), ("Bb4", 41.0, 0.90), ("G4", 42.0, 0.90), ("A4", 43.0, 0.90),
+        ("Bb4", 44.0, 0.90), ("C5", 45.0, 0.90), ("D5", 46.0, 0.90), ("E5", 47.0, 0.90),
+        ("F5", 48.0, 0.90), ("E5", 49.0, 0.90), ("D5", 50.0, 0.90), ("C5", 51.0, 0.90),
+        ("D5", 52.0, 0.90), ("C5", 53.0, 0.90), ("Bb4", 54.0, 0.90), ("G4", 55.0, 0.90),
+        ("A4", 56.0, 0.90), ("Bb4", 57.0, 0.90), ("D5", 58.0, 1.80),
+        ("C5", 60.0, 1.40), ("Bb4", 61.5, 0.45), ("G4", 62.0, 1.70),
+    ]
+    for pitch, beat, dur in pulse_tune:
+        track.add_note(
+            voice_pulse_lead, pitch, beat, dur, gain=0.150, pan=-0.18,
+            duty=0.25, cutoff_hz=2700.0, attack_sec=0.018, release_sec=0.12, vib_cents=6.0,
+        )
+
+    twinkles = [
+        (6.5, ["A4", "C5", "E5"]),
+        (14.5, ["G4", "Bb4", "C5", "F5"]),
+        (22.5, ["F4", "A4", "D5"]),
+        (30.5, ["E4", "G4", "Bb4", "C5"]),
+        (38.5, ["E4", "A4", "C5"]),
+        (46.5, ["G4", "Bb4", "E5"]),
+        (54.5, ["F4", "Bb4", "D5"]),
+        (62.25, ["F4", "G4", "Bb4", "D5"]),
+    ]
+    add_twinkles(track, twinkles, step_beats=0.33, dur_beats=0.28, gain=0.048, cutoff_hz=2600.0)
+
+    kick = make_kick(start_hz=110.0, end_hz=50.0, dur_sec=0.15, punch=0.16)
+    snare = make_brushed_snare(track.rng, dur_sec=0.13, lp_hz=3600.0)
+    hat = make_hihat(track.rng, dur_sec=0.045, lp_hz=6200.0)
+    for bar in range(4, track.bars):
+        b = bar * 4.0
+        track.add_hit(kick, b + 0.0, gain=0.17, pan=0.0)
+        track.add_hit(kick, b + 2.5, gain=0.09, pan=0.0)
+        track.add_hit(snare, b + 1.0, gain=0.085, pan=-0.08)
+        track.add_hit(snare, b + 3.0, gain=0.095, pan=-0.08)
+        for h_beat in (0.0, 1.0, 2.0, 3.0):
+            track.add_hit(hat, b + h_beat, gain=0.032, pan=0.18)
+
+    track.add_delay(delay_beats=0.75, feedback=0.20, wet=0.08, damp=0.52)
+    track.add_reverb(feedback=0.80, damp=0.44, wet=0.30)
+    return track.save(os.path.join(out_dir, "moonlight-purr.wav"), lpf_hz=9000.0)
+
+
 SONGS = [('menu', menu), ('chill', chill), ('fever', fever), ('hip', hip)]
+
+# Songs a reward unlocks (PAP-45). Not rendered by default: name them, like the course songs.
+SECRET_SONGS = [('moonlight-purr', moonlight_purr)]
 
 
 def all_songs():
-    """The Pixel café loops, then the special courses' loops from course_music.py (PAP-132)."""
+    """The Pixel café loops, the secret song (PAP-45), the special courses' loops from course_music.py (PAP-132), then
+    the café jukebox's course songs from jukebox_music.py (PAP-47)."""
     here = os.path.dirname(os.path.abspath(__file__))
     if here not in sys.path:
         sys.path.insert(0, here)  # python3 -I leaves the script's folder off the path
     import course_music
-    return SONGS + course_music.SONGS
+    import jukebox_music
+    return SONGS + SECRET_SONGS + course_music.SONGS + jukebox_music.SONGS
 
 
 if __name__ == '__main__':

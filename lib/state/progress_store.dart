@@ -373,6 +373,9 @@ class ProgressStore extends ChangeNotifier {
           if (r.bestStars >= 3) _pictureOf(key),
       };
 
+  /// Pictures finished in Paint or Sort, each counted once.
+  Set<String> get finishedPictures => {for (final key in _records.keys) _pictureOf(key)};
+
   /// The picture a record key belongs to: Sort records carry a `sort:` prefix.
   static String _pictureOf(String key) => key.startsWith('sort:') ? key.substring(5) : key;
 
@@ -931,6 +934,10 @@ class ProgressScope extends InheritedNotifier<ProgressStore> {
 
   static ProgressStore of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ProgressScope>()!.notifier!;
+
+  /// The store, or null when the tree has none (some widget tests).
+  static ProgressStore? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ProgressScope>()?.notifier;
 
   /// The store without listening to it, for event handlers.
   static ProgressStore read(BuildContext context) => context.getInheritedWidgetOfExactType<ProgressScope>()!.notifier!;

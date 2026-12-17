@@ -11,6 +11,7 @@ import 'package:pawlypaint/state/settings.dart';
 import 'package:pawlypaint/ui/board.dart';
 import 'package:pawlypaint/ui/effect_clock.dart';
 import 'package:pawlypaint/ui/game_screen.dart';
+import 'package:pawlypaint/ui/gem_style.dart';
 import 'package:pawlypaint/ui/sort_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,9 +33,11 @@ void main() {
   late GlobalKey<NavigatorState> nav;
   final original = EffectClock.newElapsed;
 
-  Future<void> pumpScreen(WidgetTester tester, Widget Function(ProgressStore store) screen) async {
+  Future<void> pumpScreen(WidgetTester tester, Widget Function(ProgressStore store) screen,
+      {Map<String, Object> prefs = const {}}) async {
     SharedPreferences.setMockInitialValues({
       'progress_v1': jsonEncode({'version': 3, 'seenTutorial': true, 'seenSortTutorial2': true}),
+      ...prefs,
     });
     final (settings, store) = (await tester.runAsync(() async => (
           await AppSettings.load(),
@@ -101,6 +104,20 @@ void main() {
       expect(timers.lapsePending, isFalse, reason: 'no effect timer waits');
       expect(await framesOver(tester, const Duration(seconds: 3)), 0);
       expect(timers.effects.isRunning, isFalse, reason: 'nothing woke the effects');
+    });
+
+    // PAP-46: every finish is drawn into the cached layers, none brings an animation of its own.
+    testWidgets('$name: with every drill look, the idle screen still asks for no frames', (tester) async {
+      for (final shape in GemShape.values) {
+        for (final finish in GemFinish.values) {
+          await pumpScreen(tester, screen, prefs: {'drill_shape': shape.name, 'drill_finish': finish.name});
+          await tester.pump(const Duration(seconds: 16));
+          final look = '${shape.name}/${finish.name}';
+          expect(tester.binding.transientCallbackCount, 0, reason: '$look: no running ticker');
+          expect(await framesOver(tester, const Duration(seconds: 2)), 0, reason: look);
+          await tester.pumpWidget(const SizedBox());
+        }
+      }
     });
 
     for (final state in [AppLifecycleState.inactive, AppLifecycleState.paused]) {
