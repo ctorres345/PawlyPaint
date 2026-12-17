@@ -12,6 +12,7 @@ import '../state/settings.dart';
 import 'effect_clock.dart';
 import 'gem_style.dart';
 import 'layer_raster.dart';
+import 'theme/tokens.dart';
 
 /// Size of one cell at zoom 1, in logical pixels.
 const double kCell = 24;
@@ -294,6 +295,7 @@ class _BoardState extends State<Board> {
               sweepAt: widget.sweepAt,
               lapse: widget.lapse,
               cache: _cache,
+              dark: Theme.of(context).brightness == Brightness.dark ? context.paw : null,
               pixelRatio: MediaQuery.devicePixelRatioOf(context),
             ),
           ),
@@ -377,6 +379,7 @@ class BoardPainter extends CustomPainter {
     Listenable? lapse,
     required this.cache,
     required this.pixelRatio,
+    this.dark,
   }) : super(repaint: Listenable.merge([game, view, shimmer, lapse]));
 
   /// How long a wrong tap's red cross shows.
@@ -430,7 +433,13 @@ class BoardPainter extends CustomPainter {
   /// Device pixels per logical pixel, so the cached bitmap is crisp.
   final double pixelRatio;
 
+  /// The dark theme's tokens, or null in light. Dark paints the sheet and the open spots from the board
+  /// tokens instead of the near-white canvas (PAP-22).
+  final PawTokens? dark;
+
   static final _sheet = Paint();
+  static final _cellE = Paint();
+  static final _cellN = Paint();
   static final _gridFine = Paint()
     ..color = const Color(0x14000000)
     ..strokeWidth = 0.6;
@@ -454,7 +463,8 @@ class BoardPainter extends CustomPainter {
     final smart = _smart;
     final sel = game.selected;
     final key = (smart, sel, game.isComplete, look);
-    _sheet.color = canvasTheme.sheet;
+    final dark = this.dark;
+    _sheet.color = dark?.board ?? canvasTheme.sheet;
     if (cache.key == key && cache.base != null) return;
     cache.base?.dispose();
     cache.labels?.dispose();
@@ -470,8 +480,17 @@ class BoardPainter extends CustomPainter {
       for (var i = 0; i < p.cellCount; i++) {
         final color = p.cells[i];
         final g = paints[color];
-        c.drawRect(_cellRect(p, i), !smart ? g.pale : (color == sel ? g.paleSelected : g.dim));
+        final Paint fill;
+        if (dark != null) {
+          fill = smart && color == sel ? (_cellN..color = dark.cellN) : (_cellE..color = dark.cellE);
+        } else {
+          fill = !smart ? g.pale : (color == sel ? g.paleSelected : g.dim);
+        }
+        c.drawRect(_cellRect(p, i), fill);
       }
+      // Dark lines vanish on the dark board, so it gets light ones.
+      _gridFine.color = dark == null ? const Color(0x14000000) : const Color(0x14FFFFFF);
+      _gridMajor.color = dark == null ? const Color(0x2E000000) : const Color(0x2EFFFFFF);
       for (var x = 0; x <= p.width; x++) {
         c.drawLine(Offset(x * kCell, 0), Offset(x * kCell, board.bottom), x % 10 == 0 ? _gridMajor : _gridFine);
       }
@@ -492,7 +511,9 @@ class BoardPainter extends CustomPainter {
         final dimmed = smart && !isSel;
         final label = labels.putIfAbsent((color, isSel, dimmed), () {
           final g = paints[color];
-          final ink = GemPaints.inkOn(isSel ? g.paleSelected : (dimmed ? g.dim : g.pale));
+          final ink = dark != null
+              ? (isSel ? dark.cellNInk : dark.cellEInk)
+              : GemPaints.inkOn(isSel ? g.paleSelected : (dimmed ? g.dim : g.pale));
           return TextPainter(
             text: TextSpan(
               text: p.symbolFor(color),
@@ -591,7 +612,8 @@ class BoardPainter extends CustomPainter {
       // they get the dark ring ink instead.
       final selColor = paints[game.selected].color;
       _ring
-        ..color = (selColor.computeLuminance() > 0.55 ? ringInk : selColor).withValues(alpha: 0.35 + 0.45 * pulse)
+        ..color = (selColor.computeLuminance() > 0.55 ? (dark?.cellNInk ?? ringInk) : selColor)
+            .withValues(alpha: 0.35 + 0.45 * pulse)
         ..strokeWidth = math.max(kCell * 0.08, 1.5 / view.scale);
       // One path for every ring: a single draw instead of one per cell.
       final rings = Path();
@@ -698,7 +720,7 @@ class BoardPainter extends CustomPainter {
   }
 
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.first.shape);
+  Object get look => (_theme, paints.first.shape, dark);
 
   @override
   bool shouldRepaint(BoardPainter old) =>

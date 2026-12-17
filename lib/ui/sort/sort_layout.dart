@@ -4,7 +4,6 @@ part of '../sort_screen.dart';
 mixin _SortLayout on _SortStateBase {
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -14,9 +13,8 @@ mixin _SortLayout on _SortStateBase {
         Navigator.of(context).pop();
       },
       child: Scaffold(
-        backgroundColor: SettingsScope.of(context).theme.desk,
+        backgroundColor: deskColor(context),
         appBar: AppBar(
-          backgroundColor: scheme.surface,
           title: Text(_timed
               ? (widget.dailyChallenge ? 'Daily · ${widget.timeAttack!.label}' : '${widget.timeAttack!.label} run')
               : _finished || widget.store.isDone(widget.puzzle.id)

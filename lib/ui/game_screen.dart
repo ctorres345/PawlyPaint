@@ -30,7 +30,8 @@ import 'star_meter.dart';
 import 'tray.dart';
 import 'unlock_ui.dart';
 import 'unlock_celebration.dart';
-import 'theme/paw_widgets.dart' show LightPlayTheme;
+import 'play_hud.dart';
+import 'theme/tokens.dart';
 
 class GameScreen extends StatelessWidget {
   const GameScreen({
@@ -54,10 +55,9 @@ class GameScreen extends StatelessWidget {
   /// Open course this picture was launched from, for Home's Now painting card.
   final String? courseId;
 
-  // The page sits under the light theme, so the dialogs and sheets it opens
-  // from its own context are light too.
+  // Follows the app's light or dark theme like the menus (PAP-22).
   @override
-  Widget build(BuildContext context) => LightPlayTheme(builder: (_) => _GamePage(this));
+  Widget build(BuildContext context) => _GamePage(this);
 }
 
 class _GamePage extends StatefulWidget {
@@ -169,7 +169,7 @@ class _GameScreenState extends State<_GamePage>
         context,
         title: 'New: ${b.label}!',
         message: '${b.help} Here is one to try, on me.',
-        art: 'mochi/happy.png',
+        art: 'mochi/thinking.png',
       );
       await store.markIntroduced(id);
     }
@@ -389,7 +389,7 @@ class _GameScreenState extends State<_GamePage>
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          icon: const Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFC107), size: 40),
+          icon: Icon(Icons.auto_awesome_rounded, color: context.paw.star, size: 40),
           title: const Text("You're ready!"),
           content: const Text('Every picture works just like this one. Have fun painting!'),
           actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text("Let's go"))],
@@ -623,9 +623,8 @@ class _GameScreenState extends State<_GamePage>
         Navigator.of(context).pop();
       },
       child: Scaffold(
-        backgroundColor: SettingsScope.of(context).theme.desk,
+        backgroundColor: deskColor(context),
         appBar: AppBar(
-          backgroundColor: scheme.surface,
           title: Text(widget.store.isDone(widget.puzzle.id) || _finished ? widget.puzzle.title : 'Mystery picture'),
           actions: [
             ListenableBuilder(
@@ -670,7 +669,7 @@ class _GameScreenState extends State<_GamePage>
             // The booster buttons sit beside the fitted canvas, never on it.
             view.reserve = widget.tutorial || _finished
                 ? EdgeInsets.zero
-                : (landscape ? const EdgeInsets.only(right: 48) : const EdgeInsets.only(bottom: 48));
+                : (landscape ? const EdgeInsets.only(right: 64) : const EdgeInsets.only(bottom: 64));
             final canvas = ClipRect(
               child: Stack(
                 children: [
@@ -799,42 +798,17 @@ class _Tips extends StatelessWidget {
   final VoidCallback onDone;
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    Widget tip(IconData icon, String label) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
-            children: [
-              Icon(icon, size: 20),
-              const SizedBox(width: 10),
-              Expanded(child: Text(label, style: text.bodyMedium)),
-            ],
-          ),
-        );
-    return Card(
-      elevation: 6,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('How to play', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 6),
-            tip(Icons.palette_outlined, 'Pick a color in the tray. Its cells light up on the canvas.'),
-            tip(Icons.touch_app_outlined, 'Tap a glowing cell, or drag across them to fill a row.'),
-            tip(Icons.pinch_outlined, 'Pinch or use two fingers to zoom and move around.'),
-            tip(Icons.center_focus_strong_rounded, 'Lost a cell? The target button jumps to the biggest patch left.'),
-            tip(Icons.auto_fix_high_rounded, 'Stuck? The bomb, magic wand and wide brush fill spots for you.'),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(onPressed: onDone, child: const Text('Got it')),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => MochiTipsCard(
+        title: 'How to play',
+        onDone: onDone,
+        tips: const [
+          (Icons.palette_outlined, 'Pick a color in the tray. Its cells light up on the canvas.'),
+          (Icons.touch_app_outlined, 'Tap a glowing cell, or drag across them to fill a row.'),
+          (Icons.pinch_outlined, 'Pinch or use two fingers to zoom and move around.'),
+          (Icons.center_focus_strong_rounded, 'Lost a cell? The target button jumps to the biggest patch left.'),
+          (Icons.auto_fix_high_rounded, 'Stuck? The bomb, magic wand and wide brush fill spots for you.'),
+        ],
+      );
 }
 
 class _StatsBar extends StatelessWidget {
@@ -859,75 +833,61 @@ class _StatsBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
     final time = '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
     final meter = this.meter;
+    final level = Scoring.paintStreakLevel(combo);
     return Container(
-      color: scheme.surface,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      color: t.bg,
+      padding: const EdgeInsets.fromLTRB(PawSpace.md, 0, PawSpace.md, PawSpace.sm),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        _progressRow(scheme, text, time),
-        if (meter != null) ...[const SizedBox(height: 6), meter],
-      ]),
-    );
-  }
-
-  Widget _progressRow(ColorScheme scheme, TextTheme text, String time) {
-    return Row(
-      children: [
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(value: progress, minHeight: 8),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Flexible(
-          flex: 0,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              children: [
-                Text('${(progress * 100).floor()}%', style: text.labelLarge),
-                if (relaxed) ...[
-                  const SizedBox(width: 12),
-                  Icon(Icons.spa_rounded, size: 18, color: scheme.primary, semanticLabel: 'Relaxed mode'),
-                ],
-                if (!relaxed) ...[
-                  const SizedBox(width: 16),
-                  const Icon(Icons.timer_outlined, size: 18, semanticLabel: 'Time'),
-                  const SizedBox(width: 4),
-                  Text(time, style: text.labelLarge),
-                  const SizedBox(width: 16),
-                  const Icon(Icons.diamond_outlined, size: 18, semanticLabel: 'Score'),
-                  const SizedBox(width: 4),
-                  Text('$score', style: text.labelLarge),
-                  if (combo >= 10) ...[
-                    const SizedBox(width: 8),
-                    // Grows and warms up as the streak gets longer.
-                    AnimatedScale(
-                      scale: 1 + 0.12 * Scoring.paintStreakLevel(combo),
-                      duration: const Duration(milliseconds: 250),
-                      curve: Curves.easeOutBack,
-                      child: Row(
-                        children: [
-                          if (Scoring.paintStreakLevel(combo) > 0)
-                            const Icon(Icons.local_fire_department_rounded, size: 18, color: Color(0xFFFF7043)),
-                          Text('×$combo',
-                              style: text.labelLarge?.copyWith(
-                                  color: Scoring.paintStreakLevel(combo) > 1 ? const Color(0xFFF4511E) : scheme.primary,
-                                  fontWeight: FontWeight.w800)),
-                        ],
-                      ),
-                    ),
+        Row(
+          children: [
+            Expanded(child: HudProgress(value: progress)),
+            const SizedBox(width: PawSpace.sm),
+            Flexible(
+              flex: 0,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    Text('${(progress * 100).floor()}%', style: text.labelMedium),
+                    if (relaxed) ...[
+                      const SizedBox(width: PawSpace.sm),
+                      Icon(Icons.spa_rounded, size: 18, color: t.accent, semanticLabel: 'Relaxed mode'),
+                    ],
+                    if (!relaxed) ...[
+                      const SizedBox(width: PawSpace.sm),
+                      HudChip(icon: Icons.schedule_rounded, label: time, semanticLabel: 'Time'),
+                      const SizedBox(width: PawSpace.sm),
+                      HudChip(icon: Icons.diamond_rounded, label: '$score', semanticLabel: 'Score'),
+                      if (combo >= 10) ...[
+                        const SizedBox(width: PawSpace.sm),
+                        // Grows a little as the streak gets longer; one tween per level, never looping.
+                        AnimatedScale(
+                          scale: 1 + 0.06 * level,
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeOutBack,
+                          child: HudChip(
+                            icon: Icons.local_fire_department_rounded,
+                            label: '×$combo',
+                            semanticLabel: 'Streak',
+                            background: t.soft,
+                            foreground: t.onSoft,
+                            iconColor: t.streak,
+                          ),
+                        ),
+                      ],
+                    ],
                   ],
-                ],
-              ],
+                ),
+              ),
             ),
-          ),
+          ],
         ),
-      ],
+        if (meter != null) ...[const SizedBox(height: PawSpace.sm), meter],
+      ]),
     );
   }
 }

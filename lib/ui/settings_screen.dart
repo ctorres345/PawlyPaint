@@ -59,7 +59,8 @@ class SettingsScreen extends StatelessWidget {
                             onTap: () => settings.setTheme(c),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(PawRadius.chip),
-                              child: SizedBox.square(dimension: 44, child: CustomPaint(painter: DeskPainter(c))),
+                              child: SizedBox.square(
+                                  dimension: 44, child: CustomPaint(painter: DeskPainter(c, tokens: context.paw))),
                             ),
                           ),
                         ),

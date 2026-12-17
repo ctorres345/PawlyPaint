@@ -4,6 +4,15 @@ import 'package:flutter/material.dart';
 
 import '../state/settings.dart';
 import 'layer_raster.dart';
+import 'theme/tokens.dart';
+
+/// The desk color behind a play screen. The linen desk takes the café desk
+/// tokens, so it follows light and dark (PAP-22); wood and the night sky stay
+/// as the player picked them.
+Color deskColor(BuildContext context) {
+  final theme = SettingsScope.of(context).theme;
+  return theme == CanvasTheme.linen ? context.paw.desk : theme.desk;
+}
 
 /// The desk behind a play screen's canvas, drawn once into an image. Impeller
 /// keeps no raster cache, so a vector desk would be drawn again with every
@@ -29,6 +38,7 @@ class _DeskLayerState extends State<DeskLayer> {
         child: CustomPaint(
           painter: DeskPainter(
             SettingsScope.of(context).theme,
+            tokens: context.paw,
             raster: _raster,
             pixelRatio: MediaQuery.devicePixelRatioOf(context),
           ),
@@ -38,9 +48,12 @@ class _DeskLayerState extends State<DeskLayer> {
 
 /// The surface behind the canvas: a linen weave, wood grain or a starry sky.
 class DeskPainter extends CustomPainter {
-  DeskPainter(this.theme, {this.raster, this.pixelRatio = 1});
+  DeskPainter(this.theme, {this.tokens, this.raster, this.pixelRatio = 1});
 
   final CanvasTheme theme;
+
+  /// The theme's tokens: the linen desk is a café grid in their desk colors.
+  final PawTokens? tokens;
 
   /// Keeps the desk as an image at [pixelRatio], when given.
   final LayerRaster? raster;
@@ -53,7 +66,7 @@ class DeskPainter extends CustomPainter {
     if (r == null || size.isEmpty) return _paintDesk(canvas, size);
     r.draw(
       canvas,
-      key: (theme, size),
+      key: (theme, tokens, size),
       bounds: Offset.zero & size,
       pixelsPerUnit: pixelRatio,
       paintLayer: (c) => _paintDesk(c, size),
@@ -61,22 +74,26 @@ class DeskPainter extends CustomPainter {
   }
 
   void _paintDesk(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = theme.desk);
+    final t = tokens;
+    final cafe = theme == CanvasTheme.linen && t != null;
+    canvas.drawRect(Offset.zero & size, Paint()..color = cafe ? t.desk : theme.desk);
     final p = Paint()
-      ..color = theme.pattern
+      ..color = cafe ? t.deskLine : theme.pattern
       ..strokeWidth = 1;
     switch (theme) {
       case CanvasTheme.linen:
         // Two paths instead of hundreds of lines. Warp and weft stay separate
         // draws, so the crossings still darken.
         p.style = PaintingStyle.stroke;
+        // The café desk is the prototype's 12 pt grid; the old weave was 6.
+        final step = cafe ? 12.0 : 6.0;
         final warp = Path(), weft = Path();
-        for (var x = 0.0; x < size.width; x += 6) {
+        for (var x = 0.0; x < size.width; x += step) {
           warp
             ..moveTo(x, 0)
             ..lineTo(x, size.height);
         }
-        for (var y = 0.0; y < size.height; y += 6) {
+        for (var y = 0.0; y < size.height; y += step) {
           weft
             ..moveTo(0, y)
             ..lineTo(size.width, y);
@@ -110,5 +127,6 @@ class DeskPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(DeskPainter old) => old.theme != theme || old.raster != raster || old.pixelRatio != pixelRatio;
+  bool shouldRepaint(DeskPainter old) =>
+      old.theme != theme || old.tokens != tokens || old.raster != raster || old.pixelRatio != pixelRatio;
 }

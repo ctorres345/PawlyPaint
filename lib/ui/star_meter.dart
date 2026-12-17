@@ -3,9 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../logic/scoring.dart';
-
-/// Star gold, the same as the finish sheet and the course tiles.
-const _gold = Color(0xFFFFC107);
+import 'theme/tokens.dart';
 
 String _plural(int n, String one) => '$n $one${n == 1 ? '' : 's'}';
 
@@ -83,8 +81,9 @@ class _StarMeterBarState extends State<StarMeterBar> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
+    final gold = t.star;
     final meter = widget.meter;
     final line = starMeterText(meter, fresh: widget.fresh);
     final last = meter.left == 0;
@@ -92,8 +91,8 @@ class _StarMeterBarState extends State<StarMeterBar> with SingleTickerProviderSt
       final on = i < meter.stars;
       final icon = Icon(
         on ? Icons.star_rounded : Icons.star_outline_rounded,
-        size: 16,
-        color: on ? _gold : scheme.outlineVariant,
+        size: 18,
+        color: on ? gold : t.outline,
       );
       // Only the star that was just lost wobbles: it stays gold while it
       // shakes and fades into its outline, so the loss is easy to see.
@@ -110,7 +109,7 @@ class _StarMeterBarState extends State<StarMeterBar> with SingleTickerProviderSt
               scale: 1 + 0.4 * decay,
               child: Stack(children: [
                 child!,
-                Opacity(opacity: decay, child: const Icon(Icons.star_rounded, size: 16, color: _gold)),
+                Opacity(opacity: decay, child: Icon(Icons.star_rounded, size: 18, color: gold)),
               ]),
             ),
           );
@@ -139,7 +138,7 @@ class _StarMeterBarState extends State<StarMeterBar> with SingleTickerProviderSt
                 child: Text(
                   line,
                   maxLines: 1,
-                  style: text.labelMedium?.copyWith(color: last ? scheme.primary : scheme.onSurfaceVariant),
+                  style: text.bodySmall?.copyWith(color: last ? t.accent : t.muted),
                 ),
               ),
             ),

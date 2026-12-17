@@ -23,7 +23,7 @@ class _TrayPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.paw;
     final text = Theme.of(context).textTheme;
     return ListenableBuilder(
       listenable: game,
@@ -33,39 +33,45 @@ class _TrayPanel extends StatelessWidget {
         final rows = (g.capacity / SortTrayPainter.columns).ceil();
         final sel = g.selection;
         final waiting = sel != null && !sel.fromTray;
-        return Material(
-          color: scheme.surface,
-          elevation: 6,
-          shadowColor: const Color(0x55000000),
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: t.surface,
+            border: Border(top: BorderSide(color: t.outline)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(PawRadius.hero)),
+          ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            padding: const EdgeInsets.fromLTRB(PawSpace.lg, PawSpace.lg, PawSpace.lg, PawSpace.sm),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                AspectRatio(
-                  aspectRatio: SortTrayPainter.columns / rows,
-                  child: Semantics(
-                    button: true,
-                    label: 'Tray, ${g.tray.length} of ${g.capacity} slots used',
-                    hint: waiting ? 'Tap to put the picked-up beads here' : 'Tap a bead to pick up its color',
-                    child: LayoutBuilder(
-                      builder: (context, box) => GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTapUp: (d) => onTap(d.localPosition, box.biggest),
-                        child: RepaintBoundary(
-                          child: CustomPaint(
-                            key: trayKey,
-                            size: box.biggest,
-                            painter: SortTrayPainter(
-                              tray: List<int>.of(g.tray),
-                              capacity: g.capacity,
-                              paints: paints,
-                              full: full,
-                              selectedColor: sel != null && sel.fromTray ? sel.color : null,
-                              hintColor: game.hintStep?.trayColor,
-                              invite: waiting || (game.hintStep != null && game.hintStep!.toCell == null),
-                              frame: frame,
+                Container(
+                  padding: const EdgeInsets.all(PawSpace.sm),
+                  decoration: BoxDecoration(color: t.tint, borderRadius: BorderRadius.circular(16)),
+                  child: AspectRatio(
+                    aspectRatio: SortTrayPainter.columns / rows,
+                    child: Semantics(
+                      button: true,
+                      label: 'Tray, ${g.tray.length} of ${g.capacity} slots used',
+                      hint: waiting ? 'Tap to put the picked-up beads here' : 'Tap a bead to pick up its color',
+                      child: LayoutBuilder(
+                        builder: (context, box) => GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTapUp: (d) => onTap(d.localPosition, box.biggest),
+                          child: RepaintBoundary(
+                            child: CustomPaint(
+                              key: trayKey,
+                              size: box.biggest,
+                              painter: SortTrayPainter(
+                                tray: List<int>.of(g.tray),
+                                capacity: g.capacity,
+                                paints: paints,
+                                full: full,
+                                selectedColor: sel != null && sel.fromTray ? sel.color : null,
+                                hintColor: game.hintStep?.trayColor,
+                                invite: waiting || (game.hintStep != null && game.hintStep!.toCell == null),
+                                frame: frame,
+                                slotLine: t.muted.withValues(alpha: .6),
+                              ),
                             ),
                           ),
                         ),
@@ -73,21 +79,21 @@ class _TrayPanel extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: PawSpace.md),
                 Row(
                   children: [
-                    Icon(Icons.inventory_2_outlined, size: 18, color: full ? scheme.error : null),
+                    Icon(Icons.inventory_2_rounded, size: 20, color: full ? t.danger : t.ink),
                     const SizedBox(width: 6),
                     Text(
                       full ? 'Tray full' : '${g.tray.length} / ${g.capacity}',
-                      style: text.labelLarge?.copyWith(color: full ? scheme.error : null),
+                      style: text.labelMedium?.copyWith(color: full ? t.danger : t.ink),
                     ),
                     if (waiting) ...[
                       const SizedBox(width: 10),
                       Flexible(
                         child: Text(
                           '${sel.cells.length} in hand',
-                          style: text.labelMedium?.copyWith(color: scheme.primary),
+                          style: text.labelMedium?.copyWith(color: t.accent),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -107,7 +113,7 @@ class _TrayPanel extends StatelessWidget {
                       Flexible(
                         child: Text(
                           '${g.tray.where((c) => c == sel.color).length} held',
-                          style: text.labelMedium?.copyWith(color: scheme.primary),
+                          style: text.labelMedium?.copyWith(color: t.accent),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -115,11 +121,21 @@ class _TrayPanel extends StatelessWidget {
                     const Spacer(),
                     IconButton.outlined(
                       tooltip: 'Undo',
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                        side: BorderSide(color: t.outline, width: 1.5),
+                        foregroundColor: t.ink,
+                      ),
                       onPressed: game.canUndo ? onUndo : null,
                       icon: const Icon(Icons.undo_rounded),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: PawSpace.sm),
                     OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                        side: BorderSide(color: t.outline, width: 1.5),
+                        foregroundColor: t.ink,
+                      ),
                       onPressed: g.tray.isEmpty ? null : onShake,
                       icon: const Icon(Icons.vibration_rounded),
                       label: const Text('Shake'),
@@ -144,8 +160,12 @@ class SortTrayPainter extends CustomPainter {
     this.selectedColor,
     this.hintColor,
     this.invite = false,
+    this.slotLine = const Color(0x55000000),
     Listenable? frame,
   }) : super(repaint: frame);
+
+  /// The dashed outline of an empty slot: the theme's muted ink, so it reads on the tint in light and dark.
+  final Color slotLine;
 
   static const columns = 12;
 
@@ -210,7 +230,8 @@ class SortTrayPainter extends CustomPainter {
   }
 
   /// An empty tray slot: a dashed outline, so the free space is easy to count.
-  static void _drawSlot(Canvas canvas, Rect r) {
+  static void _drawSlot(Canvas canvas, Rect r, Color line) {
+    _slotLine.color = line;
     _slotLine.strokeWidth = math.max(1, r.width * 0.05);
     canvas.save();
     canvas.translate(r.left, r.top);
@@ -230,7 +251,7 @@ class SortTrayPainter extends CustomPainter {
     for (var i = 0; i < capacity; i++) {
       final r = slotRect(size, capacity, i);
       if (i >= tray.length) {
-        _drawSlot(canvas, r);
+        _drawSlot(canvas, r, slotLine);
         continue;
       }
       final color = tray[i];
@@ -255,6 +276,7 @@ class SortTrayPainter extends CustomPainter {
       old.selectedColor != selectedColor ||
       old.hintColor != hintColor ||
       old.invite != invite ||
+      old.slotLine != slotLine ||
       old.paints != paints ||
       !listEquals(old.tray, tray);
 }
