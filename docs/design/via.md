@@ -2593,6 +2593,19 @@
       "fixed_in": "20261205T071425Z"
     },
     {
+      "id": "VIA-music-sheet-5cc2f2b4",
+      "status": "new",
+      "first_seen": "2026-12-17T02:31:41",
+      "screen": "music-sheet",
+      "rule": "selected-row-wrap",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 110,
+      "issue": "The selected row's check narrows its text, so a long subtitle can wrap only while selected.",
+      "last_seen": "2026-12-17T02:31:41",
+      "run": "20261217T073134Z"
+    },
+    {
       "id": "VIA-music-sheet-5d84789f",
       "status": "open",
       "first_seen": "2026-12-05T13:23:21",
@@ -2600,10 +2613,10 @@
       "rule": "sheet-header-scrolls-away",
       "severity": "low",
       "file": "lib/ui/music_sheet.dart",
-      "line": 172,
-      "issue": "Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone.",
-      "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z"
+      "line": null,
+      "issue": "Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away (now longer with the jukebox).",
+      "last_seen": "2026-12-17T02:31:41",
+      "run": "20261217T073134Z"
     },
     {
       "id": "VIA-music-sheet-a18aa9bd",
@@ -2627,11 +2640,50 @@
       "rule": "theme-row-subtitle-contrast",
       "severity": "low",
       "file": "lib/ui/music_sheet.dart",
-      "line": 67,
-      "issue": "Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark.",
-      "last_seen": "2026-12-06T01:52:09",
-      "run": "20261206T065006Z",
+      "line": null,
+      "issue": "Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions compete.",
+      "last_seen": "2026-12-17T02:31:41",
+      "run": "20261217T073134Z",
       "ticket": "PAP-130"
+    },
+    {
+      "id": "VIA-music-sheet-d0612284",
+      "status": "new",
+      "first_seen": "2026-12-17T02:31:41",
+      "screen": "music-sheet",
+      "rule": "sound-section-labels",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 200,
+      "issue": "Sound section: 'Music'/'Effects' sliders and 'Play music'/'Sound effects' switches use different names and text sizes (unchanged from main).",
+      "last_seen": "2026-12-17T02:31:41",
+      "run": "20261217T073134Z"
+    },
+    {
+      "id": "VIA-music-sheet-ef8d73c6",
+      "status": "new",
+      "first_seen": "2026-12-17T02:31:41",
+      "screen": "music-sheet",
+      "rule": "locked-progress-track-contrast",
+      "severity": "low",
+      "file": "lib/ui/locked_item_row.dart",
+      "line": 96,
+      "issue": "The unfilled progress track of locked rows (Garden song 0/20, Mystery tune) is faint on the locked card in light and dark.",
+      "last_seen": "2026-12-17T02:31:41",
+      "run": "20261217T073134Z"
+    },
+    {
+      "id": "VIA-music-sheet-f7219e28",
+      "status": "new",
+      "first_seen": "2026-12-17T02:31:41",
+      "screen": "music-sheet",
+      "rule": "locked-row-anatomy",
+      "severity": "low",
+      "file": "lib/ui/music_sheet.dart",
+      "line": 330,
+      "issue": "Locked jukebox and secret song rows (inline lock, n/N and a bar) differ from the special course song cards below (lock column, 'x of N', no bar).",
+      "last_seen": "2026-12-17T02:31:41",
+      "run": "20261217T073134Z"
     },
     {
       "id": "VIA-paint-1ff2fb53",
@@ -3388,9 +3440,13 @@
 | VIA-mochi-dialog-6cc4dd27 | mochi-dialog | low | rejected | lib/ui/unlock\_ui.dart\:127 | 'I'm ready' is a centred pill, narrower than other primary buttons; it keeps a 48 pt minimum height. Dialog layout is out of PAP-124's scope. |
 | VIA-music-sheet-017acbdb | music-sheet | med | fixed | lib/state/music.dart\:15 | Fever and Hip blurbs use production jargon ('arps', 'swung', 'chip licks') that casual players may not understand; 'chip licks' reads oddly in a cat game. |
 | VIA-music-sheet-27527944 | music-sheet | med | fixed | lib/state/music.dart\:16 | Hip's blurb is a comma fragment while Chill and Fever use '&lt;thing&gt; and a &lt;beat&gt;', so the three rows do not scan as a set. |
-| VIA-music-sheet-5d84789f | music-sheet | low | open | lib/ui/music\_sheet.dart\:172 | Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away and the sound controls sit below the fold on a small phone. |
+| VIA-music-sheet-5cc2f2b4 | music-sheet | low | new | lib/ui/music\_sheet.dart\:110 | The selected row's check narrows its text, so a long subtitle can wrap only while selected. |
+| VIA-music-sheet-5d84789f | music-sheet | low | open | lib/ui/music\_sheet.dart | Once all three courses are open the sheet lists 9 song rows; the title and close button scroll away (now longer with the jukebox). |
 | VIA-music-sheet-a18aa9bd | music-sheet | low | fixed | lib/ui/music\_sheet.dart\:169 | With all three special courses the sheet lists 9 song rows and 3 headers, so the volume sliders and switches sit about two screens down on a small phone. |
-| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart\:67 | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions separate only by size; most visible in dark. |
+| VIA-music-sheet-bf7f6c05 | music-sheet | low | open | lib/ui/music\_sheet.dart | Theme row subtitles use the same colour as the titles (fg for both), so names and descriptions compete. |
+| VIA-music-sheet-d0612284 | music-sheet | low | new | lib/ui/music\_sheet.dart\:200 | Sound section\: 'Music'/'Effects' sliders and 'Play music'/'Sound effects' switches use different names and text sizes (unchanged from main). |
+| VIA-music-sheet-ef8d73c6 | music-sheet | low | new | lib/ui/locked\_item\_row.dart\:96 | The unfilled progress track of locked rows (Garden song 0/20, Mystery tune) is faint on the locked card in light and dark. |
+| VIA-music-sheet-f7219e28 | music-sheet | low | new | lib/ui/music\_sheet.dart\:330 | Locked jukebox and secret song rows (inline lock, n/N and a bar) differ from the special course song cards below (lock column, 'x of N', no bar). |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | open | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
 | VIA-paint-699d765c | paint | low | new | lib/ui/game\_screen.dart | Minor spacing and density notes on Paint. |

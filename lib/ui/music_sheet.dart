@@ -255,7 +255,6 @@ List<Widget> _jukebox(
       if (jukeboxSongOf(c.id) case final song?) (course: c, song: song),
   ];
   if (courses.isEmpty) return const [];
-  final t = context.paw;
   final open = [
     for (final e in courses)
       if (music.isOpen(e.song)) e
@@ -276,9 +275,8 @@ List<Widget> _jukebox(
     const SizedBox(height: PawSpace.sm),
     header('Café jukebox'),
     const SizedBox(height: PawSpace.sm),
-    for (final e in open)
-      option(e.song, Icons.album_rounded, e.song.label, '${e.course.title} · ${e.song.blurb}',
-          background: t.courseTint(courseTintOf(e.course))),
+    // On the plain row fill: Cozy Classics' pink tint looked like the selected row (Via, PAP-47).
+    for (final e in open) option(e.song, Icons.album_rounded, e.song.label, '${e.course.title} · ${e.song.blurb}'),
     if (next != null)
       Padding(
         padding: const EdgeInsets.only(bottom: PawSpace.sm),
@@ -288,29 +286,23 @@ List<Widget> _jukebox(
             radius: 16,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: PawSpace.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  LockedItemRow(
-                    name: '${next.course.title} song',
-                    need: next.course.puzzles.length,
-                    have: done(next.course),
-                    hint: 'Finish every ${next.course.title} picture',
-                  ),
-                  if (more > 0)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: PawSpace.sm),
-                      child: Text(
-                        more == 1
-                            ? '1 more song: finish its course to hear it'
-                            : '$more more songs: finish a course to hear its song',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ),
-                ],
+              child: LockedItemRow(
+                name: '${next.course.title} song',
+                need: next.course.puzzles.length,
+                have: done(next.course),
+                hint: 'Finish every ${next.course.title} picture',
               ),
             ),
           ),
+        ),
+      ),
+    // Below the card, so the count reads as the section's and not that course's.
+    if (more > 0)
+      Padding(
+        padding: const EdgeInsets.only(bottom: PawSpace.sm),
+        child: Text(
+          more == 1 ? '1 more course song to find' : '$more more course songs to find',
+          style: Theme.of(context).textTheme.bodySmall,
         ),
       ),
   ];

@@ -182,7 +182,7 @@ void main() {
       expect(row, findsOneWidget);
       expect(find.text('Finish every Garden picture'), findsOneWidget);
       expect(find.text('3/${garden.puzzles.length}'), findsOneWidget);
-      expect(find.text('${courses.length - 1} more songs: finish a course to hear its song'), findsOneWidget);
+      expect(find.text('${courses.length - 1} more course songs to find'), findsOneWidget);
       expect(find.text(song('garden').label), findsNothing, reason: 'its name stays a surprise');
       expect(
         tester.getSemantics(row),
@@ -221,7 +221,7 @@ void main() {
       for (final c in courses) {
         await showRow(tester, find.text(song(c.id).label));
       }
-      expect(find.textContaining('more song'), findsNothing);
+      expect(find.textContaining('more course song'), findsNothing);
       expect(find.byWidgetPredicate((w) => w is LockedItemRow && w.name.endsWith(' song')), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
@@ -233,7 +233,7 @@ void main() {
         await openSheet(tester, store, brightness: brightness, textScale: 2, size: const Size(320, 640));
         await showRow(tester, find.text(song('animals').label));
         await showRow(tester, find.widgetWithText(LockedItemRow, 'Garden song'));
-        await showRow(tester, find.textContaining('more songs'));
+        await showRow(tester, find.textContaining('more course songs'));
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
       });
