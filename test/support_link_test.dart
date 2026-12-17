@@ -13,7 +13,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Future<void> pumpSettings(WidgetTester tester, SettingsScreen screen) async {
-    const wholeSettingsPage = Size(360, 2400);
+    const wholeSettingsPage = Size(360, 3200);
     tester.view.physicalSize = wholeSettingsPage * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);

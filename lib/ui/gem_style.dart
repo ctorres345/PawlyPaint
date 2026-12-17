@@ -4,25 +4,32 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../logic/drill_looks.dart';
 import '../models/puzzle.dart';
+
+export '../logic/drill_looks.dart';
 import 'theme/tokens.dart';
 
 /// Pre-built paints for one drill color, so painting a frame allocates nothing.
+/// The bead paints carry the [look]'s finish; the spot paints keep the picture's
+/// true color, so an empty spot always says which color belongs there.
 class GemPaints {
-  GemPaints(this.color, {required this.shape})
-      : base = Paint()..color = color,
-        light = Paint()..color = Color.lerp(color, Colors.white, 0.38)!,
-        dark = Paint()..color = Color.lerp(color, Colors.black, 0.28)!,
-        table = Paint()..color = Color.lerp(color, Colors.white, 0.16)!,
+  GemPaints(this.color, {this.look = DrillLook.standard})
+      : base = Paint()..color = _bead(color, look.finish),
+        light = Paint()..color = _bevel(color, look.finish),
+        dark = Paint()..color = _rim(color, look.finish),
+        table = Paint()..color = Color.lerp(_bead(color, look.finish), Colors.white, 0.16)!,
         pale = Paint()..color = Color.lerp(color, Colors.white, 0.5)!,
         paleSelected = Paint()..color = Color.lerp(color, Colors.white, 0.3)!,
         dim = Paint()..color = Color.lerp(color, const Color(0xFFEDEAE6), 0.72)!,
-        onColor = color.computeLuminance() > 0.5 ? const Color(0xFF3B2F36) : Colors.white;
+        onColor = _bead(color, look.finish).computeLuminance() > 0.5 ? const Color(0xFF3B2F36) : Colors.white;
 
   final Color color;
 
-  /// The drill shape these paints are drawn in; a new shape needs new paints.
-  final GemShape shape;
+  /// The drill shape and finish these paints are drawn in; a new look needs new paints.
+  final DrillLook look;
+
+  GemShape get shape => look.shape;
   final Paint base;
   final Paint light;
   final Paint dark;
@@ -41,8 +48,34 @@ class GemPaints {
   /// Ink that reads on top of [fill] (one of this color's spot paints).
   static Color inkOn(Paint fill) => fill.color.computeLuminance() > 0.4 ? const Color(0xFF3B2F36) : Colors.white;
 
-  static List<GemPaints> forPuzzle(Puzzle p, GemShape shape) => [for (final c in p.palette) GemPaints(c, shape: shape)];
+  static List<GemPaints> forPuzzle(Puzzle p, DrillLook look) => [for (final c in p.palette) GemPaints(c, look: look)];
+
+  /// The bead's body color. Pastel mutes it and lifts it a little, rather than
+  /// mixing in white, so a placed bead stays apart from the pale empty spots.
+  static Color _bead(Color c, GemFinish f) {
+    if (f != GemFinish.pastel) return c;
+    final hsl = HSLColor.fromColor(c);
+    return hsl
+        .withSaturation(hsl.saturation * 0.55)
+        .withLightness(math.max(hsl.lightness, math.min(0.9, hsl.lightness + (1 - hsl.lightness) * 0.18)))
+        .toColor();
+  }
+
+  static Color _bevel(Color c, GemFinish f) => switch (f) {
+        GemFinish.golden => _goldLight,
+        GemFinish.pastel => Color.lerp(c, Colors.white, 0.55)!,
+        _ => Color.lerp(c, Colors.white, 0.38)!,
+      };
+
+  static Color _rim(Color c, GemFinish f) => switch (f) {
+        GemFinish.golden => _goldDark,
+        GemFinish.pastel => Color.lerp(_bead(c, f), Colors.black, 0.27)!,
+        _ => Color.lerp(c, Colors.black, 0.28)!,
+      };
 }
+
+const _goldLight = Color(0xFFF7DC86);
+const _goldDark = Color(0xFFB0812A);
 
 final _facetPaint = Paint()
   ..color = const Color(0x1F000000)
@@ -52,16 +85,6 @@ final _shinePaint = Paint();
 final _sparklePaint = Paint()
   ..color = Colors.white
   ..strokeCap = StrokeCap.round;
-
-/// Square diamond-painting drills, or round ones.
-enum GemShape {
-  square('Square'),
-  round('Round');
-
-  const GemShape(this.label);
-
-  final String label;
-}
 
 /// Outer rect of a drill inside [cell].
 Rect _gemRect(Rect cell, double pop) {
@@ -73,7 +96,8 @@ Rect _gemRect(Rect cell, double pop) {
 Radius _gemRadius(Rect r, GemShape shape) => Radius.circular(r.width * (shape == GemShape.round ? 0.5 : 0.2));
 
 /// A round, domed bead: dark rim, lit upper-left, body, and a soft gloss.
-void _drawRound(Canvas canvas, Rect r, GemPaints g, double w) {
+/// Returns the body, where a finish is drawn.
+Rect _drawRound(Canvas canvas, Rect r, GemPaints g, double w) {
   final rw = r.width;
   canvas.drawOval(r, g.dark);
   canvas.drawOval(Rect.fromLTRB(r.left, r.top, r.right - rw * 0.08, r.bottom - rw * 0.08), g.light);
@@ -83,20 +107,81 @@ void _drawRound(Canvas canvas, Rect r, GemPaints g, double w) {
   if (w >= 8) {
     canvas.drawOval(Rect.fromLTWH(body.left + rw * 0.1, body.top + rw * 0.08, rw * 0.24, rw * 0.13), _glossPaint);
   }
+  return body;
 }
 
-/// Draws one faceted square drill filling [cell]. [pop] (0..0.3) enlarges it
-/// right after it lands.
-void drawGem(Canvas canvas, Rect cell, GemPaints g, {double pop = 0}) {
+/// A heart in a unit square, point down. Drawn scaled into each drill, so a
+/// frame builds no paths.
+final Path _unitHeart = Path()
+  ..moveTo(0.5, 0.96)
+  ..cubicTo(0.2, 0.74, 0.0, 0.55, 0.01, 0.33)
+  ..cubicTo(0.02, 0.13, 0.17, 0.03, 0.31, 0.04)
+  ..cubicTo(0.41, 0.05, 0.47, 0.11, 0.5, 0.2)
+  ..cubicTo(0.53, 0.11, 0.59, 0.05, 0.69, 0.04)
+  ..cubicTo(0.83, 0.03, 0.98, 0.13, 0.99, 0.33)
+  ..cubicTo(1.0, 0.55, 0.8, 0.74, 0.5, 0.96)
+  ..close();
+
+/// [_unitHeart] scaled to each resting drill size (cells are square), so the
+/// shimmer and layer rebuilds move a ready path instead of scaling one. Keyed
+/// by the width in eighths of a pixel, so float noise makes no new entry.
+final _heartBySize = <int, Path>{};
+
+/// Fills a heart in [r]. A popping or flying drill changes size every frame,
+/// so it passes [cache] false and is drawn scaled rather than filling the cache.
+void _drawHeartIn(Canvas canvas, Rect r, Paint paint, {bool cache = true}) {
+  canvas
+    ..save()
+    ..translate(r.left, r.top);
+  if (cache) {
+    if (_heartBySize.length > 32) _heartBySize.clear();
+    final key = (r.width * 8).round();
+    canvas.drawPath(
+        _heartBySize[key] ??= _unitHeart.transform((Matrix4.identity()..scaleByDouble(key / 8, key / 8, 1, 1)).storage),
+        paint);
+  } else {
+    canvas
+      ..scale(r.width, r.height)
+      ..drawPath(_unitHeart, paint);
+  }
+  canvas.restore();
+}
+
+/// A heart bead: dark rim, lit upper-left, body, a raised center and a gloss
+/// on the left lobe. Returns the body's inner box, where a finish is drawn.
+Rect _drawHeart(Canvas canvas, Rect r, GemPaints g, double w, {bool cache = true}) {
+  final rw = r.width;
+  _drawHeartIn(canvas, r, g.dark, cache: cache);
+  _drawHeartIn(canvas, Rect.fromLTRB(r.left, r.top, r.right - rw * 0.07, r.bottom - rw * 0.07), g.light, cache: cache);
+  final body = Rect.fromLTRB(r.left + rw * 0.07, r.top + rw * 0.07, r.right - rw * 0.1, r.bottom - rw * 0.1);
+  _drawHeartIn(canvas, body, g.base, cache: cache);
+  _drawHeartIn(canvas, body.deflate(rw * 0.17).translate(-rw * 0.02, -rw * 0.03), g.table, cache: cache);
+  if (w >= 8) {
+    canvas.drawOval(Rect.fromLTWH(body.left + rw * 0.1, body.top + rw * 0.1, rw * 0.2, rw * 0.12), _glossPaint);
+  }
+  return Rect.fromLTRB(body.left + rw * 0.08, body.top + rw * 0.06, body.right - rw * 0.08, body.bottom - rw * 0.22);
+}
+
+/// Draws one drill filling [cell], in its paints' shape and finish. [pop]
+/// (0..0.3) enlarges it right after it lands. [marks] false leaves out the
+/// finish's specks and glints, for a tray chip whose number sits on top.
+/// [moving] is true for a drill whose size and place change every frame (in
+/// flight): it is drawn without marks, which follow the drill's place.
+void drawGem(Canvas canvas, Rect cell, GemPaints g, {double pop = 0, bool marks = true, bool moving = false}) {
   final w = cell.width;
   final r = _gemRect(cell, pop);
+  final face = switch (g.shape) {
+    GemShape.round => _drawRound(canvas, r, g, w),
+    GemShape.heart => _drawHeart(canvas, r, g, w, cache: pop == 0 && !moving),
+    GemShape.square => _drawSquare(canvas, r, g, w),
+  };
+  if (marks && !moving) _drawFinish(canvas, face, g.look.finish, cell);
+}
+
+/// A faceted square drill. Returns its crown, where a finish is drawn.
+Rect _drawSquare(Canvas canvas, Rect r, GemPaints g, double w) {
   final radius = _gemRadius(r, g.shape);
   final rw = r.width;
-  if (g.shape == GemShape.round) {
-    _drawRound(canvas, r, g, w);
-    return;
-  }
-
   // Dark rim, a lit top-left bevel, the crown, then a brighter table facet.
   canvas.drawRRect(RRect.fromRectAndRadius(r, radius), g.dark);
   canvas.drawRRect(
@@ -120,13 +205,70 @@ void drawGem(Canvas canvas, Rect cell, GemPaints g, {double pop = 0}) {
       _glossPaint,
     );
   }
+  return crown;
+}
+
+final _speckPaint = Paint()..color = const Color(0xE6FFFFFF);
+final _speckSoftPaint = Paint()..color = const Color(0xB3C9B6FF);
+final _holoPink = Paint()..color = const Color(0x47FF8AD8);
+final _holoCyan = Paint()..color = const Color(0x4754E0FF);
+final _holoLilac = Paint()..color = const Color(0x33B88CFF);
+final _goldGlint = Paint()..color = const Color(0xF2FFF4C8);
+
+/// Glitter speck spots in a unit square: four patterns, picked by the drill's
+/// place on the board so no neighbour, diagonals included, matches.
+const _glitter = [
+  [Offset(0.62, 0.3), Offset(0.3, 0.66), Offset(0.74, 0.72)],
+  [Offset(0.7, 0.42), Offset(0.42, 0.74), Offset(0.24, 0.5)],
+  [Offset(0.56, 0.62), Offset(0.76, 0.26), Offset(0.3, 0.3)],
+  [Offset(0.46, 0.4), Offset(0.7, 0.68), Offset(0.26, 0.76)],
+];
+
+/// The finish's own marks over [face] (the drill's body), kept inside the
+/// circle its box holds so nothing spills past a round or heart body. Classic
+/// and Pastel have none: Pastel is in the paints. Everything is still: no animation.
+/// [cell] picks the glitter pattern, so a drill keeps its specks while it pops.
+void _drawFinish(Canvas canvas, Rect face, GemFinish finish, Rect cell) {
+  final w = cell.width;
+  if (w < 8) return;
+  final fw = face.width;
+  switch (finish) {
+    case GemFinish.classic || GemFinish.pastel:
+      return;
+    case GemFinish.glitter:
+      final pick = ((cell.left / w).round() + 2 * (cell.top / w).round()) % _glitter.length;
+      final dots = _glitter[pick];
+      for (var i = 0; i < dots.length; i++) {
+        final at = face.topLeft + Offset(dots[i].dx * fw, dots[i].dy * face.height);
+        canvas.drawCircle(at, fw * (i == 0 ? 0.09 : 0.06), i == 2 ? _speckSoftPaint : _speckPaint);
+      }
+    case GemFinish.holographic:
+      final c = face.center;
+      final fh = face.height;
+      canvas
+        ..drawOval(
+            Rect.fromCenter(center: c.translate(-fw * 0.12, -fh * 0.13), width: fw * 0.5, height: fh * 0.4), _holoPink)
+        ..drawOval(
+            Rect.fromCenter(center: c.translate(fw * 0.12, fh * 0.13), width: fw * 0.5, height: fh * 0.4), _holoCyan)
+        ..drawOval(Rect.fromCenter(center: c, width: fw * 0.44, height: fh * 0.36), _holoLilac);
+    case GemFinish.golden:
+      final arm = math.max(1.5, fw * 0.07);
+      final c = face.topLeft + Offset(fw * 0.74, face.height * 0.28);
+      canvas
+        ..drawOval(Rect.fromCenter(center: c, width: fw * 0.38, height: arm), _goldGlint)
+        ..drawOval(Rect.fromCenter(center: c, width: arm, height: fw * 0.38), _goldGlint);
+  }
 }
 
 /// Brightens a placed drill as the shimmer band passes; [amount] is 0..1.
 void drawGemShine(Canvas canvas, Rect cell, double amount, GemShape shape) {
   final r = _gemRect(cell, 0);
   _shinePaint.color = Colors.white.withValues(alpha: 0.5 * amount);
-  canvas.drawRRect(RRect.fromRectAndRadius(r, _gemRadius(r, shape)), _shinePaint);
+  if (shape == GemShape.heart) {
+    _drawHeartIn(canvas, r, _shinePaint);
+  } else {
+    canvas.drawRRect(RRect.fromRectAndRadius(r, _gemRadius(r, shape)), _shinePaint);
+  }
 }
 
 /// A four-point twinkle on a placed drill; [amount] is 0..1.

@@ -77,7 +77,9 @@ void main() {
       for (final id in ['reward.palette.matcha', 'reward.palette.midnight', 'reward.palette.strawberry']) {
         expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-44');
       }
-      expect(rewardInfo(UnlockTables.rewardById('reward.drill.heart')!).ready, isFalse);
+      for (final id in UnlockTables.rewards.map((r) => r.id).where((id) => id.startsWith('reward.drill.'))) {
+        expect(rewardInfo(UnlockTables.rewardById(id)!).ready, isTrue, reason: '$id shipped in PAP-46');
+      }
     });
   });
 
@@ -110,10 +112,10 @@ void main() {
       expect(find.text('At 10 three-star pictures'), findsOneWidget);
     });
 
-    testWidgets('an earned reward whose content has not shipped says Coming soon', (tester) async {
-      await _pump(tester, await _store(20), const UnlocksScreen());
-      expect(find.text('Heart drills'), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+    test('every reward has shipped, so none says Coming soon', () {
+      for (final r in UnlockTables.rewards) {
+        expect(rewardInfo(r).ready, isTrue, reason: r.id);
+      }
     });
 
     testWidgets('earned, next and locked states follow the engine', (tester) async {

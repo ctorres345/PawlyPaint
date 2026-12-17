@@ -97,11 +97,11 @@ void main() {
     final puzzle = allCourses.expand((c) => c.puzzles).firstWhere((p) => p.width == 40);
 
     test('holds the frame around the gems, within the size limit', () async {
-      final plain = await renderPicture(puzzle, shape: GemShape.square);
+      final plain = await renderPicture(puzzle, look: DrillLook.standard);
       // 40 cells of 40 px, and a one-cell margin.
       expect(plain.width, 1680);
       for (final f in PhotoFrame.values.where((f) => f != PhotoFrame.none)) {
-        final framed = await renderPicture(puzzle, shape: GemShape.square, frame: f);
+        final framed = await renderPicture(puzzle, look: DrillLook.standard, frame: f);
         expect(math.max(framed.width, framed.height), inInclusiveRange(maxFramedSide * 0.85, maxFramedSide),
             reason: f.name);
         // The corner is paper, not see-through, so Photos shows no black or checkerboard.

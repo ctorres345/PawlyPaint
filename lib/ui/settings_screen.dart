@@ -86,21 +86,22 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: PawSpace.sm),
                   const _CanvasPicker(),
                   const SizedBox(height: PawSpace.lg),
-                  const _Label('Drills'),
+                  const _Label('Drill shape'),
                   const SizedBox(height: PawSpace.sm),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final shape in GemShape.values)
-                        Expanded(
-                          child: _Option(
-                            label: shape.label,
-                            selected: settings.shape == shape,
-                            onTap: () => settings.setShape(shape),
-                            child: SizedBox.square(dimension: 44, child: CustomPaint(painter: _DrillPreview(shape))),
-                          ),
-                        ),
-                    ],
+                  _DrillOptions<GemShape>(
+                    values: GemShape.values,
+                    pickOf: (l) => l.shape,
+                    lookWith: (l, s) => DrillLook(s, l.finish),
+                    pick: settings.setShape,
+                  ),
+                  const SizedBox(height: PawSpace.lg),
+                  const _Label('Drill finish'),
+                  const SizedBox(height: PawSpace.sm),
+                  _DrillOptions<GemFinish>(
+                    values: GemFinish.values,
+                    pickOf: (l) => l.finish,
+                    lookWith: (l, f) => DrillLook(l.shape, f),
+                    pick: settings.setFinish,
                   ),
                   const SizedBox(height: PawSpace.lg),
                   const _Label('Mochi'),
@@ -582,7 +583,7 @@ class _ShrinkToFitLabel extends StatelessWidget {
       );
 }
 
-/// A picture option (canvas or drill shape); the selected one is soft with an
+/// A picture option (canvas or drill look); the selected one is soft with an
 /// accent ring. A locked one is dimmed, with a lock over its picture.
 class _Option extends StatelessWidget {
   const _Option({
@@ -604,7 +605,7 @@ class _Option extends StatelessWidget {
   /// Read by screen readers instead of [label].
   final String? semanticsLabel;
 
-  /// Shrinks [label] to fit rather than break it, for a row of one-word names (the palettes).
+  /// Shrinks [label] to fit rather than break it, for short names in narrow columns (palettes, drill looks).
   final bool shrinkToFit;
 
   /// Two lines, so "Wooden desk" fits a small phone's three columns.
@@ -666,11 +667,11 @@ class _Option extends StatelessWidget {
   }
 }
 
-/// One drill in the given shape.
+/// One drill in the given look.
 class _DrillPreview extends CustomPainter {
-  _DrillPreview(this.shape) : _paint = GemPaints(previewGem, shape: shape);
+  _DrillPreview(this.look) : _paint = GemPaints(previewGem, look: look);
 
-  final GemShape shape;
+  final DrillLook look;
   final GemPaints _paint;
 
   @override
@@ -680,5 +681,70 @@ class _DrillPreview extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DrillPreview old) => old.shape != shape;
+  bool shouldRepaint(_DrillPreview old) => old.look != look;
+}
+
+Widget _drillPicture(DrillLook look, {double size = 44}) =>
+    SizedBox.square(dimension: size, child: CustomPaint(painter: _DrillPreview(look)));
+
+/// The drill shapes or finishes, three to a row, and under them a [LockedItemRow] for each one she has not
+/// earned yet (PAP-46). Each option shows a drill in her other pick, so she sees the look she would get.
+class _DrillOptions<T extends DrillLookPart> extends StatelessWidget {
+  const _DrillOptions({required this.values, required this.pickOf, required this.lookWith, required this.pick});
+
+  static const _perRow = 3;
+
+  final List<T> values;
+
+  /// The half of [DrillLook] this picker sets.
+  final T Function(DrillLook) pickOf;
+
+  /// Her look with [T] swapped in.
+  final DrillLook Function(DrillLook, T) lookWith;
+  final Future<void> Function(T) pick;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    final store = ProgressScope.of(context);
+    final unlocks = store.currentUnlocks;
+    final look = settings.look.usable(unlocks);
+    Widget option(T v) {
+      final open = v.isOpen(unlocks);
+      return _Option(
+        label: v.label,
+        selected: v == pickOf(look),
+        locked: !open,
+        semanticsLabel: open ? null : _lockedLabel(v.label),
+        shrinkToFit: true,
+        onTap: open
+            ? () {
+                pick(v);
+                if (v.reward != null) _announceCosmeticUse(context, store);
+              }
+            : settings.selection,
+        child: _drillPicture(lookWith(look, v)),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < values.length; i += _perRow) ...[
+          if (i > 0) const SizedBox(height: PawSpace.sm),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var j = i; j < i + _perRow; j++)
+                Expanded(child: j < values.length ? option(values[j]) : const SizedBox.shrink()),
+            ],
+          ),
+        ],
+        for (final v in values)
+          if (v.reward case final r? when !v.isOpen(unlocks))
+            LockedItemRow.forReward(r, unlocks,
+                name: rewardInfo(r).name, leading: _drillPicture(lookWith(look, v), size: 36)),
+      ],
+    );
+  }
 }

@@ -2695,8 +2695,8 @@
       "file": "lib/ui/star_meter.dart",
       "line": 96,
       "issue": "Lost-star outline #d5c2c6 on #fff8f8 is about 1.5:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-paint-3ba78c04",
@@ -2708,12 +2708,25 @@
       "file": "lib/ui/board.dart",
       "line": null,
       "issue": "Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
+    },
+    {
+      "id": "VIA-paint-68a2e6f2",
+      "status": "new",
+      "first_seen": "2026-12-17T02:40:28",
+      "screen": "paint",
+      "rule": "heart-light-color-edge",
+      "severity": "low",
+      "file": "lib/ui/gem_style.dart",
+      "line": 150,
+      "issue": "Very light heart drills (cream) show the white sheet in each cell's corners and separate less from empty spots than square drills do.",
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-paint-699d765c",
-      "status": "new",
+      "status": "open",
       "first_seen": "2026-12-17T01:42:47",
       "screen": "paint",
       "rule": "misc",
@@ -2721,8 +2734,8 @@
       "file": "lib/ui/game_screen.dart",
       "line": null,
       "issue": "Minor spacing and density notes on Paint.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-paint-bad787f8",
@@ -2734,8 +2747,21 @@
       "file": "lib/ui/desk.dart",
       "line": null,
       "issue": "The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk.",
-      "last_seen": "2026-12-17T01:42:47",
-      "run": "20261217T035231Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
+    },
+    {
+      "id": "VIA-paint-be662f60",
+      "status": "new",
+      "first_seen": "2026-12-17T02:40:28",
+      "screen": "paint",
+      "rule": "glitter-pattern-sort-rect",
+      "severity": "low",
+      "file": "lib/ui/gem_style.dart",
+      "line": 239,
+      "issue": "In Sort, the glitter pattern comes from the deflated bead rect, so a bead's specks can change when picked up, and two vertical neighbours can share a pattern.",
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-paint-gardening-ad970b5a",
@@ -2825,8 +2851,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": null,
       "issue": "Palette row is tight on a small phone; Strawberry shrinks to fit (misalignment fixed).",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-settings-17aac124",
@@ -2838,8 +2864,8 @@
       "file": "lib/ui/theme/tokens.dart",
       "line": null,
       "issue": "Latte and Strawberry swatches and accents look alike at a glance.",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-settings-1be40a32",
@@ -2851,8 +2877,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 80,
       "issue": "'Drills' and 'beads' used side by side.",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-settings-1c77d747",
@@ -2934,8 +2960,34 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 52,
       "issue": "Scrolled cards clip under the Settings bar with no separation.",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
+    },
+    {
+      "id": "VIA-settings-5c6809c3",
+      "status": "new",
+      "first_seen": "2026-12-17T02:40:28",
+      "screen": "settings",
+      "rule": "locked-drill-rows-length",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 700,
+      "issue": "Every locked drill finish is listed again as a progress row, so early on the Look card runs about two and a half screens (same pattern as the canvases).",
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
+    },
+    {
+      "id": "VIA-settings-7e5ca201",
+      "status": "new",
+      "first_seen": "2026-12-17T02:40:28",
+      "screen": "settings",
+      "rule": "drill-labels-large-text",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 678,
+      "issue": "Drill option names shrink to fit three columns, so at large system text 'Holographic' and 'Golden shine' render below her text size.",
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-settings-975fc607",
@@ -2966,6 +3018,19 @@
       "fixed_in": "20261119T034952Z"
     },
     {
+      "id": "VIA-settings-b8a877b3",
+      "status": "new",
+      "first_seen": "2026-12-17T02:40:28",
+      "screen": "settings",
+      "rule": "locked-drill-preview-covered",
+      "severity": "low",
+      "file": "lib/ui/settings_screen.dart",
+      "line": 600,
+      "issue": "On locked drill shapes and finishes the lock icon sits over most of the 44 px preview, so Glitter, Pastel and Holographic look alike in the grid (the locked row below shows each in full color).",
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
+    },
+    {
       "id": "VIA-settings-b9c9aed9",
       "status": "open",
       "first_seen": "2026-12-16T22:15:08",
@@ -2975,8 +3040,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 410,
       "issue": "Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones.",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-settings-cb99352a",
@@ -2988,8 +3053,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": 153,
       "issue": "Trailing icons differ in style and optical size.",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-settings-fa05bce2",
@@ -3001,8 +3066,8 @@
       "file": "lib/ui/settings_screen.dart",
       "line": null,
       "issue": "Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch.",
-      "last_seen": "2026-12-17T02:03:02",
-      "run": "20261217T063657Z"
+      "last_seen": "2026-12-17T03:02:57",
+      "run": "20261217T073902Z"
     },
     {
       "id": "VIA-sort-1e27ace6",
@@ -3449,8 +3514,10 @@
 | VIA-music-sheet-f7219e28 | music-sheet | low | open | lib/ui/music\_sheet.dart\:330 | Locked jukebox and secret song rows (inline lock, n/N and a bar) differ from the special course song cards below (lock column, 'x of N', no bar). The locked jukebox title is also bolder than the open song titles (Argon). |
 | VIA-paint-1ff2fb53 | paint | low | open | lib/ui/star\_meter.dart\:96 | Lost-star outline \#d5c2c6 on \#fff8f8 is about 1.5\:1. The text line and the screen-reader label carry the same information, and the style matches the finish sheet. |
 | VIA-paint-3ba78c04 | paint | low | open | lib/ui/board.dart | Rings (and Sort spots) now draw as one path, so where two overlap at far zoom-out the alpha no longer doubles up. |
-| VIA-paint-699d765c | paint | low | new | lib/ui/game\_screen.dart | Minor spacing and density notes on Paint. |
+| VIA-paint-68a2e6f2 | paint | low | new | lib/ui/gem\_style.dart\:150 | Very light heart drills (cream) show the white sheet in each cell's corners and separate less from empty spots than square drills do. |
+| VIA-paint-699d765c | paint | low | open | lib/ui/game\_screen.dart | Minor spacing and density notes on Paint. |
 | VIA-paint-bad787f8 | paint | low | open | lib/ui/desk.dart | The desk background is now a baked bitmap (max side 2560 px); on phones above about DPR 2.9 its linen and grain lines resample and look slightly softer than the vector desk. |
+| VIA-paint-be662f60 | paint | low | new | lib/ui/gem\_style.dart\:239 | In Sort, the glitter pattern comes from the deflated bead rect, so a bead's specks can change when picked up, and two vertical neighbours can share a pattern. |
 | VIA-paint-gardening-ad970b5a | paint-gardening | low | new | lib/ui/game\_screen.dart | The board header truncates "Mystery picture" on a 360 wide phone. |
 | VIA-picture-viewer-68ee0f44 | picture-viewer | low | new | lib/ui/gallery\_screen.dart\:182 | The gallery fills the frame opening with the canvas theme sheet colour, while saves use the default paper; on non-linen themes the preview and the photo differ (the unframed viewer already did). |
 | VIA-puzzle-board-2b9c3945 | puzzle-board | low | new | lib/ui/game\_screen.dart\:688 | The brush booster and its badge sit about 11 pt from the right edge, tighter than the board card margin (pre-existing). |
@@ -3466,8 +3533,11 @@
 | VIA-settings-25814e62 | settings | low | fixed | lib/ui/settings\_screen.dart\:330 | Night sky swatch blends into the dark card; Linen has a faint edge on the light card. Still present (Argon again). |
 | VIA-settings-30672869 | settings | low | fixed | lib/ui/settings\_screen.dart\:41 | The System theme icon (brightness\_auto) is a small scalloped 'A' that reads as Auto. Pre-existing. |
 | VIA-settings-40c90000 | settings | low | open | lib/ui/settings\_screen.dart\:52 | Scrolled cards clip under the Settings bar with no separation. |
+| VIA-settings-5c6809c3 | settings | low | new | lib/ui/settings\_screen.dart\:700 | Every locked drill finish is listed again as a progress row, so early on the Look card runs about two and a half screens (same pattern as the canvases). |
+| VIA-settings-7e5ca201 | settings | low | new | lib/ui/settings\_screen.dart\:678 | Drill option names shrink to fit three columns, so at large system text 'Holographic' and 'Golden shine' render below her text size. |
 | VIA-settings-975fc607 | settings | low | fixed | lib/ui/settings\_screen.dart\:315 | Unselected Canvas and Drills options have no border or fill, so their tap bounds are not visible. Pre-existing (Argon again). |
 | VIA-settings-af984119 | settings | low | fixed | lib/ui/settings\_screen.dart\:69 | Settings says Drills while the Vibration caption says beads (wording from main). |
+| VIA-settings-b8a877b3 | settings | low | new | lib/ui/settings\_screen.dart\:600 | On locked drill shapes and finishes the lock icon sits over most of the 44 px preview, so Glitter, Pastel and Holographic look alike in the grid (the locked row below shows each in full color). |
 | VIA-settings-b9c9aed9 | settings | low | open | lib/ui/settings\_screen.dart\:410 | Locked canvases show in the grid and again as progress rows, so the Look card grows on small phones. |
 | VIA-settings-cb99352a | settings | low | open | lib/ui/settings\_screen.dart\:153 | Trailing icons differ in style and optical size. |
 | VIA-settings-fa05bce2 | settings | low | open | lib/ui/settings\_screen.dart | Swatch ring is faint on locked (dimmed) swatches and on the selected Strawberry swatch. |

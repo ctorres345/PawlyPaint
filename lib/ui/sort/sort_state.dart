@@ -120,7 +120,7 @@ abstract class _SortStateBase extends State<_SortPage>
             resume: widget.tutorial ? null : widget.store.sortSaved(widget.puzzle.id),
             clock: EffectClock.wallNow,
           );
-    paints = GemPaints.forPuzzle(widget.puzzle, _settings.shape);
+    paints = GemPaints.forPuzzle(widget.puzzle, _settings.look);
     _effects = EffectClock()
       ..keepAliveWhile = _pulsing
       ..addListener(() {
@@ -146,8 +146,8 @@ abstract class _SortStateBase extends State<_SortPage>
   void didChangeDependencies() {
     super.didChangeDependencies();
     game.relaxed = SettingsScope.of(context).relaxed;
-    final shape = SettingsScope.of(context).shape;
-    if (paints.first.shape != shape) paints = GemPaints.forPuzzle(widget.puzzle, shape);
+    final look = SettingsScope.of(context).look;
+    if (paints.first.look != look) paints = GemPaints.forPuzzle(widget.puzzle, look);
     if (_music == null) {
       final music = _music = MusicScope.read(context);
       Future.microtask(() {

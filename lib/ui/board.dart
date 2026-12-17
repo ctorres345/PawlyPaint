@@ -698,7 +698,7 @@ class BoardPainter extends CustomPainter {
   }
 
   final CanvasTheme _theme = canvasTheme;
-  Object get look => (_theme, paints.first.shape);
+  Object get look => (_theme, paints.first.look);
 
   @override
   bool shouldRepaint(BoardPainter old) =>
