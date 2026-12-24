@@ -12,6 +12,7 @@ N = max(1, CPUs // 4), so 3 on a 12-CPU Mac. A slot is an exclusive flock on its
 holder exits in any way, kill -9 included, so a dead holder's slot is free at once: no stale slot to reclaim, and no
 race between two reclaimers. The file holds the holder's PID, for the nesting check below and for a person reading it.
 While every slot is busy, hold() prints "waiting for a suite slot (k of N busy)" to stderr once, then every 5 minutes.
+It waits as long as that takes, unless the caller passes a limit in seconds: then it raises SlotTimeout (NFX-242).
 
 Nesting: the holder exports NOUSFX_SUITE_SLOT_HELD=<pid>:<slot file>. A process that inherits it, and finds that file
 still naming a live PID, runs inside that slot without taking another. So testfail.py -> its check -> run_checks.py, or
@@ -135,9 +136,14 @@ def release(fd):
     os.close(fd)  # closing the only descriptor drops the flock
 
 
+class SlotTimeout(Exception):
+    """No slot came free within hold()'s limit. Not a TimeoutError: that is an OSError, which hold() reads as an
+    unusable folder."""
+
+
 @contextlib.contextmanager
-def hold(out=None):
-    """Hold one suite slot for the body; wait for one first if all N are busy."""
+def hold(out=None, limit=None):
+    """Hold one suite slot for the body; wait for one first if all N are busy, at most `limit` seconds."""
     out = out or sys.stderr
     if held_by_parent():
         yield
@@ -159,6 +165,8 @@ def hold(out=None):
         fd, path, busy = take()
         while fd is None:
             waited = time.monotonic() - start
+            if limit is not None and waited >= limit:
+                raise SlotTimeout(f"no suite slot came free within {limit} seconds ({busy} of {n} busy)")
             if said is None or waited - said >= REPEAT:
                 more = f", {waited / 60:.0f} min so far" if said is not None else ""
                 print(f"waiting for a suite slot ({busy} of {n} busy{more})", file=out, flush=True)

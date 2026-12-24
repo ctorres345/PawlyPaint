@@ -29,8 +29,10 @@ a hook payload (pre-push hook, CI, other tools). Exit 0 allows, 2 blocks, and ba
 The hook above parses its payload and calls the same evaluate() function.
 
 Attest mode: `review-gate.py attest` prints `Review-Gate: <tree>` (with ` skipped: <reason>` for a skip)
-when a valid mark covers the current code, else exits 2. `verify-attestation --tree H --text-file F`
-(CI) exits 0 when F holds that line for tree H. An honor-system claim, see docs/review-gate.md.
+when a valid mark covers the current code, else exits 2. A clean mark for older code carries to HEAD (NFX-302) when
+every commit since it is a clean merge of the base branch --mark recorded (`--mark --base BRANCH`, default the
+default branch), the PR diff is the same and the check passes on the new tree; see carry_over.
+`verify-attestation --tree H --text-file F` (CI) exits 0 when F holds that line for tree H. An honor-system claim, see docs/review-gate.md.
 `verify-tier --tier-json J --text-file F --author-association A` (CI, NFX-70) exits 2 when a `Review-Tier:` line
 in F is below the tier in J (tier.py's JSON for the PR diff). Overrides count only for OWNER or MEMBER (NFX-95).
 `check-commits BRANCH --base REF` (CI, NFX-86) exits 1 when a non-merge commit in REF..HEAD does not name the
@@ -468,17 +470,22 @@ def run_check(cwd, check, log_path=None):
     return (True, "") if code == 0 else (False, f"exited with {code}")
 
 
+def load_git_refs():
+    """git_refs.py from this file's folder. Imported here, not at load: the hook and `check` (the agy adapter hashes
+    only the gate and the parser) must never run a file nothing verified. Only --mark, run-check and attest's
+    carry-over get here (NFX-108, NFX-302)."""
+    try:
+        import git_refs
+    except Exception as e:
+        raise RuntimeError(f"cannot load git_refs.py next to {SCRIPT}: {e}. Re-run the NousFX sync (in a cloud session: merge the review-gate hook from project-setup's assets/settings.json again).")
+    return git_refs
+
+
 def trusted_check(cwd):
     """(check, ref) for a local run: the default branch's CHECK_FILE whenever it exists, even without a usable
     [check] (then check is None). Only when that branch has no such file (the PR that adds it) or there is no
     default branch at all does the working-tree copy count. CI always reads the base branch."""
-    try:
-        # Imported here, not at load: the hook and `check` (the agy adapter hashes only the gate and the parser) must
-        # never run a file nothing verified. Only --mark and run-check get here (NFX-108).
-        import git_refs
-    except Exception as e:
-        raise RuntimeError(f"cannot load git_refs.py next to {SCRIPT}: {e}. Re-run the NousFX sync (in a cloud session: merge the review-gate hook from project-setup's assets/settings.json again).")
-    ref = git_refs.default_ref(git, cwd)
+    ref = load_git_refs().default_ref(git, cwd)
     trusted = bool(ref) and exists_at(cwd, ref, CHECK_FILE)
     return load_check(cwd, ref if trusted else None), ref
 
@@ -546,6 +553,18 @@ def valid_stamp(cwd, expected, name=STAMP_FILE):
     if stamp.get("exit") != 0 or any(stamp.get(k) != v for k, v in expected.items()):
         return None
     return stamp
+
+
+def run_or_stamp(cwd, check, tree, branch, log):
+    """(ok, why, stamp) for the trusted check on tree: a valid `run-check --stamp` stands in for the run (stamp is its
+    fields), else run_verified runs it. The stamp is used once either way."""
+    stamp = valid_stamp(cwd, stamp_fields(tree, branch, check))
+    remove_stamp(cwd)  # one mark per stamp
+    if stamp:
+        return True, "", stamp
+    ok, why = run_verified(cwd, check, tree, log)
+    remove_stamp(cwd)  # the command is branch code: it may have written a stamp for the next mark
+    return ok, why, None
 
 
 def log_tail(path, lines=40):
@@ -650,6 +669,21 @@ def mark(argv):
     tree = worktree_tree(cwd)
     marker = {"tree": tree, "branch": branch,
               "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "findings_open": findings, "skipped": skip}
+    if head_tree(cwd) == tree:  # the reviewed commit, where `attest` starts a carry-over (NFX-302)
+        marker["head"] = git(["rev-parse", "HEAD"], cwd)
+    base_fields, base_note = {}, ""
+    base_given = any(a == "--base" or a.startswith("--base=") for a in argv)
+    if not skip:
+        try:
+            base = option(list(argv), "--base")
+            if base_given and not base:
+                raise NoCarry("write it as --base BRANCH")
+            base_fields = review_base(cwd, base)
+        except NoCarry as e:
+            if base_given:
+                print(f"Nothing recorded: --base: {e}", file=sys.stderr)
+                return 2
+            base_note = str(e)
     if tier is not None and not skip:  # a skip ran no review, so it has no tier
         computed, why, note = computed_tier(cwd)
         if note:
@@ -671,14 +705,9 @@ def mark(argv):
             print(NO_CHECK.format(file=CHECK_FILE, script=SCRIPT), file=sys.stderr)
             return 2
         log = git_path(CHECK_LOG, cwd)
-        stamp = valid_stamp(cwd, stamp_fields(tree, branch, check))
-        remove_stamp(cwd)  # one mark per stamp
+        ok, why, stamp = run_or_stamp(cwd, check, tree, branch, log)
         if stamp:
-            ok = True
             print(f"check passed for tree {tree[:10]} at {stamp.get('time')} (run-check --stamp); not run again")
-        else:
-            ok, why = run_verified(cwd, check, tree, log)
-            remove_stamp(cwd)  # the command is branch code: it may have written a stamp for the next mark
         if not ok:
             if os.path.exists(marker_path):
                 os.remove(marker_path)  # the command is branch code: it may have written a mark itself
@@ -686,6 +715,11 @@ def mark(argv):
                   file=sys.stderr)
             return 2
         marker["check"] = {"command": check["command"], "exit": 0, "source": check["source"]}
+        marker.update(base_fields)
+        if base_fields:
+            print(f"base branch recorded: {base_fields['base']} (`--base BRANCH` names another)")
+        if base_note:
+            print(f"note: no base branch recorded, so `attest` cannot carry this mark over a merge: {base_note}")
         if check["source"] == "working tree":
             print(f"note: {CHECK_FILE} is not on the default branch{'' if ref else ' (none found)'}; "
                   "used the working-tree copy. CI reads the base branch.")
@@ -853,9 +887,13 @@ def commit_subject(command, ps=False):
     return None
 
 
-def commit_warning(command, cwd, ps=False):
-    """The hook JSON that warns about a commit whose subject names another key than the branch's, or None.
-    Advisory (NFX-86): it never blocks, and any failure means no warning."""
+def hook_warning_json(text):
+    return json.dumps({"systemMessage": text,
+                       "hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": text}})
+
+
+def commit_warning_text(command, cwd, ps=False):
+    """Advisory warning text for a commit whose subject names another key than the branch's, or None."""
     try:
         subject = commit_subject(command, ps)
         if subject is None or not in_repo(cwd):
@@ -863,11 +901,94 @@ def commit_warning(command, cwd, ps=False):
         why = commit_key_problem(subject, current_branch(cwd))
     except Exception:
         return None
-    if not why:
+    return f"Commit key check (warning): {why}" if why else None
+
+
+def commit_warning(command, cwd, ps=False):
+    """The hook JSON that warns about a commit whose subject names another key than the branch's, or None.
+    Advisory (NFX-86): it never blocks, and any failure means no warning."""
+    text = commit_warning_text(command, cwd, ps)
+    return hook_warning_json(text) if text else None
+
+
+ZSH_VAR_WORD = re.compile(r"\$(?:([A-Za-z_]\w*)|\{([A-Za-z_]\w*)\})")
+ZSH_ASSIGN = re.compile(r"([A-Za-z_]\w*)(\+?=)(.*)", re.S)
+ZSH_LEADING_WORDS = {"if", "then", "elif", "else", "do", "while", "until", "!", "{",
+                     "time", "noglob", "nocorrect", "exec", "command", "builtin"}
+ZSH_ASSIGN_BUILTINS = {"export", "local", "typeset", "readonly", "declare"}
+
+
+def zsh_assign(word, safe):
+    """Record a NAME=value word: a value with no whitespace is safe to run as `$NAME args`. False if not one."""
+    m = ZSH_ASSIGN.fullmatch(word.text)
+    if not m:
+        return False
+    name, op, value = m.groups()
+    if any(ch.isspace() for ch in value) or (op == "+=" and name not in safe):
+        safe.discard(name)
+    else:
+        safe.add(name)
+    return True
+
+
+def without_arithmetic(command):
+    """command with each `$((...))` replaced by 0, since parse() reads it as a subshell of commands.
+    ValueError if one is unbalanced."""
+    out, i = [], 0
+    while (j := command.find("$((", i)) >= 0:
+        out.append(command[i:j] + "0")
+        i = pr_create_parser.close_paren(command, j + 2) + 1
+    return "".join(out) + command[i:]
+
+
+def skip_array_elements(events, k):
+    """Index after the `( ... )` group at events[k], which holds the elements of `NAME=(a b)`, not commands."""
+    depth, k = 1, k + 1
+    while k < len(events) and depth:
+        depth += {"(": 1, ")": -1}.get(events[k], 0) if isinstance(events[k], str) else 0
+        k += 1
+    return k
+
+
+def zsh_var_command_warning(command, shell=None):
+    """Advisory text when a zsh command starts with an unquoted `$NAME` or `${NAME}` plus arguments (NFX-247),
+    or None, also on any failure. zsh does not word-split it, so `P="python3 x.py"; $P --flag` exits 127.
+    Skipped when NAME was assigned a value with no spaces, or an array, earlier in the same command."""
+    try:
+        sh = os.environ.get("SHELL", "") if shell is None else shell
+        if pr_create_parser is None or "$" not in command or os.path.basename(sh.strip()).lower() != "zsh":
+            return None
+        events = pr_create_parser.parse(without_arithmetic(command))
+        safe, flagged, k = set(), [], 0
+        while k < len(events):
+            words, k = events[k], k + 1
+            if not isinstance(words, list):
+                continue
+            i = 0
+            while i < len(words) and ((words[i].text in ZSH_LEADING_WORDS and not words[i].quoted)
+                                      or zsh_assign(words[i], safe)):
+                i += 1
+            rest = words[i:]
+            if not rest:
+                last = ZSH_ASSIGN.fullmatch(words[-1].text)
+                if last and not last.group(3) and events[k:k + 1] == ["("]:
+                    safe.add(last.group(1))
+                    k = skip_array_elements(events, k)
+                continue
+            if not rest[0].quoted and rest[0].text in ZSH_ASSIGN_BUILTINS:
+                for w in rest[1:]:
+                    zsh_assign(w, safe)
+                continue
+            first = rest[0]
+            m = len(rest) > 1 and first.dynamic and not first.quoted and ZSH_VAR_WORD.fullmatch(first.text)
+            if m:
+                name = m.group(1) or m.group(2)
+                if name not in safe and name not in flagged:
+                    flagged.append(name)
+        return "\n".join(f"zsh does not word-split `${n}`; use a shell function, an array (`${{={n}}}`), "
+                         "or write the command out" for n in flagged) or None
+    except Exception:
         return None
-    text = f"Commit key check (warning): {why}"
-    return json.dumps({"systemMessage": text,
-                       "hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": text}})
 
 
 def allow_branch(argv):
@@ -1041,6 +1162,190 @@ def attested_trees(text):
     return [m.group(1).lower() for m in ATTEST_LINE.finditer(text)]
 
 
+class NoCarry(ValueError):
+    """The mark cannot be carried to HEAD's tree (NFX-302); the message says which rule failed."""
+
+
+MAX_FIRST_PARENT_WALK = 500
+OID = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+
+
+def review_base(cwd, base):
+    """{"base": ref, "base_mb": merge base of ref and HEAD}: the base the review's diff starts from, recorded by
+    --mark so a carry-over checks against facts fixed at review time, not ones the branch can pick later.
+    ref is origin/<base> when given, else the default branch. NoCarry when there is none."""
+    ref = carry_base(cwd, base)
+    if ref.casefold() == ("refs/remotes/origin/" + current_branch(cwd)).casefold():
+        raise NoCarry(f"{ref} is this PR's own branch, not its base")
+    try:
+        return {"base": ref, "base_mb": git(["merge-base", ref, "HEAD"], cwd)}
+    except RuntimeError as e:
+        raise NoCarry(f"no merge base with {ref} ({e})") from None
+
+
+def carry_base(cwd, base):
+    """The base ref: origin/<base> when given, else the default branch."""
+    try:
+        git_refs = load_git_refs()
+        ref = git_refs.branch_ref(git, cwd, base, (GateTimeout,)) if base else git_refs.default_ref(
+            git, cwd, (GateTimeout,))
+    except (ValueError, RuntimeError) as e:
+        raise NoCarry(str(e)) from None
+    if not ref:
+        raise NoCarry("no base branch found (origin/HEAD, origin/main or origin/master); pass --mark --base <branch>")
+    return ref
+
+
+def pr_diff_hash(cwd, mb, commit):
+    """Hash of the PR's diff at commit: from its merge base mb with the base branch to commit. NoCarry when it is empty.
+
+    Two diffs get the same hash only when they differ in nothing but hunk positions and text files' blob ids. It hashes
+    git's own bytes because `git patch-id` skips parts of some diffs. The format is pinned, so the user's git config
+    and environment cannot weaken it. Content lines never start with "diff --git ", "@@ " or "index ": git prefixes
+    text lines, and binary patch lines hold no space past a "literal" or "delta" header."""
+    env = {k: v for k, v in os.environ.items() if k != "GIT_DIFF_OPTS"}
+    diff = git(["-c", "diff.suppressBlankEmpty=false", "diff-tree", "-r", "-p", "-U3", "--inter-hunk-context=0",
+                "--diff-algorithm=myers", "--binary", "--full-index", "--no-renames", "--no-relative",
+                "--submodule=short", "--ignore-submodules=none", "--src-prefix=a/", "--dst-prefix=b/", "--no-color",
+                "--no-ext-diff", "--no-textconv", mb, commit], cwd, env=env, data=b"")
+    if not diff:
+        raise NoCarry("the PR diff is empty")
+    digest = hashlib.sha256()
+    for section in re.split(rb"(?m)^(?=diff --git )", diff):
+        lines = section.split(b"\n")
+        binary = b"GIT binary patch" in lines
+        for line in lines:
+            if line.startswith(b"@@ "):
+                line = b"@@"
+            elif line.startswith(b"index ") and not binary:
+                line = b"index " + b" ".join(line.split(b" ")[2:])
+            digest.update(line + b"\n")
+    return digest.hexdigest()
+
+
+def carried_commits(cwd, marker, base):
+    """The reviewed commit, after checking that every first-parent commit since it is a clean merge of base.
+
+    A merge counts when it has two parents, its second parent is on base, and its tree is exactly the tree
+    `git merge-tree --write-tree` builds from its parents: no conflict resolution, no edit of its own."""
+    tree, head = marker["tree"], marker.get("head")
+    if head is not None and not (isinstance(head, str) and OID.fullmatch(head)):
+        raise NoCarry("the mark's head is not a commit hash")
+    log = git(["log", "--first-parent", f"-n{MAX_FIRST_PARENT_WALK}", "--format=%H %T %P", "HEAD"], cwd)
+    for i, line in enumerate(log.splitlines()):
+        commit, ctree, *parents = line.split()
+        if (commit == head) if head else (ctree == tree):
+            if ctree != tree:
+                raise NoCarry("the mark's head commit does not have the reviewed tree")
+            if i == 0:
+                raise NoCarry("HEAD is the reviewed commit")
+            return commit
+        if len(parents) != 2:
+            raise NoCarry(f"commit {commit[:10]} after the review is not a merge of the base branch")
+        try:
+            git(["merge-base", "--is-ancestor", parents[1], base], cwd)
+        except RuntimeError:
+            raise NoCarry(f"merge {commit[:10]} brings in commits that are not on {base} (was it rewritten? "
+                          "`git fetch` first)") from None
+        try:
+            clean = git(["merge-tree", "--write-tree", parents[0], parents[1]], cwd).split()[0]
+        except (RuntimeError, IndexError):
+            raise NoCarry(f"merge {commit[:10]} had conflicts, or this git has no `merge-tree --write-tree` "
+                          "(git 2.38 or newer)") from None
+        if clean != ctree:
+            raise NoCarry(f"merge {commit[:10]} has changes of its own (a conflict resolution or an edit)")
+    raise NoCarry(f"the reviewed commit is not among the last {MAX_FIRST_PARENT_WALK} first-parent commits of HEAD")
+
+
+def carry_over(cwd, marker, head):
+    """The marker carried to HEAD's tree `head` (NFX-302), written to disk. NoCarry with the reason otherwise.
+
+    Valid only for a clean review (no skip) on this branch, when carried_commits holds against the base --mark
+    recorded, that base still holds the review's merge base, the PR diff has the same pr_diff_hash as the reviewed
+    diff, and the trusted check passes on the new tree. A failure leaves the marker as it was, even one the
+    check command (branch code) rewrote."""
+    branch = current_branch(cwd)
+    if marker.get("skipped"):
+        raise NoCarry("a skip mark never carries: no review ran")
+    if marker.get("branch") != branch or marker.get("findings_open") != 0 or not has_check_pass(marker):
+        raise NoCarry("the mark is not a clean review on this branch")
+    ref, old_mb = marker.get("base"), marker.get("base_mb")
+    if not (isinstance(ref, str) and ref.startswith("refs/remotes/") and isinstance(old_mb, str)
+            and OID.fullmatch(old_mb)):
+        raise NoCarry("the mark records no base branch (made before NFX-302, or with no origin)")
+    try:
+        reviewed = carried_commits(cwd, marker, ref)
+        new_mb = git(["merge-base", ref, "HEAD"], cwd)
+    except RuntimeError as e:
+        raise NoCarry(f"git could not compare the histories ({e})") from None
+    for later in (ref, reviewed, new_mb):
+        try:
+            git(["merge-base", "--is-ancestor", old_mb, later], cwd)
+        except RuntimeError:
+            raise NoCarry(f"the review's merge base {old_mb[:10]} is not under {later} ({ref} rewritten under the "
+                          "PR? `git fetch` first)") from None
+    try:
+        same = pr_diff_hash(cwd, old_mb, reviewed) == pr_diff_hash(cwd, new_mb, "HEAD")
+    except RuntimeError as e:
+        raise NoCarry(f"git could not compare the diffs ({e})") from None
+    if not same:
+        raise NoCarry("the PR diff changed since the review")
+    try:
+        check, _ = trusted_check(cwd)
+    except Exception as e:
+        raise NoCarry(f"cannot read the check command from {CHECK_FILE}: {e}") from None
+    if not check:
+        raise NoCarry(f"no check command in {CHECK_FILE}")
+    log, path = git_path(CHECK_LOG, cwd), git_path("claude-review-ok", cwd)
+    try:
+        ok, why, _ = run_or_stamp(cwd, check, head, branch, log)
+        if not ok:
+            raise NoCarry(f"the check command {why} on the merged tree; see {log}:\n{log_tail(log)}")
+        carried = {**marker, "tree": head, "head": git(["rev-parse", "HEAD"], cwd), "carried_from": marker["tree"],
+                   "base_mb": new_mb,
+                   "reviewed_tree": marker.get("reviewed_tree") or marker["tree"],
+                   "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   "check": {"command": check["command"], "exit": 0, "source": check["source"]}}
+        carry_via(cwd, marker["tree"], head)
+        write_json(path, carried)
+    except BaseException:
+        remove_stamp(cwd)
+        restore_marker(path, marker)
+        raise
+    print(f"review mark carried from tree {marker['tree'][:10]} to {head[:10]}: only clean merges of {ref} since "
+          "the review, same PR diff, check passed", file=sys.stderr)
+    return carried
+
+
+def write_json(path, data):
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    os.replace(path + ".tmp", path)
+
+
+def restore_marker(path, marker):
+    """Put marker back at path. The old file goes first, so a mark the check command forged is gone even when the
+    write fails, and the write needs no temp file, which that command could block."""
+    with contextlib.suppress(FileNotFoundError):
+        os.remove(path)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(marker, f)
+
+
+def carry_via(cwd, old, new):
+    """Move a Via pass recorded for the reviewed tree `old` to `new`, under the proof carry_over just made. A Via
+    skip never moves: it is the user's call for one tree. via_pass still judges the moved record as usual. It moves
+    before the marker, so a failed write leaves the old marker and the next `attest` tries again."""
+    path = git_path(VIA_OK_FILE, cwd)
+    try:
+        rec = read_record(path)
+    except ValueError:
+        return
+    if rec and rec.get("tree") == old:
+        write_json(path, {**rec, "tree": new, "carried_from": old})
+        print(f"Via pass carried from tree {old[:10]} to {new[:10]}", file=sys.stderr)
+
+
 def attestation(cwd, clean=True):
     """The lines `attest` prints, as a list. ValueError (or OSError, KeyError, RuntimeError) when there is none.
 
@@ -1086,9 +1391,35 @@ def attestation(cwd, clean=True):
     return lines
 
 
-def attest(cwd):
-    """Print the `attestation` lines and exit 0, else exit 2 with nothing on stdout."""
+def try_carry(cwd):
+    """Carry the mark to HEAD's tree when it is for older code and the tree is clean (carry_over). Returns why it
+    did not carry, or "" when there was nothing to carry, it carried, or the marker is unreadable (attestation then
+    names the problem). Never raises. Only `attest` calls it, never the hook."""
     try:
+        with open(git_path("claude-review-ok", cwd), encoding="utf-8") as f:
+            marker = json.load(f)
+        tree, head = marker["tree"], head_tree(cwd)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, GateTimeout):
+        return ""
+    try:
+        if not head or tree == head or worktree_tree(cwd) != head:
+            return ""
+        carry_over(cwd, marker, head)
+    except NoCarry as e:
+        return str(e)
+    except (OSError, KeyError, TypeError, ValueError, RuntimeError, GateTimeout) as e:
+        return f"{type(e).__name__}: {e}"
+    return ""
+
+
+def attest(cwd):
+    """Print the `attestation` lines and exit 0, else exit 2 with nothing on stdout. First it carries a mark for
+    older code over clean merges of the base branch, when it can (try_carry). When that fails there is no line, and
+    the marker is not read again: the check command (branch code) ran and may have rewritten it."""
+    carry_note = try_carry(cwd)
+    try:
+        if carry_note:
+            raise ValueError(f"the review mark is for other code, and it cannot carry over: {carry_note}")
         lines = attestation(cwd)
     except NO_ATTESTATION as e:
         hint = ("" if isinstance(e, Dirty) else " Run `/via check` first." if isinstance(e, ViaMissing)
@@ -1633,9 +1964,16 @@ def gate(argv):
         return 2
     code = evaluate(tool, command, cwd, body, option(argv, "--repo-copy"))
     if code == 0 and tool.lower() in ("bash", "powershell"):
-        warning = commit_warning(command, cwd, tool.lower() == "powershell")  # NFX-86: advisory, never blocks
-        if warning:
-            print(warning)
+        warnings = []
+        commit_w = commit_warning_text(command, cwd, tool.lower() == "powershell")  # NFX-86: advisory, never blocks
+        if commit_w:
+            warnings.append(commit_w)
+        if tool.lower() == "bash":
+            zsh_w = zsh_var_command_warning(command)  # NFX-247: advisory, never blocks
+            if zsh_w:
+                warnings.append(zsh_w)
+        if warnings:
+            print(hook_warning_json("\n".join(warnings)))
     return code
 
 
@@ -1683,14 +2021,68 @@ BODY_WHY = {
 }
 
 
+def _heredoc_body(command, path_text):
+    """If command writes path_text via one literal `cat` heredoc before `gh pr create` (with no other
+    writes to path_text), return the heredoc body text; else None."""
+    esc = re.escape(path_text)
+    qpath = rf"(?:['\"]?{esc}['\"]?)"
+    pat = re.compile(
+        r"(?:^|[;&|\n])\s*cat\s+(?:"
+        + rf"(?<!>)>\s*{qpath}\s*<<(-?)\s*(?:(['\"])(\w+)\2|\\(\w+)|(\w+))"
+        + r"|"
+        + rf"<<(-?)\s*(?:(['\"])(\w+)\7|\\(\w+)|(\w+))\s*(?<!>)>\s*{qpath}"
+        + r")[ \t]*\r?\n",
+    )
+    matches = list(pat.finditer(command))
+    if len(matches) != 1:
+        return None
+    m = matches[0]
+    strip_tabs = bool(m.group(1) or m.group(6))
+    quoted = bool(m.group(2) or m.group(4) or m.group(7) or m.group(9))
+    delim = m.group(3) or m.group(4) or m.group(5) or m.group(8) or m.group(9) or m.group(10)
+    close_pat = re.compile(r"^" + (r"\t*" if strip_tabs else "") + re.escape(delim) + r"\r?$", re.M)
+    close = close_pat.search(command, m.end())
+    if not close:
+        return None
+    body = command[m.end():close.start()]
+    if not quoted and ("$" in body or "`" in body):
+        return None
+    outside = command[:m.start()] + "\n" + command[close.end():]
+    tok = re.compile(r"(?<![\w./~-])" + esc + r"(?![\w./-])")
+    rem = list(tok.finditer(outside))
+    if not rem or rem[0].start() < m.start():
+        return None
+    if len(rem) == 1:
+        return body
+    if len(rem) == 2 and _is_trailing_rm(outside, rem[1].start()):
+        return body
+    return None
+
+
+def _is_trailing_rm(command, use_pos):
+    """True when the path mention at use_pos is a trailing `rm` cleanup after `gh pr create`."""
+    before = command[:use_pos]
+    return bool(re.search(r"\bgh\b.*\bpr\b.*\bcreate\b.*(?:&&|;|\|\||\n)\s*rm\s+(?:-[a-zA-Z]+\s+)*['\"]?$",
+                          before, re.S))
+
+
 def written(source, command):
-    """source, or kind "written" when the command names its body file more than once (`cat > b.md <<EOF ...
-    && gh pr create -F b.md`): the hook runs before the command, so it would judge the file's old contents."""
+    """source, or its literal heredoc body when written via one `cat` heredoc in the same command,
+    or kind "written" when the command otherwise mutates the body file before `gh pr create` runs."""
     word = source.get("value")
     if source["kind"] != "file" or not word or not word.text:
         return source
-    uses = re.findall(r"(?<![\w./~-])" + re.escape(word.text) + r"(?![\w./-])", command)
-    return {"kind": "written"} if len(uses) > 1 else source
+    esc = re.escape(word.text)
+    uses = list(re.finditer(r"(?<![\w./~-])" + esc + r"(?![\w./-])", command))
+    if len(uses) <= 1:
+        return source
+    if len(uses) == 2 and _is_trailing_rm(command, uses[1].start()):
+        return source
+    if pr_create_parser is not None:
+        body = _heredoc_body(command, word.text)
+        if body is not None:
+            return {"kind": "text", "value": pr_create_parser.Word(body, False)}
+    return {"kind": "written"}
 
 
 def body_text(source, cwd):
@@ -1840,6 +2232,10 @@ if __name__ == "__main__":
             sys.exit(2)
         sys.exit(marker_hash(os.getcwd()))
     if sys.argv[1:2] == ["attest"]:
+        if sys.argv[2:]:
+            print("Usage: review-gate.py attest (no options; `--mark --base BRANCH` names a non-default base).",
+                  file=sys.stderr)
+            sys.exit(2)
         sys.exit(attest(os.getcwd()))
     if sys.argv[1:2] == ["run-check"]:
         sys.exit(run_check_ref(sys.argv))
