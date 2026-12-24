@@ -6,6 +6,9 @@ Python only, standard library only; runs the same on macOS and Windows. Needs no
     python3 -B failure_modes.py list TICKET
     python3 -B failure_modes.py check TICKET TABLE
 
+Both take `--jira KEY` in place of TICKET (NFX-284; macOS only): jira_ticket.py reads that ticket's description from
+Jira as Markdown, and a fetch that fails exits 2 with its cause.
+
 TICKET is the ticket text in Markdown. Its failure modes are the list items (`*`, `-`, `+`, `1.` or `1)`) under the
 heading "Failure modes" (any level; a trailing `:` or `(note)` is ignored), up to the next heading of the same or a
 higher level, outside code fences (closed only by the same marker, at least as long); an item may be indented one
@@ -62,6 +65,21 @@ def read_text(path):
             return f.read().decode("utf-8-sig")
     except (OSError, UnicodeDecodeError) as e:
         raise Refused(f"cannot read {path}: {e}") from None
+
+
+def ticket_text(args):
+    """The ticket: the file, or with --jira its description in Jira. jira_ticket is loaded only then, so the file form
+    works in a project copy without it."""
+    if args.jira is None:
+        return read_text(args.ticket)
+    try:
+        import jira_ticket
+    except ImportError:
+        raise Refused("--jira needs jira_ticket.py next to this script; pass a file, or re-run the sync") from None
+    try:
+        return jira_ticket.description(args.jira)
+    except jira_ticket.JiraError as e:
+        raise Refused(str(e)) from None
 
 
 def failure_modes(text):
@@ -153,7 +171,7 @@ def escape(text):
 
 
 def do_list(args):
-    modes, found = failure_modes(read_text(args.ticket))
+    modes, found = failure_modes(ticket_text(args))
     print("| failure mode | test |\n|---|---|")
     for n, mode in enumerate(modes, 1):
         print(f"| FM{n} {escape(mode)} |  |")
@@ -163,7 +181,7 @@ def do_list(args):
 
 
 def do_check(args):
-    modes, found = failure_modes(read_text(args.ticket))
+    modes, found = failure_modes(ticket_text(args))
     rows = table_rows(read_text(args.table), len(modes))
     counts = collections.Counter()
     lines = []
@@ -186,13 +204,21 @@ def main(argv=None):
     for stream in (sys.stdout, sys.stderr):  # ticket text echoed to a cp1252 pipe on Windows must not crash
         with contextlib.suppress(AttributeError, ValueError):
             stream.reconfigure(errors="backslashreplace")
+    argv = sys.argv[1:] if argv is None else argv
+    jira = any(a.startswith("--j") for a in argv)
+
+    def source(p):
+        if not jira:
+            p.add_argument("ticket")
+        p.add_argument("--jira", metavar="KEY", help="read the ticket from Jira, in place of its file (NFX-284)")
+
     parser = argparse.ArgumentParser(prog="failure_modes.py", description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("list", help="print the plan table, one row per failure mode")
-    p.add_argument("ticket")
+    source(p)
     p.set_defaults(fn=do_list)
     p = sub.add_parser("check", help="one med finding per failure mode with no test or stated waiver")
-    p.add_argument("ticket")
+    source(p)
     p.add_argument("table")
     p.set_defaults(fn=do_check)
     args = parser.parse_args(argv)

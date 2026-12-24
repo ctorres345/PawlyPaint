@@ -2,7 +2,7 @@
 """adr-step: what the review loop's ADR step needs, from the ticket's decision log and docs/adr/.
 
 Usage:
-  adr_step.py [KEY] [--name N] [--date YYYY-MM-DD] [--adr-dir DIR]
+  adr_step.py [KEY] [--name N] [--date YYYY-MM-DD] [--adr-dir DIR] [--accepted]
 
 Prints three lists:
   - the flagged decisions (`session_report.py decide --adr TITLE`) that are current: in a --supersedes chain only
@@ -13,6 +13,7 @@ Prints three lists:
     `superseded by ADR-NNNN` ones are left out.
 The log is found the way `session_report.py` finds it: KEY (default: the key in the branch name) or --name, and
 the newest folder for it unless --date is given. --adr-dir defaults to docs/adr/ at the work tree top.
+--accepted prints only the third list and never reads the log: the reviewer gets that one (brief_evidence.py).
 With no docs/adr/ the step says so and stops; with no decision log it says so and still lists the ADRs.
 
 Exit 0 done (also when the step has nothing to do), 1 other error, 2 refused input.
@@ -78,6 +79,7 @@ def main():
     ap.add_argument("--name")
     ap.add_argument("--date")
     ap.add_argument("--adr-dir")
+    ap.add_argument("--accepted", action="store_true")
     args = ap.parse_args()
     if args.key and not session_report.KEY_RE.match(args.key):
         session_report.die("%r is not a ticket key like NFX-191." % args.key, 2)
@@ -86,9 +88,10 @@ def main():
     if not os.path.isdir(adr_dir):
         print("ADR step: no %s in this project, so no ADRs to write or check. Going on." % adr_dir)
         return 0
-    print_flagged(args, repo, args.key or session_report.branch_key())
     found = adrs(adr_dir)
-    print("Next free ADR number: %04d" % (max([int(a["number"]) for a in found] or [0]) + 1))
+    if not args.accepted:
+        print_flagged(args, repo, args.key or session_report.branch_key())
+        print("Next free ADR number: %04d" % (max([int(a["number"]) for a in found] or [0]) + 1))
     accepted = [a for a in found if a["status"] == "accepted"]
     print("Accepted ADRs: %d" % len(accepted))
     for a in accepted:
